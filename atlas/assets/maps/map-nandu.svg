@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="南都冒險譚 五都與南疆無劇透輿圖">
+  <rect width="1600" height="1000" fill="#ece8dc"/>
+  <rect x="26" y="26" width="1548" height="948" fill="#f3efe5" stroke="#8d8b79" stroke-width="2"/>
+  <rect x="38" y="38" width="1524" height="924" fill="none" stroke="#c3c0ae" stroke-width="1"/>
+  <!-- Nandu metropolitan ring -->
+  <circle cx="800" cy="440" r="245" fill="#e5e1d4" stroke="#787664" stroke-width="1.6"/>
+  <circle cx="800" cy="440" r="175" fill="none" stroke="#9e9b89" stroke-width="1" stroke-dasharray="5 5"/>
+  <!-- Underground black street district -->
+  <ellipse cx="620" cy="520" rx="105" ry="68" fill="#dad6c9" stroke="#6f6d5f" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <!-- Rest forest on west -->
+  <path d="M160 270 Q320 205 460 300 Q495 440 390 540 Q220 560 155 420 Z" fill="#dde3dc" stroke="#6d7c71" stroke-width="1.4"/>
+  <!-- Mist forest on east -->
+  <path d="M1075 490 Q1220 440 1350 530 Q1380 675 1230 725 Q1090 700 1075 490 Z" fill="#dfe4df" stroke="#6d7c71" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <!-- Southern desert dunes -->
+  <path d="M360 785 Q580 735 800 785 T1240 785" fill="none" stroke="#a68d68" stroke-width="1.5"/>
+  <path d="M440 845 Q620 805 800 845 T1160 845" fill="none" stroke="#a68d68" stroke-width="1.2"/>
+  <!-- Compass -->
+  <g transform="translate(1440,150)" stroke="#5b6157" fill="none">
+    <circle cx="0" cy="0" r="46" stroke-width="1"/>
+    <polygon points="0,-54 9,-9 54,0 9,9 0,54 -9,9 -54,0 -9,-9" stroke-width="1.2" fill="#ece8dc"/>
+    <text x="0" y="-62" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#5b6157">N</text>
+  </g>
+  <rect x="64" y="64" width="380" height="82" fill="#f6f3ea" stroke="#8d8b79" stroke-width="1.2"/>
+  <text x="84" y="99" font-family="'Noto Serif TC',Georgia,serif" font-size="22" font-weight="700" fill="#27322e" letter-spacing="3">南都五都與邊境輿圖</text>
+  <text x="84" y="128" font-family="'Noto Sans TC',sans-serif" font-size="13" fill="#686d67">僅標示城市分區與自然險境，無劇情透漏</text>
+  <text x="790" y="372" text-anchor="middle" font-family="'Noto Serif TC',serif" font-size="21" font-weight="600" fill="#2f5d5a">南都中心區</text>
+  <text x="990" y="302" text-anchor="middle" font-family="'Noto Serif TC',serif" font-size="19" font-weight="600" fill="#2f5d5a">神兵苑</text>
+  <text x="620" y="482" text-anchor="middle" font-family="'Noto Serif TC',serif" font-size="19" font-weight="600" fill="#3a3832">地下黑街</text>
+  <text x="330" y="352" text-anchor="middle" font-family="'Noto Serif TC',serif" font-size="20" font-weight="600" fill="#2f5d5a">安息之森</text>
+  <text x="1190" y="552" text-anchor="middle" font-family="'Noto Serif TC',serif" font-size="19" font-weight="600" fill="#3a3832">迷霧森林</text>
+  <text x="790" y="772" text-anchor="middle" font-family="'Noto Serif TC',serif" font-size="19" font-weight="600" fill="#6f5839">南疆沙漠邊境</text>
+</svg>

@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="藍月傳說 MOON SAGA 精裝封面">
+  <defs>
+    <linearGradient id="bm_bg" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#132236"/>
+      <stop offset="55%" stop-color="#1d3149"/>
+      <stop offset="100%" stop-color="#111d2e"/>
+    </linearGradient>
+    <radialGradient id="bm_halo" cx="50%" cy="38%" r="36%">
+      <stop offset="0%" stop-color="#f6e7b8" stop-opacity="0.28"/>
+      <stop offset="45%" stop-color="#6ca2d8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#1d3149" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bm_moon" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbf0c9"/>
+      <stop offset="55%" stop-color="#e3c782"/>
+      <stop offset="100%" stop-color="#b9934c"/>
+    </linearGradient>
+    <linearGradient id="bm_water" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#284668" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0f1b2b" stop-opacity="0.9"/>
+    </linearGradient>
+    <filter id="bm_glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <g id="layer-backdrop">
+    <rect width="600" height="900" fill="url(#bm_bg)"/>
+    <rect width="600" height="900" fill="url(#bm_halo)"/>
+    <!-- Subtle starfield -->
+    <g fill="#f5ead0" opacity="0.72">
+      <circle cx="115" cy="185" r="1.4"/><circle cx="165" cy="235" r="1.1"/><circle cx="205" cy="175" r="1.8"/>
+      <circle cx="430" cy="190" r="1.5"/><circle cx="485" cy="255" r="1.2"/><circle cx="135" cy="340" r="1.3"/>
+      <circle cx="470" cy="365" r="1.6"/><circle cx="195" cy="435" r="1.1"/><circle cx="415" cy="442" r="1.4"/>
+    </g>
+    <!-- 4-point twinkling stars -->
+    <g fill="#f6e6bc" opacity="0.88">
+      <path d="M170 278 L173 288 L183 291 L173 294 L170 304 L167 294 L157 291 L167 288 Z"/>
+      <path d="M442 296 L444 303 L451 305 L444 307 L442 314 L440 307 L433 305 L440 303 Z"/>
+      <path d="M392 214 L394 222 L402 224 L394 226 L392 234 L390 226 L382 224 L390 222 Z"/>
+    </g>
+  </g>
+
+  <g id="layer-astrolabe-crescent">
+    <!-- Concentric celestial astrolabe rings -->
+    <circle cx="300" cy="340" r="138" fill="none" stroke="#d9c698" stroke-width="1" stroke-dasharray="3 6" opacity="0.48"/>
+    <circle cx="300" cy="340" r="122" fill="none" stroke="#d9c698" stroke-width="1.3" opacity="0.62"/>
+    <circle cx="300" cy="340" r="96" fill="none" stroke="#9ec2e6" stroke-width="0.9" opacity="0.45"/>
+    <circle cx="300" cy="340" r="14" fill="none" stroke="#d9c698" stroke-width="0.9" opacity="0.35"/>
+    <!-- Cardinal ticks -->
+    <g stroke="#d9c698" stroke-width="1.2" opacity="0.65">
+      <line x1="300" y1="194" x2="300" y2="212"/><line x1="300" y1="468" x2="300" y2="486"/>
+      <line x1="154" y1="340" x2="172" y2="340"/><line x1="428" y1="340" x2="446" y2="340"/>
+    </g>
+    <!-- Luminous crescent moon -->
+    <path d="M268 256 A86 86 0 1 0 364 402 A68 68 0 1 1 268 256 Z" fill="url(#bm_moon)" filter="url(#bm_glow)"/>
+    <path d="M266 266 A78 78 0 1 0 350 392" fill="none" stroke="#fff7df" stroke-width="1.1" opacity="0.65"/>
+    <!-- Translucent night clouds -->
+    <path d="M136 410 Q188 386 244 402 Q292 384 342 406 Q390 392 464 412" fill="none" stroke="#b6cde4" stroke-width="1.4" opacity="0.45"/>
+    <path d="M168 428 Q224 414 278 426 Q332 414 416 428" fill="none" stroke="#8fb3d8" stroke-width="1.1" opacity="0.35"/>
+  </g>
+
+  <g id="layer-water-reflection">
+    <path d="M120 476 Q300 468 480 476 L480 518 Q300 526 120 518 Z" fill="url(#bm_water)" opacity="0.65"/>
+    <g stroke="#e6d39c" stroke-linecap="round" opacity="0.58">
+      <line x1="255" y1="484" x2="345" y2="484" stroke-width="1.8"/>
+      <line x1="272" y1="494" x2="328" y2="494" stroke-width="1.4"/>
+      <line x1="286" y1="504" x2="316" y2="504" stroke-width="1.1"/>
+      <line x1="210" y1="490" x2="242" y2="490" stroke-width="0.9" opacity="0.5"/>
+      <line x1="358" y1="498" x2="392" y2="498" stroke-width="0.9" opacity="0.5"/>
+    </g>
+  </g>
+
+  <g id="layer-editorial-frame">
+    <rect x="28" y="28" width="544" height="844" fill="none" stroke="#d8c89e" stroke-width="1.5" opacity="0.78"/>
+    <rect x="40" y="40" width="520" height="820" fill="none" stroke="#d8c89e" stroke-width="0.8" opacity="0.42"/>
+    <!-- Corner filigree -->
+    <g stroke="#d8c89e" stroke-width="1.2" fill="none" opacity="0.68">
+      <path d="M40 72 L72 40 M40 58 L58 40"/>
+      <path d="M560 72 L528 40 M560 58 L542 40"/>
+      <path d="M40 828 L72 860 M40 842 L58 860"/>
+      <path d="M560 828 L528 860 M560 842 L542 860"/>
+    </g>
+    <line x1="110" y1="144" x2="490" y2="144" stroke="#d8c89e" stroke-width="0.8" opacity="0.48"/>
+    <text x="300" y="114" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="16" fill="#dfd2b4" letter-spacing="6">SERIES I · MOON SAGA</text>
+
+    <text x="300" y="606" text-anchor="middle" font-family="'Noto Serif TC','PMingLiU',Georgia,serif" font-size="56" font-weight="700" fill="#f7f1e3" letter-spacing="10">藍月傳說</text>
+    <text x="300" y="654" text-anchor="middle" font-family="Georgia,serif" font-size="18" fill="#d9c698" letter-spacing="7">MOON SAGA</text>
+    <line x1="186" y1="696" x2="278" y2="696" stroke="#d8c89e" stroke-width="0.9" opacity="0.55"/>
+    <polygon points="300,689 307,696 300,703 293,696" fill="none" stroke="#d8c89e" stroke-width="1.2" opacity="0.78"/>
+    <line x1="322" y1="696" x2="414" y2="696" stroke="#d8c89e" stroke-width="0.9" opacity="0.55"/>
+    <text x="300" y="742" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="16" fill="#cad6e2" letter-spacing="3">五界群像西幻史詩</text>
+    <text x="300" y="798" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="19" fill="#efe5cf" letter-spacing="5">森千琉 著</text>
+  </g>
+</svg>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="冥王的契約渡鴉｜冬灰之門、亡者之海與安農四方堡印象圖">
+  <defs>
+    <linearGradient id="p6_sky" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#141a21"/>
+      <stop offset="55%" stop-color="#222d38"/>
+      <stop offset="100%" stop-color="#313f4b"/>
+    </linearGradient>
+    <radialGradient id="p6_glow" cx="50%" cy="68%" r="28%">
+      <stop offset="0%" stop-color="#ffd984" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#222d38" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="layer-sky-backdrop">
+    <rect width="1200" height="800" fill="url(#p6_sky)"/>
+    <rect width="1200" height="800" fill="url(#p6_glow)"/>
+    <g fill="#e4ebee" opacity="0.62">
+      <circle cx="195" cy="145" r="1.8"/><circle cx="340" cy="190" r="1.5"/><circle cx="510" cy="135" r="2"/>
+      <circle cx="710" cy="160" r="1.6"/><circle cx="885" cy="128" r="2.2"/><circle cx="1010" cy="185" r="1.7"/>
+    </g>
+  </g>
+
+  <g id="layer-topography">
+    <!-- Withered Grey Forest silhouettes on both shores -->
+    <g stroke="#5b6a77" stroke-width="2" fill="none" stroke-linecap="round">
+      <path d="M120 530 L120 390 M120 430 L85 385 M120 415 L156 375"/>
+      <path d="M195 530 L195 405 M195 445 L165 400 M195 430 L230 392"/>
+      <path d="M1010 530 L1010 400 M1010 440 L975 395 M1010 425 L1048 388"/>
+      <path d="M1085 530 L1085 388 M1085 435 L1052 382 M1085 420 L1120 375"/>
+    </g>
+    <!-- Far Winter-Ash Gate -->
+    <g fill="#192129" stroke="#9aaab6" stroke-width="1.2">
+      <rect x="330" y="390" width="28" height="140"/>
+      <rect x="422" y="390" width="28" height="140"/>
+      <path d="M358 430 Q390 380 422 430 L422 390 L358 390 Z"/>
+    </g>
+  </g>
+
+  <g id="layer-architecture-focal">
+    <!-- Central Four-Cornered Fortress of Annwn -->
+    <g fill="#151c23" stroke="#b9c6cd" stroke-width="1.4">
+      <rect x="640" y="340" width="44" height="190"/>
+      <rect x="836" y="340" width="44" height="190"/>
+      <rect x="684" y="376" width="152" height="154"/>
+      <polygon points="734,376 760,296 786,376"/>
+      <path d="M736 530 L736 456 Q760 424 784 456 L784 530 Z" fill="#0f141a"/>
+    </g>
+    <!-- Gliding Raven flock -->
+    <g fill="#0e1318" stroke="#c9d2d6" stroke-width="1">
+      <path d="M565 256 Q595 232 630 246 Q604 256 588 268 Q604 276 616 282 Q584 274 565 256 Z"/>
+      <path d="M475 294 Q498 274 524 286 Q504 294 492 304 Q504 310 512 316 Q490 308 475 294 Z"/>
+    </g>
+  </g>
+
+  <g id="layer-foreground-reflection">
+    <rect x="0" y="530" width="1200" height="270" fill="#11171d"/>
+    <line x1="0" y1="530" x2="1200" y2="530" stroke="#99a8b4" stroke-width="1.4" opacity="0.7"/>
+    <!-- Ferry boat with glowing amber lantern -->
+    <path d="M510 554 Q570 578 634 554 L616 574 L528 574 Z" fill="#171f27" stroke="#c9d2d6" stroke-width="1.2"/>
+    <line x1="528" y1="556" x2="528" y2="520" stroke="#c9d2d6" stroke-width="1.3"/>
+    <circle cx="528" cy="524" r="5" fill="#ffd984"/>
+    <circle cx="528" cy="524" r="14" fill="#ffd984" opacity="0.26"/>
+    <!-- Stag antler reflection & lantern ripples on dark mirror water -->
+    <g stroke="#ffd984" opacity="0.52">
+      <line x1="514" y1="590" x2="542" y2="590" stroke-width="1.8"/>
+      <line x1="520" y1="604" x2="536" y2="604" stroke-width="1.2"/>
+    </g>
+    <g stroke="#9fb0bc" opacity="0.4">
+      <line x1="680" y1="564" x2="840" y2="564" stroke-width="1.4"/>
+      <line x1="705" y1="588" x2="815" y2="588" stroke-width="1"/>
+    </g>
+  </g>
+
+  <g id="layer-editorial-frame">
+    <rect x="24" y="24" width="1152" height="752" fill="none" stroke="#c9d2d6" stroke-width="1.4" opacity="0.72"/>
+    <rect x="36" y="36" width="1128" height="728" fill="none" stroke="#c9d2d6" stroke-width="0.7" opacity="0.4"/>
+    <text x="600" y="718" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="24" font-weight="700" fill="#f3f6f7" letter-spacing="4">冥王的契約渡鴉 · 冬灰之門與安農冥界</text>
+    <text x="600" y="748" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#b4c0c6" letter-spacing="4">THE RAVEN OF ANNWN · WINTER-ASH GATE &amp; FOUR-CORNERED FORTRESS</text>
+  </g>
+</svg>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="費南伊連的新娘 THE BRIDE OF FENAN ILIEN 精裝封面">
+  <defs>
+    <linearGradient id="br_bg" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#451a19"/>
+      <stop offset="55%" stop-color="#5e2624"/>
+      <stop offset="100%" stop-color="#361413"/>
+    </linearGradient>
+    <radialGradient id="br_glow" cx="50%" cy="38%" r="36%">
+      <stop offset="0%" stop-color="#f5dfbe" stop-opacity="0.26"/>
+      <stop offset="65%" stop-color="#b46a52" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#5e2624" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="br_gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fae9c5"/>
+      <stop offset="55%" stop-color="#dcb574"/>
+      <stop offset="100%" stop-color="#a87f42"/>
+    </linearGradient>
+  </defs>
+
+  <g id="layer-backdrop">
+    <rect width="600" height="900" fill="url(#br_bg)"/>
+    <rect width="600" height="900" fill="url(#br_glow)"/>
+    <!-- Stained glass sunburst rose arch -->
+    <path d="M180 468 L180 318 A120 120 0 0 1 420 318 L420 468" fill="none" stroke="#e4cfb6" stroke-width="1.3" opacity="0.55"/>
+    <circle cx="300" cy="296" r="88" fill="none" stroke="#e4cfb6" stroke-width="1" opacity="0.45"/>
+    <g stroke="#e4cfb6" stroke-width="0.9" opacity="0.35">
+      <line x1="300" y1="208" x2="300" y2="384"/>
+      <line x1="212" y1="296" x2="388" y2="296"/>
+      <line x1="238" y1="234" x2="362" y2="358"/>
+      <line x1="362" y1="234" x2="238" y2="358"/>
+    </g>
+  </g>
+
+  <g id="layer-wedding-motif">
+    <!-- Translucent flowing bridal veil drapery -->
+    <path d="M250 264 C216 320, 198 395, 194 466 C230 454, 260 448, 300 456 C340 448, 370 454, 406 466 C402 395, 384 320, 350 264 Z" fill="#f6eadc" opacity="0.14" stroke="#efe0cc" stroke-width="1"/>
+    <path d="M262 270 C236 334, 224 398, 222 456 M338 270 C364 334, 376 398, 378 456" fill="none" stroke="#efe0cc" stroke-width="0.9" opacity="0.45"/>
+    <!-- Delicate Bridal Solar Crown / Tiara -->
+    <path d="M236 266 L252 228 L278 248 L300 212 L322 248 L348 228 L364 266 Z" fill="none" stroke="url(#br_gold)" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="300" cy="208" r="4" fill="#fae9c5"/>
+    <circle cx="252" cy="224" r="3" fill="#fae9c5"/>
+    <circle cx="348" cy="224" r="3" fill="#fae9c5"/>
+    <!-- Twin Interlocked Wedding Bands -->
+    <circle cx="278" cy="346" r="34" fill="none" stroke="url(#br_gold)" stroke-width="4.2"/>
+    <circle cx="322" cy="346" r="34" fill="none" stroke="url(#br_gold)" stroke-width="4.2"/>
+    <circle cx="278" cy="346" r="34" fill="none" stroke="#fff4dc" stroke-width="1" opacity="0.65"/>
+    <circle cx="322" cy="346" r="34" fill="none" stroke="#fff4dc" stroke-width="1" opacity="0.65"/>
+    <!-- Crimson rose & foliage bouquet below rings -->
+    <g transform="translate(300,420)">
+      <path d="M-56 12 Q-26 26 0 18 Q26 26 56 12" fill="none" stroke="#c8b094" stroke-width="1.4"/>
+      <path d="M-36 14 Q-52 -2 -30 -8 Q-14 0 -18 14 Z" fill="#3a523e" opacity="0.72" stroke="#b9c6ad" stroke-width="0.9"/>
+      <path d="M36 14 Q52 -2 30 -8 Q14 0 18 14 Z" fill="#3a523e" opacity="0.72" stroke="#b9c6ad" stroke-width="0.9"/>
+      <circle cx="0" cy="-2" r="18" fill="#8f302c" stroke="#f0d7c4" stroke-width="1.2"/>
+      <path d="M-8 -4 C-6 -12, 8 -12, 8 -2 C8 8, -10 8, -10 -3" fill="none" stroke="#f6ded2" stroke-width="1.1"/>
+      <circle cx="-24" cy="6" r="12" fill="#772623" stroke="#e5c7b5" stroke-width="1"/>
+      <circle cx="24" cy="6" r="12" fill="#772623" stroke="#e5c7b5" stroke-width="1"/>
+    </g>
+  </g>
+
+  <g id="layer-editorial-frame">
+    <rect x="28" y="28" width="544" height="844" fill="none" stroke="#e4cfb6" stroke-width="1.5" opacity="0.78"/>
+    <rect x="40" y="40" width="520" height="820" fill="none" stroke="#e4cfb6" stroke-width="0.8" opacity="0.42"/>
+    <line x1="88" y1="144" x2="512" y2="144" stroke="#e4cfb6" stroke-width="0.8" opacity="0.48"/>
+    <text x="300" y="114" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="14" fill="#ead8c5" letter-spacing="3.5">SERIES IV · THE BRIDE OF FENAN ILIEN</text>
+
+    <text x="300" y="600" text-anchor="middle" font-family="'Noto Serif TC','PMingLiU',Georgia,serif" font-size="46" font-weight="700" fill="#faf2ea" letter-spacing="6">費南伊連的新娘</text>
+    <text x="300" y="650" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#e4cfb6" letter-spacing="4">THE BRIDE OF FENAN ILIEN</text>
+    <line x1="176" y1="696" x2="278" y2="696" stroke="#e4cfb6" stroke-width="0.9" opacity="0.55"/>
+    <polygon points="300,689 307,696 300,703 293,696" fill="none" stroke="#e4cfb6" stroke-width="1.2" opacity="0.78"/>
+    <line x1="322" y1="696" x2="424" y2="696" stroke="#e4cfb6" stroke-width="0.9" opacity="0.55"/>
+    <text x="300" y="742" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="16" fill="#dfbebb" letter-spacing="3">太陽聯盟與玫瑰軍團權謀譚</text>
+    <text x="300" y="798" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="19" fill="#f4e6db" letter-spacing="5">森千琉 著</text>
+  </g>
+</svg>

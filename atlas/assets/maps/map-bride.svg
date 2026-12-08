@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="費南伊連的新娘 太陽聯盟與列國輿圖">
+  <rect width="1600" height="1000" fill="#f1eae2"/>
+  <rect x="26" y="26" width="1548" height="948" fill="#f7f2eb" stroke="#a68b84" stroke-width="2"/>
+  <rect x="38" y="38" width="1524" height="924" fill="none" stroke="#d5c5bf" stroke-width="1"/>
+  <!-- Fenan Ilien (Southwest) -->
+  <path d="M180 480 C340 430, 560 470, 620 620 C610 770, 420 830, 230 780 C160 720, 150 560, 180 480 Z" fill="#eadfd7" stroke="#8a3b36" stroke-width="1.6"/>
+  <!-- Halley Kingdom (North Center) -->
+  <path d="M620 200 C780 165, 960 200, 990 360 C950 450, 720 460, 620 380 Z" fill="#eae2da" stroke="#7d645b" stroke-width="1.5"/>
+  <!-- Zetaria Empire (East) -->
+  <path d="M1020 210 C1250 180, 1440 240, 1465 480 C1450 710, 1280 800, 1010 760 C960 620, 990 360, 1020 210 Z" fill="#e5d9d2" stroke="#6b2e2b" stroke-width="1.6"/>
+  <!-- Sea lane -->
+  <path d="M420 620 Q640 520 820 320" fill="none" stroke="#8a6c64" stroke-width="1.4" stroke-dasharray="6 5"/>
+  <g transform="translate(1440,150)" stroke="#8a3b36" fill="none">
+    <circle cx="0" cy="0" r="46" stroke-width="1"/>
+    <polygon points="0,-54 9,-9 54,0 9,9 0,54 -9,9 -54,0 -9,-9" stroke-width="1.2" fill="#f1eae2"/>
+    <text x="0" y="-62" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#8a3b36">N</text>
+  </g>
+  <rect x="64" y="64" width="380" height="82" fill="#faf6f1" stroke="#a68b84" stroke-width="1.2"/>
+  <text x="84" y="99" font-family="'Noto Serif TC',Georgia,serif" font-size="22" font-weight="700" fill="#44201d" letter-spacing="3">太陽聯盟與列國版圖</text>
+  <text x="84" y="128" font-family="'Noto Sans TC',sans-serif" font-size="13" fill="#77635f">僅標示列國地理方位與通商航道，無劇情透漏</text>
+  <text x="420" y="582" text-anchor="middle" font-family="'Noto Serif TC',serif" font-size="21" font-weight="600" fill="#6b2e2b">費南伊連王都</text>
+  <text x="820" y="282" text-anchor="middle" font-family="'Noto Serif TC',serif" font-size="21" font-weight="600" fill="#3a302c">海利王國</text>
+  <text x="1240" y="382" text-anchor="middle" font-family="'Noto Serif TC',serif" font-size="22" font-weight="600" fill="#6b2e2b">澤塔利亞帝國</text>
+  <text x="1030" y="642" text-anchor="middle" font-family="'Noto Serif TC',serif" font-size="19" font-weight="600" fill="#3a302c">西線邊境要塞</text>
+  <text x="640" y="486" text-anchor="middle" font-family="'Noto Serif TC',serif" font-size="18" font-weight="600" fill="#665852">太陽海灣航道</text>
+</svg>

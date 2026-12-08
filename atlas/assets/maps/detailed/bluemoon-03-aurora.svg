@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" id="map-aurora" class="phase-early" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-labelledby="aur_svg_title aur_svg_desc"><title id="aur_svg_title">奧羅拉公國地圖 (Principality of Aurora Map)</title><desc id="aur_svg_desc">《藍月》主城詳細地圖 03/04：模仿《藍月世界地圖》平塗紙紋奇幻地理圖風格，呈現北方海域與黃金海岸軍事港口、西方黑森林與紅土村、紫羅蘭莊園（大公府、東側塔樓、琉璃溫室）、深淵蘭茵黑玫瑰荊棘防線與絢爛花海、希菲爾德世界樹結界與海亞大圖書館分館。</desc><style>#map-aurora {
+      font-family: 'Noto Sans TC', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
+      user-select: none;
+    }
+    /* 分層時間軸控制 */
+    #map-aurora.phase-early .eco-defense { display: none; }
+    #map-aurora.phase-early .only-late { display: none; }
+    #map-aurora.phase-early .only-all-badge { display: none; }
+
+    /* 熱點互動與選取高亮 */
+    .svg-hotspot {
+      cursor: pointer;
+      transition: filter 0.22s ease, opacity 0.22s ease;
+    }
+    .svg-hotspot:hover {
+      filter: drop-shadow(0 0 10px rgba(155, 110, 200, 0.72));
+    }
+    .svg-hotspot .aur-active-ring {
+      opacity: 0;
+      transition: opacity 0.22s ease;
+      pointer-events: none;
+    }
+    .svg-hotspot.is-active {
+      filter: drop-shadow(0 0 13px rgba(168, 85, 247, 0.78));
+    }
+    .svg-hotspot.is-active .aur-active-ring {
+      opacity: 1;
+      animation: aurPulseRing 2.1s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @keyframes aurPulseRing {
+      0%, 100% { transform: scale(1); stroke-opacity: 0.92; }
+      50% { transform: scale(1.06); stroke-opacity: 0.38; }
+    }
+
+    /* 世界地圖風格字標 */
+    .aur-lbl-region {
+      fill: #1E272E;
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      paint-order: stroke;
+      stroke: rgba(244, 248, 245, 0.85);
+      stroke-width: 4.5px;
+      stroke-linejoin: round;
+    }
+    .aur-lbl-light {
+      fill: #F8FAF9;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      paint-order: stroke;
+      stroke: rgba(47, 61, 55, 0.78);
+      stroke-width: 4px;
+      stroke-linejoin: round;
+    }
+    .aur-lbl-sub-light {
+      fill: #E6EFEA;
+      font-size: 12.5px;
+      font-weight: 600;
+      paint-order: stroke;
+      stroke: rgba(47, 61, 55, 0.72);
+      stroke-width: 3px;
+      stroke-linejoin: round;
+    }
+    .aur-lbl-core {
+      fill: #1E272E;
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      paint-order: stroke;
+      stroke: rgba(248, 250, 249, 0.9);
+      stroke-width: 4.2px;
+      stroke-linejoin: round;
+    }
+    .aur-lbl-sub {
+      fill: #3D4E59;
+      font-size: 11.5px;
+      font-weight: 600;
+      paint-order: stroke;
+      stroke: rgba(248, 250, 249, 0.88);
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }
+    .aur-lbl-rose {
+      fill: #7F1D3A;
+      font-size: 13px;
+      font-weight: 700;
+      paint-order: stroke;
+      stroke: rgba(252, 244, 247, 0.92);
+      stroke-width: 3.8px;
+      stroke-linejoin: round;
+    }
+    .aur-lbl-dead {
+      fill: #6E322D;
+      font-size: 12.5px;
+      font-weight: 700;
+      paint-order: stroke;
+      stroke: rgba(249, 242, 241, 0.9);
+      stroke-width: 3.5px;
+      stroke-linejoin: round;
+    }</style><defs><linearGradient id="aur_seaBg" x1="0" y1="0" x2="0.8" y2="1"><stop offset="0%" stop-color="#C2DCEA" /><stop offset="45%" stop-color="#D7E6EE" /><stop offset="100%" stop-color="#DCE7EC" /></linearGradient><radialGradient id="aur_treeDome" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#C8EBD0" stop-opacity="0.34" /><stop offset="72%" stop-color="#A6DFB4" stop-opacity="0.25" /><stop offset="100%" stop-color="#68B984" stop-opacity="0.45" /></radialGradient><radialGradient id="aur_violetAura" cx="0.5" cy="0.5" r="0.5"><stop offset="0%" stop-color="#DCD0ED" stop-opacity="0.72" /><stop offset="100%" stop-color="#C5D9CC" stop-opacity="0" /></radialGradient><filter id="aur_softShadow" x="-12%" y="-12%" width="124%" height="128%"><feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#2C3E4A" flood-opacity="0.14" /></filter><pattern id="aur_paperDots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="4" cy="6" r="0.6" fill="#4A5D68" fill-opacity="0.05" /><circle cx="15" cy="4" r="0.5" fill="#FFFFFF" fill-opacity="0.16" /><circle cx="20" cy="17" r="0.6" fill="#4A5D68" fill-opacity="0.045" /><circle cx="8" cy="19" r="0.5" fill="#FFFFFF" fill-opacity="0.14" /></pattern><clipPath id="aur_landClip"><path d="M18,225                Q115,205 215,235 Q305,260 390,242 Q475,224 555,258 Q635,292 720,256                Q805,224 885,260 Q975,295 1065,268 Q1165,240 1265,274 Q1375,305 1475,278                Q1545,262 1582,298 L1582,895                Q1425,922 1265,896 Q1115,875 965,905 Q805,930 655,892 Q505,862 355,896                Q215,922 95,888 L18,865 Z" /></clipPath></defs><g id="layer-sea-landmass"><rect x="0" y="0" width="1600" height="1000" fill="url(#aur_seaBg)" /><g fill="#E8D49E" opacity="0.85"><ellipse cx="640" cy="212" rx="28" ry="10" /><ellipse cx="955" cy="216" rx="22" ry="8" /></g><g fill="none" stroke="#5A839E" stroke-width="2.4" stroke-dasharray="8 6"><path d="M355,186 Q565,158 785,236" /><path d="M1235,192 Q1035,165 815,238" /></g><g transform="translate(545, 178)" fill="#FAF7EF"><path d="M-12,4 L12,4 L8,10 L-8,10 Z" fill="#8C6D56" /><polygon points="0,3 0,-12 10,-2" fill="#FFFFFF" /></g><g transform="translate(1055, 182)" fill="#FAF7EF"><path d="M-12,4 L12,4 L8,10 L-8,10 Z" fill="#8C6D56" /><polygon points="0,3 0,-12 -10,-2" fill="#FFFFFF" /></g><text x="800" y="156" text-anchor="middle" fill="#4C738E" font-size="16" font-weight="700" letter-spacing="1">北方廣闊海域（海之民水路補給航線）</text><path d="M18,233              Q115,213 215,243 Q305,268 390,250 Q475,232 555,266 Q635,300 720,264              Q805,232 885,268 Q975,303 1065,276 Q1165,248 1265,282 Q1375,313 1475,286              Q1545,270 1582,306 L1582,903              Q1425,930 1265,904 Q1115,883 965,913 Q805,938 655,900 Q505,870 355,904              Q215,930 95,896 L18,873 Z" fill="#9EB4C2" fill-opacity="0.34" /><g clip-path="url(#aur_landClip)"><rect x="0" y="0" width="1600" height="1000" fill="#C4D9CC" /><path d="M495,215 Q685,260 885,240 Q1065,255 1235,242 L1235,316 Q985,336 785,322 Q605,332 495,290 Z" fill="#EAD7A4" /><path d="M965,285 Q1235,255 1590,265 L1590,650 Q1295,670 1015,610 Q955,465 965,285 Z" fill="#CBE0BF" /><path d="M975,615 Q1275,645 1590,635 L1590,930 L945,930 Z" fill="#B9D0C2" /><ellipse cx="725" cy="535" rx="220" ry="165" fill="url(#aur_violetAura)" /><ellipse cx="362" cy="560" rx="84" ry="126" fill="#B89087" fill-opacity="0.68" /><path d="M0,180 L285,180 Q320,365 292,545 Q315,725 270,920 L0,920 Z" fill="#495A52" /></g><g fill="none" stroke="#F6F1E6" stroke-linecap="round"><path d="M790,305 Q760,405 725,495" stroke-width="9" /><path d="M362,560 L690,545 Q915,525 1140,468" stroke-width="10" /><path d="M735,565 Q845,635 955,675 Q1135,745 1365,830" stroke-width="9" /><path d="M955,645 Q910,455 815,305" stroke-width="5.5" stroke-dasharray="8 6" stroke="#E5DAC3" /></g><text x="1392" y="848" text-anchor="middle" class="aur-lbl-sub" style="font-size:13px;font-weight:700;">↘ 往 聖法提加首都圈</text></g><g id="layer-border-regions"><g><polygon points="48,335 72,265 96,335" fill="#2F3D37" /><polygon points="72,265 96,335 72,335" fill="#3D4F46" /><polygon points="116,320 142,245 168,320" fill="#2F3D37" /><polygon points="142,245 168,320 142,320" fill="#3D4F46" /><polygon points="188,342 214,268 240,342" fill="#28352F" /><polygon points="214,268 240,342 214,342" fill="#3C4F46" /><polygon points="78,432 104,354 130,432" fill="#28352F" /><polygon points="104,354 130,432 104,432" fill="#3C4F46" /><polygon points="156,422 182,344 208,422" fill="#2F3D37" /><polygon points="182,344 208,422 182,422" fill="#465B51" /><polygon points="228,445 252,374 276,445" fill="#28352F" /><polygon points="252,374 276,445 252,445" fill="#3C4F46" /><polygon points="56,648 82,566 108,648" fill="#28352F" /><polygon points="82,566 108,648 82,648" fill="#3C4F46" /><polygon points="134,666 160,584 186,666" fill="#2F3D37" /><polygon points="160,584 186,666 160,666" fill="#465B51" /><polygon points="208,652 232,576 256,652" fill="#28352F" /><polygon points="232,576 256,652 232,652" fill="#3C4F46" /><polygon points="88,772 114,696 140,772" fill="#28352F" /><polygon points="114,696 140,772 114,772" fill="#3C4F46" /><polygon points="172,786 198,708 224,786" fill="#2F3D37" /><polygon points="198,708 224,786 198,786" fill="#465B51" /></g><text x="150" y="505" text-anchor="middle" class="aur-lbl-light">黑森林</text><text x="150" y="527" text-anchor="middle" class="aur-lbl-sub-light">(西方邊境 / 深淵瘴氣源)</text><g id="landmark-redsoil" class="svg-hotspot" data-landmark="redsoil" data-title="紅土村（黑森林邊境前線）" data-desc="位於黑森林邊緣的邊境前線村落，曾由「純白之翼」騎士團駐守。" transform="translate(342, 558)"><ellipse class="aur-active-ring" cx="0" cy="0" rx="52" ry="40" fill="none" stroke="#8E3131" stroke-width="2.8" /><g filter="url(#aur_softShadow)"><rect x="-28" y="-8" width="22" height="16" rx="2" fill="#B59F9A" /><polygon points="-30,-8 -17,-18 -4,-8" fill="#8C6D68" /><rect x="4" y="-12" width="24" height="20" rx="2" fill="#A68F8A" /><polygon points="2,-12 16,-22 30,-12" fill="#7C5E59" /></g><g class="only-early"><line x1="-18" y1="-18" x2="-18" y2="-40" stroke="#5A4A46" stroke-width="2" /><polygon points="-18,-40 -2,-34 -18,-28" fill="#FAF7EF" /><text x="0" y="30" text-anchor="middle" class="aur-lbl-dead">紅土村駐軍點</text><text x="0" y="45" text-anchor="middle" class="aur-lbl-sub">(純白之翼流放前線)</text></g><g class="eco-defense"><text x="0" y="30" text-anchor="middle" class="aur-lbl-dead">紅土村 (邊境前線)</text><text x="0" y="45" text-anchor="middle" class="aur-lbl-sub only-all-badge" /></g></g></g><g id="layer-landmarks-core"><g id="district-thorns" class="svg-hotspot" data-district="1"><ellipse class="aur-active-ring" cx="725" cy="528" rx="166" ry="128" fill="none" stroke="#BE123C" stroke-width="3.2" /><g class="only-early"><ellipse cx="725" cy="528" rx="146" ry="108" fill="none" stroke="#8C939A" stroke-width="8" stroke-dasharray="18 6" /><g fill="#A3AAB0" filter="url(#aur_softShadow)"><rect x="610" y="438" width="16" height="24" rx="2" /><polygon points="608,438 618,426 628,438" fill="#7D858C" /><rect x="824" y="438" width="16" height="24" rx="2" /><polygon points="822,438 832,426 842,438" fill="#7D858C" /><rect x="610" y="592" width="16" height="24" rx="2" /><polygon points="608,592 618,580 628,592" fill="#7D858C" /><rect x="824" y="592" width="16" height="24" rx="2" /><polygon points="822,592 832,580 842,592" fill="#7D858C" /></g><text x="530" y="654" text-anchor="middle" class="aur-lbl-core" style="font-size:14px;">② 傳統灰石城牆與塔樓</text><text x="530" y="670" text-anchor="middle" class="aur-lbl-sub" /></g><g class="eco-defense"><g transform="translate(495, 555)"><ellipse cx="0" cy="0" rx="68" ry="88" fill="#D5E4D3" fill-opacity="0.72" /><circle cx="-26" cy="-42" r="7" fill="#7CC0E3" /><circle cx="14" cy="-54" r="6.5" fill="#FFFFFF" /><circle cx="-8" cy="-18" r="7.5" fill="#E67E92" /><circle cx="24" cy="-20" r="6" fill="#7CC0E3" /><circle cx="-32" cy="14" r="7" fill="#FFFFFF" /><circle cx="8" cy="22" r="7" fill="#5D3048" /><circle cx="-14" cy="48" r="6.5" fill="#E67E92" /><circle cx="26" cy="46" r="6.5" fill="#7CC0E3" /><text x="-24" y="-102" text-anchor="middle" class="aur-lbl-core" style="font-size:14px;">絢爛花海生態防禦帶</text><text x="-24" y="-86" text-anchor="middle" class="aur-lbl-sub" /></g><ellipse cx="725" cy="528" rx="154" ry="116" fill="none" stroke="#4D263B" stroke-width="5.5" stroke-dasharray="14 5" /><ellipse cx="725" cy="528" rx="146" ry="108" fill="none" stroke="#9F3B5D" stroke-width="2.5" stroke-dasharray="8 8" /><g><g transform="translate(574, 528)"><circle r="9" fill="#4A2135" /><circle r="4.5" fill="#8C2D4E" /></g><g transform="translate(612, 448)"><circle r="8.5" fill="#4A2135" /><circle r="4" fill="#8C2D4E" /></g><g transform="translate(725, 412)"><circle r="9.5" fill="#4A2135" /><circle r="5" fill="#9F3B5D" /></g><g transform="translate(838, 448)"><circle r="8.5" fill="#4A2135" /><circle r="4" fill="#8C2D4E" /></g><g transform="translate(878, 528)"><circle r="9" fill="#4A2135" /><circle r="4.5" fill="#8C2D4E" /></g><g transform="translate(834, 608)"><circle r="8.5" fill="#4A2135" /><circle r="4" fill="#8C2D4E" /></g><g transform="translate(616, 608)"><circle r="8.5" fill="#4A2135" /><circle r="4" fill="#8C2D4E" /></g></g><text x="545" y="688" text-anchor="middle" class="aur-lbl-rose" style="font-size:15px;">② 深淵蘭茵（黑玫瑰荊棘牆）</text><text x="545" y="705" text-anchor="middle" class="aur-lbl-sub">(取代舊石牆・吞噬深淵瘴氣)</text><text x="545" y="720" text-anchor="middle" class="aur-lbl-sub only-all-badge" style="font-size:10px;" /></g></g><g id="district-violet-manor" class="svg-hotspot" data-district="0" transform="translate(725, 522)"><ellipse class="aur-active-ring" cx="4" cy="0" rx="108" ry="70" fill="none" stroke="#8B5CF6" stroke-width="3.2" /><g transform="translate(62, -30)" filter="url(#aur_softShadow)"><rect x="-13" y="-22" width="26" height="48" rx="2" fill="#EDE7F4" /><path d="M-15,-22 Q0,-42 15,-22 Z" fill="#9E7EC8" /><rect x="-7" y="-12" width="14" height="18" rx="7" fill="#C7E4F5" /><text x="0" y="-42" text-anchor="middle" class="aur-lbl-sub" style="font-size:10.5px;font-weight:700;">東側塔樓 (珞緹雅＆翼姬巢穴)</text></g><g transform="translate(-14, 2)" filter="url(#aur_softShadow)"><rect x="-46" y="-14" width="92" height="40" rx="3" fill="#FAF8FC" /><rect x="-24" y="-26" width="48" height="52" rx="3" fill="#FFFFFF" /><polygon points="-48,-14 -34,-28 -20,-14" fill="#9B7EC4" /><polygon points="20,-14 34,-28 48,-14" fill="#9B7EC4" /><path d="M-22,-26 Q0,-48 22,-26 Z" fill="#7D5BA6" /><path d="M-8,26 L-8,7 A8,8 0 0,1 8,7 L8,26 Z" fill="#6D4B96" /><circle cx="0" cy="-12" r="6" fill="#C4B5FD" /></g><g transform="translate(56, 20)" filter="url(#aur_softShadow)"><path d="M-20,16 L-20,-2 A20,18 0 0,1 20,-2 L20,16 Z" fill="#E3F2EC" /><circle cx="-7" cy="8" r="4" fill="#E67E92" /><circle cx="3" cy="6" r="4.2" fill="#FFFFFF" /><circle cx="11" cy="10" r="3.5" fill="#F29F74" /><text x="24" y="8" text-anchor="start" class="aur-lbl-sub" style="font-size:10.5px;">琉璃溫室</text></g><text x="0" y="54" text-anchor="middle" class="aur-lbl-core">① 紫羅蘭莊園（大公府）</text><text x="0" y="70" text-anchor="middle" class="aur-lbl-sub">(奧羅拉政務與權力核心)</text></g><g id="district-sheffield" class="svg-hotspot" data-district="2" transform="translate(1185, 455)"><ellipse class="aur-active-ring" cx="0" cy="4" rx="146" ry="114" fill="none" stroke="#34A867" stroke-width="3.2" /><ellipse cx="0" cy="4" rx="136" ry="104" fill="url(#aur_treeDome)" stroke="#72B98A" stroke-width="2.4" stroke-dasharray="10 5" /><g transform="translate(-62, 46)" filter="url(#aur_softShadow)"><rect x="-26" y="-8" width="18" height="16" rx="2" fill="#FAF7EF" /><polygon points="-28,-8 -17,-17 -6,-8" fill="#D8A84C" /><rect x="-2" y="-10" width="20" height="18" rx="2" fill="#FAF7EF" /><polygon points="-4,-10 8,-19 20,-10" fill="#82B094" /><text x="-4" y="22" text-anchor="middle" class="aur-lbl-sub" style="font-size:10.5px;">商業大道・商團分部</text></g><g transform="translate(68, 44)" filter="url(#aur_softShadow)"><ellipse cx="0" cy="0" rx="28" ry="15" fill="#E9EFE6" /><ellipse cx="0" cy="0" rx="17" ry="8" fill="#C7D9BE" /><text x="0" y="26" text-anchor="middle" class="aur-lbl-sub" style="font-size:10.5px;">騎士學堂・大訓練場</text></g><g transform="translate(0, -18)" filter="url(#aur_softShadow)"><path d="M-12,38 Q-7,12 -10,-6 L10,-6 Q7,12 12,38 Z" fill="#8C6D53" /><circle cx="-26" cy="-14" r="24" fill="#6AA878" /><circle cx="26" cy="-14" r="24" fill="#7AB888" /><circle cx="0" cy="-34" r="30" fill="#84C492" /><circle cx="-12" cy="-24" r="18" fill="#98D2A4" /></g><text x="0" y="102" text-anchor="middle" class="aur-lbl-core">③ 希菲爾德 (Sheffield)</text><text x="0" y="118" text-anchor="middle" class="aur-lbl-sub">(風天使自治領・世界樹結界・混成旅駐地)</text></g><g id="district-branch-coast" class="svg-hotspot" data-district="3"><ellipse class="aur-active-ring" cx="955" cy="675" rx="88" ry="52" fill="none" stroke="#D8B25C" stroke-width="3" /><ellipse class="aur-active-ring" cx="790" cy="274" rx="94" ry="46" fill="none" stroke="#D8B25C" stroke-width="3" /><g transform="translate(790, 274)" filter="url(#aur_softShadow)"><rect x="-40" y="-6" width="80" height="14" rx="4" fill="#C4AD82" /><rect x="-32" y="-22" width="20" height="18" rx="2" fill="#FAF7EF" /><polygon points="-34,-22 -22,-34 -10,-22" fill="#5D84A1" /><rect x="8" y="-24" width="22" height="20" rx="2" fill="#FAF7EF" /><polygon points="6,-24 19,-36 32,-24" fill="#D8A84C" /><text x="0" y="28" text-anchor="middle" class="aur-lbl-core" style="font-size:15px;">④ 黃金海岸・軍事港口</text><text x="0" y="44" text-anchor="middle" class="aur-lbl-sub">(海之民水路補給・龍裔海防線)</text></g><g transform="translate(955, 675)" filter="url(#aur_softShadow)"><rect x="-34" y="16" width="68" height="18" rx="3" fill="#CBD9E6" /><ellipse cx="0" cy="25" rx="14" ry="4.5" fill="#9BBAD4" /><rect x="-38" y="-12" width="76" height="30" rx="3" fill="#FAFDFE" /><path d="M-24,-12 Q0,-34 24,-12 Z" fill="#89C2DE" /><rect x="-28" y="-4" width="14" height="16" rx="2" fill="#BFE2F2" /><rect x="14" y="-4" width="14" height="16" rx="2" fill="#BFE2F2" /><rect x="-7" y="2" width="14" height="16" rx="2" fill="#5D84A1" /><text x="0" y="54" text-anchor="middle" class="aur-lbl-core" style="font-size:15px;">④ 海亞大圖書館分館</text><text x="0" y="70" text-anchor="middle" class="aur-lbl-sub">(由希專屬別館・地下 5m 魔導實驗室)</text></g></g></g><g id="layer-world-style-footer"><text x="800" y="68" text-anchor="middle" fill="#1E272E" font-size="40" font-weight="700" letter-spacing="2">奧羅拉公國地圖</text><text x="800" y="102" text-anchor="middle" fill="#33414C" font-size="18.5" font-weight="500" letter-spacing="0.6">(Principality of Aurora — 紫羅蘭理想鄉與黑玫瑰生態防線)</text><g transform="translate(48, 954)"><circle cx="0" cy="0" r="6" fill="#7D5BA6" /><text x="12" y="4.5" fill="#2A3740" font-size="12.5" font-weight="600">紫羅蘭莊園核心</text><circle cx="152" cy="0" r="6" fill="#9F3B5D" /><text x="164" y="4.5" fill="#7F1D3A" font-size="12.5" font-weight="600">深淵蘭茵黑玫瑰牆＆花海</text><circle cx="348" cy="0" r="6" fill="#72B98A" /><text x="360" y="4.5" fill="#2A3740" font-size="12.5" font-weight="600">希菲爾德世界樹結界</text><line x1="522" y1="0" x2="554" y2="0" stroke="#5A839E" stroke-width="2.5" stroke-dasharray="6 4" /><text x="562" y="4.5" fill="#2A3740" font-size="12.5" font-weight="600">海之民補給航線</text></g><g transform="translate(1524, 926)"><polygon points="0,-22 5,-4 0,-8 -5,-4" fill="#33414C" /><polygon points="0,22 5,4 0,8 -5,4" fill="#9EB4C2" /><polygon points="22,0 4,5 8,0 4,-5" fill="#9EB4C2" /><polygon points="-22,0 -4,5 -8,0 -4,-5" fill="#9EB4C2" /><text x="0" y="-26" text-anchor="middle" fill="#1E272E" font-size="11" font-weight="700">N</text></g><text x="1484" y="954" text-anchor="end" fill="#2A3740" font-size="13.5" font-weight="700">東方大陸西北邊境 ｜ 《藍月》主城詳細地圖 03/04</text><rect x="0" y="0" width="1600" height="1000" fill="url(#aur_paperDots)" pointer-events="none" /></g></svg>

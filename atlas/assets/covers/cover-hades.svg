@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="冥王的契約渡鴉 THE RAVEN OF ANNWN 精裝封面">
+  <defs>
+    <linearGradient id="hd_bg" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#192129"/>
+      <stop offset="55%" stop-color="#242e38"/>
+      <stop offset="100%" stop-color="#131920"/>
+    </linearGradient>
+    <radialGradient id="hd_lantern" cx="50%" cy="62%" r="28%">
+      <stop offset="0%" stop-color="#f7cf78" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#c9954c" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#242e38" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hd_antler" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f5ecd4"/>
+      <stop offset="100%" stop-color="#c4b28a"/>
+    </linearGradient>
+  </defs>
+
+  <g id="layer-backdrop">
+    <rect width="600" height="900" fill="url(#hd_bg)"/>
+    <rect width="600" height="900" fill="url(#hd_lantern)"/>
+    <!-- Winter underworld snow motes -->
+    <g fill="#e4ebee" opacity="0.58">
+      <circle cx="164" cy="216" r="1.8"/><circle cx="436" cy="222" r="2"/><circle cx="195" cy="312" r="1.4"/>
+      <circle cx="412" cy="328" r="1.6"/><circle cx="152" cy="396" r="1.8"/><circle cx="448" cy="392" r="1.5"/>
+    </g>
+    <!-- Twilight horizon mist -->
+    <path d="M120 434 Q210 422 300 434 T480 434" fill="none" stroke="#98a8b4" stroke-width="1" opacity="0.45"/>
+  </g>
+
+  <g id="layer-underworld-gate">
+    <!-- Four-Cornered Fortress / Winter-Ash Gate silhouette -->
+    <path d="M198 446 L198 378 L216 378 L216 390 L236 390 L236 350 L264 350 L264 446 Z" fill="#171f27" stroke="#6f7f8c" stroke-width="1.2"/>
+    <path d="M336 446 L336 350 L364 350 L364 390 L384 390 L384 378 L402 378 L402 446 Z" fill="#171f27" stroke="#6f7f8c" stroke-width="1.2"/>
+    <path d="M264 446 L264 368 Q300 324 336 368 L336 446 Z" fill="#141b22" stroke="#8b9ba6" stroke-width="1.4"/>
+    <!-- Warm golden lantern inside the gate -->
+    <circle cx="300" cy="402" r="6" fill="#ffd984"/>
+    <circle cx="300" cy="402" r="16" fill="#ffd984" opacity="0.22"/>
+    <!-- Still dark water & reflection -->
+    <line x1="120" y1="446" x2="480" y2="446" stroke="#9fb0bc" stroke-width="1.4"/>
+    <g stroke="#ffd984" opacity="0.48">
+      <line x1="286" y1="458" x2="314" y2="458" stroke-width="1.8"/>
+      <line x1="292" y1="468" x2="308" y2="468" stroke-width="1.2"/>
+      <line x1="270" y1="480" x2="330" y2="480" stroke-width="0.9" stroke="#9fb0bc"/>
+    </g>
+  </g>
+
+  <g id="layer-antlers-and-raven">
+    <!-- Symmetrical White Stag Antler Crown -->
+    <g fill="none" stroke="url(#hd_antler)" stroke-linecap="round">
+      <path d="M300 330 Q296 296 270 278 Q226 248 198 192" stroke-width="3.2"/>
+      <path d="M254 268 Q228 264 202 246" stroke-width="2.4"/>
+      <path d="M234 244 Q230 212 242 182" stroke-width="2.2"/>
+      <path d="M276 286 Q272 246 282 214" stroke-width="2.2"/>
+      <path d="M300 330 Q304 296 330 278 Q374 248 402 192" stroke-width="3.2"/>
+      <path d="M346 268 Q372 264 398 246" stroke-width="2.4"/>
+      <path d="M366 244 Q370 212 358 182" stroke-width="2.2"/>
+      <path d="M324 286 Q328 246 318 214" stroke-width="2.2"/>
+    </g>
+    <!-- Outstretched-Wing Raven Silhouette gliding across the antlers -->
+    <path d="M300 284 C272 262, 232 254, 196 270 C222 280, 244 294, 274 304 L286 334 L300 326 L314 334 L326 304 C356 294, 378 280, 404 270 C368 254, 328 262, 300 284 Z" fill="#10151b" stroke="#c8d3d8" stroke-width="1.3"/>
+    <!-- Raven head & beak -->
+    <path d="M294 282 Q300 264 308 274 L322 276 L308 284 Z" fill="#10151b" stroke="#c8d3d8" stroke-width="1.2"/>
+    <!-- Subtle luminous twilight halo behind raven -->
+    <circle cx="300" cy="276" r="28" fill="none" stroke="#c8d3d8" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.5"/>
+  </g>
+
+  <g id="layer-editorial-frame">
+    <rect x="28" y="28" width="544" height="844" fill="none" stroke="#c9d2d6" stroke-width="1.5" opacity="0.75"/>
+    <rect x="40" y="40" width="520" height="820" fill="none" stroke="#c9d2d6" stroke-width="0.8" opacity="0.4"/>
+    <line x1="92" y1="144" x2="508" y2="144" stroke="#c9d2d6" stroke-width="0.8" opacity="0.46"/>
+    <text x="300" y="114" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="14" fill="#d4dde0" letter-spacing="4">SERIES VI · THE RAVEN OF ANNWN</text>
+
+    <text x="300" y="600" text-anchor="middle" font-family="'Noto Serif TC','PMingLiU',Georgia,serif" font-size="46" font-weight="700" fill="#f3f6f7" letter-spacing="6">冥王的契約渡鴉</text>
+    <text x="300" y="650" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#c9d2d6" letter-spacing="5">THE RAVEN OF ANNWN</text>
+    <line x1="176" y1="696" x2="278" y2="696" stroke="#c9d2d6" stroke-width="0.9" opacity="0.52"/>
+    <polygon points="300,689 307,696 300,703 293,696" fill="none" stroke="#c9d2d6" stroke-width="1.2" opacity="0.78"/>
+    <line x1="322" y1="696" x2="424" y2="696" stroke="#c9d2d6" stroke-width="0.9" opacity="0.52"/>
+    <text x="300" y="742" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="15" fill="#b4c0c6" letter-spacing="2.5">凱爾特幽雪冥界 × 料理治癒</text>
+    <text x="300" y="798" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="19" fill="#e6ecee" letter-spacing="5">森千琉 著</text>
+  </g>
+</svg>

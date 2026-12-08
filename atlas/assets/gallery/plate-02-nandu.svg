@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="南都冒險譚｜鋼鐵城堡、安息之森雪松與黑街燈火印象圖">
+  <defs>
+    <linearGradient id="p2_sky" x1="0" y1="0" x2="0.6" y2="1">
+      <stop offset="0%" stop-color="#1b302e"/>
+      <stop offset="55%" stop-color="#2c4a47"/>
+      <stop offset="100%" stop-color="#425852"/>
+    </linearGradient>
+    <radialGradient id="p2_warm" cx="22%" cy="62%" r="32%">
+      <stop offset="0%" stop-color="#f2b86d" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#2c4a47" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="p2_steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#cdd8d5"/>
+      <stop offset="100%" stop-color="#5d706d"/>
+    </linearGradient>
+  </defs>
+
+  <g id="layer-sky-backdrop">
+    <rect width="1200" height="800" fill="url(#p2_sky)"/>
+    <rect width="1200" height="800" fill="url(#p2_warm)"/>
+    <!-- Snowfall on right side (Forest of Rest) -->
+    <g fill="#edf3f0" opacity="0.68">
+      <circle cx="860" cy="140" r="2.2"/><circle cx="945" cy="195" r="1.8"/><circle cx="1020" cy="130" r="2.5"/>
+      <circle cx="1110" cy="215" r="1.7"/><circle cx="890" cy="260" r="2"/><circle cx="995" cy="295" r="1.6"/>
+      <circle cx="1075" cy="340" r="2.3"/><circle cx="1135" cy="285" r="1.9"/>
+    </g>
+  </g>
+
+  <g id="layer-topography">
+    <!-- Forest of Rest pine silhouettes (Right) -->
+    <g fill="#192e2b" stroke="#6d8f86" stroke-width="0.9">
+      <polygon points="860,540 915,310 970,540"/>
+      <polygon points="940,540 1010,255 1080,540"/>
+      <polygon points="1030,540 1095,290 1160,540"/>
+    </g>
+    <!-- Misty ridge -->
+    <path d="M0 500 L160 440 L310 480 L470 410 L650 475 L820 445 L1200 490 L1200 560 L0 560 Z" fill="#1e3533" opacity="0.82"/>
+  </g>
+
+  <g id="layer-architecture-focal">
+    <!-- Central Steel Citadel of Nandu -->
+    <g fill="url(#p2_steel)" stroke="#1a2a28" stroke-width="1.5">
+      <rect x="460" y="340" width="54" height="200"/>
+      <polygon points="454,340 487,285 520,340"/>
+      <rect x="514" y="290" width="172" height="250"/>
+      <polygon points="560,290 600,196 640,290" fill="#d9c698"/>
+      <rect x="686" y="340" width="54" height="200"/>
+      <polygon points="680,340 713,285 746,340"/>
+      <!-- Arched gateway -->
+      <path d="M568 540 L568 448 Q600 412 632 448 L632 540 Z" fill="#182826" stroke="#d5c6a3"/>
+    </g>
+    <!-- Floating guild spire silhouette -->
+    <g transform="translate(775,245)">
+      <polygon points="0,35 30,0 60,35" fill="#9fb6b2" stroke="#1a2a28"/>
+      <polygon points="6,35 54,35 30,74" fill="#5e726f" stroke="#1a2a28"/>
+    </g>
+    <!-- Left: Black Street lanterns & rooftops -->
+    <g fill="#162120" stroke="#4f635f">
+      <rect x="95" y="410" width="90" height="130"/>
+      <polygon points="88,410 140,368 192,410"/>
+      <rect x="205" y="438" width="110" height="102"/>
+      <polygon points="198,438 260,392 322,438"/>
+    </g>
+    <!-- Warm amber street lanterns in Black Street -->
+    <g fill="#f6c778">
+      <circle cx="140" cy="462" r="5"/><circle cx="140" cy="462" r="14" opacity="0.24"/>
+      <circle cx="242" cy="480" r="5"/><circle cx="242" cy="480" r="14" opacity="0.24"/>
+      <circle cx="315" cy="495" r="4"/><circle cx="315" cy="495" r="11" opacity="0.22"/>
+    </g>
+  </g>
+
+  <g id="layer-foreground-reflection">
+    <rect x="0" y="540" width="1200" height="260" fill="#142322"/>
+    <line x1="0" y1="540" x2="1200" y2="540" stroke="#c8ba98" stroke-width="1.4" opacity="0.7"/>
+    <path d="M80 578 Q360 564 640 582 T1120 574" fill="none" stroke="#6c8782" stroke-width="1.2" opacity="0.45"/>
+    <path d="M160 612 Q450 598 760 614 T1060 608" fill="none" stroke="#6c8782" stroke-width="1" opacity="0.32"/>
+  </g>
+
+  <g id="layer-editorial-frame">
+    <rect x="24" y="24" width="1152" height="752" fill="none" stroke="#d5c6a3" stroke-width="1.4" opacity="0.72"/>
+    <rect x="36" y="36" width="1128" height="728" fill="none" stroke="#d5c6a3" stroke-width="0.7" opacity="0.4"/>
+    <text x="600" y="718" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="24" font-weight="700" fill="#f3ede0" letter-spacing="4">南都冒險譚 · 鋼鐵城堡、地下黑街與安息之森</text>
+    <text x="600" y="748" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#b7ccc8" letter-spacing="4">TALES OF SOUTHHEAVEN · CITADEL, BLACK STREET &amp; FOREST OF REST</text>
+  </g>
+</svg>

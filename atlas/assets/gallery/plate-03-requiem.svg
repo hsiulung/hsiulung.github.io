@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="安息者｜白銀廢都巴基斯塔與哥德人偶工房印象圖">
+  <defs>
+    <linearGradient id="p3_bg" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#2c1721"/>
+      <stop offset="55%" stop-color="#452433"/>
+      <stop offset="100%" stop-color="#211018"/>
+    </linearGradient>
+    <linearGradient id="p3_beam" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#f7e4dc" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#f7e4dc" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <g id="layer-sky-backdrop">
+    <rect width="1200" height="800" fill="url(#p3_bg)"/>
+    <!-- Diagonal afternoon sunlight beam through Gothic rose window -->
+    <polygon points="480,140 720,140 980,620 260,620" fill="url(#p3_beam)"/>
+  </g>
+
+  <g id="layer-architecture-focal">
+    <!-- Central Tall Gothic Rose Window -->
+    <path d="M460 540 L460 270 Q600 110 740 270 L740 540 Z" fill="#2d1722" stroke="#e4cfc8" stroke-width="1.8"/>
+    <circle cx="600" cy="256" r="66" fill="none" stroke="#e8d6cf" stroke-width="1.5"/>
+    <circle cx="600" cy="256" r="32" fill="none" stroke="#e8d6cf" stroke-width="1"/>
+    <line x1="600" y1="190" x2="600" y2="540" stroke="#e8d6cf" stroke-width="1.1" opacity="0.5"/>
+    <line x1="460" y1="360" x2="740" y2="360" stroke="#e8d6cf" stroke-width="1.1" opacity="0.5"/>
+
+    <!-- Left: Silver Tree & Old Capital Ruin Silhouette -->
+    <g stroke="#d5c0ba" fill="none">
+      <path d="M230 540 L230 340 Q190 290 150 260 M230 370 Q280 310 320 280 M230 410 Q175 370 135 350" stroke-width="2.6" stroke-linecap="round"/>
+      <circle cx="230" cy="295" r="78" fill="#e8d8d3" fill-opacity="0.08" stroke-dasharray="4 5" stroke-width="1"/>
+    </g>
+
+    <!-- Right: Clockwork Gears & Marionette Workshop Silhouette -->
+    <g stroke="#e4cfc8" fill="none" opacity="0.72">
+      <circle cx="930" cy="340" r="64" stroke-width="1.6"/>
+      <circle cx="930" cy="340" r="46" stroke-width="1" stroke-dasharray="7 5"/>
+      <circle cx="1015" cy="430" r="42" stroke-width="1.4"/>
+      <circle cx="1015" cy="430" r="24" stroke-width="1" stroke-dasharray="5 4"/>
+    </g>
+    <!-- Suspended threads & musical notes inside the central arch -->
+    <g stroke="#f0ded8" fill="#f0ded8" opacity="0.78">
+      <path d="M510 470 Q560 440 600 458 T690 434" fill="none" stroke-width="1.2"/>
+      <path d="M510 482 Q560 452 600 470 T690 446" fill="none" stroke-width="1.2"/>
+      <ellipse cx="566" cy="456" rx="6" ry="4.5" transform="rotate(-18 566 456)"/>
+      <line x1="571" y1="455" x2="571" y2="420" stroke-width="1.4"/>
+      <ellipse cx="635" cy="452" rx="6" ry="4.5" transform="rotate(-18 635 452)"/>
+      <line x1="640" y1="451" x2="640" y2="416" stroke-width="1.4"/>
+    </g>
+  </g>
+
+  <g id="layer-foreground-reflection">
+    <rect x="0" y="540" width="1200" height="260" fill="#1a0d13"/>
+    <line x1="0" y1="540" x2="1200" y2="540" stroke="#dfc7bf" stroke-width="1.4" opacity="0.65"/>
+    <path d="M350 580 Q600 566 850 580" fill="none" stroke="#e4cfc8" stroke-width="1.2" opacity="0.4"/>
+    <path d="M430 612 Q600 600 770 612" fill="none" stroke="#e4cfc8" stroke-width="1" opacity="0.28"/>
+  </g>
+
+  <g id="layer-editorial-frame">
+    <rect x="24" y="24" width="1152" height="752" fill="none" stroke="#dfc7bf" stroke-width="1.4" opacity="0.72"/>
+    <rect x="36" y="36" width="1128" height="728" fill="none" stroke="#dfc7bf" stroke-width="0.7" opacity="0.4"/>
+    <text x="600" y="718" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="24" font-weight="700" fill="#f7efeb" letter-spacing="4">安息者 · 白銀廢都與哥德人偶工房</text>
+    <text x="600" y="748" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#d3b9b2" letter-spacing="4">REQUIEM FOR MARIONETTES · SILVER RUINS &amp; CLOCKWORK ATELIER</text>
+  </g>
+</svg>

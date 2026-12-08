@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="費南伊連的新娘｜海利高崖大聖堂與太陽玫瑰長廊印象圖">
+  <defs>
+    <linearGradient id="p4_sky" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#3c1716"/>
+      <stop offset="50%" stop-color="#692a26"/>
+      <stop offset="100%" stop-color="#9e533e"/>
+    </linearGradient>
+    <radialGradient id="p4_sun" cx="62%" cy="44%" r="32%">
+      <stop offset="0%" stop-color="#fce5b2" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#692a26" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="layer-sky-backdrop">
+    <rect width="1200" height="800" fill="url(#p4_sky)"/>
+    <rect width="1200" height="800" fill="url(#p4_sun)"/>
+    <circle cx="745" cy="340" r="68" fill="#fae2b0" opacity="0.22"/>
+    <circle cx="745" cy="340" r="44" fill="#fae2b0" opacity="0.32"/>
+  </g>
+
+  <g id="layer-topography">
+    <!-- High cliff fortress silhouette (Right) -->
+    <path d="M520 540 L630 430 L1200 410 L1200 540 Z" fill="#2c1312"/>
+    <!-- Sea bay horizon (Left) -->
+    <path d="M0 500 L520 500 L520 540 L0 540 Z" fill="#46201f"/>
+  </g>
+
+  <g id="layer-architecture-focal">
+    <!-- Haili Cliffside Palace & Cathedral Spires -->
+    <g fill="#230e0e" stroke="#e4cfb6" stroke-width="1.2">
+      <rect x="690" y="290" width="48" height="150"/>
+      <polygon points="684,290 714,225 744,290"/>
+      <rect x="748" y="260" width="96" height="180"/>
+      <polygon points="742,260 796,178 850,260"/>
+      <rect x="854" y="310" width="54" height="130"/>
+      <polygon points="848,310 881,246 914,310"/>
+      <circle cx="796" cy="336" r="24" fill="#fae2b0" opacity="0.55" stroke="none"/>
+    </g>
+    <!-- Foreground Solar Colonnade & Rose Arches (Left) -->
+    <g stroke="#e8d3bc" fill="none" stroke-width="1.6">
+      <path d="M120 540 L120 330 A70 70 0 0 1 260 330 L260 540"/>
+      <path d="M280 540 L280 350 A62 62 0 0 1 404 350 L404 540"/>
+      <!-- Twin sailing ship silhouettes in Sun Bay -->
+      <path d="M350 515 L410 515 L398 528 L362 528 Z" fill="#2b1211" stroke="#e4cfb6" stroke-width="1"/>
+      <polygon points="380,470 380,512 404,512" fill="#f2dfc9" opacity="0.72"/>
+    </g>
+    <!-- Crimson rose silhouettes along colonnade -->
+    <g fill="#9e322d" stroke="#f0d8c4" stroke-width="1">
+      <circle cx="136" cy="322" r="10"/><circle cx="164" cy="290" r="12"/><circle cx="242" cy="316" r="9"/>
+    </g>
+  </g>
+
+  <g id="layer-foreground-reflection">
+    <rect x="0" y="540" width="1200" height="260" fill="#1e0c0c"/>
+    <line x1="0" y1="540" x2="1200" y2="540" stroke="#e4cfb6" stroke-width="1.4" opacity="0.72"/>
+    <g stroke="#f5d9a8" opacity="0.45">
+      <line x1="690" y1="566" x2="800" y2="566" stroke-width="1.8"/>
+      <line x1="710" y1="588" x2="780" y2="588" stroke-width="1.2"/>
+    </g>
+  </g>
+
+  <g id="layer-editorial-frame">
+    <rect x="24" y="24" width="1152" height="752" fill="none" stroke="#e4cfb6" stroke-width="1.4" opacity="0.72"/>
+    <rect x="36" y="36" width="1128" height="728" fill="none" stroke="#e4cfb6" stroke-width="0.7" opacity="0.4"/>
+    <text x="600" y="718" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="24" font-weight="700" fill="#faf2ea" letter-spacing="4">費南伊連的新娘 · 海利高崖王宮與太陽海灣</text>
+    <text x="600" y="748" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#dfbebb" letter-spacing="4">THE BRIDE OF FENAN ILIEN · CLIFFSIDE PALACE &amp; SUN BAY</text>
+  </g>
+</svg>
