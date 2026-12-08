@@ -118,9 +118,12 @@
   function spineHtml(b, extraClass, showSeries) {
     var isMainPart = (b.kind === '本傳階段' || b.kind === '本傳分冊');
     var hasNo = !!b.volNo;
+    var longNo = hasNo && b.volNo.length >= 3;
     var w = isMainPart
       ? Math.max(45, Math.min(48, Math.round(41 + (b.words || 10) * 0.52)))
-      : Math.max(36, Math.min(54, Math.round(30 + (b.words || 2) * 1.35)));
+      : (longNo
+        ? Math.max(45, Math.min(48, Math.round(43 + (b.words || 2) * 0.45)))
+        : Math.max(38, Math.min(52, Math.round(32 + (b.words || 2) * 1.2))));
     if (showSeries && w < 46) w = 46;
     var h = 228 + (hashNum(b.id) % 5) * 8;
     if (showSeries && hasNo && h < 238) h = 238;
@@ -150,7 +153,9 @@
     var noBadge = hasNo
       ? '<span class="sp-no">' + esc(b.volNo) + '</span>'
       : '';
-    var showKind = !(b.kind === '本傳分冊' && hasNo);
+    var hasKindInNo = hasNo && /^(本傳|前傳|外傳|後傳|番外|特典)/.test(b.volNo);
+    var showKind = !(isMainPart && hasNo) && !hasKindInNo;
+    if (!showKind) cls.push('no-kind');
 
     return '<button class="' + cls.join(' ') + '" type="button" data-book="' + esc(b.id) + '" ' +
       'style="--c:' + esc(b.series.color) + ';--w:' + w + 'px;--h:' + h + 'px" ' +
@@ -903,8 +908,12 @@
       var extras = s.books.filter(function (b) { return !b.isMain; });
       var tier1 = extras.filter(function (b) { return b.kind === '本傳階段' || b.kind === '本傳分冊'; });
       var tier2 = extras.filter(function (b) { return b.kind !== '本傳階段' && b.kind !== '本傳分冊'; });
-      var splitTiers = s.books.length > 7 && tier2.length > 0;
+      var splitTiers = (s.id === 'bluemoon') && tier2.length > 0;
       var hasPlannedTier1 = tier1.some(function (b) { return b.planned; });
+      var singleSpinesHtml = tier1.map(function (b) { return spineHtml(b); }).join('') +
+        tier2.map(function (b, idx) {
+          return spineHtml(b, (tier1.length > 0 && idx === 0) ? 'series-gap' : '');
+        }).join('');
 
       var shelvesHtml = splitTiers
         ? '<div class="shelf-tier-label">第一層｜本傳總覽與完整分冊（共 ' + tier1.length + ' 冊' + (hasPlannedTier1 ? '，虛線為規劃中' : '') + '）</div>' +
@@ -913,7 +922,7 @@
           '<div class="shelf-tier-label">第二層｜前傳、外傳、後傳（虛線半透明＝規劃中新作）</div>' +
           '<div class="shelf">' + tier2.map(function (b) { return spineHtml(b); }).join('') + '</div>' +
           '<div class="shelf-plank"></div>'
-        : '<div class="shelf">' + faceHtml(s.main) + extras.map(function (b) { return spineHtml(b); }).join('') + '</div>' +
+        : '<div class="shelf">' + faceHtml(s.main) + singleSpinesHtml + '</div>' +
           '<div class="shelf-plank"></div>';
 
       return '<section class="shelf-series" id="s-' + esc(s.id) + '" data-series="' + esc(s.id) + '">' +

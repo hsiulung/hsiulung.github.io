@@ -75,23 +75,32 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      height: 40px;
+      height: 36px;
       padding: 0 14px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--foreground);
-      font-size: 12px;
+      background: color-mix(in srgb, var(--card) 92%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11px;
       font-weight: 600;
-      box-shadow: 0 4px 14px rgba(36, 32, 28, 0.14);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      box-shadow: 0 4px 14px rgba(36, 32, 28, 0.10);
       cursor: pointer;
-      transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .portal-back-top:hover {
+    .portal-back-top:hover,
+    .portal-back-top:focus-visible {
       opacity: 1 !important;
-      background: var(--accent);
+      transform: translateY(-2px) !important;
+      background: var(--card);
       border-color: var(--accent);
-      color: #ffffff;
+      color: var(--accent);
+      box-shadow: 0 6px 18px rgba(36, 32, 28, 0.16);
+      outline: none;
     }
   </style>
 </head>
@@ -397,7 +406,7 @@
       <span>S0 無劇透公開規範驗證通過</span>
     </div>
   </footer>
-  <button id="back-to-top" type="button" aria-label="回到頂端" class="portal-back-top" style="opacity:0;pointer-events:none;transform:translateY(8px);">↑ 頂端</button>
+  <button id="back-to-top" type="button" aria-label="回到頁面頂端" class="portal-back-top" style="opacity:0;pointer-events:none;transform:translateY(8px);"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg><span>TOP</span></button>
 
   <!-- Series Guide Modal -->
   <dialog id="guide-dialog" class="max-w-2xl w-[calc(100%-2rem)] p-0 rounded border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shadow-xl backdrop:bg-black/50">

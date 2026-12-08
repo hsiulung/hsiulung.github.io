@@ -214,7 +214,7 @@
     btn.className = 'back-to-top';
     btn.type = 'button';
     btn.setAttribute('aria-label', '回到頁面頂端');
-    btn.textContent = '↑ 頂端';
+    btn.innerHTML = '<svg class="btt-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg><span>TOP</span>';
     document.body.appendChild(btn);
 
     function syncTop() {
