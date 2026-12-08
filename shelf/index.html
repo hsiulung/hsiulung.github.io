@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="zh-TW" data-root="../">
+<html lang="zh-TW" data-root="../" data-asset-base="../atlas/">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noai, noimageai">
-  <title>作品書房｜森千琉</title>
+  <title>小說創作｜森千琉</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2324201c'/><path d='M19 6a10 10 0 1 0 7 17 8 8 0 1 1-7-17z' fill='%23e8d8b0'/></svg>">
-  <meta name="description" content="森千琉作品書房：整合作品書架（奇幻／冒險／職人／宮廷權謀／戀愛／R18、字數篇幅、BG／BL／GL 與推薦試讀）及五大原創世界觀與地點輿圖。">
+  <meta name="description" content="森千琉小說創作館：整合六大系列書架與五大原創世界觀地點輿圖、人物關係圖、視覺畫廊與 Google Flow Music／SUNO 原創原聲帶。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
@@ -19,8 +19,8 @@
   <header class="site-nav">
     <div class="site-nav-inner">
       <a class="brand" href="../">
-        <span class="brand-name">森千琉 · 作品書房</span>
-        <span class="brand-sub">BOOKSHELF &amp; WORLDVIEW</span>
+        <span class="brand-name">森千琉</span>
+        <span class="brand-sub">PERSONAL STUDIO</span>
       </a>
       <div class="nav-right">
         <nav class="nav-links" aria-label="主導覽列">
@@ -30,15 +30,15 @@
           </a>
           <a class="nav-link" href="./" aria-current="page">
             <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v16a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 1 2 16.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v16a2 2 0 0 1 2-2h5.5A2.5 2.5 0 0 0 22 16.5Z"/></svg>
-            <span>作品書房</span>
-          </a>
-          <a class="nav-link" href="../gallery/">
-            <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-4.5-4.5L7 20"/></svg>
-            <span>美術館與音樂廳</span>
+            <span>小說創作</span>
           </a>
           <a class="nav-link" href="https://hsiulung.github.io/hsiulung417.github.io/" target="_blank" rel="noopener noreferrer">
             <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/></svg>
-            <span>實用小工具 ↗</span>
+            <span>實用工具</span>
+          </a>
+          <a class="nav-link" href="../#shop">
+            <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+            <span>數位商品</span>
           </a>
           <a class="nav-link" href="../#about">
             <svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
@@ -56,22 +56,167 @@
       <span>/</span>
       <a href="../">首頁</a>
       <span>/</span>
-      <span>作品書房（書架 × 世界觀）</span>
+      <span>小說創作</span>
     </nav>
 
     <section class="masthead">
-      <p class="kicker">BOOKSHELF &amp; WORLDVIEW · MARKDOWN-DRIVEN CATALOG</p>
-      <h1>作品書房（書架 × 世界觀）</h1>
-      <p class="lead-short">整合書目篩選、各部本傳／外傳／後傳書架與五大原創世界觀地點輿圖（委託作《費南伊連的新娘》標註原作者與委託身份，不公開世界觀）。點擊書封與書背可開啟系列 LOGO、印象圖與詳細簡介。</p>
-      <div class="masthead-meta">
-        <span>「推」＝推薦優先閱讀 · 🔞＝R18 成人向 · 虛線半透明書背＝規劃中新作 · 灰色 Penana／電子書按鈕為尚未上架</span>
+      <p class="kicker">ORIGINAL FICTION HUB · S0 SPOILER-FREE EDITION</p>
+      <h1>小說創作</h1>
+      <p class="lead-short">整合六大系列書架與五大原創世界觀地圖、人物關係圖、視覺畫廊與原創原聲帶。支援題材（奇幻／冒險／職人／宮廷權謀／戀愛／R18）、四段篇幅字數與 BG／BL／GL 性向檢索；《費南伊連的新娘》標註原作者與委託身份，不公開世界觀。</p>
+      <div class="fact-row">
+        <span><strong>6</strong> 系列</span>
+        <span><strong id="stat-books">34</strong> 冊已完成單元</span>
+        <span><strong id="stat-solo">13</strong> 篇推薦優先閱讀</span>
+        <span>約 <strong>387.6 萬</strong> 字</span>
       </div>
     </section>
 
-    <div id="filters" class="filters" style="margin-top:1.25rem;" aria-label="作品篩選"></div>
-    <p id="load-error" hidden style="color:var(--accent);margin-top:1rem;"></p>
+    <div class="hub-tabs" role="tablist" aria-label="小說創作分館切換">
+      <button class="hub-tab" type="button" role="tab" data-hub-tab="books" aria-selected="true" aria-controls="panel-books">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v16a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 1 2 16.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v16a2 2 0 0 1 2-2h5.5A2.5 2.5 0 0 0 22 16.5Z"/></svg>
+        <span>作品書架與世界觀</span>
+      </button>
+      <button class="hub-tab" type="button" role="tab" data-hub-tab="relations" aria-selected="false" aria-controls="panel-relations">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.7 15.3 7.3M8.7 13.3l6.6 3.4"/></svg>
+        <span>人物關係圖</span>
+      </button>
+      <button class="hub-tab" type="button" role="tab" data-hub-tab="gallery" aria-selected="false" aria-controls="panel-gallery">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-4.5-4.5L7 20"/></svg>
+        <span>視覺畫廊</span>
+      </button>
+      <button class="hub-tab" type="button" role="tab" data-hub-tab="music" aria-selected="false" aria-controls="panel-music">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        <span>原創原聲帶</span>
+      </button>
+    </div>
 
-    <main id="shelves" aria-label="各系列書架與世界觀"></main>
+    <!-- Sub-tab 1: Books & Worldviews -->
+    <div id="panel-books" class="hub-panel" role="tabpanel">
+      <section class="audience-grid" aria-label="讀者與編輯導覽">
+        <article class="audience-card">
+          <h3>給讀者｜30 秒挑第一本</h3>
+          <p>時間有限可先看《冥王的契約渡鴉》（10 萬字內完結）或標記「推」之外傳；乙女向工房職人挑《獻給人偶的安魂曲》，強強青梅冒險挑《南都冒險譚》。</p>
+        </article>
+        <article class="audience-card">
+          <h3>給編輯｜快速檢索作品屬性</h3>
+          <p>全站公開資料採無劇透編排，每系列明確標示題材、篇幅字數、性向與狀態；《費南伊連的新娘》為委託作品（原作：抹茶雪酪／小說：森千琉），僅列入書架目錄。</p>
+        </article>
+      </section>
+
+      <section aria-label="六大系列設定與作品傾向">
+        <div class="section-title">
+          <div>
+            <h2>六大系列傾向與題材分類</h2>
+            <p>精簡呈現題材、讀者向、性向與代表特色；點擊任一卡片前往該系列書架。</p>
+          </div>
+        </div>
+        <div id="tendency-grid" class="tendency-grid"></div>
+      </section>
+
+      <section aria-label="創作版圖與新讀者入坑路線">
+        <div class="section-title">
+          <div>
+            <h2>創作版圖與新讀者入坑路線</h2>
+            <p>橫軸拆為 3 萬字以下、10 萬字以下、30 萬字以下、50 萬字以上，縱軸依感情線性向區分；點擊書籤可直接抽出簡介。</p>
+          </div>
+        </div>
+        <div class="route-wrap">
+          <div id="route-svg"></div>
+        </div>
+        <div id="route-legend" class="route-legend"></div>
+      </section>
+
+      <section aria-label="推薦試讀書單">
+        <div class="section-title">
+          <div>
+            <h2>推薦優先閱讀｜跨系列精選書架</h2>
+            <p>書脊頂端標註所屬系列（藍月／南都／安魂曲／坎提）並依系列色系分段擺放；滑鼠移上書背會浮起，點擊抽出詳情。</p>
+          </div>
+        </div>
+        <div id="picks-legend" class="picks-legend"></div>
+        <div id="shelf-picks" class="shelf" aria-label="推薦試讀書背"></div>
+        <div class="shelf-plank"></div>
+      </section>
+
+      <div id="filters" class="filters" style="margin-top:2rem;" aria-label="作品篩選"></div>
+      <p class="shelf-hint">操作提示：「推」＝推薦優先閱讀 · 🔞＝R18 成人向 · 虛線半透明書背＝規劃中新作 · 灰色 Penana／電子書按鈕為尚未上架</p>
+      <p id="load-error" hidden style="color:var(--accent);margin-top:1rem;"></p>
+
+      <main id="shelves" aria-label="各系列書架與世界觀"></main>
+    </div>
+
+    <!-- Sub-tab 2: Interactive S0 Relations Graph -->
+    <div id="panel-relations" class="hub-panel" role="tabpanel" hidden>
+      <section style="margin-top:1.5rem;" aria-label="人物關係圖">
+        <div class="section-title" style="margin-top:0;padding-top:0;border-top:0;">
+          <div>
+            <h2>S0 無劇透人物關係圖</h2>
+            <p>依各勢力與登場陣營分區排列；點擊角色節點可於右側檔案卡閱讀詳細關係（支援自由拖曳與夜間主題重繪）。</p>
+          </div>
+        </div>
+
+        <div id="rel-tabs" class="rel-tabs" role="tablist" aria-label="選擇作品人物關係圖"></div>
+
+        <div class="rel-layout">
+          <div class="rel-stage">
+            <div class="rel-stage-head">
+              <span id="rel-note">人物關係圖</span>
+              <button id="rel-reheat" class="fbtn" type="button">重排位置</button>
+            </div>
+            <div class="rel-svg-wrap">
+              <svg id="relations-svg" viewBox="0 0 920 580" role="img" aria-label="人物關係圖"></svg>
+            </div>
+          </div>
+
+          <aside class="rel-dossier" aria-label="角色詳情卡">
+            <h3 id="dossier-name">系列總覽</h3>
+            <div id="dossier-role" class="rel-dossier-role"></div>
+            <p id="dossier-note" class="rel-dossier-note"></p>
+            <ul id="dossier-links" class="rel-dossier-list"></ul>
+          </aside>
+        </div>
+      </section>
+    </div>
+
+    <!-- Sub-tab 3: Visual Gallery (Split cleanly from OST) -->
+    <div id="panel-gallery" class="hub-panel" role="tabpanel" hidden>
+      <section id="gallery-section" style="margin-top:1.5rem;" aria-label="視覺畫廊">
+        <div class="section-title" style="margin-top:0;padding-top:0;border-top:0;">
+          <div>
+            <h2>視覺畫廊</h2>
+            <p>彙整 6 部作品書封、6 張系列 LOGO、12 幅官方宣傳彩繪，以及五大原創世界之 Unlimited-SVG 世界印象圖與世界地理全圖（委託作不展示世界觀圖版）；點擊任意圖版可放大檢視。</p>
+          </div>
+        </div>
+
+        <div style="margin-top:1rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.85rem;">
+          <div class="filter-pills" role="group" aria-label="篩選畫廊圖版類別">
+            <button class="filter-btn" type="button" data-gallery-filter="all" aria-pressed="true">全部圖版 (39)</button>
+            <button class="filter-btn" type="button" data-gallery-filter="cover" aria-pressed="false">作品書封 (6)</button>
+            <button class="filter-btn" type="button" data-gallery-filter="logo" aria-pressed="false">作品 LOGO (6)</button>
+            <button class="filter-btn" type="button" data-gallery-filter="art" aria-pressed="false">宣傳彩繪 (12)</button>
+            <button class="filter-btn" type="button" data-gallery-filter="impression" aria-pressed="false">世界印象圖 (5)</button>
+            <button class="filter-btn" type="button" data-gallery-filter="map" aria-pressed="false">世界全圖 (10)</button>
+          </div>
+          <span id="gallery-count" class="result-count">顯示 39 / 39 張圖版 · 點擊圖片可放大檢視</span>
+        </div>
+
+        <div id="gallery-grid" class="gallery-grid"></div>
+      </section>
+    </div>
+
+    <!-- Sub-tab 4: Original Soundtracks (Split cleanly from Visual Gallery) -->
+    <div id="panel-music" class="hub-panel" role="tabpanel" hidden>
+      <section id="ost-section" style="margin-top:1.5rem;padding-top:0;border-top:0;" aria-label="原創原聲帶 OST">
+        <div class="section-title" style="margin-top:0;padding-top:0;border-top:0;">
+          <div>
+            <h2>原創原聲帶（OST）</h2>
+            <p>各系列主題印象專輯與閱讀氛圍配樂，由作者撰寫企劃歌詞並透過 Google Flow Music（Lyria 3 / 3.5 模型）與 SUNO AI 製作。</p>
+          </div>
+        </div>
+        <div id="ost-meta-box" class="ost-callout"></div>
+        <div id="ost-grid" class="ost-grid"></div>
+      </section>
+    </div>
   </div>
 
   <!-- Book Detail Slide-over Drawer -->
@@ -93,11 +238,10 @@
       <span>
         <a href="../" data-back="../">← 回上一頁</a> ·
         <a href="../">首頁</a> ·
-        <a href="../gallery/">美術館與音樂廳</a> ·
-        <a href="../portal/?tab=relations">人物關係圖</a> ·
-        <a href="https://readmoo.com/publisher/2644?category_id=127&sort=1" target="_blank" rel="noopener noreferrer">Readmoo 電子書 ↗</a> ·
-        <a href="https://www.penana.com/user/66228/" target="_blank" rel="noopener noreferrer">Penana 專頁 ↗</a> ·
-        <a href="https://hsiulung.github.io/hsiulung417.github.io/" target="_blank" rel="noopener noreferrer">實用小工具 ↗</a>
+        <a href="./">小說創作</a> ·
+        <a href="https://hsiulung.github.io/hsiulung417.github.io/" target="_blank" rel="noopener noreferrer">實用工具 ↗</a> ·
+        <a href="../#shop">數位商品</a> ·
+        <a href="../#about">關於我</a>
       </span>
     </div>
   </footer>
@@ -106,6 +250,8 @@
   <script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js"></script>
   <script src="../atlas/data/works.js"></script>
   <script src="../assets/site.js"></script>
+  <script src="../assets/relations.js"></script>
+  <script src="../atlas/js/gallery-app.js"></script>
   <script src="../assets/shelf.js"></script>
 </body>
 </html>

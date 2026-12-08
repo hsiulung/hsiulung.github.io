@@ -1,4 +1,4 @@
-/* 書房（/shelf/：書架 × 世界觀整合）與首頁書架、入坑路線圖（共用詳情抽屜） */
+/* 小說創作館（/shelf/：書架×世界觀、人物關係圖、視覺畫廊、原創原聲帶）與首頁分館預覽 */
 (function () {
   var S = window.Site;
   var root = document.documentElement.getAttribute('data-root') || './';
@@ -7,6 +7,15 @@
   var GALLERY_DIR = ASSET_DIR + 'gallery/';
   var SHELF_URL = root + 'shelf/';
   var esc = S.esc;
+
+  var SERIES_SHORT = {
+    bluemoon: '藍月',
+    nandu: '南都',
+    requiem: '安魂曲',
+    bride: '費南',
+    cantis: '坎提',
+    hades: '渡鴉'
+  };
 
   function shortTitle(t) {
     return String(t).replace(/^[^｜]*｜/, '').replace(/[（(].*?[）)]/g, '').trim();
@@ -97,14 +106,16 @@
     );
   }
 
-  function spineHtml(b, extraClass) {
+  function spineHtml(b, extraClass, showSeries) {
     var isMainPart = (b.kind === '本傳階段' || b.kind === '本傳分冊');
     var w = isMainPart
       ? Math.max(42, Math.min(54, Math.round(36 + (b.words || 10) * 0.4)))
       : Math.max(32, Math.min(56, Math.round(28 + (b.words || 2) * 1.4)));
+    if (showSeries && w < 46) w = 46;
     var h = 212 + (hashNum(b.id) % 5) * 9;
     var cls = ['book', 'book-spine'];
     if (extraClass) cls.push(extraClass);
+    if (showSeries) cls.push('has-series');
     if (isMainPart) cls.push('is-main-part');
     if (b.planned) cls.push('is-planned');
 
@@ -112,13 +123,19 @@
       ? '<span class="sp-mark">預計</span>'
       : (b.orients[0] ? '<span class="sp-mark">' + esc(b.orients[0]) + '</span>' : '');
 
-    var tip = shortTitle(b.title) + '・' + (b.planned ? '規劃中（預計撰寫）' : S.wordLabel(b.words)) +
+    var tip = (showSeries ? ('《' + b.series.title + '》') : '') +
+      shortTitle(b.title) + '・' + (b.planned ? '規劃中（預計撰寫）' : S.wordLabel(b.words)) +
       (b.r18 ? '・🔞' : '') + (b.recommended ? '・推薦' : '');
+
+    var seriesTag = showSeries
+      ? '<span class="sp-series">' + esc(SERIES_SHORT[b.series.id] || b.series.title.slice(0, 2)) + '</span>'
+      : '';
 
     return '<button class="' + cls.join(' ') + '" type="button" data-book="' + esc(b.id) + '" ' +
       'style="--c:' + esc(b.series.color) + ';--w:' + w + 'px;--h:' + h + 'px" ' +
-      'aria-label="' + esc(b.title + '，' + (b.planned ? '規劃中' : S.wordLabel(b.words))) + '">' +
+      'aria-label="' + esc('《' + b.series.title + '》' + b.title + '，' + (b.planned ? '規劃中' : S.wordLabel(b.words))) + '">' +
       (b.recommended ? '<span class="sp-solo" title="推薦優先閱讀">推</span>' : '') +
+      seriesTag +
       '<span class="sp-kind">' + esc(kindShort(b.kind)) + '</span>' +
       '<span class="sp-title">' + esc(shortTitle(b.title)) + '</span>' +
       '<span class="sp-foot">' +
@@ -234,7 +251,68 @@
     }).join('') + '<span>★＝本傳（主線）</span><span>其餘＝推薦外傳／後傳</span>';
   }
 
-  /* ---------- 共用書本詳情抽屜（首頁與 /shelf/ 使用相同書房操作方式） ---------- */
+  /* ---------- 小說創作館 4 子分頁切換 ---------- */
+  var switchHubTabRef = null;
+
+  function initHubTabs() {
+    var tabBar = document.querySelector('.hub-tabs');
+    if (!tabBar) return;
+    var tabs = Array.prototype.slice.call(tabBar.querySelectorAll('.hub-tab[data-hub-tab]'));
+    var panels = {};
+    ['books', 'relations', 'gallery', 'music'].forEach(function (t) {
+      panels[t] = document.getElementById('panel-' + t);
+    });
+
+    function switchTab(name, relSeries, scrollToBar) {
+      if (!panels[name]) name = 'books';
+      tabs.forEach(function (btn) {
+        btn.setAttribute('aria-selected', btn.getAttribute('data-hub-tab') === name ? 'true' : 'false');
+      });
+      Object.keys(panels).forEach(function (k) {
+        if (panels[k]) panels[k].hidden = (k !== name);
+      });
+      if (name === 'relations' && window.RelationsKit) {
+        if (relSeries) window.RelationsKit.loadSeries(relSeries);
+        else window.RelationsKit.redraw();
+      }
+      if (name === 'gallery' && window.GalleryKit && typeof window.GalleryKit.refreshLightbox === 'function') {
+        window.GalleryKit.refreshLightbox();
+      }
+      var params = new URLSearchParams(window.location.search);
+      if (name === 'books') {
+        params.delete('tab');
+        params.delete('series');
+      } else {
+        params.set('tab', name);
+        if (name === 'relations' && relSeries) params.set('series', relSeries);
+        else if (name !== 'relations') params.delete('series');
+      }
+      var qs = params.toString();
+      var newUrl = window.location.pathname + (qs ? '?' + qs : '') + (name === 'books' ? window.location.hash : '');
+      try { history.replaceState(null, '', newUrl); } catch (e) {}
+      if (scrollToBar) tabBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    tabBar.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest('.hub-tab[data-hub-tab]');
+      if (btn) switchTab(btn.getAttribute('data-hub-tab'));
+    });
+
+    switchHubTabRef = switchTab;
+
+    var q = new URLSearchParams(window.location.search);
+    var initTab = q.get('tab');
+    var initSeries = q.get('series');
+    var hash = window.location.hash || '';
+    if (!initTab && (hash.indexOf('#s=') === 0 || hash.indexOf('#b=') === 0)) {
+      initTab = 'books';
+    }
+    if (initTab && panels[initTab]) {
+      switchTab(initTab, initSeries);
+    }
+  }
+
+  /* ---------- 共用書本詳情抽屜 ---------- */
   function initDetailDrawer(series, isHome) {
     var detail = document.getElementById('detail');
     var panelBody = document.getElementById('detail-body');
@@ -268,11 +346,15 @@
         return true;
       });
 
+      var relAction = isHome
+        ? '<a class="btn-outline" href="' + esc(SHELF_URL + '?tab=relations&series=' + s.id) + '">人物關係圖 →</a>'
+        : '<button class="btn-outline" type="button" data-open-rel="' + esc(s.id) + '">人物關係圖 →</button>';
+
       panelBody.innerHTML =
         (logoSrc ? '<div class="detail-logo-box"><img src="' + esc(logoSrc) + '" alt="' + esc(s.title + ' ' + s.english) + ' LOGO"></div>' : '') +
         (s.commission ? '<div class="commission-note" style="margin-bottom:1.1rem"><strong>委託作品</strong>｜' + esc(s.commission) + '</div>' : '') +
         '<div class="detail-hero">' +
-          '<div class="cover">' + (b.isMain ? '<img src="' + esc(COVER_DIR + s.cover) + '" alt="' + esc(s.title) + ' 書封">' : spineHtml(b).replace(/<button/, '<div').replace(/<\/button>$/, '</div>')) + '</div>' +
+          '<div class="cover">' + (b.isMain ? '<img src="' + esc(COVER_DIR + s.cover) + '" alt="' + esc(s.title) + ' 書封">' : spineHtml(b, '', true).replace(/<button/, '<div').replace(/<\/button>$/, '</div>')) + '</div>' +
           '<div><div class="series-line">' + esc(s.title) + '・' + esc(s.english) + '</div>' +
           '<h2>' + esc(b.title) + '</h2>' +
           '<div class="chips">' +
@@ -296,13 +378,12 @@
         '<div class="detail-actions">' +
           linkBtn(b.penana, 'Penana 閱讀', 'Penana｜尚未上架', true) +
           linkBtn(b.ebook, 'Readmoo 電子書', '電子書｜尚未上架', false) +
-          (isHome ? '<a class="btn-outline" href="' + esc(SHELF_URL + '#s=' + s.id) + '">前往作品書房看全系列 →</a>' : '') +
-          (!isHome && s.id !== 'bride' ? '<a class="btn-outline" href="' + esc(root + 'portal/?tab=relations&series=' + s.id) + '">人物關係圖 →</a>' : '') +
+          relAction +
         '</div>' +
         (impSrc ? '<figure class="detail-impression"><a href="' + esc(impSrc) + '" target="_blank" rel="noopener noreferrer" title="點擊開啟原尺寸印象圖"><img src="' + esc(impSrc) + '" alt="' + esc(s.title) + ' 印象圖"></a><figcaption><span>《' + esc(s.title) + '》系列印象視覺圖（點擊開大圖 ↗）</span><span>' + esc(s.english) + '</span></figcaption></figure>' : '') +
         '<div class="detail-related"><h3>同系列書架（' + s.books.length + ' 本）</h3>' +
           '<div class="mini-shelf">' + s.books.map(function (x) {
-            return x.isMain ? faceHtml(x, null, x === b ? 'current' : '') : spineHtml(x, x === b ? 'current' : '');
+            return x.isMain ? faceHtml(x, null, x === b ? 'current' : '') : spineHtml(x, x === b ? 'current' : '', false);
           }).join('') + '</div><div class="shelf-plank"></div>' +
           '<div class="detail-nav">' +
             (prev ? '<button class="btn-outline" type="button" data-book="' + esc(prev.id) + '">← ' + esc(shortTitle(prev.title)) + '</button>' : '<span></span>') +
@@ -310,7 +391,7 @@
           '</div></div>';
 
       document.getElementById('detail-title').textContent = shortTitle(b.title);
-      document.title = shortTitle(b.title) + '｜森千琉作品書房';
+      document.title = shortTitle(b.title) + '｜森千琉小說創作';
       detail.classList.add('open');
       document.body.style.overflow = 'hidden';
       detail.querySelector('.detail-panel').scrollTop = 0;
@@ -325,10 +406,18 @@
     function route() {
       var h = location.hash.replace(/^#/, '');
       var m = h.match(/^b=(.+)$/);
-      if (m && byId[decodeURIComponent(m[1])]) { renderDetail(byId[decodeURIComponent(m[1])]); return; }
+      if (m && byId[decodeURIComponent(m[1])]) {
+        if (switchHubTabRef) switchHubTabRef('books');
+        renderDetail(byId[decodeURIComponent(m[1])]);
+        return;
+      }
       closeDetail();
       var sm = h.match(/^s=(.+)$/);
-      if (sm) { var el = document.getElementById('s-' + sm[1]); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+      if (sm) {
+        if (switchHubTabRef) switchHubTabRef('books');
+        var el = document.getElementById('s-' + sm[1]);
+        if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 40);
+      }
     }
 
     function open(id) { openedInPage = true; location.hash = 'b=' + encodeURIComponent(id); }
@@ -344,6 +433,20 @@
     }
 
     document.addEventListener('click', function (e) {
+      var relBtn = e.target.closest && e.target.closest('[data-open-rel]');
+      if (relBtn) {
+        e.preventDefault();
+        closeToShelf();
+        if (switchHubTabRef) switchHubTabRef('relations', relBtn.getAttribute('data-open-rel'), true);
+        return;
+      }
+      var hubBtn = e.target.closest && e.target.closest('[data-open-hub-tab]');
+      if (hubBtn) {
+        e.preventDefault();
+        closeToShelf();
+        if (switchHubTabRef) switchHubTabRef(hubBtn.getAttribute('data-open-hub-tab'), null, true);
+        return;
+      }
       var bk = e.target.closest && e.target.closest('[data-book]');
       if (bk) {
         if (bk.tagName === 'A') {
@@ -362,63 +465,30 @@
     route();
   }
 
-  /* ---------- 首頁 ---------- */
+  /* ---------- 個人網站首頁分館預覽 ---------- */
   function renderHome(series) {
-    var faceRow = document.getElementById('home-shelf');
-    if (faceRow) {
-      faceRow.innerHTML = series.map(function (s) {
-        return faceHtml(s.main);
-      }).join('');
-    }
-    var picksRow = document.getElementById('home-shelf-picks');
-    if (picksRow) {
-      var picks = [];
-      series.forEach(function (s) {
-        s.books.forEach(function (b) {
-          if (!b.isMain && !b.planned && b.recommended && b.kind !== '本傳分冊') {
-            picks.push(b);
-          }
-        });
-      });
-      picksRow.innerHTML = picks.map(function (b) {
-        return spineHtml(b);
-      }).join('');
-    }
-    var tg = document.getElementById('tendency-grid');
-    if (tg) {
-      tg.innerHTML = series.map(function (s) {
-        return '<a class="tendency-card" href="' + esc(SHELF_URL + '#s=' + s.id) + '">' +
+    var miniCovers = document.getElementById('home-novel-covers');
+    if (miniCovers) {
+      miniCovers.innerHTML = series.map(function (s) {
+        return '<a class="pavilion-cover" href="' + esc(SHELF_URL + '#s=' + s.id) + '" title="' + esc(s.title + '（' + s.english + '）') + '">' +
           '<img src="' + esc(COVER_DIR + s.cover) + '" alt="' + esc(s.title) + ' 書封" loading="lazy">' +
-          '<div><span class="en">' + esc(s.english) + '</span><h3>' + esc(s.title) + '</h3>' +
-          (s.commission ? '<div class="credit-line">' + esc(s.commission) + '</div>' : '') +
-          '<p>' + esc(s.hook) + '</p>' +
-          '<div class="chips">' +
-            seriesAttrChips(s) +
-            '<span class="chip">' + esc(S.wordLabel(s.total)) + '</span>' +
-          '</div></div></a>';
+        '</a>';
       }).join('');
     }
-    var rw = document.getElementById('route-svg');
-    if (rw) rw.innerHTML = routeSvg(series);
-    var lg = document.getElementById('route-legend');
-    if (lg) lg.innerHTML = legendHtml(series);
-    var stat = document.getElementById('stat-solo');
-    if (stat) {
-      var n = 0, books = 0;
-      series.forEach(function (s) {
-        s.books.forEach(function (b) {
-          if (!b.planned) books++;
-          if (!b.isMain && !b.planned && b.recommended) n++;
-        });
+    var n = 0, books = 0;
+    series.forEach(function (s) {
+      s.books.forEach(function (b) {
+        if (!b.planned) books++;
+        if (!b.isMain && !b.planned && b.recommended) n++;
       });
-      stat.textContent = n;
-      var sb = document.getElementById('stat-books');
-      if (sb) sb.textContent = books;
-    }
-    initDetailDrawer(series, true);
+    });
+    var stat = document.getElementById('stat-solo');
+    if (stat) stat.textContent = n;
+    var sb = document.getElementById('stat-books');
+    if (sb) sb.textContent = books;
   }
 
-  /* ---------- 書房（書架 × 世界觀整合） ---------- */
+  /* ---------- 小說創作館（書架×世界觀 + 關係圖 + 畫廊 + 音樂） ---------- */
   function renderWorldSection(s, worldsById) {
     if (s.id === 'bride') return '';
     var w = worldsById[s.id];
@@ -452,8 +522,9 @@
           '</div>' : '') +
         '</div>' +
         '<div style="display:flex;flex-wrap:wrap;gap:.45rem">' +
-          '<a class="btn-outline" style="height:30px;font-size:.8rem" href="' + esc(root + 'portal/?tab=relations&series=' + s.id) + '">人物關係圖 →</a>' +
-          '<a class="btn-outline" style="height:30px;font-size:.8rem" href="' + esc(root + 'gallery/') + '">美術館與音樂廳 →</a>' +
+          '<button class="btn-outline" style="height:30px;font-size:.8rem" type="button" data-open-rel="' + esc(s.id) + '">人物關係圖 →</button>' +
+          '<button class="btn-outline" style="height:30px;font-size:.8rem" type="button" data-open-hub-tab="gallery">視覺畫廊 →</button>' +
+          '<button class="btn-outline" style="height:30px;font-size:.8rem" type="button" data-open-hub-tab="music">原創原聲帶 →</button>' +
         '</div>' +
       '</div>' +
       (w ? '<div class="shelf-world-body">' + w.html + '</div>' : '') +
@@ -480,6 +551,71 @@
   }
 
   function renderShelf(series, worldsById) {
+    /* 6 大系列傾向卡 */
+    var tg = document.getElementById('tendency-grid');
+    if (tg) {
+      tg.innerHTML = series.map(function (s) {
+        return '<a class="tendency-card" href="#s-' + esc(s.id) + '">' +
+          '<img src="' + esc(COVER_DIR + s.cover) + '" alt="' + esc(s.title) + ' 書封" loading="lazy">' +
+          '<div><span class="en">' + esc(s.english) + '</span><h3>' + esc(s.title) + '</h3>' +
+          (s.commission ? '<div class="credit-line">' + esc(s.commission) + '</div>' : '') +
+          '<p>' + esc(s.hook) + '</p>' +
+          '<div class="chips">' +
+            seriesAttrChips(s) +
+            '<span class="chip">' + esc(S.wordLabel(s.total)) + '</span>' +
+          '</div></div></a>';
+      }).join('');
+    }
+
+    /* 創作版圖與入坑路線 SVG */
+    var rw = document.getElementById('route-svg');
+    if (rw) rw.innerHTML = routeSvg(series);
+    var lg = document.getElementById('route-legend');
+    if (lg) lg.innerHTML = legendHtml(series);
+
+    /* 精選推薦書單（含系列徽章與色系圖例） */
+    var picksRow = document.getElementById('shelf-picks');
+    var picksLegend = document.getElementById('picks-legend');
+    if (picksRow) {
+      var picks = [];
+      series.forEach(function (s) {
+        s.books.forEach(function (b) {
+          if (!b.isMain && !b.planned && b.recommended && b.kind !== '本傳分冊') {
+            picks.push(b);
+          }
+        });
+      });
+      var prevSid = '';
+      var seenSeries = [];
+      var seenMap = {};
+      picksRow.innerHTML = picks.map(function (b) {
+        var gapCls = (prevSid && prevSid !== b.series.id) ? 'series-gap' : '';
+        prevSid = b.series.id;
+        if (!seenMap[b.series.id]) { seenMap[b.series.id] = true; seenSeries.push(b.series); }
+        return spineHtml(b, gapCls, true);
+      }).join('');
+      if (picksLegend) {
+        picksLegend.innerHTML = seenSeries.map(function (s) {
+          return '<span class="picks-item"><span class="picks-dot" style="background:' + esc(s.color) + '"></span>' +
+            esc(s.title) + '（' + esc(SERIES_SHORT[s.id] || s.title) + '）</span>';
+        }).join('');
+      }
+    }
+
+    var statSolo = document.getElementById('stat-solo');
+    var statBooks = document.getElementById('stat-books');
+    if (statSolo || statBooks) {
+      var recN = 0, bookN = 0;
+      series.forEach(function (s) {
+        s.books.forEach(function (b) {
+          if (!b.planned) bookN++;
+          if (!b.isMain && !b.planned && b.recommended) recN++;
+        });
+      });
+      if (statSolo) statSolo.textContent = recN;
+      if (statBooks) statBooks.textContent = bookN;
+    }
+
     var host = document.getElementById('shelves');
     var all = [];
     series.forEach(function (s) { s.books.forEach(function (b) { all.push(b); }); });
@@ -574,6 +710,8 @@
       applyFilter();
     });
     applyFilter();
+
+    initHubTabs();
     initDetailDrawer(series, false);
   }
 

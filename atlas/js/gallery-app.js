@@ -181,4 +181,5 @@
   renderGallery();
   applyGalleryFilter();
   renderOst();
+  window.GalleryKit = { refreshLightbox: initLightbox };
 })();
