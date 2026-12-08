@@ -7,7 +7,7 @@
 ## 站內分館與主要頁面
 
 - **個人入口首頁**（[`index.html`](index.html)）：站內六大分館導覽、數位商品與出版平台（Readmoo／Penana）、關於我。
-- **小說創作分館**（[`shelf/index.html`](shelf/index.html)）：四分頁統一入口，整合「作品書架與世界觀」、「S0 人物關係圖」、「視覺畫廊（39 張圖版）」與「原創原聲帶（10 張 OST 專輯）」。
+- **小說創作分館**（[`shelf/index.html`](shelf/index.html)）：四分頁統一入口，進入「作品書架與世界觀」優先展示六大系列精裝 SVG 書封與互動系列簡介，並呈現《藍月傳說》本傳 01–17 全冊含書脊編號之完整書架，搭配「S0 人物關係圖」、「視覺畫廊（39 張圖版）」與「原創原聲帶（10 張 OST 專輯）」。
 - **經典分頁保留入口**：
   - [`atlas/index.html`](atlas/index.html)：五大原創世界輿圖典藏檢視（PhotoSwipe v5 燈箱）。
   - [`gallery/index.html`](gallery/index.html)：美術館與音樂廳經典檢視。
@@ -19,7 +19,7 @@
 
 書架書目與世界觀導覽文字由 Markdown 驅動，修改後推送至 `master` 分支即可自動更新：
 
-- `content/works.md`：六大系列與各冊書目、字數、題材、性向、簡介與 Penana／Readmoo 連結。
+- `content/works.md`：六大系列與各冊書目、書本編號（`- 編號:`）、字數、題材、性向、簡介與 Penana／Readmoo 連結。
 - `content/worlds.md`：五大原創世界觀的 S0 入坑氛圍與地理概要（委託作《費南伊連的新娘》不公開世界觀）。
 - `atlas/data/works.js`：輿圖地點、人物關係圖節點、畫廊清單與 OST 資料層。
 - `atlas/assets/`：書封、系列 LOGO、宣傳彩繪、世界印象圖與淨化版城邦地圖（上傳圖片前請先清除 EXIF 資訊）。

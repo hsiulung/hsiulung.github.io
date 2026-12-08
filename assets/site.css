@@ -95,7 +95,7 @@
   font-size: .76rem; font-weight: 600; letter-spacing: .06em; color: var(--ink-soft);
 }
 .shelf {
-  position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; align-content: flex-end; gap: 18px 8px;
+  position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; align-content: flex-end; gap: 26px 8px;
   padding: 56px 22px 0; min-height: 286px; overflow: visible;
   background:
     linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,0) 30%),
@@ -122,11 +122,11 @@ a.book, button.book { text-decoration: none; color: inherit; }
 .book-face:hover img { box-shadow: -5px 0 0 rgba(0,0,0,.22) inset, 2px 0 0 rgba(255,255,255,.28) inset, 10px 22px 28px rgba(36,32,28,.34); }
 .book-face .face-label { position: absolute; left: 6px; top: 6px; }
 
-/* 書背：確保深色書背一律高對比淺字 */
+/* 書背：確保深色書背一律高對比淺字，並支援 Canvas 風格數字編號 */
 a.book-spine, button.book-spine, .book-spine {
   --c: #6b5b4b;
   display: flex; flex-direction: column; align-items: center; justify-content: space-between;
-  width: var(--w, 42px); height: var(--h, 224px); padding: 10px 0 8px;
+  width: var(--w, 42px); height: var(--h, 224px); padding: 9px 0 8px;
   border-radius: 3px 3px 1px 1px; color: #fcf8ef; text-decoration: none;
   border-top: 2px solid rgba(255,240,210,.4);
   background:
@@ -136,12 +136,24 @@ a.book-spine, button.book-spine, .book-spine {
   transition: transform .35s cubic-bezier(.2,.8,.25,1.1), box-shadow .35s ease, opacity .3s, filter .3s;
 }
 a.book-spine:hover, button.book-spine:hover, .book-spine:hover { box-shadow: 6px 18px 22px rgba(36,32,28,.36); color: #ffffff; }
-.book-spine.has-series { width: max(var(--w, 46px), 46px); padding-top: 8px; }
+.book-spine.has-series { width: max(var(--w, 46px), 46px); padding-top: 7px; }
 .book-spine .sp-series { font-size: .56rem; font-weight: 700; line-height: 1.25; letter-spacing: .04em; padding: 1px 4px; border-radius: 3px; background: rgba(255,255,255,.24); color: #fcf8ef; flex: 0 0 auto; margin-bottom: 2px; }
+.book-spine .sp-no {
+  font-family: var(--font-mono); font-size: .68rem; font-weight: 700; line-height: 1.25;
+  letter-spacing: .04em; padding: 1px 5px; border-radius: 3px;
+  background: rgba(255,248,230,.2); border: 1px solid rgba(255,244,214,.42);
+  color: #fffaf0; text-shadow: 0 1px 2px rgba(0,0,0,.45);
+  flex: 0 0 auto; margin-bottom: 2px;
+}
+.book-spine.is-main-part .sp-no {
+  background: rgba(234,209,155,.26); border-color: rgba(247,225,174,.7); color: #fff6dc;
+}
 .book-spine.series-gap { margin-left: 10px; }
-.book-spine .sp-kind { font-size: .62rem; letter-spacing: .1em; color: rgba(252,248,239,.88); writing-mode: vertical-rl; flex: 0 0 auto; }
+.book-spine .sp-kind { font-size: .6rem; letter-spacing: .08em; color: rgba(252,248,239,.88); writing-mode: vertical-rl; flex: 0 0 auto; }
 .book-spine .sp-title { writing-mode: vertical-rl; font-family: var(--font-serif); font-size: .78rem; font-weight: 600; letter-spacing: .06em; line-height: 1.1; white-space: nowrap; max-height: 68%; overflow: hidden; text-overflow: ellipsis; color: #fcf8ef; text-shadow: 0 1px 2px rgba(0,0,0,.45); }
-.book-spine.has-series .sp-title { max-height: 56%; }
+.book-spine.has-series .sp-title { max-height: 54%; }
+.book-spine.has-no:not(.is-main-part) .sp-title { max-height: 58%; }
+.book-spine.has-series.has-no .sp-title { max-height: 48%; }
 .book-spine .sp-foot { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 100%; flex: 0 0 auto; }
 .book-spine .sp-band { display: block; width: 68%; height: 2px; background: rgba(255,240,210,.68); margin: 2px 0; }
 .book-spine .sp-mark { font-size: .58rem; line-height: 1.1; padding: 1px 4px; border-radius: 2px; background: rgba(0,0,0,.36); color: #fcf8ef; white-space: nowrap; }
@@ -172,6 +184,10 @@ a.book-spine.is-planned:hover, button.book-spine.is-planned:hover, .book-spine.i
 .shelf-list .k {
   font-size: .72rem; color: var(--ink-soft); min-width: 3.6em; flex: 0 0 auto;
   padding: 1px 6px; border-radius: 4px; background: var(--surface-alt); text-align: center;
+}
+.shelf-list .list-no {
+  font: 700 .74rem var(--font-mono); color: var(--accent); min-width: 2.2em; flex: 0 0 auto;
+  padding: 1px 6px; border-radius: 4px; background: var(--accent-soft); text-align: center;
 }
 .shelf-list .list-title { font-weight: 500; color: var(--ink); }
 .shelf-list button:hover .list-title { color: var(--accent); }
@@ -250,8 +266,9 @@ a.book-spine.is-planned:hover, button.book-spine.is-planned:hover, .book-spine.i
 .detail-related h3 { margin: 0 0 .6rem; font-family: var(--font-serif); font-size: 1.05rem; }
 .mini-shelf { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-end; align-content: flex-end; padding: 38px 12px 0; background: var(--surface-alt); border-radius: var(--radius-sm) var(--radius-sm) 0 0; min-height: 192px; }
 .mini-shelf .book-spine { --h: 146px !important; padding: 6px 0 5px; }
+.mini-shelf .book-spine .sp-no { font-size: .58rem; padding: 0 4px; }
 .mini-shelf .book-spine .sp-kind { display: none; }
-.mini-shelf .book-spine .sp-title { font-size: .7rem; max-height: 74%; }
+.mini-shelf .book-spine .sp-title { font-size: .7rem; max-height: 68%; }
 .mini-shelf .book-face img { width: 96px; height: 144px; }
 .mini-shelf .book-face { width: 96px; }
 .mini-shelf .book.current { transform: translateY(-10px); }
@@ -433,8 +450,69 @@ a.book-spine.is-planned:hover, button.book-spine.is-planned:hover, .book-spine.i
 .back-to-top.is-visible { opacity: .94; pointer-events: auto; transform: translateY(0); }
 .back-to-top:hover { opacity: 1; background: var(--accent); border-color: var(--accent); color: #fff; }
 
+/* 小說創作館：六大系列 SVG 精裝書封優先展示 ＋ 互動簡介卡 */
+.series-showcase { margin-top: 1.25rem; }
+.series-showcase-head {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline;
+  gap: .35rem 1rem; margin-bottom: .85rem;
+}
+.series-showcase-head h2 { margin: 0; font-family: var(--font-serif); font-size: 1.38rem; }
+.series-showcase-head p { margin: 0; font-size: .88rem; color: var(--ink-muted); }
+
+.series-svg-grid {
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: .85rem;
+}
+.series-svg-card {
+  position: relative; display: flex; flex-direction: column; gap: .45rem;
+  padding: .45rem .45rem .6rem; text-align: left; cursor: pointer;
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: var(--radius-md); color: inherit; font: inherit;
+  box-shadow: var(--paper-shadow);
+  transition: transform .24s cubic-bezier(.2,.8,.25,1.1), border-color .2s, box-shadow .24s;
+}
+.series-svg-card:hover { transform: translateY(-6px); border-color: var(--card-c, var(--accent)); box-shadow: var(--book-shadow); }
+.series-svg-card:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent); }
+.series-svg-card.is-active,
+.series-svg-card[aria-selected="true"] {
+  transform: translateY(-4px);
+  border-color: var(--accent);
+  box-shadow: 0 10px 24px rgba(36,32,28,.22), 0 0 0 2px var(--accent);
+}
+.sv-cover-wrap { position: relative; width: 100%; border-radius: 3px 6px 6px 3px; overflow: hidden; box-shadow: 2px 4px 10px rgba(36,32,28,.2); }
+.sv-cover-wrap img { width: 100%; aspect-ratio: 2/3; object-fit: cover; display: block; }
+.sv-badge {
+  position: absolute; top: 6px; right: 6px; padding: 1px 6px; border-radius: 999px;
+  background: rgba(247,230,196,.95); color: #7c4a08; border: 1px solid #d9b56c;
+  font-size: .68rem; font-weight: 700; line-height: 1.4;
+}
+.sv-meta { display: grid; gap: .12rem; padding: .05rem .15rem 0; }
+.sv-idx { font: 700 .66rem var(--font-mono); color: var(--accent); letter-spacing: .06em; }
+.sv-title { font-family: var(--font-serif); font-size: .92rem; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.sv-words { font-size: .72rem; color: var(--ink-soft); }
+
+.series-intro-stage {
+  margin-top: 1rem; padding: 1.2rem 1.4rem;
+  background: var(--surface); border: 1px solid var(--border);
+  border-top: 3px solid var(--stage-accent, var(--accent));
+  border-radius: var(--radius-md); box-shadow: var(--paper-shadow);
+}
+.stage-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem 1.25rem; }
+.stage-en { display: block; font: 600 .72rem var(--font-mono); letter-spacing: .12em; color: var(--ink-soft); text-transform: uppercase; }
+.stage-title-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: .4rem .85rem; margin-top: .18rem; }
+.stage-title-row h3 { margin: 0; font-family: var(--font-serif); font-size: 1.45rem; color: var(--ink); }
+.stage-status { font-size: .84rem; color: var(--ink-soft); }
+.stage-logo-box {
+  background: #fbf8f1; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  padding: .35rem .7rem; display: flex; align-items: center; justify-content: center;
+}
+.stage-logo { max-height: 54px; width: auto; max-width: 190px; object-fit: contain; display: block; }
+.stage-hook { margin: .8rem 0 0; font-family: var(--font-serif); font-size: 1.04rem; color: var(--accent); line-height: 1.65; }
+.stage-desc { margin: .45rem 0 0; font-size: .94rem; color: var(--ink-muted); line-height: 1.78; max-width: 78ch; }
+.stage-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; padding-top: .85rem; border-top: 1px dotted var(--border); }
+
 @media (max-width: 960px) {
   .rel-layout { grid-template-columns: 1fr; }
+  .series-svg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
 @media (max-width: 860px) {
   .about-grid { grid-template-columns: 1fr; }
@@ -444,13 +522,18 @@ a.book-spine.is-planned:hover, button.book-spine.is-planned:hover, .book-spine.i
   .detail-hero .cover { margin: 0 auto; }
   .book-face, .book-face img { width: 132px; }
   .book-face img { height: 198px; }
-  .shelf { min-height: 240px; padding: 48px 12px 0; gap: 14px 6px; }
+  .shelf { min-height: 240px; padding: 48px 12px 0; gap: 18px 6px; }
   .book-tip { display: none; }
   .filter-row > span { width: 100%; }
   .shelf-list .w { margin-left: 0; width: 100%; text-align: right; }
   .back-to-top { right: 14px; bottom: 14px; height: 36px; padding: 0 .85rem; }
   .hub-tab { padding: 0 .75rem; font-size: .82rem; height: 34px; }
+  .series-intro-stage { padding: 1rem 1.05rem; }
+  .stage-logo { max-height: 44px; max-width: 150px; }
+}
+@media (max-width: 520px) {
+  .series-svg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .book, .detail-panel, .detail-backdrop, .detail-hero .cover img, .back-to-top { transition: none; animation: none; }
+  .book, .series-svg-card, .detail-panel, .detail-backdrop, .detail-hero .cover img, .back-to-top { transition: none; animation: none; }
 }

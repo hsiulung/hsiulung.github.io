@@ -5,7 +5,7 @@ window.PORTAL_DATA = {
     stats: {
       seriesCount: "6 大系列",
       volumeCount: "52 冊作品",
-      wordCount: "約 363.9 萬字"
+      wordCount: "約 360.2 萬字"
     },
     links: {
       penana: "https://www.penana.com/user/66228/",
@@ -40,7 +40,7 @@ window.PORTAL_DATA = {
       worldHero: "./assets/maps/world/world-bluemoon.jpg",
       status: "本傳 17 冊完結・含外傳與後傳",
       volumeSummary: "26 冊（本傳 17 ＋ 外傳 4 ＋ 後傳 5）",
-      wordCount: "約 192.8 萬字",
+      wordCount: "約 189.1 萬字",
       tags: ["西幻群像", "五界史詩", "宮廷與學園", "跨世代羈絆"],
       hook: "被迫隱姓埋名、靠藥物掩去黑髮的高塔少年，在十五歲成年禮夜裡推開了通往五界風暴的門扉。",
       atmosphere: "橫跨神族聖都、水之都學院、神秘黑森林與魔界滄雨的長篇大河。權謀、師徒、族裔隔閡與漫長歲月裡的守候交織其間，適合喜歡龐大世界觀與多線群像的讀者。",
@@ -129,7 +129,7 @@ window.PORTAL_DATA = {
           title: "後傳｜異端精靈與無名龍王 ／ 此愛異端",
           kind: "後傳",
           orientation: "GL（百合）",
-          wordCount: "約 7.8 萬字",
+          wordCount: "約 4.1 萬字",
           standalone: true,
           rating: null,
           summary: "遠端新時代的百合向治癒中篇：背負詛咒的精靈少女，遇見在夜色中徘徊的無名龍王（可完全獨立閱讀）。"

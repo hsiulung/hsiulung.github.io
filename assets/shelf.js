@@ -108,35 +108,44 @@
 
   function spineHtml(b, extraClass, showSeries) {
     var isMainPart = (b.kind === '本傳階段' || b.kind === '本傳分冊');
+    var hasNo = !!b.volNo;
     var w = isMainPart
-      ? Math.max(42, Math.min(54, Math.round(36 + (b.words || 10) * 0.4)))
-      : Math.max(32, Math.min(56, Math.round(28 + (b.words || 2) * 1.4)));
+      ? Math.max(40, Math.min(48, Math.round(35 + (b.words || 10) * 0.75)))
+      : Math.max(34, Math.min(54, Math.round(28 + (b.words || 2) * 1.35)));
     if (showSeries && w < 46) w = 46;
-    var h = 212 + (hashNum(b.id) % 5) * 9;
+    var h = 224 + (hashNum(b.id) % 5) * 8;
+    if (showSeries && hasNo && h < 236) h = 236;
     var cls = ['book', 'book-spine'];
     if (extraClass) cls.push(extraClass);
     if (showSeries) cls.push('has-series');
     if (isMainPart) cls.push('is-main-part');
+    if (hasNo) cls.push('has-no');
     if (b.planned) cls.push('is-planned');
 
     var bottomBadge = b.planned
       ? '<span class="sp-mark">預計</span>'
       : (b.orients[0] ? '<span class="sp-mark">' + esc(b.orients[0]) + '</span>' : '');
 
+    var noText = hasNo ? (b.volNo + '｜') : '';
     var tip = (showSeries ? ('《' + b.series.title + '》') : '') +
-      shortTitle(b.title) + '・' + (b.planned ? '規劃中（預計撰寫）' : S.wordLabel(b.words)) +
+      noText + shortTitle(b.title) + '・' + (b.planned ? '規劃中（預計撰寫）' : S.wordLabel(b.words)) +
       (b.r18 ? '・🔞' : '') + (b.recommended ? '・推薦' : '');
 
     var seriesTag = showSeries
       ? '<span class="sp-series">' + esc(SERIES_SHORT[b.series.id] || b.series.title.slice(0, 2)) + '</span>'
       : '';
+    var noBadge = hasNo
+      ? '<span class="sp-no">' + esc(b.volNo) + '</span>'
+      : '';
+    var showKind = !(b.kind === '本傳分冊' && hasNo);
 
     return '<button class="' + cls.join(' ') + '" type="button" data-book="' + esc(b.id) + '" ' +
       'style="--c:' + esc(b.series.color) + ';--w:' + w + 'px;--h:' + h + 'px" ' +
       'aria-label="' + esc('《' + b.series.title + '》' + b.title + '，' + (b.planned ? '規劃中' : S.wordLabel(b.words))) + '">' +
       (b.recommended ? '<span class="sp-solo" title="推薦優先閱讀">推</span>' : '') +
       seriesTag +
-      '<span class="sp-kind">' + esc(kindShort(b.kind)) + '</span>' +
+      noBadge +
+      (showKind ? '<span class="sp-kind">' + esc(kindShort(b.kind)) + '</span>' : '') +
       '<span class="sp-title">' + esc(shortTitle(b.title)) + '</span>' +
       '<span class="sp-foot">' +
         (b.r18 ? '<span class="sp-mark sp-r18" title="R18 成人向">🔞</span>' : '') +
@@ -415,6 +424,7 @@
       var sm = h.match(/^s=(.+)$/);
       if (sm) {
         if (switchHubTabRef) switchHubTabRef('books');
+        if (typeof window.__selectShowcaseSeries === 'function') window.__selectShowcaseSeries(sm[1]);
         var el = document.getElementById('s-' + sm[1]);
         if (el) setTimeout(function () { el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 40);
       }
@@ -488,7 +498,7 @@
     if (sb) sb.textContent = books;
   }
 
-  /* ---------- 小說創作館（書架×世界觀 + 關係圖 + 畫廊 + 音樂） ---------- */
+  /* ---------- 小說創作館（書架×世界觀 + 人物關係圖 + 畫廊 + 音樂） ---------- */
   function renderWorldSection(s, worldsById) {
     if (s.id === 'bride') return '';
     var w = worldsById[s.id];
@@ -551,20 +561,95 @@
   }
 
   function renderShelf(series, worldsById) {
-    /* 6 大系列傾向卡 */
-    var tg = document.getElementById('tendency-grid');
-    if (tg) {
-      tg.innerHTML = series.map(function (s) {
-        return '<a class="tendency-card" href="#s-' + esc(s.id) + '">' +
-          '<img src="' + esc(COVER_DIR + s.cover) + '" alt="' + esc(s.title) + ' 書封" loading="lazy">' +
-          '<div><span class="en">' + esc(s.english) + '</span><h3>' + esc(s.title) + '</h3>' +
-          (s.commission ? '<div class="credit-line">' + esc(s.commission) + '</div>' : '') +
-          '<p>' + esc(s.hook) + '</p>' +
-          '<div class="chips">' +
-            seriesAttrChips(s) +
-            '<span class="chip">' + esc(S.wordLabel(s.total)) + '</span>' +
-          '</div></div></a>';
+    /* 6 大系列精裝 SVG 書封展示 + 下方互動簡介卡 */
+    var svgGrid = document.getElementById('series-svg-grid');
+    var introStage = document.getElementById('series-intro-stage');
+    var seriesById = {};
+    series.forEach(function (s) { seriesById[s.id] = s; });
+
+    function selectSeries(sid) {
+      var s = seriesById[sid] || series[0];
+      if (!s || !svgGrid || !introStage) return;
+      svgGrid.querySelectorAll('.series-svg-card').forEach(function (btn) {
+        var active = btn.getAttribute('data-select-series') === s.id;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-selected', active ? 'true' : 'false');
+        btn.setAttribute('tabindex', active ? '0' : '-1');
+      });
+
+      var logoSrc = s.logo ? (GALLERY_DIR + 'logos/' + s.logo) : '';
+      var doneCount = s.books.filter(function (b) { return !b.planned; }).length;
+      var hasRel = !!(window.PORTAL_DATA && window.PORTAL_DATA.relations && window.PORTAL_DATA.relations[s.id]);
+      introStage.style.setProperty('--stage-accent', s.color);
+      introStage.setAttribute('aria-labelledby', 'stage-title-' + s.id);
+      introStage.innerHTML =
+        '<div class="stage-head">' +
+          '<div>' +
+            '<span class="stage-en">' + esc(s.english) + '</span>' +
+            '<div class="stage-title-row">' +
+              '<h3 id="stage-title-' + esc(s.id) + '">' + esc(s.title) + '</h3>' +
+              '<span class="stage-status">' + esc(s.status) + '・' + esc(S.wordLabel(s.total)) + '</span>' +
+            '</div>' +
+          '</div>' +
+          (logoSrc ? '<div class="stage-logo-box"><img class="stage-logo" src="' + esc(logoSrc) + '" alt="' + esc(s.title) + ' LOGO" loading="lazy"></div>' : '') +
+        '</div>' +
+        (s.commission ? '<div class="commission-note"><strong>委託作品</strong>｜' + esc(s.commission) + '（大綱與世界觀設定屬原作所有，由森千琉負責小說撰寫）</div>' : '') +
+        (s.hook ? '<p class="stage-hook">「' + esc(s.hook) + '」</p>' : '') +
+        '<p class="stage-desc">' + S.inline(s.body.split('\n')[0] || '') + '</p>' +
+        '<div class="chips" style="margin-top:.7rem">' +
+          seriesAttrChips(s) +
+          '<span class="chip">' + esc(S.wordLabel(s.total)) + '</span>' +
+          '<span class="chip">' + doneCount + ' 冊已公開單元</span>' +
+        '</div>' +
+        '<div class="stage-actions">' +
+          '<a class="btn-primary" href="#s-' + esc(s.id) + '">前往《' + esc(s.title) + '》書架 ↓</a>' +
+          (s.main ? '<button class="btn-outline" type="button" data-book="' + esc(s.main.id) + '">展開本傳簡介</button>' : '') +
+          (hasRel ? '<button class="btn-outline" type="button" data-open-rel="' + esc(s.id) + '">人物關係圖 →</button>' : '') +
+        '</div>';
+    }
+
+    window.__selectShowcaseSeries = selectSeries;
+
+    if (svgGrid && introStage) {
+      svgGrid.innerHTML = series.map(function (s, idx) {
+        var idxNo = idx < 9 ? '0' + (idx + 1) : String(idx + 1);
+        return '<button class="series-svg-card" type="button" role="tab" ' +
+          'data-select-series="' + esc(s.id) + '" aria-selected="false" tabindex="-1" ' +
+          'style="--card-c:' + esc(s.color) + '">' +
+          '<div class="sv-cover-wrap">' +
+            '<img src="' + esc(COVER_DIR + s.cover) + '" alt="' + esc(s.title) + ' 精裝 SVG 書封">' +
+            (s.commission ? '<span class="sv-badge">委託</span>' : '') +
+          '</div>' +
+          '<div class="sv-meta">' +
+            '<span class="sv-idx">' + idxNo + '</span>' +
+            '<span class="sv-title">' + esc(s.title) + '</span>' +
+            '<span class="sv-words">' + esc(S.wordLabel(s.total)) + '</span>' +
+          '</div>' +
+        '</button>';
       }).join('');
+
+      svgGrid.addEventListener('click', function (e) {
+        var card = e.target.closest && e.target.closest('.series-svg-card[data-select-series]');
+        if (card) selectSeries(card.getAttribute('data-select-series'));
+      });
+
+      svgGrid.addEventListener('keydown', function (e) {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        var cards = Array.prototype.slice.call(svgGrid.querySelectorAll('.series-svg-card'));
+        var cur = document.activeElement && document.activeElement.closest('.series-svg-card');
+        var i = cards.indexOf(cur);
+        if (i < 0) return;
+        e.preventDefault();
+        var next = cards[(i + (e.key === 'ArrowRight' ? 1 : -1) + cards.length) % cards.length];
+        if (next) {
+          next.focus();
+          selectSeries(next.getAttribute('data-select-series'));
+        }
+      });
+
+      var hashMatch = (location.hash || '').match(/^#s=(.+)$/);
+      var initialSid = (hashMatch && seriesById[hashMatch[1]]) ? hashMatch[1] : (series[0] ? series[0].id : '');
+      selectSeries(initialSid);
     }
 
     /* 創作版圖與入坑路線 SVG */
@@ -604,9 +689,11 @@
 
     var statSolo = document.getElementById('stat-solo');
     var statBooks = document.getElementById('stat-books');
-    if (statSolo || statBooks) {
-      var recN = 0, bookN = 0;
+    var statWords = document.getElementById('stat-words');
+    if (statSolo || statBooks || statWords) {
+      var recN = 0, bookN = 0, totalW = 0;
       series.forEach(function (s) {
+        totalW += (s.total || 0);
         s.books.forEach(function (b) {
           if (!b.planned) bookN++;
           if (!b.isMain && !b.planned && b.recommended) recN++;
@@ -614,6 +701,7 @@
       });
       if (statSolo) statSolo.textContent = recN;
       if (statBooks) statBooks.textContent = bookN;
+      if (statWords) statWords.textContent = (Math.round(totalW * 10) / 10) + ' 萬';
     }
 
     var host = document.getElementById('shelves');
@@ -627,9 +715,10 @@
       var tier1 = extras.filter(function (b) { return b.kind === '本傳階段' || b.kind === '本傳分冊'; });
       var tier2 = extras.filter(function (b) { return b.kind !== '本傳階段' && b.kind !== '本傳分冊'; });
       var splitTiers = s.books.length > 7 && tier2.length > 0;
+      var hasPlannedTier1 = tier1.some(function (b) { return b.planned; });
 
       var shelvesHtml = splitTiers
-        ? '<div class="shelf-tier-label">第一層｜本傳與分部・階段書冊</div>' +
+        ? '<div class="shelf-tier-label">第一層｜本傳總覽與完整分冊（共 ' + tier1.length + ' 冊' + (hasPlannedTier1 ? '，虛線為規劃中' : '') + '）</div>' +
           '<div class="shelf">' + faceHtml(s.main) + tier1.map(function (b) { return spineHtml(b); }).join('') + '</div>' +
           '<div class="shelf-plank"></div>' +
           '<div class="shelf-tier-label">第二層｜前傳、外傳、後傳（虛線半透明＝規劃中新作）</div>' +
@@ -648,9 +737,11 @@
         '<p class="shelf-desc">' + S.inline(s.body.split('\n')[0] || '') + '</p>' +
         shelvesHtml +
         '<ul class="shelf-list">' + s.books.map(function (b) {
+          var displayTitle = String(b.title).replace(/^[^｜]*｜/, '').trim();
           return '<li data-li="' + esc(b.id) + '"' + (b.planned ? ' class="is-planned"' : '') + '><button type="button" data-book="' + esc(b.id) + '">' +
             '<span class="k">' + esc(b.kind) + '</span>' +
-            '<span class="list-title">' + esc(shortTitle(b.title)) + '</span>' +
+            (b.volNo ? '<span class="list-no">' + esc(b.volNo) + '</span>' : '') +
+            '<span class="list-title">' + esc(displayTitle) + '</span>' +
             '<span class="list-meta">' +
               (b.recommended && !b.isMain ? '<span class="chip solo" style="height:20px;font-size:.68rem">推薦</span>' : '') +
               b.orients.map(function (o) {

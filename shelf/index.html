@@ -59,15 +59,14 @@
       <span>小說創作</span>
     </nav>
 
-    <section class="masthead">
+    <section class="masthead masthead-compact">
       <p class="kicker">ORIGINAL FICTION HUB · S0 SPOILER-FREE EDITION</p>
       <h1>小說創作</h1>
-      <p class="lead-short">整合六大系列書架與五大原創世界觀地圖、人物關係圖、視覺畫廊與原創原聲帶。支援題材（奇幻／冒險／職人／宮廷權謀／戀愛／R18）、四段篇幅字數與 BG／BL／GL 性向檢索；《費南伊連的新娘》標註原作者與委託身份，不公開世界觀。</p>
       <div class="fact-row">
         <span><strong>6</strong> 系列</span>
-        <span><strong id="stat-books">34</strong> 冊已完成單元</span>
+        <span><strong id="stat-books">47</strong> 冊已完成單元</span>
         <span><strong id="stat-solo">13</strong> 篇推薦優先閱讀</span>
-        <span>約 <strong>387.6 萬</strong> 字</span>
+        <span>約 <strong id="stat-words">383.9 萬</strong> 字</span>
       </div>
     </section>
 
@@ -90,8 +89,17 @@
       </button>
     </div>
 
-    <!-- Sub-tab 1: Books & Worldviews -->
+    <!-- Sub-tab 1: Books & Worldviews (6 SVG Covers FIRST -> Series Intro -> Route & Shelves) -->
     <div id="panel-books" class="hub-panel" role="tabpanel">
+      <section class="series-showcase" aria-label="六大系列精裝書封與簡介">
+        <div class="series-showcase-head">
+          <h2>六大系列作品</h2>
+          <p>點選任一精裝書封即可切換下方系列簡介，或直接前往該系列書架與世界觀。</p>
+        </div>
+        <div id="series-svg-grid" class="series-svg-grid" role="tablist" aria-label="選擇系列書封"></div>
+        <article id="series-intro-stage" class="series-intro-stage" role="tabpanel" aria-live="polite"></article>
+      </section>
+
       <section class="audience-grid" aria-label="讀者與編輯導覽">
         <article class="audience-card">
           <h3>給讀者｜30 秒挑第一本</h3>
@@ -99,18 +107,8 @@
         </article>
         <article class="audience-card">
           <h3>給編輯｜快速檢索作品屬性</h3>
-          <p>全站公開資料採無劇透編排，每系列明確標示題材、篇幅字數、性向與狀態；《費南伊連的新娘》為委託作品（原作：抹茶雪酪／小說：森千琉），僅列入書架目錄。</p>
+          <p>全站採 S0 無劇透編排，每系列明確標示題材、篇幅字數、性向與狀態；《費南伊連的新娘》標註委託與原作者身分，不公開世界觀。</p>
         </article>
-      </section>
-
-      <section aria-label="六大系列設定與作品傾向">
-        <div class="section-title">
-          <div>
-            <h2>六大系列傾向與題材分類</h2>
-            <p>精簡呈現題材、讀者向、性向與代表特色；點擊任一卡片前往該系列書架。</p>
-          </div>
-        </div>
-        <div id="tendency-grid" class="tendency-grid"></div>
       </section>
 
       <section aria-label="創作版圖與新讀者入坑路線">
