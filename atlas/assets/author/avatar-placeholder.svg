@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" width="600" height="600" role="img" aria-label="森千琉作者肖像預留框">
+  <rect width="600" height="600" fill="#f3ede1"/>
+  <rect x="24" y="24" width="552" height="552" fill="none" stroke="#c8bcab" stroke-width="1.5"/>
+  <rect x="34" y="34" width="532" height="532" fill="none" stroke="#ded4c5" stroke-width="1"/>
+  <circle cx="300" cy="240" r="108" fill="#eae2d3" stroke="#b9ab97" stroke-width="1.5"/>
+  <path d="M168 474 C180 390, 232 356, 300 356 C368 356, 420 390, 432 474" fill="#eae2d3" stroke="#b9ab97" stroke-width="1.5"/>
+  <circle cx="300" cy="240" r="90" fill="none" stroke="#cfc3b1" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="300" y="254" text-anchor="middle" font-family="'Noto Serif TC','PMingLiU',Georgia,serif" font-size="56" font-weight="600" fill="#5e5449" letter-spacing="8">千琉</text>
+  <text x="300" y="512" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="16" fill="#6f6559" letter-spacing="4">AUTHOR PORTRAIT · 600×600</text>
+  <text x="300" y="538" text-anchor="middle" font-family="'Noto Sans TC',sans-serif" font-size="13" fill="#8b8175">可替換為作者頭像／人設圖（assets/author/）</text>
+</svg>

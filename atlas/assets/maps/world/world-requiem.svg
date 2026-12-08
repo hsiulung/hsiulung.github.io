@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="獻給人偶的安魂曲｜諾泰夏帝國全境輿圖">
+  <defs>
+    <radialGradient id="wr-ocean" cx="42%" cy="62%" r="65%">
+      <stop offset="0%" stop-color="#cfdbe0"/>
+      <stop offset="60%" stop-color="#b8cad3"/>
+      <stop offset="100%" stop-color="#9cb2be"/>
+    </radialGradient>
+    <linearGradient id="wr-land" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f0e7d6"/>
+      <stop offset="55%" stop-color="#e5d9c4"/>
+      <stop offset="100%" stop-color="#d7c9b3"/>
+    </linearGradient>
+    <radialGradient id="wr-lake" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#d6dfe4"/>
+      <stop offset="70%" stop-color="#b4c4ce"/>
+      <stop offset="100%" stop-color="#8c9eab"/>
+    </radialGradient>
+    <linearGradient id="wr-brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e5c887"/>
+      <stop offset="100%" stop-color="#8f6d34"/>
+    </linearGradient>
+    <filter id="wr-paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.032" numOctaves="4" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.72  0 0 0 0 0.65  0 0 0 0 0.55  0 0 0 0.08 0" in="noise" result="tint"/>
+      <feComposite in="SourceGraphic" in2="tint" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Layer 1: Aged Maritime Backdrop & Coast Ripples -->
+  <g id="layer-backdrop" filter="url(#wr-paper)">
+    <rect width="1600" height="1000" fill="url(#wr-ocean)"/>
+    <g stroke="#9fb3bd" stroke-width="0.9" fill="none" opacity="0.45">
+      <line x1="0" y1="220" x2="1600" y2="220" stroke-dasharray="3 9"/>
+      <line x1="0" y1="500" x2="1600" y2="500" stroke-dasharray="3 9"/>
+      <line x1="0" y1="780" x2="1600" y2="780" stroke-dasharray="3 9"/>
+      <line x1="360" y1="0" x2="360" y2="1000" stroke-dasharray="3 9"/>
+      <line x1="800" y1="0" x2="800" y2="1000" stroke-dasharray="3 9"/>
+      <line x1="1240" y1="0" x2="1240" y2="1000" stroke-dasharray="3 9"/>
+    </g>
+    <path d="M90 790 Q175 770 250 792 T410 788" fill="none" stroke="#eef4f7" stroke-width="1.3" opacity="0.65"/>
+    <path d="M130 840 Q210 824 295 842" fill="none" stroke="#eef4f7" stroke-width="1.1" opacity="0.5"/>
+  </g>
+
+  <!-- Layer 2: Continental Landmasses & Deman Island -->
+  <g id="layer-continents">
+    <!-- Far-west Deman Academy Island -->
+    <path d="M170 430 C165 375, 225 340, 290 355 C345 368, 360 420, 330 465 C285 495, 200 485, 170 430 Z"
+          fill="#d9cbb7" stroke="#6f5a4f" stroke-width="2.2" opacity="0.55" transform="translate(8,8)"/>
+    <path d="M170 430 C165 375, 225 340, 290 355 C345 368, 360 420, 330 465 C285 495, 200 485, 170 430 Z"
+          fill="url(#wr-land)" stroke="#6c564b" stroke-width="2"/>
+    <path d="M158 432 C152 365, 222 325, 298 342 C360 356, 376 422, 340 475 C288 510, 190 498, 158 432 Z"
+          fill="none" stroke="#eef4f7" stroke-width="1.4" opacity="0.72"/>
+
+    <!-- Mainland Nottasia Empire -->
+    <path d="M405 220 C560 138, 860 112, 1185 130 C1375 142, 1495 190, 1525 315 C1548 445, 1520 630, 1460 725 C1340 760, 1190 660, 1100 715 C1015 768, 975 730, 910 668 C830 598, 695 650, 560 645 C445 642, 385 525, 392 385 C395 310, 380 250, 405 220 Z"
+          fill="#8c9eab" opacity="0.32" transform="translate(9,10)"/>
+    <path d="M405 220 C560 138, 860 112, 1185 130 C1375 142, 1495 190, 1525 315 C1548 445, 1520 630, 1460 725 C1340 760, 1190 660, 1100 715 C1015 768, 975 730, 910 668 C830 598, 695 650, 560 645 C445 642, 385 525, 392 385 C395 310, 380 250, 405 220 Z"
+          fill="url(#wr-land)" stroke="#685046" stroke-width="2.2"/>
+    <path d="M393 215 C555 126, 865 100, 1192 118 C1390 132, 1510 182, 1540 312 C1562 448, 1532 638, 1468 738 C1342 775, 1188 672, 1098 728 C1012 782, 970 742, 902 678 C822 610, 690 662, 554 657 C435 654, 372 532, 380 385 Z"
+          fill="none" stroke="#eef5f7" stroke-width="1.5" opacity="0.65"/>
+
+    <!-- Silver Glacial Lake around Old Capital Bagista -->
+    <ellipse cx="890" cy="318" rx="142" ry="102" fill="url(#wr-lake)" stroke="#667682" stroke-width="1.8"/>
+    <ellipse cx="890" cy="318" rx="164" ry="120" fill="none" stroke="#6b3b4e" stroke-width="1.4" stroke-dasharray="6 4" opacity="0.72"/>
+    <!-- River from Silver Lake to Port Bay -->
+    <path d="M925 416 Q955 510 990 658" fill="none" stroke="#85a2b2" stroke-width="6" opacity="0.65" stroke-linecap="round"/>
+    <path d="M1110 475 Q1230 430 1335 370" fill="none" stroke="#85a2b2" stroke-width="4" opacity="0.55" stroke-linecap="round"/>
+  </g>
+
+  <!-- Layer 3: Mountains, Forests, Plains & Imperial Routes -->
+  <g id="layer-topography">
+    <!-- Northern Spine Mountains -->
+    <g fill="#c9bca8" stroke="#6f5b51" stroke-width="1.3">
+      <polygon points="620,210 652,154 684,210"/><polygon points="668,214 704,146 740,214"/>
+      <polygon points="718,205 748,158 778,205"/>
+      <polygon points="1030,224 1068,158 1106,224"/><polygon points="1084,228 1126,148 1168,228"/>
+      <polygon points="1142,232 1178,172 1214,232"/>
+      <!-- Eastern Forbidden Border Mountains -->
+      <polygon points="1355,240 1398,162 1442,240"/><polygon points="1395,280 1442,198 1488,280"/>
+      <polygon points="1370,340 1418,266 1465,340"/><polygon points="1405,400 1455,326 1502,400"/>
+    </g>
+    <!-- Mountain snow caps -->
+    <g fill="#f6f1ea" opacity="0.75">
+      <polygon points="652,154 638,178 666,178"/><polygon points="704,146 688,174 720,174"/>
+      <polygon points="1068,158 1052,186 1084,186"/><polygon points="1126,148 1108,180 1144,180"/>
+      <polygon points="1398,162 1380,194 1416,194"/><polygon points="1442,198 1424,230 1460,230"/>
+    </g>
+
+    <!-- Fairy Forest & Eastern Woodland -->
+    <g fill="#7d9573" stroke="#485942" stroke-width="1">
+      <circle cx="1150" cy="542" r="12"/><circle cx="1168" cy="534" r="14"/><circle cx="1186" cy="544" r="11"/>
+      <circle cx="1160" cy="558" r="12"/><circle cx="1182" cy="560" r="12"/><circle cx="1202" cy="552" r="10"/>
+      <circle cx="1388" cy="492" r="13"/><circle cx="1410" cy="482" r="15"/><circle cx="1428" cy="498" r="13"/>
+      <circle cx="1402" cy="512" r="14"/><circle cx="1424" cy="520" r="12"/>
+    </g>
+
+    <!-- Imperial Highways & Maritime Routes -->
+    <path d="M262 415 Q395 452 536 456 Q690 462 840 365" fill="none" stroke="#6b3b4e" stroke-width="2.2" stroke-dasharray="7 5"/>
+    <path d="M536 456 Q720 556 975 636 Q1145 552 1272 440 Q1358 378 1432 308" fill="none" stroke="#855b46" stroke-width="2" stroke-dasharray="6 5"/>
+    <path d="M242 480 Q320 710 610 755 Q815 785 975 690" fill="none" stroke="#45657a" stroke-width="1.8" stroke-dasharray="5 5"/>
+  </g>
+
+  <!-- Layer 4: Architectural Landmark Icons -->
+  <g id="layer-landmarks">
+    <!-- 1. Deman Academy Island (West) -->
+    <g transform="translate(262, 412)">
+      <polygon points="-24,12 0,-22 24,12" fill="#efe6dc" stroke="#533d46" stroke-width="1.6"/>
+      <rect x="-18" y="10" width="36" height="16" fill="#e6d7cb" stroke="#533d46" stroke-width="1.5"/>
+      <line x1="0" y1="-22" x2="0" y2="-32" stroke="#533d46" stroke-width="1.5"/>
+      <circle cx="0" cy="-34" r="3.5" fill="#9c5264"/>
+    </g>
+
+    <!-- 2. New Capital Dell City (Clockwork Capital, Mid-West) -->
+    <g transform="translate(536, 444)">
+      <rect x="-32" y="-6" width="64" height="30" fill="#dfd0c4" stroke="#4f2d3c" stroke-width="1.6"/>
+      <rect x="-12" y="-36" width="24" height="60" fill="#efe4db" stroke="#4f2d3c" stroke-width="1.7"/>
+      <polygon points="-15,-36 0,-60 15,-36" fill="#704053" stroke="#4f2d3c" stroke-width="1.5"/>
+      <circle cx="0" cy="-20" r="7" fill="#fcfaf5" stroke="#4f2d3c" stroke-width="1.3"/>
+      <line x1="0" y1="-20" x2="0" y2="-25" stroke="#4f2d3c" stroke-width="1.2"/>
+      <line x1="0" y1="-20" x2="4" y2="-20" stroke="#4f2d3c" stroke-width="1.2"/>
+    </g>
+
+    <!-- 3. Old Capital Bagista & Silver Citadel (Silver Lake Island) -->
+    <g transform="translate(890, 314)">
+      <rect x="-40" y="6" width="80" height="18" fill="#d9dfe4" stroke="#4d5764" stroke-width="1.5"/>
+      <polygon points="-32,6 -22,-28 -12,6" fill="#edf1f4" stroke="#4d5764" stroke-width="1.4"/>
+      <polygon points="-8,6 0,-42 8,6" fill="#f7f9fa" stroke="#4d5764" stroke-width="1.6"/>
+      <polygon points="12,6 22,-28 32,6" fill="#edf1f4" stroke="#4d5764" stroke-width="1.4"/>
+      <line x1="0" y1="-42" x2="0" y2="-52" stroke="#4d5764" stroke-width="1.4"/>
+      <circle cx="0" cy="-14" r="5" fill="#7d475b"/>
+      <!-- Causeway bridge south -->
+      <line x1="-6" y1="24" x2="-6" y2="92" stroke="#85786e" stroke-width="3"/>
+      <line x1="6" y1="24" x2="6" y2="92" stroke="#85786e" stroke-width="3"/>
+    </g>
+
+    <!-- 4. Port Riyue Harbor & Tall Ship (South Bay) -->
+    <g transform="translate(975, 648)">
+      <path d="M-28 0 Q0 -14 28 0 L24 22 L-24 22 Z" fill="#e8dac9" stroke="#534139" stroke-width="1.5"/>
+      <rect x="-12" y="-16" width="12" height="22" fill="#f4ebdf" stroke="#534139" stroke-width="1.3"/>
+      <!-- Sailing Ship in Bay -->
+      <g transform="translate(14, 54)">
+        <path d="M-18,0 L18,0 L12,10 L-12,10 Z" fill="#6f4e37"/>
+        <line x1="0" y1="0" x2="0" y2="-24" stroke="#4a3525" stroke-width="1.5"/>
+        <path d="M2,-22 Q16,-14 14,-4 L2,-4 Z" fill="#fbf7ef" stroke="#7a6855" stroke-width="0.9"/>
+      </g>
+    </g>
+
+    <!-- 5. Bezel Plain & Magic Towers (East) -->
+    <g transform="translate(1272, 434)">
+      <path d="M-16,18 L-10,-28 L10,-28 L16,18 Z" fill="#efe6da" stroke="#574a54" stroke-width="1.5"/>
+      <polygon points="-13,-28 0,-48 13,-28" fill="#5e6887" stroke="#434b63" stroke-width="1.4"/>
+      <circle cx="0" cy="-52" r="4" fill="#d9c698"/>
+    </g>
+  </g>
+
+  <!-- Layer 5: Cartographic Compass, Frame & Traditional Chinese Labels -->
+  <g id="layer-typography">
+    <!-- Ornate Vintage Compass Rose -->
+    <g transform="translate(1415, 815)" stroke="url(#wr-brass)" fill="none">
+      <circle cx="0" cy="0" r="64" stroke-width="1.5" fill="#f4ecde" fill-opacity="0.72"/>
+      <circle cx="0" cy="0" r="54" stroke-width="0.9" stroke-dasharray="3 3"/>
+      <polygon points="0,-72 11,-11 72,0 11,11 0,72 -11,11 -72,0 -11,-11" fill="#efe3c9" stroke="#85652d" stroke-width="1.5"/>
+      <polygon points="0,-72 11,-11 0,0" fill="#8f6d34"/>
+      <polygon points="72,0 11,11 0,0" fill="#8f6d34"/>
+      <polygon points="0,72 -11,11 0,0" fill="#8f6d34"/>
+      <polygon points="-72,0 -11,-11 0,0" fill="#8f6d34"/>
+      <circle cx="0" cy="0" r="6" fill="#fcfaf5" stroke="#85652d" stroke-width="1.4"/>
+      <text x="0" y="-82" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="700" fill="#634b22">N</text>
+    </g>
+
+    <!-- Editorial Title Cartouche -->
+    <g transform="translate(64, 58)">
+      <rect x="0" y="0" width="445" height="96" rx="4" fill="#f8f2e6" fill-opacity="0.92" stroke="#7c6358" stroke-width="1.8"/>
+      <rect x="7" y="7" width="431" height="82" rx="2" fill="none" stroke="#c3b19c" stroke-width="0.9"/>
+      <text x="24" y="42" font-family="'Noto Serif TC','PMingLiU',Georgia,serif" font-size="25" font-weight="700" fill="#3b232c" letter-spacing="3">諾泰夏帝國全境輿圖</text>
+      <text x="24" y="72" font-family="'Noto Sans TC',sans-serif" font-size="13.5" fill="#6d5852">《獻給人偶的安魂曲》世界地理總覽 · 開局無劇透導覽版</text>
+    </g>
+
+    <!-- Clean Traditional Chinese Labels -->
+    <g text-anchor="middle" font-family="'Noto Serif TC','PMingLiU',serif" font-weight="700" fill="#342228">
+      <text x="262" y="366" font-size="18">德曼學院</text>
+      <text x="262" y="512" font-family="'Noto Sans TC',sans-serif" font-size="12" font-weight="500" fill="#5e4b45">魔導與安息學府孤島</text>
+
+      <text x="536" y="366" font-size="21">新都・戴爾城</text>
+      <text x="536" y="492" font-family="'Noto Sans TC',sans-serif" font-size="12" font-weight="500" fill="#5e4b45">現任首都・人偶師工房街</text>
+
+      <text x="890" y="254" font-size="22" fill="#4f2d3c">舊帝都・巴基斯塔</text>
+      <text x="890" y="446" font-family="'Noto Sans TC',sans-serif" font-size="12.5" font-weight="500" fill="#4c5c69">結界封印之湖畔白銀廢都</text>
+
+      <text x="975" y="612" font-size="20">港都梨約</text>
+      <text x="975" y="732" font-family="'Noto Sans TC',sans-serif" font-size="12" font-weight="500" fill="#4f585e">南方海港・商船要衝</text>
+
+      <text x="1272" y="370" font-size="19">貝澤爾平原</text>
+      <text x="1272" y="476" font-family="'Noto Sans TC',sans-serif" font-size="12" font-weight="500" fill="#5e4b45">魔導尖塔・東方田野</text>
+
+      <text x="1178" y="586" font-size="15" fill="#43573d">妖精森林</text>
+      <text x="1420" y="564" font-size="17" fill="#5c463d">東方域外邊境</text>
+    </g>
+
+    <!-- Outer Double Parchment Map Frame -->
+    <rect x="20" y="20" width="1560" height="960" fill="none" stroke="#6f5a4f" stroke-width="3"/>
+    <rect x="30" y="30" width="1540" height="940" fill="none" stroke="#a6927c" stroke-width="1.2"/>
+  </g>
+</svg>

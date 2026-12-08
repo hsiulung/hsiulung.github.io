@@ -4,12 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noai, noimageai">
-  <title>森千琉世界輿圖典藏館｜無劇透詳細地圖與印象畫廊</title>
-  <meta name="description" content="森千琉六大原創奇幻系列線上世界輿圖典藏館：收錄 6 幅 S0 導覽總圖、8 幅手繪世界彩圖、18 幅無劇透城市與區域詳圖，以及書封與世界印象圖畫廊。">
+  <title>森千琉世界輿圖典藏館｜無劇透地點地圖、設定畫廊與原聲帶</title>
+  <meta name="description" content="森千琉六大原創奇幻系列線上世界輿圖典藏館：依地點整合 29 幅無劇透全圖與城邦詳圖（PhotoSwipe 燈箱縮放與左右鍵切換）、41 件書封／LOGO／宣傳彩繪／印象圖畫廊，以及 Google Flow Music 與 SUNO AI 概念原聲帶。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css">
   <link rel="stylesheet" href="./css/editorial.css">
   <script src="./js/theme.js"></script>
@@ -24,8 +23,9 @@
       <div class="nav-right">
         <nav class="nav-links" aria-label="主導覽列">
           <a class="nav-link" href="../">返回首頁</a>
-          <a class="nav-link" href="#atlas-section" aria-current="page">互動世界輿圖</a>
-          <a class="nav-link" href="#gallery-section">印象圖與書封畫廊</a>
+          <a class="nav-link" href="#atlas-section" aria-current="page">地點世界輿圖</a>
+          <a class="nav-link" href="#gallery-section">書封 LOGO 與畫廊</a>
+          <a class="nav-link" href="#ost-section">OST 原聲帶</a>
           <a class="nav-link" href="https://hsiulung.github.io/hsiulung417.github.io/" target="_blank" rel="noopener noreferrer">實用小工具 ↗</a>
         </nav>
         <button id="theme-toggle" class="theme-btn" type="button" aria-label="切換日間紙本與夜間墨色模式">切換夜間墨色</button>
@@ -35,65 +35,86 @@
 
   <div class="container">
     <section id="atlas-section" class="masthead">
-      <p class="kicker">CARTOGRAPHIC PLATES · S0 SPOILER-FREE DETAILED ATLAS</p>
+      <p class="kicker">CARTOGRAPHIC PLATES · S0 LOCATION ATLAS</p>
       <h1>六大世界無劇透詳細輿圖典藏館</h1>
-      <p class="masthead-lead">支援拖曳與無段縮放檢視，整合 S0 互動導覽總圖、8 幅雲端手繪世界全圖與 18 幅已完全移除後期劇透圖層及章節標記的精緻城市／區域詳圖；零劇透情節外洩，可放心作為閱讀伴讀地理志使用。</p>
+      <p class="masthead-lead">依故事發生地點統一收錄 29 幅全境與城邦輿圖（含 8 幅手繪世界圖、3 幅 Unlimited-SVG 仿古羊皮紙全圖與 18 幅淨化城邦詳圖）。所有圖層皆已清理後期章節與劇透標記，點選任一地點即可於上方舞台預覽或開啟 PhotoSwipe 燈箱縮放與左右方向鍵連續巡覽。</p>
     </section>
 
     <div id="atlas-tabs" class="tab-bar" role="tablist" aria-label="選擇作品世界地圖"></div>
-    <div id="atlas-sheets" class="sheet-bar" role="tablist" aria-label="選擇該世界地圖分圖"></div>
 
-    <main class="atlas-layout">
-      <section class="atlas-stage" aria-label="互動地圖畫布">
-        <div class="atlas-toolbar">
-          <div>
-            <strong id="atlas-title" style="color:var(--ink);"></strong>
-            <span id="atlas-subtitle" style="margin-left:0.5rem;"></span>
-          </div>
-          <div style="display:flex;align-items:center;gap:0.65rem;flex-wrap:wrap;">
-            <span id="atlas-slot" style="font-family:var(--font-mono);font-size:0.74rem;color:var(--ink-soft);"></span>
-            <a id="atlas-raw" class="btn-outline" href="./assets/maps/map-bluemoon.svg" target="_blank" rel="noopener noreferrer" style="height:30px;font-size:0.78rem;">原圖開新分頁 ↗</a>
-            <button id="atlas-reset" class="btn-outline" type="button" style="height:30px;font-size:0.78rem;">重設視野</button>
-          </div>
+    <section class="atlas-stage" aria-label="地點精選輿圖舞台">
+      <div class="atlas-toolbar">
+        <div>
+          <strong id="atlas-title" style="color:var(--ink);"></strong>
+          <span id="atlas-subtitle" style="margin-left:0.5rem;"></span>
         </div>
-        <div id="atlas-map" role="region" aria-label="Leaflet 互動地圖"></div>
-      </section>
+        <div style="display:flex;gap:0.45rem;align-items:center;flex-wrap:wrap;">
+          <span id="atlas-counter" style="font-family:var(--font-mono);font-size:0.78rem;color:var(--ink-soft);margin-right:0.2rem;"></span>
+          <button id="atlas-prev" class="btn-outline" type="button" style="height:30px;font-size:0.78rem;">← 上一地點</button>
+          <button id="atlas-next" class="btn-outline" type="button" style="height:30px;font-size:0.78rem;">下一地點 →</button>
+          <button id="atlas-zoom" class="btn-primary" type="button" style="height:30px;font-size:0.78rem;">燈箱放大檢視 ⤢</button>
+          <a id="atlas-raw" class="btn-outline" href="./assets/maps/world/world-bluemoon.jpg" target="_blank" rel="noopener noreferrer" style="height:30px;font-size:0.78rem;">原圖開新分頁 ↗</a>
+        </div>
+      </div>
 
-      <aside class="landmark-sidebar" aria-label="分圖與地標風土名錄">
-        <h2>分圖切換與風土索引</h2>
-        <p style="margin:0;font-size:0.82rem;color:var(--ink-muted);">點選任一地標或分圖項目，即可自動定位視野或切換手繪／城市詳圖。</p>
-        <ul id="landmark-list" class="landmark-list"></ul>
-      </aside>
-    </main>
+      <div class="atlas-featured">
+        <div id="atlas-featured-trigger" class="atlas-featured-frame" role="button" tabindex="0" aria-label="開啟當前地點高解析燈箱">
+          <img id="atlas-featured-img" src="./assets/maps/world/world-bluemoon.jpg" alt="世界地圖預覽">
+          <span class="atlas-zoom-pill">點擊開啟燈箱縮放（支援滾輪放大與 ← → 切換）</span>
+        </div>
+        <div class="atlas-featured-caption">
+          <span id="atlas-active-region" class="series-cat"></span>
+          <h2 id="atlas-active-name"></h2>
+          <p id="atlas-active-mood"></p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="依地點選擇輿圖" style="margin-top:1.5rem;">
+      <div class="toolbar" style="padding:0;margin-bottom:0.85rem;">
+        <div>
+          <h2 style="margin:0;font-family:var(--font-serif);font-size:1.15rem;">本世界收錄地點（點擊縮圖開啟燈箱・點擊文字切換舞台）</h2>
+        </div>
+        <span id="atlas-places-count" class="result-count"></span>
+      </div>
+      <div id="atlas-places-grid" class="atlas-places-grid"></div>
+    </section>
 
     <section id="gallery-section" style="margin-top:3.25rem;padding-top:2.25rem;border-top:1px solid var(--border);" aria-label="印象圖與書封畫廊">
-      <p class="kicker">COVERS &amp; WORLD IMPRESSIONS · PHOTOSWIPE LIGHTBOX</p>
-      <h2 style="margin:0 0 0.45rem;font-family:var(--font-serif);font-size:1.75rem;">作品書封、世界印象圖與雲端手繪圖庫</h2>
-      <p style="margin:0;color:var(--ink-muted);max-width:68ch;">彙整全新設計之 6 部作品書封、6 幅 Unlimited-SVG 分層向量世界印象圖，以及雲端手繪世界圖與宣傳彩圖；點擊任意圖片均可高解析放大檢視。</p>
+      <p class="kicker">COVERS, LOGOS &amp; WORLD IMPRESSIONS · PHOTOSWIPE LIGHTBOX</p>
+      <h2 style="margin:0 0 0.45rem;font-family:var(--font-serif);font-size:1.75rem;">作品書封、系列 LOGO 與世界印象畫廊</h2>
+      <p style="margin:0;color:var(--ink-muted);max-width:68ch;">彙整全新設計之 6 部作品書封、6 張系列印象 LOGO、12 幅官方宣傳與卷首彩繪、6 幅 Unlimited-SVG 世界印象圖與 11 幅世界地理全圖（共 41 張無劇透設定圖版）；點擊任意圖片均可高解析放大檢視。</p>
 
       <div style="margin-top:1.35rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.85rem;">
         <div class="filter-pills" role="group" aria-label="篩選畫廊圖版類別">
-          <button class="filter-btn" type="button" data-gallery-filter="all" aria-pressed="true">全部圖版 (29)</button>
+          <button class="filter-btn" type="button" data-gallery-filter="all" aria-pressed="true">全部圖版 (41)</button>
           <button class="filter-btn" type="button" data-gallery-filter="cover" aria-pressed="false">作品書封 (6)</button>
+          <button class="filter-btn" type="button" data-gallery-filter="logo" aria-pressed="false">作品 LOGO (6)</button>
+          <button class="filter-btn" type="button" data-gallery-filter="art" aria-pressed="false">宣傳彩繪 (12)</button>
           <button class="filter-btn" type="button" data-gallery-filter="impression" aria-pressed="false">世界印象圖 (6)</button>
-          <button class="filter-btn" type="button" data-gallery-filter="art" aria-pressed="false">典藏宣傳繪 (9)</button>
-          <button class="filter-btn" type="button" data-gallery-filter="map" aria-pressed="false">手繪世界輿圖 (8)</button>
+          <button class="filter-btn" type="button" data-gallery-filter="map" aria-pressed="false">世界全圖 (11)</button>
         </div>
-        <span id="gallery-count" class="result-count">顯示 29 張圖版 · 點擊圖片可放大檢視</span>
+        <span id="gallery-count" class="result-count">顯示 41 / 41 張圖版 · 點擊圖片可放大檢視</span>
       </div>
 
       <div id="gallery-grid" class="gallery-grid"></div>
+    </section>
+
+    <section id="ost-section" class="ost-section" aria-label="OST 印象音樂館">
+      <p class="kicker">ORIGINAL CONCEPT SOUNDTRACKS · GOOGLE FLOW MUSIC &amp; SUNO AI</p>
+      <h2 style="margin:0 0 0.75rem;font-family:var(--font-serif);font-size:1.55rem;">原創概念印象音樂館（OST）</h2>
+      <div id="ost-meta-box" class="ost-callout"></div>
+      <div id="ost-grid" class="ost-grid"></div>
     </section>
   </div>
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>© 森千琉 All Rights Reserved · S0 無劇透詳細輿圖線上典藏版（Leaflet + PhotoSwipe）</span>
+      <span>© 森千琉 All Rights Reserved · S0 無劇透詳細輿圖與印象畫廊線上典藏版（PhotoSwipe v5）</span>
       <span><a href="../">返回首頁</a> · <a href="https://www.penana.com/user/66228/" target="_blank" rel="noopener noreferrer">Penana 專頁 ↗</a></span>
     </div>
   </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js"></script>
   <script src="./data/works.js"></script>

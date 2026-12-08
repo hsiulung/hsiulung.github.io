@@ -1,35 +1,32 @@
 (function () {
   var data = window.PORTAL_DATA;
-  if (!data || !data.maps || !window.L) return;
+  if (!data || !data.maps) return;
 
   var tabsEl = document.getElementById('atlas-tabs');
-  var sheetsEl = document.getElementById('atlas-sheets');
   var titleEl = document.getElementById('atlas-title');
   var subtitleEl = document.getElementById('atlas-subtitle');
-  var slotEl = document.getElementById('atlas-slot');
+  var counterEl = document.getElementById('atlas-counter');
+  var prevBtn = document.getElementById('atlas-prev');
+  var nextBtn = document.getElementById('atlas-next');
+  var zoomBtn = document.getElementById('atlas-zoom');
   var rawBtn = document.getElementById('atlas-raw');
-  var resetBtn = document.getElementById('atlas-reset');
-  var listEl = document.getElementById('landmark-list');
+  var featuredTrigger = document.getElementById('atlas-featured-trigger');
+  var featuredImg = document.getElementById('atlas-featured-img');
+  var activeRegionEl = document.getElementById('atlas-active-region');
+  var activeNameEl = document.getElementById('atlas-active-name');
+  var activeMoodEl = document.getElementById('atlas-active-mood');
+  var placesCountEl = document.getElementById('atlas-places-count');
+  var placesGridEl = document.getElementById('atlas-places-grid');
+
+  if (!tabsEl || !placesGridEl) return;
 
   var seriesOrder = data.series.map(function (s) { return s.id; });
   var params = new URLSearchParams(window.location.search);
   var initialId = params.get('series');
-  var initialSheetId = params.get('sheet');
+  var initialPlaceId = params.get('place');
   var currentId = (initialId && data.maps[initialId]) ? initialId : seriesOrder[0];
-  var currentSheetId = initialSheetId || null;
-
-  var map = L.map('atlas-map', {
-    crs: L.CRS.Simple,
-    minZoom: -2,
-    maxZoom: 3,
-    zoomSnap: 0.25,
-    attributionControl: false
-  });
-
-  var currentOverlay = null;
-  var markerLayer = L.layerGroup().addTo(map);
-  var currentBounds = null;
-  var markerRefs = [];
+  var activePlaceIdx = 0;
+  var lightbox = null;
 
   function escapeHtml(str) {
     return String(str || '')
@@ -39,20 +36,6 @@
       .replace(/"/g, '&quot;');
   }
 
-  function getSheets(cfg) {
-    if (Array.isArray(cfg.sheets) && cfg.sheets.length) return cfg.sheets;
-    return [{
-      id: 'overview',
-      label: 'S0 導覽總圖',
-      kind: 'S0 互動總圖',
-      image: cfg.image,
-      width: cfg.width || 1600,
-      height: cfg.height || 1000,
-      subtitle: cfg.subtitle,
-      useSeriesPins: true
-    }];
-  }
-
   function renderTabs() {
     tabsEl.innerHTML = data.series.map(function (s) {
       var active = s.id === currentId;
@@ -60,144 +43,125 @@
         '<button class="tab-btn" type="button" role="tab" ' +
           'aria-selected="' + (active ? 'true' : 'false') + '" ' +
           'data-series="' + escapeHtml(s.id) + '">' +
-          escapeHtml(s.title) +
+          escapeHtml(s.roman + ' · ' + s.title) +
         '</button>'
       );
     }).join('');
   }
 
-  function renderSheets(sheets, activeSheetId) {
-    if (!sheetsEl) return;
-    sheetsEl.innerHTML = sheets.map(function (sh) {
-      var active = sh.id === activeSheetId;
-      return (
-        '<button class="sheet-btn" type="button" role="tab" ' +
-          'aria-selected="' + (active ? 'true' : 'false') + '" ' +
-          'data-sheet="' + escapeHtml(sh.id) + '">' +
-          '<span>' + escapeHtml(sh.label) + '</span>' +
-          '<span class="sheet-kind">· ' + escapeHtml(sh.kind) + '</span>' +
-        '</button>'
-      );
-    }).join('');
+  function getPlaces(cfg) {
+    return Array.isArray(cfg.places) ? cfg.places : [];
   }
 
-  function svgToLatLng(px, py, height) {
-    return [height - py, px];
+  function setFeaturedPlace(idx) {
+    var cfg = data.maps[currentId];
+    var places = getPlaces(cfg);
+    if (!places.length) return;
+    activePlaceIdx = ((idx % places.length) + places.length) % places.length;
+    var p = places[activePlaceIdx];
+
+    if (featuredImg) {
+      featuredImg.src = p.image;
+      featuredImg.alt = p.name + ' — ' + p.region;
+    }
+    if (activeRegionEl) activeRegionEl.textContent = p.region;
+    if (activeNameEl) activeNameEl.textContent = p.name;
+    if (activeMoodEl) activeMoodEl.textContent = p.mood;
+    if (counterEl) counterEl.textContent = (activePlaceIdx + 1) + ' / ' + places.length;
+    if (rawBtn) rawBtn.href = p.image;
+
+    var cards = placesGridEl.querySelectorAll('.atlas-place-card');
+    cards.forEach(function (card, cardIdx) {
+      card.classList.toggle('is-active', cardIdx === activePlaceIdx);
+    });
+
+    if (window.history && window.history.replaceState) {
+      var url = new URL(window.location.href);
+      url.searchParams.set('series', currentId);
+      url.searchParams.set('place', p.id);
+      window.history.replaceState({}, '', url.toString());
+    }
   }
 
-  function loadSeriesMap(id, requestedSheetId) {
+  function initLightbox() {
+    if (lightbox && typeof lightbox.destroy === 'function') {
+      lightbox.destroy();
+      lightbox = null;
+    }
+    if (typeof window.PhotoSwipeLightbox === 'undefined' || typeof window.PhotoSwipe === 'undefined') {
+      return;
+    }
+    lightbox = new window.PhotoSwipeLightbox({
+      gallery: '#atlas-places-grid',
+      children: 'a.pswp-place-link',
+      pswpModule: function () { return Promise.resolve(window.PhotoSwipe); },
+      initialZoomLevel: 'fit',
+      secondaryZoomLevel: 2,
+      maxZoomLevel: 3,
+      loop: true,
+      bgOpacity: 0.92
+    });
+    lightbox.on('change', function () {
+      if (lightbox.pswp && typeof lightbox.pswp.currIndex === 'number') {
+        setFeaturedPlace(lightbox.pswp.currIndex);
+      }
+    });
+    lightbox.init();
+  }
+
+  function openLightboxAt(idx) {
+    if (lightbox && typeof lightbox.loadAndOpen === 'function') {
+      lightbox.loadAndOpen(idx);
+    } else {
+      var cfg = data.maps[currentId];
+      var p = getPlaces(cfg)[idx];
+      if (p && p.image) window.open(p.image, '_blank', 'noopener');
+    }
+  }
+
+  function loadSeriesMap(id, requestedPlaceId) {
     var cfg = data.maps[id];
     if (!cfg) return;
     currentId = id;
+    var places = getPlaces(cfg);
 
-    var sheets = getSheets(cfg);
-    var activeSheet = sheets[0];
-    if (requestedSheetId) {
-      for (var i = 0; i < sheets.length; i++) {
-        if (sheets[i].id === requestedSheetId) {
-          activeSheet = sheets[i];
+    if (titleEl) titleEl.textContent = cfg.title;
+    if (subtitleEl) subtitleEl.textContent = cfg.subtitle || '';
+    if (placesCountEl) placesCountEl.textContent = '共 ' + places.length + ' 處地點';
+
+    placesGridEl.innerHTML = places.map(function (p, idx) {
+      return (
+        '<article class="atlas-place-card" data-place-idx="' + idx + '">' +
+          '<a class="atlas-place-thumb pswp-place-link" ' +
+             'href="' + escapeHtml(p.image) + '" ' +
+             'data-pswp-width="' + (p.width || 1600) + '" ' +
+             'data-pswp-height="' + (p.height || 1000) + '" ' +
+             'data-pswp-caption="' + escapeHtml(p.name + '｜' + p.region + ' — ' + p.mood) + '" ' +
+             'title="開啟燈箱縮放：' + escapeHtml(p.name) + '">' +
+            '<img src="' + escapeHtml(p.image) + '" alt="' + escapeHtml(p.name) + '" loading="lazy">' +
+          '</a>' +
+          '<button class="atlas-place-meta" type="button" data-select-place="' + idx + '">' +
+            '<span class="atlas-place-region">' + escapeHtml(p.region) + '</span>' +
+            '<strong>' + escapeHtml(p.name) + '</strong>' +
+            '<span class="atlas-place-mood">' + escapeHtml(p.mood) + '</span>' +
+          '</button>' +
+        '</article>'
+      );
+    }).join('');
+
+    var targetIdx = 0;
+    if (requestedPlaceId) {
+      for (var i = 0; i < places.length; i++) {
+        if (places[i].id === requestedPlaceId) {
+          targetIdx = i;
           break;
         }
       }
     }
-    currentSheetId = activeSheet.id;
 
-    titleEl.textContent = cfg.title + (sheets.length > 1 ? ' · ' + activeSheet.label : '');
-    subtitleEl.textContent = activeSheet.subtitle || cfg.subtitle;
-    if (slotEl) {
-      slotEl.textContent = activeSheet.kind + ' · ' + (activeSheet.width || 1600) + '×' + (activeSheet.height || 1000);
-    }
-    if (rawBtn) {
-      rawBtn.setAttribute('href', activeSheet.image);
-    }
-
-    var h = activeSheet.height || 1000;
-    var w = activeSheet.width || 1600;
-    currentBounds = [[0, 0], [h, w]];
-
-    if (currentOverlay) {
-      map.removeLayer(currentOverlay);
-    }
-    markerLayer.clearLayers();
-    markerRefs = [];
-
-    currentOverlay = L.imageOverlay(activeSheet.image, currentBounds).addTo(map);
-    map.setMaxBounds([[-180, -180], [h + 180, w + 180]]);
-    map.fitBounds(currentBounds);
-
-    var listHtml = [];
-    var showPins = Boolean(activeSheet.useSeriesPins) && Array.isArray(cfg.pins);
-
-    if (showPins) {
-      listHtml.push('<li class="landmark-divider">互動圖釘地標（點擊定位）</li>');
-      cfg.pins.forEach(function (pin, idx) {
-        var latLng = svgToLatLng(pin.x, pin.y, h);
-        var icon = L.divIcon({
-          className: '',
-          iconSize: [0, 0],
-          html: '<div class="map-pin-badge"><span class="map-pin-dot"></span><span>' + escapeHtml(pin.name) + '</span></div>'
-        });
-
-        var popupHtml =
-          '<div style="max-width:250px;">' +
-            '<div style="font-size:0.74rem;color:var(--accent);font-weight:600;margin-bottom:2px;">' + escapeHtml(pin.region) + '</div>' +
-            '<div style="font-family:var(--font-serif);font-size:1rem;font-weight:700;margin-bottom:6px;">' + escapeHtml(pin.name) + '</div>' +
-            '<div style="font-size:0.84rem;line-height:1.55;color:var(--ink-muted);">' + escapeHtml(pin.mood) + '</div>' +
-          '</div>';
-
-        var marker = L.marker(latLng, { icon: icon }).bindPopup(popupHtml);
-        marker.addTo(markerLayer);
-        markerRefs.push({ marker: marker, latLng: latLng });
-
-        listHtml.push(
-          '<li>' +
-            '<button class="landmark-btn" type="button" data-pin-idx="' + idx + '">' +
-              '<strong>' + escapeHtml(pin.name) + '</strong>' +
-              '<span>' + escapeHtml(pin.region) + '</span>' +
-            '</button>' +
-          '</li>'
-        );
-      });
-    }
-
-    if (sheets.length > 1) {
-      listHtml.push('<li class="landmark-divider">同系列全部圖幅（' + sheets.length + ' 張）</li>');
-      sheets.forEach(function (sh) {
-        var isCurr = sh.id === currentSheetId;
-        listHtml.push(
-          '<li>' +
-            '<button class="landmark-btn" type="button" data-jump-sheet="' + escapeHtml(sh.id) + '" ' +
-              (isCurr ? 'style="border-color:var(--accent);background:var(--accent-soft);"' : '') + '>' +
-              '<strong>' + escapeHtml(sh.label) + (isCurr ? '（目前）' : '') + '</strong>' +
-              '<span>' + escapeHtml(sh.kind) + '</span>' +
-            '</button>' +
-          '</li>'
-        );
-      });
-    }
-
-    if (!showPins && Array.isArray(cfg.pins) && cfg.pins.length) {
-      listHtml.push('<li class="landmark-divider">S0 地理風土補充（切回導覽總圖可看座標）</li>');
-      cfg.pins.forEach(function (pin) {
-        listHtml.push(
-          '<li style="padding:0.55rem 0.7rem;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--bg);">' +
-            '<div style="font-size:0.84rem;font-weight:600;color:var(--ink);">' + escapeHtml(pin.name) + ' <span style="font-weight:400;color:var(--ink-soft);font-size:0.75rem;">· ' + escapeHtml(pin.region) + '</span></div>' +
-            '<div style="font-size:0.78rem;color:var(--ink-muted);line-height:1.5;margin-top:0.2rem;">' + escapeHtml(pin.mood) + '</div>' +
-          '</li>'
-        );
-      });
-    }
-
-    listEl.innerHTML = listHtml.join('');
     renderTabs();
-    renderSheets(sheets, currentSheetId);
-
-    if (window.history && window.history.replaceState) {
-      var url = new URL(window.location.href);
-      url.searchParams.set('series', id);
-      url.searchParams.set('sheet', currentSheetId);
-      window.history.replaceState({}, '', url.toString());
-    }
+    setFeaturedPlace(targetIdx);
+    initLightbox();
   }
 
   tabsEl.addEventListener('click', function (e) {
@@ -206,33 +170,50 @@
     loadSeriesMap(btn.getAttribute('data-series'), null);
   });
 
-  if (sheetsEl) {
-    sheetsEl.addEventListener('click', function (e) {
-      var btn = e.target.closest('[data-sheet]');
-      if (!btn) return;
-      loadSeriesMap(currentId, btn.getAttribute('data-sheet'));
+  placesGridEl.addEventListener('click', function (e) {
+    var selectBtn = e.target.closest('[data-select-place]');
+    if (selectBtn) {
+      setFeaturedPlace(parseInt(selectBtn.getAttribute('data-select-place'), 10) || 0);
+      return;
+    }
+    var thumbLink = e.target.closest('a.pswp-place-link');
+    if (thumbLink) {
+      var card = thumbLink.closest('.atlas-place-card');
+      if (card) {
+        setFeaturedPlace(parseInt(card.getAttribute('data-place-idx'), 10) || 0);
+      }
+    }
+  });
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', function () {
+      setFeaturedPlace(activePlaceIdx - 1);
     });
   }
 
-  listEl.addEventListener('click', function (e) {
-    var jumpBtn = e.target.closest('[data-jump-sheet]');
-    if (jumpBtn) {
-      loadSeriesMap(currentId, jumpBtn.getAttribute('data-jump-sheet'));
-      return;
-    }
-    var btn = e.target.closest('[data-pin-idx]');
-    if (!btn) return;
-    var ref = markerRefs[parseInt(btn.getAttribute('data-pin-idx'), 10)];
-    if (!ref) return;
-    map.flyTo(ref.latLng, 0, { duration: 0.45 });
-    setTimeout(function () {
-      ref.marker.openPopup();
-    }, 280);
-  });
+  if (nextBtn) {
+    nextBtn.addEventListener('click', function () {
+      setFeaturedPlace(activePlaceIdx + 1);
+    });
+  }
 
-  resetBtn.addEventListener('click', function () {
-    if (currentBounds) map.fitBounds(currentBounds);
-  });
+  if (zoomBtn) {
+    zoomBtn.addEventListener('click', function () {
+      openLightboxAt(activePlaceIdx);
+    });
+  }
 
-  loadSeriesMap(currentId, currentSheetId);
+  if (featuredTrigger) {
+    featuredTrigger.addEventListener('click', function () {
+      openLightboxAt(activePlaceIdx);
+    });
+    featuredTrigger.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightboxAt(activePlaceIdx);
+      }
+    });
+  }
+
+  loadSeriesMap(currentId, initialPlaceId);
 })();

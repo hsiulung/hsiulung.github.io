@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" role="img" aria-label="費南伊連的新娘｜太陽聯盟與北方列國全境輿圖">
+  <defs>
+    <radialGradient id="wb-ocean" cx="46%" cy="55%" r="65%">
+      <stop offset="0%" stop-color="#c9dde5"/>
+      <stop offset="58%" stop-color="#adc8d6"/>
+      <stop offset="100%" stop-color="#8faec0"/>
+    </radialGradient>
+    <linearGradient id="wb-south" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f6ebd6"/>
+      <stop offset="65%" stop-color="#ecdcc1"/>
+      <stop offset="100%" stop-color="#dfc8a8"/>
+    </linearGradient>
+    <linearGradient id="wb-north" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ece2d1"/>
+      <stop offset="65%" stop-color="#dfd1bd"/>
+      <stop offset="100%" stop-color="#ccbda8"/>
+    </linearGradient>
+    <linearGradient id="wb-brass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e5c579"/>
+      <stop offset="100%" stop-color="#966c27"/>
+    </linearGradient>
+    <filter id="wb-paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="4" result="noise"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.78  0 0 0 0 0.68  0 0 0 0 0.54  0 0 0 0.08 0" in="noise" result="tint"/>
+      <feComposite in="SourceGraphic" in2="tint" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- Layer 1: Azure Sun Bay & Parchment Sea -->
+  <g id="layer-backdrop" filter="url(#wb-paper)">
+    <rect width="1600" height="1000" fill="url(#wb-ocean)"/>
+    <g stroke="#92aebc" stroke-width="0.9" fill="none" opacity="0.42">
+      <line x1="0" y1="260" x2="1600" y2="260" stroke-dasharray="3 9"/>
+      <line x1="0" y1="540" x2="1600" y2="540" stroke-dasharray="3 9"/>
+      <line x1="0" y1="810" x2="1600" y2="810" stroke-dasharray="3 9"/>
+      <line x1="420" y1="0" x2="420" y2="1000" stroke-dasharray="3 9"/>
+      <line x1="820" y1="0" x2="820" y2="1000" stroke-dasharray="3 9"/>
+      <line x1="1220" y1="0" x2="1220" y2="1000" stroke-dasharray="3 9"/>
+    </g>
+    <path d="M510 530 Q625 505 740 530" fill="none" stroke="#eef6fa" stroke-width="1.3" opacity="0.7"/>
+    <path d="M555 595 Q670 572 780 598" fill="none" stroke="#eef6fa" stroke-width="1.1" opacity="0.55"/>
+  </g>
+
+  <!-- Layer 2: Sunlit Fenan Peninsula & Northern Empire Continent -->
+  <g id="layer-continents">
+    <!-- Southwest Fenan Ilien & Sun Alliance Coast -->
+    <path d="M110 495 C235 445, 390 475, 485 570 C540 626, 560 735, 515 840 C435 900, 230 910, 125 835 C82 720, 72 560, 110 495 Z"
+          fill="#8ca3b0" opacity="0.34" transform="translate(9,10)"/>
+    <path d="M110 495 C235 445, 390 475, 485 570 C540 626, 560 735, 515 840 C435 900, 230 910, 125 835 C82 720, 72 560, 110 495 Z"
+          fill="url(#wb-south)" stroke="#8a5a3a" stroke-width="2.2"/>
+    <path d="M98 486 C230 434, 396 462, 496 562 C554 622, 574 740, 526 852"
+          fill="none" stroke="#eef7fa" stroke-width="1.5" opacity="0.7"/>
+
+    <!-- Northern & Eastern Continent: Kingdom of Haili & Zetaria Empire -->
+    <path d="M620 220 C755 155, 960 120, 1270 128 C1440 135, 1515 215, 1525 380 C1535 580, 1490 770, 1365 865 C1210 910, 995 865, 920 775 C870 710, 945 620, 885 510 C820 410, 680 445, 625 360 C590 305, 595 245, 620 220 Z"
+          fill="#8ca3b0" opacity="0.34" transform="translate(9,10)"/>
+    <path d="M620 220 C755 155, 960 120, 1270 128 C1440 135, 1515 215, 1525 380 C1535 580, 1490 770, 1365 865 C1210 910, 995 865, 920 775 C870 710, 945 620, 885 510 C820 410, 680 445, 625 360 C590 305, 595 245, 620 220 Z"
+          fill="url(#wb-north)" stroke="#6c3c36" stroke-width="2.2"/>
+    <path d="M608 214 C750 144, 962 108, 1278 116 C1455 124, 1530 208, 1540 380 C1548 585, 1502 782, 1372 880"
+          fill="none" stroke="#eef7fa" stroke-width="1.5" opacity="0.65"/>
+
+    <!-- Border frontier divider between Haili & Zetaria -->
+    <path d="M985 155 Q1025 310 1005 460 Q992 595 1030 718" fill="none" stroke="#8a3b36" stroke-width="2" stroke-dasharray="10 6" opacity="0.65"/>
+  </g>
+
+  <!-- Layer 3: Mountains, Orchards, Rose Bastion Hills & Sea Lanes -->
+  <g id="layer-topography">
+    <!-- Northern Zetaria Mountain Wall -->
+    <g fill="#c2b29d" stroke="#6c4d44" stroke-width="1.3">
+      <polygon points="1030,220 1072,152 1114,220"/><polygon points="1086,230 1134,142 1182,230"/>
+      <polygon points="1148,242 1188,172 1228,242"/>
+      <polygon points="1335,280 1385,196 1435,280"/><polygon points="1385,320 1435,232 1485,320"/>
+      <polygon points="995,555 1042,482 1088,555"/><polygon points="1045,575 1090,502 1135,575"/>
+    </g>
+    <g fill="#f7f2ea" opacity="0.72">
+      <polygon points="1072,152 1054,182 1090,182"/><polygon points="1134,142 1114,176 1154,176"/>
+      <polygon points="1385,196 1364,232 1406,232"/><polygon points="1435,232 1414,268 1456,268"/>
+    </g>
+
+    <!-- Fenan Orchards & Forests -->
+    <g fill="#7d9669" stroke="#485d3c" stroke-width="1">
+      <circle cx="215" cy="735" r="13"/><circle cx="238" cy="726" r="14"/><circle cx="256" cy="740" r="12"/>
+      <circle cx="230" cy="754" r="11"/><circle cx="1310" cy="690" r="14"/><circle cx="1334" cy="682" r="15"/>
+      <circle cx="1352" cy="696" r="12"/><circle cx="1325" cy="710" r="12"/>
+    </g>
+
+    <!-- Sea Voyage Route & Continental Campaign Roads -->
+    <path d="M402 628 Q570 495 752 332" fill="none" stroke="#995b2a" stroke-width="2.4" stroke-dasharray="8 6"/>
+    <path d="M752 332 Q935 375 1068 625" fill="none" stroke="#8a3b36" stroke-width="2" stroke-dasharray="6 5"/>
+    <path d="M1068 625 Q1185 520 1280 398" fill="none" stroke="#8a3b36" stroke-width="2" stroke-dasharray="6 5"/>
+  </g>
+
+  <!-- Layer 4: Kingdoms, Fortresses & Diplomatic Ships -->
+  <g id="layer-landmarks">
+    <!-- 1. Fenan Ilien Royal Capital ("Heart of the Sun") -->
+    <g transform="translate(348, 636)">
+      <path d="M-34,16 L-34,-8 L34,-8 L34,16 Z" fill="#f7ebd8" stroke="#8a4d25" stroke-width="1.6"/>
+      <path d="M-20,-8 Q0,-34 20,-8 Z" fill="#d9973b" stroke="#8a4d25" stroke-width="1.6"/>
+      <circle cx="0" cy="-36" r="6" fill="#f4cb66" stroke="#8a4d25" stroke-width="1.3"/>
+      <rect x="-38" y="-16" width="12" height="32" fill="#f2dfc4" stroke="#8a4d25" stroke-width="1.4"/>
+      <rect x="26" y="-16" width="12" height="32" fill="#f2dfc4" stroke="#8a4d25" stroke-width="1.4"/>
+    </g>
+
+    <!-- 2. Sailing Vessels on Sun Bay Route -->
+    <g transform="translate(590, 466)">
+      <path d="M-22,0 L22,0 L14,11 L-14,11 Z" fill="#70442c"/>
+      <line x1="0" y1="0" x2="0" y2="-32" stroke="#4f2f1e" stroke-width="1.8"/>
+      <path d="M2,-30 Q22,-18 18,-4 L2,-4 Z" fill="#fdfaf2" stroke="#9c7e58" stroke-width="1"/>
+      <polygon points="-2,-26 -14,-10 -2,-10" fill="#f4ebda" stroke="#9c7e58" stroke-width="0.9"/>
+    </g>
+
+    <!-- 3. Haili Coastal Castle Kingdom (North Bay Cliffs) -->
+    <g transform="translate(752, 314)">
+      <rect x="-36" y="-8" width="72" height="28" fill="#e5d7cb" stroke="#533d46" stroke-width="1.6"/>
+      <rect x="-14" y="-34" width="28" height="54" fill="#efe4db" stroke="#533d46" stroke-width="1.6"/>
+      <polygon points="-17,-34 0,-56 17,-34" fill="#637a91" stroke="#3c4c5c" stroke-width="1.5"/>
+      <rect x="-36" y="-22" width="12" height="42" fill="#efe4db" stroke="#533d46" stroke-width="1.4"/>
+      <rect x="24" y="-22" width="12" height="42" fill="#efe4db" stroke="#533d46" stroke-width="1.4"/>
+    </g>
+
+    <!-- 4. West Frontier Bastion Fortress -->
+    <g transform="translate(1068, 636)">
+      <polygon points="-32,16 -24,-20 24,-20 32,16" fill="#d9cabd" stroke="#683b36" stroke-width="1.7"/>
+      <path d="M-28,-20 L-28,-28 L-16,-28 L-16,-20 L-4,-20 L-4,-28 L8,-28 L8,-20 L20,-20 L20,-28 L28,-28 L28,-20"
+            fill="#d9cabd" stroke="#683b36" stroke-width="1.4"/>
+      <path d="M-8,16 L-8,0 Q0,-8 8,0 L8,16 Z" fill="#5c3530"/>
+    </g>
+
+    <!-- 5. Zetaria Imperial Capital (Northeast Mountain Throne) -->
+    <g transform="translate(1285, 380)">
+      <rect x="-44" y="-6" width="88" height="32" fill="#e6d6ca" stroke="#6b2e2b" stroke-width="1.7"/>
+      <rect x="-18" y="-38" width="36" height="64" fill="#f3e9e0" stroke="#6b2e2b" stroke-width="1.7"/>
+      <polygon points="-22,-38 0,-68 22,-38" fill="#8a3b36" stroke="#571e1c" stroke-width="1.6"/>
+      <polygon points="-44,-6 -34,-34 -24,-6" fill="#8a3b36" stroke="#571e1c" stroke-width="1.4"/>
+      <polygon points="24,-6 34,-34 44,-6" fill="#8a3b36" stroke="#571e1c" stroke-width="1.4"/>
+      <circle cx="0" cy="-73" r="4" fill="#e5be66"/>
+    </g>
+  </g>
+
+  <!-- Layer 5: Brass Compass, Cartouche & Traditional Chinese Labels -->
+  <g id="layer-typography">
+    <g transform="translate(1415, 815)" stroke="url(#wb-brass)" fill="none">
+      <circle cx="0" cy="0" r="64" stroke-width="1.5" fill="#f6efe1" fill-opacity="0.72"/>
+      <circle cx="0" cy="0" r="54" stroke-width="0.9" stroke-dasharray="3 3"/>
+      <polygon points="0,-72 11,-11 72,0 11,11 0,72 -11,11 -72,0 -11,-11" fill="#f3e7ce" stroke="#8f6321" stroke-width="1.5"/>
+      <polygon points="0,-72 11,-11 0,0" fill="#8f6321"/><polygon points="72,0 11,11 0,0" fill="#8f6321"/>
+      <polygon points="0,72 -11,11 0,0" fill="#8f6321"/><polygon points="-72,0 -11,-11 0,0" fill="#8f6321"/>
+      <circle cx="0" cy="0" r="6" fill="#fcfaf5" stroke="#8f6321" stroke-width="1.4"/>
+      <text x="0" y="-82" text-anchor="middle" font-family="Georgia,serif" font-size="16" font-weight="700" fill="#6b4816">N</text>
+    </g>
+
+    <g transform="translate(64, 58)">
+      <rect x="0" y="0" width="470" height="96" rx="4" fill="#fbf5ea" fill-opacity="0.92" stroke="#825743" stroke-width="1.8"/>
+      <rect x="7" y="7" width="456" height="82" rx="2" fill="none" stroke="#cfb698" stroke-width="0.9"/>
+      <text x="24" y="42" font-family="'Noto Serif TC','PMingLiU',Georgia,serif" font-size="25" font-weight="700" fill="#5e2421" letter-spacing="2.5">太陽聯盟與北方列國輿圖</text>
+      <text x="24" y="72" font-family="'Noto Sans TC',sans-serif" font-size="13.5" fill="#70564b">《費南伊連的新娘》地理版圖總覽 · 開局無劇透版</text>
+    </g>
+
+    <g text-anchor="middle" font-family="'Noto Serif TC','PMingLiU',serif" font-weight="700" fill="#3a231e">
+      <text x="348" y="576" font-size="22" fill="#783e18">費南伊連王都</text>
+      <text x="348" y="684" font-family="'Noto Sans TC',sans-serif" font-size="12.5" font-weight="500" fill="#6d4c33">太陽聯盟南國・陽光之心</text>
+
+      <text x="612" y="518" font-size="16" fill="#3b5e73">太陽海灣航道</text>
+
+      <text x="752" y="242" font-size="21" fill="#354657">海利王國首都</text>
+      <text x="752" y="366" font-family="'Noto Sans TC',sans-serif" font-size="12.5" font-weight="500" fill="#505e69">北境海灣・高崖王宮</text>
+
+      <text x="1068" y="596" font-size="19" fill="#662d2a">西線邊境要塞</text>
+      <text x="1068" y="682" font-family="'Noto Sans TC',sans-serif" font-size="12" font-weight="500" fill="#6b514c">大陸南北戰略高牆咽喉</text>
+
+      <text x="1285" y="294" font-size="22" fill="#6b2824">澤塔利亞帝國皇都</text>
+      <text x="1285" y="438" font-family="'Noto Sans TC',sans-serif" font-size="12.5" font-weight="500" fill="#664b46">北方雪峰強權・玫瑰軍團駐地</text>
+    </g>
+
+    <rect x="20" y="20" width="1560" height="960" fill="none" stroke="#755644" stroke-width="3"/>
+    <rect x="30" y="30" width="1540" height="940" fill="none" stroke="#b39a80" stroke-width="1.2"/>
+  </g>
+</svg>

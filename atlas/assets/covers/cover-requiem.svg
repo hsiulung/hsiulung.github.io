@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="安息者：為人偶送葬的人偶師 精裝封面">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="獻給人偶的安魂曲｜安息者：為人偶送葬的人偶師 精裝封面">
   <defs>
     <linearGradient id="rq_bg" x1="0" y1="0" x2="0.2" y2="1">
       <stop offset="0%" stop-color="#341a26"/>
@@ -73,12 +73,12 @@
     <line x1="88" y1="144" x2="512" y2="144" stroke="#dfc7bf" stroke-width="0.8" opacity="0.48"/>
     <text x="300" y="114" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="14" fill="#e6d3cc" letter-spacing="3.5">SERIES III · REQUIEM FOR MARIONETTES</text>
 
-    <text x="300" y="600" text-anchor="middle" font-family="'Noto Serif TC','PMingLiU',Georgia,serif" font-size="56" font-weight="700" fill="#f8f0ec" letter-spacing="14">安息者</text>
-    <text x="300" y="652" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="21" fill="#e6d0c8" letter-spacing="4">為人偶送葬的人偶師</text>
+    <text x="300" y="596" text-anchor="middle" font-family="'Noto Serif TC','PMingLiU',Georgia,serif" font-size="40" font-weight="700" fill="#f8f0ec" letter-spacing="5">獻給人偶的安魂曲</text>
+    <text x="300" y="648" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="20" fill="#e6d0c8" letter-spacing="3.5">安息者：為人偶送葬的人偶師</text>
     <line x1="176" y1="696" x2="278" y2="696" stroke="#dfc7bf" stroke-width="0.9" opacity="0.55"/>
     <polygon points="300,689 307,696 300,703 293,696" fill="none" stroke="#dfc7bf" stroke-width="1.2" opacity="0.78"/>
     <line x1="322" y1="696" x2="424" y2="696" stroke="#dfc7bf" stroke-width="0.9" opacity="0.55"/>
-    <text x="300" y="742" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="15" fill="#d3b9b2" letter-spacing="2.5">獻給人偶的安魂曲</text>
+    <text x="300" y="742" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#d3b9b2" letter-spacing="3.5">REQUIEM FOR MARIONETTES</text>
     <text x="300" y="798" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="19" fill="#f0e2dc" letter-spacing="5">森千琉 著</text>
   </g>
 </svg>

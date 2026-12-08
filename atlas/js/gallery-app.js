@@ -3,11 +3,12 @@
   if (!data) return;
 
   var galleryGrid = document.getElementById('gallery-grid');
-  var ostGrid = document.getElementById('ost-grid');
-  var countEl = document.getElementById('gallery-count');
+  var galleryCount = document.getElementById('gallery-count');
   var filterBtns = Array.prototype.slice.call(document.querySelectorAll('[data-gallery-filter]'));
-
-  var cards = [];
+  var ostMetaBox = document.getElementById('ost-meta-box');
+  var ostGrid = document.getElementById('ost-grid');
+  var activeCat = 'all';
+  var lightbox = null;
 
   function escapeHtml(str) {
     return String(str || '')
@@ -17,58 +18,115 @@
       .replace(/"/g, '&quot;');
   }
 
-  function renderGallery() {
-    if (!galleryGrid || !Array.isArray(data.gallery)) return;
-
-    galleryGrid.innerHTML = data.gallery.map(function (item) {
-      var ext = (item.src || '').split('.').pop().toUpperCase() || 'IMG';
-      var dimText = (item.width && item.height) ? (item.width + '×' + item.height + ' · ' + ext) : ext;
-      return (
-        '<article class="plate-card" data-category="' + escapeHtml(item.category) + '">' +
-          '<a class="plate-thumb" href="' + escapeHtml(item.src) + '" ' +
-            'data-pswp-width="' + escapeHtml(item.width) + '" ' +
-            'data-pswp-height="' + escapeHtml(item.height) + '">' +
-            '<img src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(item.title) + '" loading="lazy">' +
-          '</a>' +
-          '<div class="plate-body">' +
-            '<div class="plate-meta">' + escapeHtml(item.categoryLabel) + ' · ' + escapeHtml(item.series) + '</div>' +
-            '<h3 class="plate-title">' + escapeHtml(item.title) + '</h3>' +
-            '<p class="plate-caption">' + escapeHtml(item.caption) + '</p>' +
-            '<div class="plate-slot">' + escapeHtml(dimText) + '</div>' +
-          '</div>' +
-        '</article>'
-      );
-    }).join('');
-
-    cards = Array.prototype.slice.call(galleryGrid.querySelectorAll('.plate-card'));
-    if (countEl) {
-      countEl.textContent = '顯示 ' + cards.length + ' 張圖版 · 點擊圖片可放大檢視';
+  function initLightbox() {
+    if (lightbox && typeof lightbox.destroy === 'function') {
+      lightbox.destroy();
+      lightbox = null;
     }
-
-    if (window.PhotoSwipeLightbox && window.PhotoSwipe) {
-      var lightbox = new window.PhotoSwipeLightbox({
+    if (typeof window.PhotoSwipeLightbox !== 'undefined' && typeof window.PhotoSwipe !== 'undefined') {
+      lightbox = new window.PhotoSwipeLightbox({
         gallery: '#gallery-grid',
-        children: 'a.plate-thumb',
-        pswpModule: function () { return Promise.resolve(window.PhotoSwipe); }
+        children: 'article:not([hidden]) a.plate-thumb',
+        pswpModule: function () { return Promise.resolve(window.PhotoSwipe); },
+        initialZoomLevel: 'fit',
+        secondaryZoomLevel: 2,
+        maxZoomLevel: 3,
+        bgOpacity: 0.92
       });
       lightbox.init();
     }
   }
 
+  function renderGallery() {
+    if (!galleryGrid || !Array.isArray(data.gallery)) return;
+
+    galleryGrid.innerHTML = data.gallery.map(function (item) {
+      var isLogo = item.category === 'logo';
+      var isCover = item.category === 'cover';
+      var thumbStyle = isLogo
+        ? 'background:var(--surface-alt);padding:0.85rem;aspect-ratio:16/10;'
+        : (isCover ? 'aspect-ratio:3/4;' : 'aspect-ratio:16/10;');
+      var imgStyle = isLogo || isCover
+        ? 'object-fit:contain;'
+        : 'object-fit:cover;';
+
+      return (
+        '<article class="plate-card" data-gallery-cat="' + escapeHtml(item.category) + '">' +
+          '<a class="plate-thumb" ' +
+             'style="' + thumbStyle + '" ' +
+             'href="' + escapeHtml(item.src) + '" ' +
+             'data-pswp-width="' + (item.width || 1200) + '" ' +
+             'data-pswp-height="' + (item.height || 800) + '" ' +
+             'title="' + escapeHtml(item.title) + '">' +
+            '<img src="' + escapeHtml(item.src) + '" alt="' + escapeHtml(item.title) + '" style="' + imgStyle + '" loading="lazy">' +
+          '</a>' +
+          '<div class="plate-body">' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.25rem;">' +
+              '<span class="plate-cat">' + escapeHtml(item.categoryLabel) + '</span>' +
+              '<span class="plate-series">' + escapeHtml(item.series) + '</span>' +
+            '</div>' +
+            '<h3 class="plate-title">' + escapeHtml(item.title) + '</h3>' +
+            '<p class="plate-caption">' + escapeHtml(item.caption) + '</p>' +
+          '</div>' +
+        '</article>'
+      );
+    }).join('');
+  }
+
+  function applyGalleryFilter() {
+    var cards = galleryGrid ? Array.prototype.slice.call(galleryGrid.querySelectorAll('.plate-card')) : [];
+    var visible = 0;
+    cards.forEach(function (card) {
+      var cat = card.getAttribute('data-gallery-cat');
+      var show = activeCat === 'all' || cat === activeCat;
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    if (galleryCount) {
+      galleryCount.textContent = '顯示 ' + visible + ' / ' + (data.gallery ? data.gallery.length : 0) + ' 張圖版 · 點擊圖片可放大檢視';
+    }
+    initLightbox();
+  }
+
   function renderOst() {
+    if (ostMetaBox && data.ostMeta) {
+      ostMetaBox.innerHTML =
+        '<div class="ost-callout-title">' +
+          '<strong>原創音樂產製工具說明</strong>' +
+          '<span class="ost-tool-badge">' + escapeHtml(data.ostMeta.tools) + '</span>' +
+        '</div>' +
+        '<p>' + escapeHtml(data.ostMeta.summary) + '</p>';
+    }
+
     if (!ostGrid || !Array.isArray(data.ost)) return;
 
     ostGrid.innerHTML = data.ost.map(function (album) {
-      var linksHtml = (album.links || []).map(function (l) {
-        return '<a class="btn-outline" style="height:32px;font-size:0.8rem;" href="' + escapeHtml(l.url) + '" target="_blank" rel="noopener noreferrer">' + escapeHtml(l.label) + ' ↗</a>';
+      var linksHtml = (album.links || []).map(function (lk, idx) {
+        var cls = idx === 0 ? 'btn-primary' : 'btn-outline';
+        return (
+          '<a class="' + cls + '" href="' + escapeHtml(lk.url) + '" target="_blank" rel="noopener noreferrer">' +
+            escapeHtml(lk.label) +
+          '</a>'
+        );
       }).join('');
+
+      var frameHtml = album.iframeSrc
+        ? '<iframe class="ost-frame" src="' + escapeHtml(album.iframeSrc) + '" title="' + escapeHtml(album.title) + '" loading="lazy" allow="encrypted-media"></iframe>'
+        : '<div class="ost-flow-note">本歌單收錄於 Google Flow Music（Lyria 3 / 3.5 模型生成・無劇透意象詞曲），歡迎點擊下方按鈕前往官方播放器完整收聽。</div>';
+
+      var toolBadge = album.tool
+        ? '<span class="ost-tool-badge">' + escapeHtml(album.tool) + '</span>'
+        : '';
 
       return (
         '<article class="ost-card">' +
-          '<div class="ost-series">' + escapeHtml(album.series) + '</div>' +
+          '<div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;flex-wrap:wrap;">' +
+            '<span class="ost-series">' + escapeHtml(album.series) + '</span>' +
+            toolBadge +
+          '</div>' +
           '<h3>' + escapeHtml(album.title) + '</h3>' +
           '<p class="ost-desc">' + escapeHtml(album.desc) + '</p>' +
-          '<iframe class="ost-frame" src="' + escapeHtml(album.iframeSrc) + '" title="' + escapeHtml(album.title) + '" allow="encrypted-media" loading="lazy"></iframe>' +
+          frameHtml +
           '<div class="ost-links">' + linksHtml + '</div>' +
         '</article>'
       );
@@ -77,24 +135,15 @@
 
   filterBtns.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var f = btn.getAttribute('data-gallery-filter') || 'all';
+      activeCat = btn.getAttribute('data-gallery-filter') || 'all';
       filterBtns.forEach(function (b) {
         b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
       });
-
-      var visible = 0;
-      cards.forEach(function (card) {
-        var show = f === 'all' || card.getAttribute('data-category') === f;
-        card.hidden = !show;
-        if (show) visible++;
-      });
-
-      if (countEl) {
-        countEl.textContent = '顯示 ' + visible + ' 張圖版 · 點擊圖片可放大檢視';
-      }
+      applyGalleryFilter();
     });
   });
 
   renderGallery();
+  applyGalleryFilter();
   renderOst();
 })();
