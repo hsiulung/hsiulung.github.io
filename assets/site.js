@@ -10,9 +10,10 @@
   var ORIENTS = ['BG', 'BL', 'GL'];
   var ORIENT_LABELS = { BG: 'BG 戀愛', BL: 'BL 耽美', GL: 'GL 百合' };
   var BUCKETS = [
-    { id: 's', label: '10 萬字內', test: function (w) { return w <= 10; } },
-    { id: 'm', label: '50 萬字內', test: function (w) { return w > 10 && w <= 50; } },
-    { id: 'l', label: '50 萬字以上', test: function (w) { return w > 50; } }
+    { id: 'xs', label: '3 萬字以下', test: function (w) { return w <= 3; } },
+    { id: 's', label: '10 萬字以下', test: function (w) { return w > 3 && w <= 10; } },
+    { id: 'm', label: '30 萬字以下', test: function (w) { return w > 10 && w <= 30; } },
+    { id: 'l', label: '50 萬字以上', test: function (w) { return w > 30; } }
   ];
 
   function esc(str) {

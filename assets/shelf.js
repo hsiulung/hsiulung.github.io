@@ -1,4 +1,4 @@
-/* 書房（/shelf/：書架 × 世界觀整合）與首頁書架、入坑路線圖 */
+/* 書房（/shelf/：書架 × 世界觀整合）與首頁書架、入坑路線圖（共用詳情抽屜） */
 (function () {
   var S = window.Site;
   var root = document.documentElement.getAttribute('data-root') || './';
@@ -34,6 +34,69 @@
     }).join('');
   }
 
+  /* 建立已呈現屬性的正規化索引，避免題材／性向／讀者向與標籤重複 */
+  function buildShownSet(genres, orients, reader) {
+    var seen = {};
+    function mark(val) {
+      var k = String(val || '').trim();
+      if (k) seen[k] = true;
+    }
+    ['委託', 'BG', 'BL', 'GL', 'R18'].forEach(mark);
+    (genres || []).forEach(mark);
+    (orients || []).forEach(function (o) {
+      mark(o);
+      if (S.ORIENT_LABELS && S.ORIENT_LABELS[o]) mark(S.ORIENT_LABELS[o]);
+      if (o === 'BG') mark('戀愛');
+      if (o === 'BL') mark('耽美');
+      if (o === 'GL') mark('百合');
+    });
+    if (reader) {
+      mark(reader);
+      reader.split(/[・／/、\s]+/).forEach(mark);
+    }
+    if (seen['奇幻']) { mark('西幻'); mark('奇幻冒險'); mark('哥德奇幻'); }
+    if (seen['冒險']) mark('熱血冒險');
+    if (seen['凱爾特神話']) mark('神話');
+    return seen;
+  }
+
+  function isRedundantTag(tag, seen) {
+    if (!tag || seen[tag]) return true;
+    for (var k in seen) {
+      if (Object.prototype.hasOwnProperty.call(seen, k) && k.length >= 2) {
+        if (k === tag || (tag.length >= 2 && (k.indexOf(tag) >= 0 || tag.indexOf(k) >= 0))) return true;
+      }
+    }
+    return false;
+  }
+
+  function seriesAttrChips(s) {
+    var seen = buildShownSet(s.genres, s.orients, s.reader);
+    var visibleGenres = s.genres.filter(function (g) {
+      if (g === 'R18') return false;
+      if (g === '戀愛' && s.orients.indexOf('BG') >= 0) return false;
+      return true;
+    });
+    var extra = (s.main && Array.isArray(s.main.tags))
+      ? s.main.tags.filter(function (t) {
+          if (isRedundantTag(t, seen)) return false;
+          seen[t] = true;
+          return true;
+        }).slice(0, 2)
+      : [];
+    return (
+      (s.commission ? '<span class="chip commission">委託</span>' : '') +
+      visibleGenres.map(function (g) { return '<span class="chip genre">' + esc(g) + '</span>'; }).join('') +
+      (s.hasR18 ? '<span class="chip r18">🔞 含 R18</span>' : '') +
+      (s.reader ? '<span class="chip reader">' + esc(s.reader) + '</span>' : '') +
+      s.orients.map(function (o) {
+        var lbl = (S.ORIENT_LABELS && S.ORIENT_LABELS[o]) || o;
+        return '<span class="chip o-' + esc(o) + '">' + esc(lbl) + '</span>';
+      }).join('') +
+      extra.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('')
+    );
+  }
+
   function spineHtml(b, extraClass) {
     var isMainPart = (b.kind === '本傳階段' || b.kind === '本傳分冊');
     var w = isMainPart
@@ -55,7 +118,7 @@
     return '<button class="' + cls.join(' ') + '" type="button" data-book="' + esc(b.id) + '" ' +
       'style="--c:' + esc(b.series.color) + ';--w:' + w + 'px;--h:' + h + 'px" ' +
       'aria-label="' + esc(b.title + '，' + (b.planned ? '規劃中' : S.wordLabel(b.words))) + '">' +
-      (b.recommended ? '<span class="sp-solo" title="推薦優先試讀">推</span>' : '') +
+      (b.recommended ? '<span class="sp-solo" title="推薦優先閱讀">推</span>' : '') +
       '<span class="sp-kind">' + esc(kindShort(b.kind)) + '</span>' +
       '<span class="sp-title">' + esc(shortTitle(b.title)) + '</span>' +
       '<span class="sp-foot">' +
@@ -67,28 +130,6 @@
       '</button>';
   }
 
-  function seriesAttrChips(s) {
-    var seen = {};
-    s.genres.forEach(function (g) { seen[g] = true; });
-    s.orients.forEach(function (o) { seen[o] = true; });
-    if (s.reader) seen[s.reader] = true;
-    seen['委託'] = true;
-    var extra = (s.main && Array.isArray(s.main.tags))
-      ? s.main.tags.filter(function (t) { return !seen[t]; }).slice(0, 3)
-      : [];
-    return (
-      (s.commission ? '<span class="chip commission">委託</span>' : '') +
-      s.genres.map(function (g) { return '<span class="chip genre">' + esc(g) + '</span>'; }).join('') +
-      (s.hasR18 ? '<span class="chip r18">🔞 含 R18</span>' : '') +
-      (s.reader ? '<span class="chip reader">' + esc(s.reader) + '</span>' : '') +
-      s.orients.map(function (o) {
-        var lbl = (S.ORIENT_LABELS && S.ORIENT_LABELS[o]) || o;
-        return '<span class="chip o-' + esc(o) + '">' + esc(lbl) + '</span>';
-      }).join('') +
-      extra.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('')
-    );
-  }
-
   function faceHtml(b, href, extraClass) {
     var tag = href ? 'a' : 'button';
     return '<' + tag + ' class="book book-face ' + (extraClass || '') + '" ' + (href ? 'href="' + esc(href) + '"' : 'type="button"') +
@@ -98,11 +139,7 @@
       '</' + tag + '>';
   }
 
-  function spineToLink(html, href) {
-    return html.replace('<button', '<a href="' + esc(href) + '"').replace(' type="button"', '').replace('</button>', '</a>');
-  }
-
-  /* ---------- 入坑路線圖（SVG） ---------- */
+  /* ---------- 入坑路線圖（SVG：4 字數分級 × 3 性向列） ---------- */
   function textW(t, size) {
     var w = 0;
     for (var i = 0; i < t.length; i++) w += /[\u0000-\u00ff]/.test(t[i]) ? size * 0.58 : size * 1.02;
@@ -112,15 +149,16 @@
   function stackGlyph(x, y, count) {
     var g = ['<g transform="translate(' + x + ',' + y + ')" opacity=".85">'];
     for (var i = 0; i < count; i++) {
-      var dy = (count - 1 - i) * 4;
-      g.push('<rect x="' + (i * 1.5) + '" y="' + dy + '" width="14" height="3.2" rx="1" fill="var(--accent)"/>');
+      var dy = (count - 1 - i) * 3.6;
+      g.push('<rect x="' + (i * 1.3) + '" y="' + dy + '" width="12" height="2.8" rx="1" fill="var(--accent)"/>');
     }
     g.push('</g>');
     return g.join('');
   }
 
   function routeSvg(series) {
-    var W = 1040, LW = 112, HH = 68, CW = (W - LW) / 3, PAD = 12, CH = 28, GAP = 7, FS = 13;
+    var hasDrawer = !!document.getElementById('detail');
+    var W = 1100, LW = 104, HH = 68, CW = (W - LW) / 4, PAD = 10, CH = 26, GAP = 6, FS = 12;
     var books = [];
     series.forEach(function (s) {
       s.books.forEach(function (b) {
@@ -136,39 +174,40 @@
         var x = PAD, y = PAD, placed = [];
         items.forEach(function (b) {
           var label = (b.isMain ? '★ ' : '') + shortTitle(b.title);
-          var w = Math.ceil(textW(label, FS) + 22);
+          var w = Math.ceil(textW(label, FS) + 18);
           if (x + w > CW - PAD && x > PAD) { x = PAD; y += CH + GAP; }
           placed.push({ b: b, label: label, x: x, y: y, w: w });
           x += w + GAP;
         });
-        return { items: placed, h: items.length ? y + CH + PAD : 46 };
+        return { items: placed, h: items.length ? y + CH + PAD : 48 };
       });
       return { o: o, label: (S.ORIENT_LABELS && S.ORIENT_LABELS[o]) || o, cells: cells, h: Math.max.apply(null, cells.map(function (c) { return c.h; })) };
     });
     var H = HH + rows.reduce(function (a, r) { return a + r.h; }, 0) + 4;
     var cols = [
-      { t: '10 萬字內', s: '週末一次讀完', n: 1 },
-      { t: '50 萬字內', s: '一兩週的中篇', n: 2 },
-      { t: '50 萬字以上', s: '長期追讀的大河', n: 3 }
+      { t: '3 萬字以下', s: '短篇・一口氣讀完', n: 1 },
+      { t: '10 萬字以下', s: '單本・週末完食', n: 2 },
+      { t: '30 萬字以下', s: '中篇・三部曲份量', n: 3 },
+      { t: '50 萬字以上', s: '長篇・大河系列', n: 4 }
     ];
     var orientColor = { 'BG': '#c0773f', 'BL': '#4a6f9e', 'GL': '#b05285' };
-    var out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="依字數與性向分類的入坑路線圖" font-family="Noto Sans TC, sans-serif">'];
+    var out = ['<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="依 3 萬字以下至 50 萬字以上及性向分類的入坑路線圖" font-family="Noto Sans TC, sans-serif">'];
     out.push('<defs><pattern id="paper" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".6" fill="currentColor" opacity=".06"/></pattern>' +
       '<marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" fill="currentColor" opacity=".45"/></marker></defs>');
     out.push('<rect width="' + W + '" height="' + H + '" fill="url(#paper)" style="color:var(--ink)"/>');
     out.push('<line x1="' + (LW + 10) + '" y1="58" x2="' + (W - 10) + '" y2="58" stroke="currentColor" style="color:var(--ink-soft)" stroke-width="1.2" marker-end="url(#arr)" opacity=".7"/>');
     cols.forEach(function (c, i) {
       var cx = LW + CW * i + CW / 2;
-      out.push(stackGlyph(cx - 72, 13, c.n));
-      out.push('<text x="' + (cx + 6) + '" y="26" text-anchor="middle" font-size="16" font-weight="700" fill="var(--ink)" font-family="Noto Serif TC, serif">' + esc(c.t) + '</text>');
-      out.push('<text x="' + cx + '" y="46" text-anchor="middle" font-size="12" fill="var(--ink-soft)">' + esc(c.s) + '</text>');
+      out.push(stackGlyph(cx - 72, 12, c.n));
+      out.push('<text x="' + (cx + 6) + '" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="var(--ink)" font-family="Noto Serif TC, serif">' + esc(c.t) + '</text>');
+      out.push('<text x="' + cx + '" y="46" text-anchor="middle" font-size="11.5" fill="var(--ink-soft)">' + esc(c.s) + '</text>');
     });
     var y = HH;
     rows.forEach(function (r, ri) {
       var oc = orientColor[r.o] || '#6b5b4b';
       out.push('<rect x="0" y="' + y + '" width="' + W + '" height="' + r.h + '" fill="' + (ri % 2 ? 'transparent' : 'var(--surface-alt)') + '" opacity=".55"/>');
-      out.push('<rect x="10" y="' + (y + r.h / 2 - 16) + '" width="' + (LW - 20) + '" height="32" rx="16" fill="' + oc + '"/>');
-      out.push('<text x="' + (10 + (LW - 20) / 2) + '" y="' + (y + r.h / 2 + 5) + '" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">' + esc(r.label) + '</text>');
+      out.push('<rect x="10" y="' + (y + r.h / 2 - 15) + '" width="' + (LW - 20) + '" height="30" rx="15" fill="' + oc + '"/>');
+      out.push('<text x="' + (10 + (LW - 20) / 2) + '" y="' + (y + r.h / 2 + 4.5) + '" text-anchor="middle" font-size="12.5" font-weight="700" fill="#fff">' + esc(r.label) + '</text>');
       r.cells.forEach(function (c, ci) {
         var x0 = LW + CW * ci;
         out.push('<line x1="' + x0 + '" y1="' + y + '" x2="' + x0 + '" y2="' + (y + r.h) + '" stroke="var(--border)" stroke-dasharray="3 4"/>');
@@ -177,9 +216,10 @@
         }
         c.items.forEach(function (it) {
           var bx = x0 + it.x, by = y + it.y;
-          out.push('<a href="' + esc(SHELF_URL + '#b=' + it.b.id) + '"><title>' + esc(it.b.series.title + '｜' + it.b.title + '｜' + S.wordLabel(it.b.words)) + '</title>' +
+          var href = (hasDrawer ? '#b=' : (SHELF_URL + '#b=')) + encodeURIComponent(it.b.id);
+          out.push('<a href="' + esc(href) + '" data-book="' + esc(it.b.id) + '"><title>' + esc(it.b.series.title + '｜' + it.b.title + '｜' + S.wordLabel(it.b.words)) + '</title>' +
             '<rect class="chipbg" x="' + bx + '" y="' + by + '" width="' + it.w + '" height="' + CH + '" rx="6" fill="' + esc(it.b.series.color) + '"' + (it.b.isMain ? ' stroke="#e9cf96" stroke-width="2"' : '') + '/>' +
-            '<text x="' + (bx + it.w / 2) + '" y="' + (by + 19) + '" text-anchor="middle" font-size="' + FS + '" fill="#fbf6ec" font-weight="' + (it.b.isMain ? 700 : 500) + '">' + esc(it.label) + '</text></a>');
+            '<text x="' + (bx + it.w / 2) + '" y="' + (by + 17.5) + '" text-anchor="middle" font-size="' + FS + '" fill="#fbf6ec" font-weight="' + (it.b.isMain ? 700 : 500) + '">' + esc(it.label) + '</text></a>');
         });
       });
       y += r.h;
@@ -194,12 +234,140 @@
     }).join('') + '<span>★＝本傳（主線）</span><span>其餘＝推薦外傳／後傳</span>';
   }
 
+  /* ---------- 共用書本詳情抽屜（首頁與 /shelf/ 使用相同書房操作方式） ---------- */
+  function initDetailDrawer(series, isHome) {
+    var detail = document.getElementById('detail');
+    var panelBody = document.getElementById('detail-body');
+    if (!detail || !panelBody) return;
+
+    var byId = {};
+    series.forEach(function (s) { s.books.forEach(function (b) { byId[b.id] = b; }); });
+    var baseTitle = document.title;
+    var openedInPage = false;
+
+    function linkBtn(url, label, offLabel, primary) {
+      if (url) return '<a class="' + (primary ? 'btn-primary' : 'btn-outline') + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + ' ↗</a>';
+      return '<span class="btn-disabled" aria-disabled="true" title="尚未上架">' + esc(offLabel) + '</span>';
+    }
+
+    function renderDetail(b) {
+      var s = b.series, idx = s.books.indexOf(b);
+      var prev = s.books[idx - 1], next = s.books[idx + 1];
+      var logoSrc = s.logo ? (GALLERY_DIR + 'logos/' + s.logo) : '';
+      var impSrc = s.impression ? (GALLERY_DIR + s.impression) : '';
+
+      var shown = buildShownSet(b.genres, b.orients, s.reader);
+      var visibleGenres = b.genres.filter(function (g) {
+        if (g === 'R18') return false;
+        if (g === '戀愛' && b.orients.indexOf('BG') >= 0) return false;
+        return true;
+      });
+      var uniqTags = b.tags.filter(function (t) {
+        if (isRedundantTag(t, shown)) return false;
+        shown[t] = true;
+        return true;
+      });
+
+      panelBody.innerHTML =
+        (logoSrc ? '<div class="detail-logo-box"><img src="' + esc(logoSrc) + '" alt="' + esc(s.title + ' ' + s.english) + ' LOGO"></div>' : '') +
+        (s.commission ? '<div class="commission-note" style="margin-bottom:1.1rem"><strong>委託作品</strong>｜' + esc(s.commission) + '</div>' : '') +
+        '<div class="detail-hero">' +
+          '<div class="cover">' + (b.isMain ? '<img src="' + esc(COVER_DIR + s.cover) + '" alt="' + esc(s.title) + ' 書封">' : spineHtml(b).replace(/<button/, '<div').replace(/<\/button>$/, '</div>')) + '</div>' +
+          '<div><div class="series-line">' + esc(s.title) + '・' + esc(s.english) + '</div>' +
+          '<h2>' + esc(b.title) + '</h2>' +
+          '<div class="chips">' +
+            visibleGenres.map(function (g) { return '<span class="chip genre">' + esc(g) + '</span>'; }).join('') +
+            (s.reader ? '<span class="chip reader">' + esc(s.reader) + '</span>' : '') +
+            orientChips(b) +
+            (b.r18 ? '<span class="chip r18">🔞 R18</span>' : '') +
+            (b.planned ? '<span class="chip planned">規劃中・預計撰寫</span>' : '') +
+            (b.recommended ? '<span class="chip solo">推薦</span>' : '<span class="chip">系列延展篇</span>') +
+            uniqTags.map(function (t) { return '<span class="chip">#' + esc(t) + '</span>'; }).join('') +
+          '</div>' +
+          '<div class="detail-facts">' +
+            '<div><small>類型</small><b>' + esc(b.kind) + '</b></div>' +
+            '<div><small>篇幅</small><b>' + esc(b.planned && !b.words ? '預計撰寫' : S.wordLabel(b.words)) + '</b></div>' +
+            '<div><small>字數分類</small><b>' + esc(b.bucket ? b.bucket.label : '規劃中') + '</b></div>' +
+            '<div><small>系列狀態</small><b style="font-size:.85rem">' + esc(s.status) + '</b></div>' +
+          '</div></div>' +
+        '</div>' +
+        (b.isMain && s.hook ? '<p class="detail-text" style="font-family:var(--font-serif);font-size:1.08rem;color:var(--accent)">' + esc(s.hook) + '</p>' : '') +
+        '<div class="detail-text">' + S.block(b.body) + '</div>' +
+        '<div class="detail-actions">' +
+          linkBtn(b.penana, 'Penana 閱讀', 'Penana｜尚未上架', true) +
+          linkBtn(b.ebook, 'Readmoo 電子書', '電子書｜尚未上架', false) +
+          (isHome ? '<a class="btn-outline" href="' + esc(SHELF_URL + '#s=' + s.id) + '">前往作品書房看全系列 →</a>' : '') +
+          (!isHome && s.id !== 'bride' ? '<a class="btn-outline" href="' + esc(root + 'portal/?tab=relations&series=' + s.id) + '">人物關係圖 →</a>' : '') +
+        '</div>' +
+        (impSrc ? '<figure class="detail-impression"><a href="' + esc(impSrc) + '" target="_blank" rel="noopener noreferrer" title="點擊開啟原尺寸印象圖"><img src="' + esc(impSrc) + '" alt="' + esc(s.title) + ' 印象圖"></a><figcaption><span>《' + esc(s.title) + '》系列印象視覺圖（點擊開大圖 ↗）</span><span>' + esc(s.english) + '</span></figcaption></figure>' : '') +
+        '<div class="detail-related"><h3>同系列書架（' + s.books.length + ' 本）</h3>' +
+          '<div class="mini-shelf">' + s.books.map(function (x) {
+            return x.isMain ? faceHtml(x, null, x === b ? 'current' : '') : spineHtml(x, x === b ? 'current' : '');
+          }).join('') + '</div><div class="shelf-plank"></div>' +
+          '<div class="detail-nav">' +
+            (prev ? '<button class="btn-outline" type="button" data-book="' + esc(prev.id) + '">← ' + esc(shortTitle(prev.title)) + '</button>' : '<span></span>') +
+            (next ? '<button class="btn-outline" type="button" data-book="' + esc(next.id) + '">' + esc(shortTitle(next.title)) + ' →</button>' : '<span></span>') +
+          '</div></div>';
+
+      document.getElementById('detail-title').textContent = shortTitle(b.title);
+      document.title = shortTitle(b.title) + '｜森千琉作品書房';
+      detail.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      detail.querySelector('.detail-panel').scrollTop = 0;
+    }
+
+    function closeDetail() {
+      detail.classList.remove('open');
+      document.body.style.overflow = '';
+      document.title = baseTitle;
+    }
+
+    function route() {
+      var h = location.hash.replace(/^#/, '');
+      var m = h.match(/^b=(.+)$/);
+      if (m && byId[decodeURIComponent(m[1])]) { renderDetail(byId[decodeURIComponent(m[1])]); return; }
+      closeDetail();
+      var sm = h.match(/^s=(.+)$/);
+      if (sm) { var el = document.getElementById('s-' + sm[1]); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    }
+
+    function open(id) { openedInPage = true; location.hash = 'b=' + encodeURIComponent(id); }
+    function closeToShelf() {
+      history.replaceState(null, '', location.pathname + location.search);
+      route();
+    }
+    function back() {
+      var fromSite = false;
+      try { fromSite = document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+      if ((openedInPage || fromSite) && history.length > 1) history.back();
+      else closeToShelf();
+    }
+
+    document.addEventListener('click', function (e) {
+      var bk = e.target.closest && e.target.closest('[data-book]');
+      if (bk) {
+        if (bk.tagName === 'A') {
+          var href = bk.getAttribute('href') || '';
+          if (href.indexOf('#b=') !== 0) return;
+        }
+        e.preventDefault();
+        open(bk.getAttribute('data-book'));
+        return;
+      }
+      if (e.target.closest && e.target.closest('[data-close-back]')) { e.preventDefault(); back(); return; }
+      if (e.target.closest && (e.target.closest('[data-close-shelf]') || e.target.closest('[data-close]'))) { e.preventDefault(); closeToShelf(); }
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && detail.classList.contains('open')) closeToShelf(); });
+    window.addEventListener('hashchange', route);
+    route();
+  }
+
   /* ---------- 首頁 ---------- */
   function renderHome(series) {
     var faceRow = document.getElementById('home-shelf');
     if (faceRow) {
       faceRow.innerHTML = series.map(function (s) {
-        return faceHtml(s.main, SHELF_URL + '#b=' + s.main.id);
+        return faceHtml(s.main);
       }).join('');
     }
     var picksRow = document.getElementById('home-shelf-picks');
@@ -213,7 +381,7 @@
         });
       });
       picksRow.innerHTML = picks.map(function (b) {
-        return spineToLink(spineHtml(b), SHELF_URL + '#b=' + b.id);
+        return spineHtml(b);
       }).join('');
     }
     var tg = document.getElementById('tendency-grid');
@@ -247,6 +415,7 @@
       var sb = document.getElementById('stat-books');
       if (sb) sb.textContent = books;
     }
+    initDetailDrawer(series, true);
   }
 
   /* ---------- 書房（書架 × 世界觀整合） ---------- */
@@ -314,7 +483,6 @@
     var host = document.getElementById('shelves');
     var all = [];
     series.forEach(function (s) { s.books.forEach(function (b) { all.push(b); }); });
-    var byId = {}; all.forEach(function (b) { byId[b.id] = b; });
     var initSolo = new URLSearchParams(location.search).get('solo') === '1';
     var state = { genre: 'all', len: 'all', orient: 'all', solo: initSolo };
 
@@ -406,105 +574,7 @@
       applyFilter();
     });
     applyFilter();
-
-    /* 詳情抽屜 */
-    var detail = document.getElementById('detail');
-    var panelBody = document.getElementById('detail-body');
-    var openedInPage = false;
-
-    function linkBtn(url, label, offLabel, primary) {
-      if (url) return '<a class="' + (primary ? 'btn-primary' : 'btn-outline') + '" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(label) + ' ↗</a>';
-      return '<span class="btn-disabled" aria-disabled="true" title="尚未上架">' + esc(offLabel) + '</span>';
-    }
-
-    function renderDetail(b) {
-      var s = b.series, idx = s.books.indexOf(b);
-      var prev = s.books[idx - 1], next = s.books[idx + 1];
-      var logoSrc = s.logo ? (GALLERY_DIR + 'logos/' + s.logo) : '';
-      var impSrc = s.impression ? (GALLERY_DIR + s.impression) : '';
-
-      panelBody.innerHTML =
-        (logoSrc ? '<div class="detail-logo-box"><img src="' + esc(logoSrc) + '" alt="' + esc(s.title + ' ' + s.english) + ' LOGO"></div>' : '') +
-        (s.commission ? '<div class="commission-note" style="margin-bottom:1.1rem"><strong>委託作品</strong>｜' + esc(s.commission) + '</div>' : '') +
-        '<div class="detail-hero">' +
-          '<div class="cover">' + (b.isMain ? '<img src="' + esc(COVER_DIR + s.cover) + '" alt="' + esc(s.title) + ' 書封">' : spineHtml(b).replace(/<button/, '<div').replace(/<\/button>$/, '</div>')) + '</div>' +
-          '<div><div class="series-line">' + esc(s.title) + '・' + esc(s.english) + '</div>' +
-          '<h2>' + esc(b.title) + '</h2>' +
-          '<div class="chips">' +
-            b.genres.map(function (g) { return '<span class="chip genre">' + esc(g === 'R18' ? '🔞 R18' : g) + '</span>'; }).join('') +
-            (s.reader ? '<span class="chip reader">' + esc(s.reader) + '</span>' : '') +
-            orientChips(b) +
-            (b.r18 ? '<span class="chip r18">🔞 R18</span>' : '') +
-            (b.planned ? '<span class="chip planned">規劃中・預計撰寫</span>' : '') +
-            (b.recommended ? '<span class="chip solo">推薦</span>' : '<span class="chip">系列延展篇</span>') +
-            b.tags.map(function (t) { return '<span class="chip">#' + esc(t) + '</span>'; }).join('') +
-          '</div>' +
-          '<div class="detail-facts">' +
-            '<div><small>類型</small><b>' + esc(b.kind) + '</b></div>' +
-            '<div><small>篇幅</small><b>' + esc(b.planned && !b.words ? '預計撰寫' : S.wordLabel(b.words)) + '</b></div>' +
-            '<div><small>字數分類</small><b>' + esc(b.bucket ? b.bucket.label : '規劃中') + '</b></div>' +
-            '<div><small>系列狀態</small><b style="font-size:.85rem">' + esc(s.status) + '</b></div>' +
-          '</div></div>' +
-        '</div>' +
-        (b.isMain && s.hook ? '<p class="detail-text" style="font-family:var(--font-serif);font-size:1.08rem;color:var(--accent)">' + esc(s.hook) + '</p>' : '') +
-        '<div class="detail-text">' + S.block(b.body) + '</div>' +
-        '<div class="detail-actions">' +
-          linkBtn(b.penana, 'Penana 閱讀', 'Penana｜尚未上架', true) +
-          linkBtn(b.ebook, 'Readmoo 電子書', '電子書｜尚未上架', false) +
-          (s.id !== 'bride' ? '<a class="btn-outline" href="' + esc(root + 'portal/?tab=relations&series=' + s.id) + '">人物關係圖 →</a>' : '') +
-        '</div>' +
-        (impSrc ? '<figure class="detail-impression"><a href="' + esc(impSrc) + '" target="_blank" rel="noopener noreferrer" title="點擊開啟原尺寸印象圖"><img src="' + esc(impSrc) + '" alt="' + esc(s.title) + ' 印象圖"></a><figcaption><span>《' + esc(s.title) + '》系列印象視覺圖（點擊開大圖 ↗）</span><span>' + esc(s.english) + '</span></figcaption></figure>' : '') +
-        '<div class="detail-related"><h3>同系列書架（' + s.books.length + ' 本）</h3>' +
-          '<div class="mini-shelf">' + s.books.map(function (x) {
-            return x.isMain ? faceHtml(x, null, x === b ? 'current' : '') : spineHtml(x, x === b ? 'current' : '');
-          }).join('') + '</div><div class="shelf-plank"></div>' +
-          '<div class="detail-nav">' +
-            (prev ? '<button class="btn-outline" type="button" data-book="' + esc(prev.id) + '">← ' + esc(shortTitle(prev.title)) + '</button>' : '<span></span>') +
-            (next ? '<button class="btn-outline" type="button" data-book="' + esc(next.id) + '">' + esc(shortTitle(next.title)) + ' →</button>' : '<span></span>') +
-          '</div></div>';
-      document.getElementById('detail-title').textContent = shortTitle(b.title);
-      document.title = shortTitle(b.title) + '｜森千琉作品書房';
-      detail.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      detail.querySelector('.detail-panel').scrollTop = 0;
-    }
-
-    function closeDetail() {
-      detail.classList.remove('open');
-      document.body.style.overflow = '';
-      document.title = '作品書房｜森千琉';
-    }
-
-    function route() {
-      var h = location.hash.replace(/^#/, '');
-      var m = h.match(/^b=(.+)$/);
-      if (m && byId[decodeURIComponent(m[1])]) { renderDetail(byId[decodeURIComponent(m[1])]); return; }
-      closeDetail();
-      var sm = h.match(/^s=(.+)$/);
-      if (sm) { var el = document.getElementById('s-' + sm[1]); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-    }
-
-    function open(id) { openedInPage = true; location.hash = 'b=' + encodeURIComponent(id); }
-    function closeToShelf() {
-      history.replaceState(null, '', location.pathname + location.search);
-      route();
-    }
-    function back() {
-      var fromSite = false;
-      try { fromSite = document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
-      if ((openedInPage || fromSite) && history.length > 1) history.back();
-      else closeToShelf();
-    }
-
-    document.addEventListener('click', function (e) {
-      var bk = e.target.closest('[data-book]');
-      if (bk && bk.tagName !== 'A') { e.preventDefault(); open(bk.getAttribute('data-book')); return; }
-      if (e.target.closest('[data-close-back]')) { e.preventDefault(); back(); return; }
-      if (e.target.closest('[data-close-shelf]') || e.target.closest('[data-close]')) { e.preventDefault(); closeToShelf(); }
-    });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && detail.classList.contains('open')) closeToShelf(); });
-    window.addEventListener('hashchange', route);
-    route();
+    initDetailDrawer(series, false);
   }
 
   function fail(err) {
