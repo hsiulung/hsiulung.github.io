@@ -713,20 +713,20 @@ window.PORTAL_DATA = {
         { id: "orano", label: "水之都・歐蘭諾學府", x: 485, y: 36, w: 400, h: 504, color: "#2c5a78" }
       ],
       nodes: [
-        { id: "adel", name: "亞德", role: "高塔上的黑髮少年", faction: "聖都起點", group: "sanfatiga", icon: "crescent_tower", x: 145, y: 128, note: "自幼服藥掩去黑髮、在王宮高塔長大的十五歲少年，即將動身前往水之都求學。" },
-        { id: "fes", name: "斐斯特蕾雅", role: "聖都銀髮公主", faction: "聖都", group: "sanfatiga", icon: "white_lily", x: 145, y: 234, note: "小名紫晶，亞德捧在掌心疼愛的妹妹，看似嬌柔卻有著極堅韌的脾氣。" },
-        { id: "sheng", name: "聖", role: "聖都金髮青年", faction: "聖都", group: "sanfatiga", icon: "halo_cross", x: 332, y: 164, note: "受眾人仰望的聖王候選人，在壽宴之夜與亞德初次正面照面。" },
-        { id: "lotia", name: "珞緹雅", role: "神秘龍族少女", faction: "旅伴", group: "companions", icon: "dragon_wing", x: 236, y: 440, note: "性情強勢直率的少女契約者，在危機之際成為亞德不可替代的護衛與同行者。" },
+        { id: "adel", name: "亞德", role: "高塔上的黑髮少年", faction: "聖都起點", group: "sanfatiga", icon: "crescent_tower", x: 140, y: 128, note: "自幼服藥掩去黑髮、在王宮高塔長大的十五歲少年，即將動身前往水之都求學。" },
+        { id: "fes", name: "斐斯特蕾雅", role: "聖都銀髮公主", faction: "聖都", group: "sanfatiga", icon: "white_lily", x: 116, y: 240, note: "小名紫晶，亞德捧在掌心疼愛的妹妹，看似嬌柔卻有著極堅韌的脾氣。" },
+        { id: "sheng", name: "聖", role: "聖都金髮青年", faction: "聖都", group: "sanfatiga", icon: "halo_cross", x: 344, y: 148, note: "受眾人仰望的聖王候選人，在壽宴之夜與亞德初次正面照面。" },
+        { id: "lotia", name: "珞緹雅", role: "神秘龍族少女", faction: "旅伴", group: "companions", icon: "dragon_wing", x: 238, y: 444, note: "性情強勢直率的少女契約者，在危機之際成為亞德不可替代的護衛與同行者。" },
         { id: "yuki", name: "由希", role: "水之都學者導師", faction: "水之都", group: "orano", icon: "book_quill", x: 605, y: 148, note: "掌管海亞圖書館的孤僻天才學者，言辭冷淡卻願意指導流亡而來的少年。" },
         { id: "ruri", name: "琉璃", role: "花天使族少女", faction: "水之都", group: "orano", icon: "flower_wreath", x: 605, y: 408, note: "擅長結界術的溫婉少女，由希的學生，與亞德自幼訂有家族婚約。" },
         { id: "yuer", name: "尤爾", role: "水都的紅髮損友", faction: "水之都", group: "orano", icon: "flame_chalice", x: 782, y: 268, note: "總愛逗弄由希與後輩們的開朗旅人，在學院附近默默照看大家。" }
       ],
       edges: [
         { source: "adel", target: "fes", label: "守護兄妹", style: "solid" },
-        { source: "adel", target: "lotia", label: "同行契約", style: "double" },
+        { source: "adel", target: "lotia", label: "同行契約", style: "double", curve: -65 },
         { source: "adel", target: "sheng", label: "謎樣初遇", style: "dashed" },
         { source: "adel", target: "ruri", label: "自幼婚約", style: "dashed" },
-        { source: "yuki", target: "adel", label: "師徒指導", style: "double" },
+        { source: "yuki", target: "adel", label: "師徒指導", style: "double", curve: 76 },
         { source: "yuki", target: "ruri", label: "師徒同行", style: "solid" },
         { source: "yuki", target: "yuer", label: "長年損友", style: "solid" }
       ]
@@ -736,31 +736,31 @@ window.PORTAL_DATA = {
       title: "南都冒險譚｜開局人物關係圖（S0 無劇透版）",
       note: "依勢力出身分區：含曼德爾與裘達斯的副王競爭、伊文潔琳對裘達斯的初遇好感三角張力，及伊文潔琳與克洛托的喬納家義姊弟淵源。",
       groups: [
-        { id: "castle", label: "鋼鐵城堡・南都王室", x: 36, y: 36, w: 430, h: 268, color: "#2f5d5a" },
-        { id: "blackstreet", label: "地下黑街・夜晚屬地", x: 36, y: 342, w: 256, h: 198, color: "#4a4358" },
-        { id: "forest", label: "安息之森・喬納（克拉克）家", x: 506, y: 36, w: 378, h: 268, color: "#3b6d85" },
-        { id: "guild", label: "冒險者公會", x: 342, y: 342, w: 542, h: 198, color: "#8c5b32" }
+        { id: "castle", label: "鋼鐵城堡・南都王室", x: 28, y: 36, w: 418, h: 274, color: "#2f5d5a" },
+        { id: "blackstreet", label: "地下黑街・夜晚屬地", x: 28, y: 356, w: 260, h: 194, color: "#4a4358" },
+        { id: "forest", label: "安息之森・喬納家", x: 492, y: 36, w: 398, h: 274, color: "#3b6d85" },
+        { id: "guild", label: "冒險者公會", x: 420, y: 356, w: 470, h: 194, color: "#8c5b32", labelAlign: "right" }
       ],
       nodes: [
-        { id: "ser", name: "瑟爾芬", role: "初代英雄王", faction: "鋼鐵城堡", group: "castle", icon: "steel_crown", x: 132, y: 126, note: "創立南都聯邦的傳奇女帝，親手把刺殺自己的少年曼德爾帶回王宮教養。" },
-        { id: "man", name: "曼德爾", role: "天才召喚師・副王候選", faction: "南都／黑街", group: "castle", icon: "flame_summoner", x: 348, y: 126, note: "黑街出身、獲女帝收養的天才召喚師，天生能親近元素精靈並精通刺殺術，與裘達斯並肩競逐副王之位。" },
-        { id: "jud", name: "裘達斯", role: "騎士團長・副王競爭者", faction: "鋼鐵城堡", group: "castle", icon: "knight_shield", x: 245, y: 244, note: "出身舊王室賽西亞家的天才騎士與希爾達親兄，禮儀端方，與曼德爾同為勢均力敵的副王競爭對手。" },
-        { id: "nom", name: "諾姆", role: "黑街的地下之主", faction: "地下黑街", group: "blackstreet", icon: "shadow_crown", x: 164, y: 444, note: "掌管夜晚秩序的黑街頭目，與出身黑街的曼德爾有著深厚且耐人尋味的淵源。" },
-        { id: "eva", name: "伊文潔琳", role: "冰雪魔女・喬納養女", faction: "安息之森／神兵苑", group: "forest", icon: "frost_crown", x: 615, y: 136, note: "由退役老兵喬納（亡故父母之戰友）在安息之森收養長大的冰雪魔女；初期對溫雅守禮的裘達斯抱有好感，與曼德爾則是合夥創業的黃金搭檔。" },
-        { id: "cro", name: "克洛托", role: "財迷召喚師・伊文義弟", faction: "安息之森／公會", group: "forest", icon: "coin_slime", x: 785, y: 230, note: "老兵喬納親生之子，因喬納收養戰友遺孤而成為伊文潔琳的無血緣義弟（對外互稱表姊弟）；右手受過傷卻極重情義。" },
-        { id: "hil", name: "希爾達", role: "豪爽女騎士", faction: "冒險者公會", group: "guild", icon: "valkyrie_spear", x: 645, y: 444, note: "出身名門賽西亞家的怪力女騎士，裘達斯的親妹妹，常與克洛托搭檔接下公會任務。" }
+        { id: "ser", name: "瑟爾芬", role: "初代英雄王", faction: "鋼鐵城堡", group: "castle", icon: "steel_crown", x: 116, y: 118, note: "創立南都聯邦的傳奇女帝，親手把刺殺自己的少年曼德爾帶回王宮教養。" },
+        { id: "man", name: "曼德爾", role: "天才召喚師・副王候選", faction: "南都／黑街", group: "castle", icon: "flame_summoner", x: 352, y: 126, note: "黑街出身、獲女帝收養的天才召喚師，天生能親近元素精靈並精通刺殺術，與裘達斯並肩競逐副王之位。" },
+        { id: "jud", name: "裘達斯", role: "騎士團長・副王競爭者", faction: "鋼鐵城堡", group: "castle", icon: "knight_shield", x: 220, y: 250, note: "出身舊王室賽西亞家的天才騎士與希爾達親兄，禮儀端方，與曼德爾同為勢均力敵的副王競爭對手。" },
+        { id: "nom", name: "諾姆", role: "黑街的地下之主", faction: "地下黑街", group: "blackstreet", icon: "shadow_crown", x: 156, y: 448, note: "掌管夜晚秩序的黑街頭目，與出身黑街的曼德爾有著深厚且耐人尋味的淵源。" },
+        { id: "eva", name: "伊文潔琳", role: "冰雪魔女・喬納養女", faction: "安息之森／神兵苑", group: "forest", icon: "frost_crown", x: 606, y: 128, note: "由亡故父母的戰友・退役老兵喬納在安息之森收養長大；開頭對溫雅守禮的裘達斯抱有好感，與曼德爾則是合夥搭檔形成初期三角張力。" },
+        { id: "cro", name: "克洛托", role: "財迷召喚師・伊文義弟", faction: "安息之森／公會", group: "forest", icon: "coin_slime", x: 796, y: 232, note: "老兵喬納親生之子，因喬納收養亡故戰友遺孤伊文潔琳而成為無血緣義姊弟（對外互稱表姊弟）；右手受過傷卻極重情義。" },
+        { id: "hil", name: "希爾達", role: "豪爽女騎士", faction: "冒險者公會", group: "guild", icon: "valkyrie_spear", x: 646, y: 452, note: "出身名門賽西亞家的怪力女騎士，裘達斯的親妹妹，常與克洛托搭檔接下公會任務。" }
       ],
       edges: [
         { source: "man", target: "jud", label: "副王競爭對手", style: "dashed" },
-        { source: "eva", target: "jud", label: "初遇好感（三角）", style: "dashed" },
+        { source: "eva", target: "jud", label: "初遇好感（三角）", style: "dashed", curve: 34 },
         { source: "man", target: "eva", label: "青梅搭檔（三角）", style: "solid" },
         { source: "eva", target: "cro", label: "喬納家義姊弟", style: "solid" },
         { source: "ser", target: "man", label: "收養與教導", style: "double" },
-        { source: "ser", target: "eva", label: "庇護恩師", style: "double" },
+        { source: "ser", target: "eva", label: "庇護恩師", style: "double", curve: -78 },
         { source: "ser", target: "jud", label: "副王考核", style: "solid" },
-        { source: "nom", target: "man", label: "黑街舊淵源", style: "dashed" },
+        { source: "nom", target: "man", label: "黑街舊淵源", style: "dashed", curve: 76 },
         { source: "cro", target: "hil", label: "公會戰友", style: "solid" },
-        { source: "jud", target: "hil", label: "親兄妹", style: "solid" }
+        { source: "jud", target: "hil", label: "親兄妹", style: "solid", curve: 24 }
       ]
     },
     requiem: {
@@ -773,17 +773,17 @@ window.PORTAL_DATA = {
         { id: "past", label: "舊帝都記憶與東方旅程", x: 36, y: 368, w: 848, h: 172, color: "#7a5b47" }
       ],
       nodes: [
-        { id: "fun", name: "芙妮塔", role: "安息者實習少女", faction: "德曼學院", group: "academy", icon: "spirit_staff", x: 196, y: 126, note: "擁有靈視雙眼的黑髮少女，受學院指派前往新都戴爾城協助處理失控人偶委託。" },
-        { id: "flo", name: "皮箱裡的金髮旅人", role: "沉睡的神秘旅者", faction: "隨行行李", group: "academy", icon: "suitcase", x: 196, y: 262, note: "芙妮塔自學院帶出門的奇特皮箱房客，不知為何格外執著於守護少女。" },
-        { id: "iro", name: "伊羅", role: "被稱作「人偶王子」的怪人", faction: "戴爾城工房", group: "atelier", icon: "puppet_gear", x: 545, y: 156, note: "性格古怪卻手藝精湛的人偶師，身邊總跟著一位神出鬼沒的少女。" },
-        { id: "moli", name: "茉莉", role: "午後才會現身的少女", faction: "戴爾城工房", group: "atelier", icon: "summer_parasol", x: 755, y: 202, note: "被喚作「夏之公主」，有著太陽下山後就必須休息的奇特作息。" },
+        { id: "fun", name: "芙妮塔", role: "安息者實習少女", faction: "德曼學院", group: "academy", icon: "spirit_staff", x: 196, y: 124, note: "擁有靈視雙眼的黑髮少女，受學院指派前往新都戴爾城協助處理失控人偶委託。" },
+        { id: "flo", name: "皮箱裡的金髮旅人", role: "沉睡的神秘旅者", faction: "隨行行李", group: "academy", icon: "suitcase", x: 196, y: 264, note: "芙妮塔自學院帶出門的奇特皮箱房客，不知為何格外執著於守護少女。" },
+        { id: "iro", name: "伊羅", role: "被稱作「人偶王子」的怪人", faction: "戴爾城工房", group: "atelier", icon: "puppet_gear", x: 538, y: 198, note: "性格古怪卻手藝精湛的人偶師，身邊總跟著一位神出鬼沒的少女。" },
+        { id: "moli", name: "茉莉", role: "午後才會現身的少女", faction: "戴爾城工房", group: "atelier", icon: "summer_parasol", x: 758, y: 132, note: "被喚作「夏之公主」，有著太陽下山後就必須休息的奇特作息。" },
         { id: "aion", name: "黑髮大魔導師", role: "傳說中的沉睡人物", faction: "舊帝都記憶", group: "past", icon: "silver_blade", x: 295, y: 458, note: "存在於舊帝都書卷與詠唱傳聞裡的古老魔法師，靜待有人叩響廢都之門。" },
         { id: "fre", name: "芙蕾雅", role: "活力魔導具學徒", faction: "東方旅途", group: "past", icon: "crimson_lantern", x: 645, y: 458, note: "對未知事物充滿好奇的少女，將成為另一段旅途的明亮焦點。" }
       ],
       edges: [
         { source: "iro", target: "fun", label: "工房實習搭檔", style: "double" },
         { source: "iro", target: "moli", label: "工房照料", style: "solid" },
-        { source: "fun", target: "moli", label: "午後茶友", style: "solid" },
+        { source: "fun", target: "moli", label: "午後茶友", style: "solid", curve: -48 },
         { source: "flo", target: "fun", label: "皮箱隨行契約", style: "dashed" },
         { source: "aion", target: "fre", label: "跨時代相遇", style: "dashed" }
       ]
@@ -793,23 +793,23 @@ window.PORTAL_DATA = {
       title: "費南伊連的新娘｜開局人物關係圖（S0 無劇透版）",
       note: "依東方太陽聯盟與北方海利、澤塔利亞兩大王國陣營分框，標示代嫁出使初期的表層外交與試探關係。",
       groups: [
-        { id: "fenan", label: "費南伊連王國（太陽聯盟）", x: 36, y: 36, w: 320, h: 504, color: "#9e6b2b" },
+        { id: "fenan", label: "費南伊連王國（太陽聯盟）", x: 36, y: 36, w: 334, h: 504, color: "#9e6b2b" },
         { id: "haili", label: "海利王國（北境海灣聯姻國）", x: 416, y: 36, w: 468, h: 224, color: "#3f5d78" },
-        { id: "zetaria", label: "澤塔利亞帝國（北方大陸霸主）", x: 416, y: 316, w: 468, h: 224, color: "#8a3b36" }
+        { id: "zetaria", label: "澤塔利亞帝國（北方大陸霸主）", x: 416, y: 316, w: 468, h: 224, color: "#8a3b36", labelAlign: "right" }
       ],
       nodes: [
-        { id: "lam", name: "拉米亞", role: "代嫁而來的冷靜弓箭手", faction: "費南伊連", group: "fenan", icon: "bride_bow", x: 196, y: 146, note: "戰神遺孤兼王室近衛，為了保護母國與王妹而換上嫁衣遠赴海利王宮。" },
-        { id: "viv", name: "薇薇安娜", role: "體弱的費南伊連王女", faction: "費南伊連", group: "fenan", icon: "sun_blossom", x: 196, y: 304, note: "原本預定出嫁的王女，與拉米亞之間有著外人難以想像的默契與情誼。" },
-        { id: "eth", name: "伊桑", role: "軍神養父", faction: "費南伊連", group: "fenan", icon: "war_bow", x: 196, y: 458, note: "一手把拉米亞撫養長大、教會她拉弓與謀略的嚴格恩師。" },
+        { id: "lam", name: "拉米亞", role: "代嫁而來的冷靜弓箭手", faction: "費南伊連", group: "fenan", icon: "bride_bow", x: 236, y: 138, note: "戰神遺孤兼王室近衛，為了保護母國與王妹而換上嫁衣遠赴海利王宮。" },
+        { id: "viv", name: "薇薇安娜", role: "體弱的費南伊連王女", faction: "費南伊連", group: "fenan", icon: "sun_blossom", x: 130, y: 298, note: "原本預定出嫁的王女，與拉米亞之間有著外人難以想像的默契與情誼。" },
+        { id: "eth", name: "伊桑", role: "軍神養父", faction: "費南伊連", group: "fenan", icon: "war_bow", x: 236, y: 456, note: "一手把拉米亞撫養長大、教會她拉弓與謀略的嚴格恩師。" },
         { id: "woody", name: "伍迪加尼", role: "海利毒舌大王子", faction: "海利王國", group: "haili", icon: "ruby_rings", x: 650, y: 152, note: "整日被國政壓得喘不過氣的苦勞王儲，對這個「代嫁新娘」既戒備又暗自佩服。" },
         { id: "kail", name: "凱爾維斯", role: "澤塔利亞黑髮皇帝", faction: "澤塔利亞帝國", group: "zetaria", icon: "eagle_rose", x: 650, y: 432, note: "雄踞北方的冷峻帝王，擅長以大局權謀與利益衡量每一顆棋子的價值。" }
       ],
       edges: [
         { source: "lam", target: "viv", label: "替嫁姊妹", style: "solid" },
-        { source: "eth", target: "lam", label: "養父兼師長", style: "double" },
+        { source: "eth", target: "lam", label: "養父兼師長", style: "double", curve: 42 },
         { source: "lam", target: "woody", label: "王宮試探與周旋", style: "dashed" },
         { source: "kail", target: "lam", label: "北境交鋒", style: "dashed" },
-        { source: "kail", target: "woody", label: "列強牽制", style: "dashed" }
+        { source: "kail", target: "woody", label: "列強牽制", style: "dashed", curve: 54 }
       ]
     },
     cantis: {
@@ -821,16 +821,16 @@ window.PORTAL_DATA = {
         { id: "west", label: "魔都滄雨與異族旅伴（破籠西行）", x: 454, y: 36, w: 430, h: 504, color: "#39616e" }
       ],
       nodes: [
-        { id: "al", name: "亞爾弗列德", role: "厭倦聯姻的伯爵長子", faction: "西格家（I・BL）", group: "east", icon: "blue_ring", x: 216, y: 142, note: "表面溫潤有禮的貴族公子，內心卻比任何人都渴望掙脫家族安排。" },
-        { id: "sen", name: "森", role: "戴著假面的毒師", faction: "第一部起點（BL）", group: "east", icon: "poison_flask", x: 216, y: 292, note: "長年被家族圈養在藥室裡的神秘毒師，意外捲入王宮劇毒疑雲。" },
-        { id: "atis", name: "雅蒂絲", role: "決定出走求學的少女", faction: "二・三部起點（BG）", group: "east", icon: "canary_cage", x: 216, y: 448, note: "亞爾的異母妹妹，選擇靠自己的雙腳渡海求學，拿下無人看好的學者資格。" },
+        { id: "al", name: "亞爾弗列德", role: "厭倦聯姻的伯爵長子", faction: "西格家（I・BL）", group: "east", icon: "blue_ring", x: 248, y: 136, note: "表面溫潤有禮的貴族公子，內心卻比任何人都渴望掙脫家族安排。" },
+        { id: "sen", name: "森", role: "戴著假面的毒師", faction: "第一部起點（BL）", group: "east", icon: "poison_flask", x: 132, y: 290, note: "長年被家族圈養在藥室裡的神秘毒師，意外捲入王宮劇毒疑雲。" },
+        { id: "atis", name: "雅蒂絲", role: "決定出走求學的少女", faction: "二・三部起點（BG）", group: "east", icon: "canary_cage", x: 248, y: 448, note: "亞爾的異母妹妹，選擇靠自己的雙腳渡海求學，拿下無人看好的學者資格。" },
         { id: "kuro", name: "黑姬", role: "千歲妖貓契約者", faction: "滄雨旅伴", group: "west", icon: "black_cat", x: 670, y: 142, note: "高傲毒舌卻極講原則的黑貓大妖，與雅蒂絲簽下不尋常的平等契約。" },
         { id: "telos", name: "特羅斯", role: "能聽見心聲的精靈祭司", faction: "精靈族", group: "west", icon: "elf_harp", x: 670, y: 292, note: "因為聽過太多人的私心雜念而顯得疏離，卻對這名人類學者格外在意。" },
         { id: "fakas", name: "法卡斯", role: "行事低調的神秘隨行者", faction: "舊識", group: "west", icon: "pocket_watch", x: 670, y: 448, note: "以無可挑剔的禮儀待在雅蒂絲身旁照應一切，背後卻各有立場。" }
       ],
       edges: [
         { source: "al", target: "sen", label: "雪夜劫獄同行", style: "solid" },
-        { source: "al", target: "atis", label: "異母兄妹", style: "solid" },
+        { source: "al", target: "atis", label: "異母兄妹", style: "solid", curve: 36 },
         { source: "atis", target: "kuro", label: "平等契約", style: "double" },
         { source: "atis", target: "telos", label: "學院相識", style: "dashed" },
         { source: "atis", target: "fakas", label: "主從照料", style: "solid" }
@@ -845,16 +845,16 @@ window.PORTAL_DATA = {
         { id: "annwn", label: "安農冥界與古老聖域", x: 494, y: 36, w: 390, h: 504, color: "#3d4a57" }
       ],
       nodes: [
-        { id: "gwyn", name: "格溫", role: "外賣拼命求生的少年", faction: "現世城鎮", group: "mortal", icon: "raven_soup", x: 226, y: 156, note: "性格開朗卻肩負沉重家計的少年，擁有一手連挑嘴神明都能征服的家常廚藝。" },
-        { id: "leo", name: "雷歐", role: "公會老戰友", faction: "現世城鎮", group: "mortal", icon: "tavern_mug", x: 226, y: 312, note: "冒險者公會裡值得信賴的前輩，偶爾會替奔波的格溫多留一份委託。" },
-        { id: "carl", name: "卡爾一家", role: "摯友與遺孀三子女", faction: "現世城鎮", group: "mortal", icon: "warm_lantern", x: 226, y: 460, note: "格溫拼命接單送餐也要守護的重要家人，是推動他走進廢棄神殿的理由。" },
+        { id: "gwyn", name: "格溫", role: "外賣拼命求生的少年", faction: "現世城鎮", group: "mortal", icon: "raven_soup", x: 264, y: 148, note: "性格開朗卻肩負沉重家計的少年，擁有一手連挑嘴神明都能征服的家常廚藝。" },
+        { id: "leo", name: "雷歐", role: "公會老戰友", faction: "現世城鎮", group: "mortal", icon: "tavern_mug", x: 136, y: 306, note: "冒險者公會裡值得信賴的前輩，偶爾會替奔波的格溫多留一份委託。" },
+        { id: "carl", name: "卡爾一家", role: "摯友與遺孀三子女", faction: "現世城鎮", group: "mortal", icon: "warm_lantern", x: 264, y: 462, note: "格溫拼命接單送餐也要守護的重要家人，是推動他走進廢棄神殿的理由。" },
         { id: "aeliog", name: "艾利歐格", role: "沉睡的白鹿冠冥王", faction: "安農冥界", group: "annwn", icon: "stag_crown", x: 690, y: 186, note: "因信仰斷絕而日益虛弱的古老冥王，意外吃到了人間少年端來的一碗熱湯。" },
         { id: "lugh", name: "勒烏", role: "古老的輝耀之主", faction: "聖域傳說", group: "annwn", icon: "sun_wheel", x: 690, y: 416, note: "存於亞瑟里亞古籍中的光明主神名號，與冥界昔日有著不為人知的淵源。" }
       ],
       edges: [
         { source: "gwyn", target: "aeliog", label: "一飯廚師契約", style: "double" },
         { source: "gwyn", target: "leo", label: "公會戰友", style: "solid" },
-        { source: "gwyn", target: "carl", label: "守護照顧", style: "solid" },
+        { source: "gwyn", target: "carl", label: "守護照顧", style: "solid", curve: 36 },
         { source: "aeliog", target: "lugh", label: "古神舊識", style: "dashed" }
       ]
     }
