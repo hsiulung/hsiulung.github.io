@@ -37,10 +37,37 @@
     }
   }
 
-  function renderGallery() {
-    if (!galleryGrid || !Array.isArray(data.gallery)) return;
+  var EXCLUDED_IDS = { 'world-bride-svg': true, 'plate-04-bride': true };
+  var galleryItems = Array.isArray(data.gallery)
+    ? data.gallery.filter(function (item) { return !EXCLUDED_IDS[item.id]; })
+    : [];
 
-    galleryGrid.innerHTML = data.gallery.map(function (item) {
+  var CAT_LABELS = {
+    all: '全部圖版',
+    cover: '作品書封',
+    logo: '作品 LOGO',
+    art: '宣傳彩繪',
+    impression: '世界印象圖',
+    map: '世界全圖'
+  };
+
+  function updateFilterLabels() {
+    var counts = { all: galleryItems.length };
+    galleryItems.forEach(function (item) {
+      counts[item.category] = (counts[item.category] || 0) + 1;
+    });
+    filterBtns.forEach(function (btn) {
+      var cat = btn.getAttribute('data-gallery-filter');
+      if (CAT_LABELS[cat]) {
+        btn.textContent = CAT_LABELS[cat] + ' (' + (counts[cat] || 0) + ')';
+      }
+    });
+  }
+
+  function renderGallery() {
+    if (!galleryGrid || !galleryItems.length) return;
+
+    galleryGrid.innerHTML = galleryItems.map(function (item) {
       var isLogo = item.category === 'logo';
       var isCover = item.category === 'cover';
       var thumbStyle = isLogo
@@ -71,6 +98,7 @@
         '</article>'
       );
     }).join('');
+    updateFilterLabels();
   }
 
   function applyGalleryFilter() {
@@ -83,7 +111,7 @@
       if (show) visible++;
     });
     if (galleryCount) {
-      galleryCount.textContent = '顯示 ' + visible + ' / ' + (data.gallery ? data.gallery.length : 0) + ' 張圖版 · 點擊圖片可放大檢視';
+      galleryCount.textContent = '顯示 ' + visible + ' / ' + galleryItems.length + ' 張圖版 · 點擊圖片可放大檢視';
     }
     initLightbox();
   }

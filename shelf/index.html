@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-root="../">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noai, noimageai">
+  <title>作品書房｜森千琉</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2324201c'/><path d='M19 6a10 10 0 1 0 7 17 8 8 0 1 1-7-17z' fill='%23e8d8b0'/></svg>">
+  <meta name="description" content="森千琉作品書房：依奇幻／冒險／職人／宮廷權謀題材、10萬內／50萬字內／50萬字以上字數、BG／BL／GL／無CP性向與可獨立試讀外傳篩選。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../atlas/css/editorial.css">
+  <link rel="stylesheet" href="../assets/site.css">
+  <script src="../atlas/js/theme.js"></script>
+</head>
+<body>
+  <header class="site-nav">
+    <div class="site-nav-inner">
+      <a class="brand" href="../">
+        <span class="brand-name">森千琉 · 作品書房</span>
+        <span class="brand-sub">BOOKSHELF</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="主導覽列">
+          <a class="nav-link" href="../">首頁</a>
+          <a class="nav-link" href="./" aria-current="page">作品書房</a>
+          <a class="nav-link" href="../atlas/">世界觀與輿圖</a>
+          <a class="nav-link" href="../portal/?tab=relations">人物關係圖</a>
+          <a class="nav-link" href="../atlas/#gallery-section">畫廊與 OST</a>
+          <a class="nav-link" href="https://hsiulung.github.io/hsiulung417.github.io/" target="_blank" rel="noopener noreferrer">實用小工具 ↗</a>
+        </nav>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="切換日間紙本與夜間墨色模式">切換夜間墨色</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="crumbs" aria-label="頁面位置與返回">
+      <a class="page-back" href="../" data-back="../">← 回上一頁</a>
+      <span>/</span>
+      <a href="../">首頁</a>
+      <span>/</span>
+      <span>作品書房</span>
+    </nav>
+
+    <section class="masthead">
+      <p class="kicker">BOOKSHELF · MARKDOWN-DRIVEN CATALOG</p>
+      <h1>作品書房</h1>
+      <p class="lead-short">依題材（奇幻／冒險／職人／宮廷權謀）、字數級距與性向快速篩選。本傳以封面朝外陳列，外傳與後傳以書背並排——滑鼠移上即可抽出預覽，點擊查看簡介、標籤與上架狀態。</p>
+      <div class="masthead-meta">
+        <span>右上角「試」標記＝可不讀本傳直接獨立試讀 · 尚未上架之 Penana／Readmoo 電子書按鈕維持停用狀態</span>
+      </div>
+    </section>
+
+    <div id="filters" class="filters" style="margin-top:1.25rem;" aria-label="作品篩選"></div>
+    <p id="load-error" hidden style="color:var(--accent);margin-top:1rem;"></p>
+
+    <main id="shelves" aria-label="各系列書架"></main>
+  </div>
+
+  <!-- Book Detail Slide-over Drawer -->
+  <div id="detail" class="detail" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="detail-backdrop" data-close-shelf></div>
+    <div class="detail-panel">
+      <div class="detail-top">
+        <button class="page-back" type="button" data-close-back>← 回上一頁</button>
+        <strong id="detail-title" style="font-family:var(--font-serif);font-size:1rem;color:var(--ink);"></strong>
+        <button class="btn-outline" type="button" data-close-shelf style="height:32px;font-size:.8rem;">回書架 ✕</button>
+      </div>
+      <div id="detail-body" class="detail-body"></div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 森千琉 All Rights Reserved · 作品目錄由 content/works.md 驅動</span>
+      <span>
+        <a href="../" data-back="../">← 回上一頁</a> ·
+        <a href="../">首頁</a> ·
+        <a href="../atlas/">世界觀與輿圖</a> ·
+        <a href="../portal/?tab=relations">人物關係圖</a> ·
+        <a href="https://readmoo.com/publisher/2644?category_id=127&sort=1" target="_blank" rel="noopener noreferrer">Readmoo 電子書 ↗</a> ·
+        <a href="https://www.penana.com/user/66228/" target="_blank" rel="noopener noreferrer">Penana 專頁 ↗</a> ·
+        <a href="https://hsiulung.github.io/hsiulung417.github.io/" target="_blank" rel="noopener noreferrer">實用小工具 ↗</a>
+      </span>
+    </div>
+  </footer>
+
+  <script src="../assets/site.js"></script>
+  <script src="../assets/shelf.js"></script>
+</body>
+</html>

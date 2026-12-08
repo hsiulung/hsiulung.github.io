@@ -3,6 +3,7 @@
   if (!data || !data.maps) return;
 
   var tabsEl = document.getElementById('atlas-tabs');
+  var worldIntroEl = document.getElementById('world-intro');
   var titleEl = document.getElementById('atlas-title');
   var subtitleEl = document.getElementById('atlas-subtitle');
   var counterEl = document.getElementById('atlas-counter');
@@ -20,13 +21,18 @@
 
   if (!tabsEl || !placesGridEl) return;
 
-  var seriesOrder = data.series.map(function (s) { return s.id; });
+  var ALLOWED_SERIES = data.series.filter(function (s) { return s.id !== 'bride' && data.maps[s.id]; });
+  var seriesOrder = ALLOWED_SERIES.map(function (s) { return s.id; });
+  var seriesMap = {};
+  ALLOWED_SERIES.forEach(function (s) { seriesMap[s.id] = s; });
+
   var params = new URLSearchParams(window.location.search);
   var initialId = params.get('series');
   var initialPlaceId = params.get('place');
-  var currentId = (initialId && data.maps[initialId]) ? initialId : seriesOrder[0];
+  var currentId = (initialId && seriesMap[initialId]) ? initialId : seriesOrder[0];
   var activePlaceIdx = 0;
   var lightbox = null;
+  var worldsById = {};
 
   function escapeHtml(str) {
     return String(str || '')
@@ -36,8 +42,30 @@
       .replace(/"/g, '&quot;');
   }
 
+  function renderWorldIntro(id) {
+    if (!worldIntroEl) return;
+    var w = worldsById[id];
+    var s = seriesMap[id];
+    if (!w) {
+      worldIntroEl.innerHTML = '<p style="margin:0;color:var(--ink-soft);">載入世界觀文字導覽中…</p>';
+      return;
+    }
+    worldIntroEl.innerHTML =
+      '<div class="world-intro-head">' +
+        '<div>' +
+          '<h2>' + escapeHtml(w.title) + '</h2>' +
+          '<div class="chips" style="margin-top:.35rem;">' +
+            (w.mood ? '<span class="chip genre">氛圍：' + escapeHtml(w.mood) + '</span>' : '') +
+            (w.fit ? '<span class="chip">適合：' + escapeHtml(w.fit) + '</span>' : '') +
+          '</div>' +
+        '</div>' +
+        '<a class="btn-outline" style="height:32px;font-size:.82rem;" href="../shelf/#s=' + escapeHtml(id) + '">前往《' + escapeHtml(s ? s.title : id) + '》書架 →</a>' +
+      '</div>' +
+      '<div>' + w.html + '</div>';
+  }
+
   function renderTabs() {
-    tabsEl.innerHTML = data.series.map(function (s) {
+    tabsEl.innerHTML = ALLOWED_SERIES.map(function (s) {
       var active = s.id === currentId;
       return (
         '<button class="tab-btn" type="button" role="tab" ' +
@@ -120,6 +148,7 @@
   }
 
   function loadSeriesMap(id, requestedPlaceId) {
+    if (!seriesMap[id]) id = seriesOrder[0];
     var cfg = data.maps[id];
     if (!cfg) return;
     currentId = id;
@@ -160,6 +189,7 @@
     }
 
     renderTabs();
+    renderWorldIntro(currentId);
     setFeaturedPlace(targetIdx);
     initLightbox();
   }
@@ -211,6 +241,18 @@
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
         openLightboxAt(activePlaceIdx);
+      }
+    });
+  }
+
+  if (window.Site && typeof window.Site.load === 'function') {
+    window.Site.load('../content/worlds.md').then(function (md) {
+      var list = window.Site.parseWorlds(md);
+      list.forEach(function (w) { worldsById[w.id] = w; });
+      renderWorldIntro(currentId);
+    }).catch(function () {
+      if (worldIntroEl) {
+        worldIntroEl.innerHTML = '<p style="margin:0;color:var(--ink-soft);">世界觀導覽讀取失敗，請透過網站網址瀏覽。</p>';
       }
     });
   }

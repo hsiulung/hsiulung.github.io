@@ -4,28 +4,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noai, noimageai">
-  <title>森千琉世界輿圖典藏館｜無劇透地點地圖、設定畫廊與原聲帶</title>
-  <meta name="description" content="森千琉六大原創奇幻系列線上世界輿圖典藏館：依地點整合 29 幅無劇透全圖與城邦詳圖（PhotoSwipe 燈箱縮放與左右鍵切換）、41 件書封／LOGO／宣傳彩繪／印象圖畫廊，以及 Google Flow Music 與 SUNO AI 概念原聲帶。">
+  <title>世界觀與輿圖｜森千琉</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2324201c'/><path d='M19 6a10 10 0 1 0 7 17 8 8 0 1 1-7-17z' fill='%23e8d8b0'/></svg>">
+  <meta name="description" content="森千琉五大原創奇幻世界線上無劇透導覽（含藍月傳說、南都冒險譚、獻給人偶的安魂曲、坎提西諾爾與冥王的契約渡鴉）：由 content/worlds.md 載入入坑氛圍與地理文字，整合 26 幅地點輿圖與 PhotoSwipe 燈箱。">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css">
   <link rel="stylesheet" href="./css/editorial.css">
+  <link rel="stylesheet" href="../assets/site.css">
   <script src="./js/theme.js"></script>
 </head>
 <body>
   <header class="site-nav">
     <div class="site-nav-inner">
       <a class="brand" href="../">
-        <span class="brand-name">森千琉 · 世界輿圖典藏館</span>
-        <span class="brand-sub">S0 ATLAS &amp; VISUAL GALLERY</span>
+        <span class="brand-name">森千琉 · 世界觀與輿圖</span>
+        <span class="brand-sub">S0 ATLAS &amp; WORLDVIEW</span>
       </a>
       <div class="nav-right">
         <nav class="nav-links" aria-label="主導覽列">
-          <a class="nav-link" href="../">返回首頁</a>
-          <a class="nav-link" href="#atlas-section" aria-current="page">地點世界輿圖</a>
-          <a class="nav-link" href="#gallery-section">書封 LOGO 與畫廊</a>
-          <a class="nav-link" href="#ost-section">OST 原聲帶</a>
+          <a class="nav-link" href="../">首頁</a>
+          <a class="nav-link" href="../shelf/">作品書房</a>
+          <a class="nav-link" href="./" aria-current="page">世界觀與輿圖</a>
+          <a class="nav-link" href="../portal/?tab=relations">人物關係圖</a>
+          <a class="nav-link" href="#gallery-section">畫廊與 OST</a>
           <a class="nav-link" href="https://hsiulung.github.io/hsiulung417.github.io/" target="_blank" rel="noopener noreferrer">實用小工具 ↗</a>
         </nav>
         <button id="theme-toggle" class="theme-btn" type="button" aria-label="切換日間紙本與夜間墨色模式">切換夜間墨色</button>
@@ -34,15 +37,25 @@
   </header>
 
   <div class="container">
+    <nav class="crumbs" aria-label="頁面位置與返回">
+      <a class="page-back" href="../" data-back="../">← 回上一頁</a>
+      <span>/</span>
+      <a href="../">首頁</a>
+      <span>/</span>
+      <span>世界觀與輿圖</span>
+    </nav>
+
     <section id="atlas-section" class="masthead">
-      <p class="kicker">CARTOGRAPHIC PLATES · S0 LOCATION ATLAS</p>
-      <h1>六大世界無劇透詳細輿圖典藏館</h1>
-      <p class="masthead-lead">依故事發生地點統一收錄 29 幅全境與城邦輿圖（含 8 幅手繪世界圖、3 幅 Unlimited-SVG 仿古羊皮紙全圖與 18 幅淨化城邦詳圖）。所有圖層皆已清理後期章節與劇透標記，點選任一地點即可於上方舞台預覽或開啟 PhotoSwipe 燈箱縮放與左右方向鍵連續巡覽。</p>
+      <p class="kicker">WORLDVIEW &amp; CARTOGRAPHIC PLATES · S0 ATLAS</p>
+      <h1>五大原創世界｜無劇透導覽與地點輿圖</h1>
+      <p class="masthead-lead">僅保留入坑氛圍、地理概要與無劇透地點圖誌（26 幅全圖與城邦詳圖），世界觀文字由 <code style="font-family:var(--font-mono);">content/worlds.md</code> 即時載入；委託作品《費南伊連的新娘》不列入世界觀導覽，請至<a href="../shelf/#s-bride">作品書房</a>查看目錄簡介。</p>
     </section>
 
     <div id="atlas-tabs" class="tab-bar" role="tablist" aria-label="選擇作品世界地圖"></div>
 
-    <section class="atlas-stage" aria-label="地點精選輿圖舞台">
+    <section id="world-intro" class="world-intro" aria-label="世界觀文字導覽"></section>
+
+    <section class="atlas-stage" aria-label="地點精選輿圖舞台" style="margin-top:1.15rem;">
       <div class="atlas-toolbar">
         <div>
           <strong id="atlas-title" style="color:var(--ink);"></strong>
@@ -83,18 +96,18 @@
     <section id="gallery-section" style="margin-top:3.25rem;padding-top:2.25rem;border-top:1px solid var(--border);" aria-label="印象圖與書封畫廊">
       <p class="kicker">COVERS, LOGOS &amp; WORLD IMPRESSIONS · PHOTOSWIPE LIGHTBOX</p>
       <h2 style="margin:0 0 0.45rem;font-family:var(--font-serif);font-size:1.75rem;">作品書封、系列 LOGO 與世界印象畫廊</h2>
-      <p style="margin:0;color:var(--ink-muted);max-width:68ch;">彙整全新設計之 6 部作品書封、6 張系列印象 LOGO、12 幅官方宣傳與卷首彩繪、6 幅 Unlimited-SVG 世界印象圖與 11 幅世界地理全圖（共 41 張無劇透設定圖版）；點擊任意圖片均可高解析放大檢視。</p>
+      <p style="margin:0;color:var(--ink-muted);max-width:68ch;">彙整作品書封、系列印象 LOGO、官方宣傳彩繪，以及五大原創世界之 Unlimited-SVG 世界印象圖與世界地理全圖；點擊任意圖片均可高解析放大檢視。</p>
 
       <div style="margin-top:1.35rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.85rem;">
         <div class="filter-pills" role="group" aria-label="篩選畫廊圖版類別">
-          <button class="filter-btn" type="button" data-gallery-filter="all" aria-pressed="true">全部圖版 (41)</button>
+          <button class="filter-btn" type="button" data-gallery-filter="all" aria-pressed="true">全部圖版 (39)</button>
           <button class="filter-btn" type="button" data-gallery-filter="cover" aria-pressed="false">作品書封 (6)</button>
           <button class="filter-btn" type="button" data-gallery-filter="logo" aria-pressed="false">作品 LOGO (6)</button>
           <button class="filter-btn" type="button" data-gallery-filter="art" aria-pressed="false">宣傳彩繪 (12)</button>
-          <button class="filter-btn" type="button" data-gallery-filter="impression" aria-pressed="false">世界印象圖 (6)</button>
-          <button class="filter-btn" type="button" data-gallery-filter="map" aria-pressed="false">世界全圖 (11)</button>
+          <button class="filter-btn" type="button" data-gallery-filter="impression" aria-pressed="false">世界印象圖 (5)</button>
+          <button class="filter-btn" type="button" data-gallery-filter="map" aria-pressed="false">世界全圖 (10)</button>
         </div>
-        <span id="gallery-count" class="result-count">顯示 41 / 41 張圖版 · 點擊圖片可放大檢視</span>
+        <span id="gallery-count" class="result-count">顯示 39 / 39 張圖版 · 點擊圖片可放大檢視</span>
       </div>
 
       <div id="gallery-grid" class="gallery-grid"></div>
@@ -110,14 +123,22 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>© 森千琉 All Rights Reserved · S0 無劇透詳細輿圖與印象畫廊線上典藏版（PhotoSwipe v5）</span>
-      <span><a href="../">返回首頁</a> · <a href="https://www.penana.com/user/66228/" target="_blank" rel="noopener noreferrer">Penana 專頁 ↗</a></span>
+      <span>© 森千琉 All Rights Reserved · 世界觀文字由 content/worlds.md 維護（不含委託作）</span>
+      <span>
+        <a href="../" data-back="../">← 回上一頁</a> ·
+        <a href="../">首頁</a> ·
+        <a href="../shelf/">作品書房</a> ·
+        <a href="https://readmoo.com/publisher/2644?category_id=127&sort=1" target="_blank" rel="noopener noreferrer">Readmoo 電子書 ↗</a> ·
+        <a href="https://www.penana.com/user/66228/" target="_blank" rel="noopener noreferrer">Penana 專頁 ↗</a> ·
+        <a href="https://hsiulung.github.io/hsiulung417.github.io/" target="_blank" rel="noopener noreferrer">實用小工具 ↗</a>
+      </span>
     </div>
   </footer>
 
   <script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe.umd.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/umd/photoswipe-lightbox.umd.min.js"></script>
   <script src="./data/works.js"></script>
+  <script src="../assets/site.js"></script>
   <script src="./js/atlas-app.js"></script>
   <script src="./js/gallery-app.js"></script>
 </body>

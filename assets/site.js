@@ -1,0 +1,182 @@
+/* 森千琉網站共用工具：markdown 解析、書本資料、回上一頁 */
+(function () {
+  var LINKS = {
+    penanaAuthor: 'https://www.penana.com/user/66228/',
+    readmoo: 'https://readmoo.com/publisher/2644?category_id=127&sort=1',
+    tools: 'https://hsiulung.github.io/hsiulung417.github.io/'
+  };
+
+  var GENRES = ['奇幻', '冒險', '職人', '宮廷權謀'];
+  var ORIENTS = ['BG', 'BL', 'GL', '無CP'];
+  var BUCKETS = [
+    { id: 's', label: '10 萬字內', test: function (w) { return w <= 10; } },
+    { id: 'm', label: '50 萬字內', test: function (w) { return w > 10 && w <= 50; } },
+    { id: 'l', label: '50 萬字以上', test: function (w) { return w > 50; } }
+  ];
+
+  function esc(str) {
+    return String(str == null ? '' : str)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function safeUrl(u) {
+    u = String(u || '').trim();
+    return /^(https?:\/\/|\.{0,2}\/|#)/.test(u) ? u : '';
+  }
+
+  function inline(s) {
+    var out = esc(s);
+    out = out.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    out = out.replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, function (m, t, u) {
+      var href = safeUrl(u.replace(/&amp;/g, '&'));
+      if (!href) return t;
+      var ext = /^https?:/.test(href);
+      return '<a href="' + esc(href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' + t + '</a>';
+    });
+    return out;
+  }
+
+  /* 段落與清單 */
+  function block(text) {
+    var lines = String(text || '').split('\n');
+    var html = [], para = [], list = [];
+    function flushP() { if (para.length) { html.push('<p>' + inline(para.join('')) + '</p>'); para = []; } }
+    function flushL() { if (list.length) { html.push('<ul>' + list.map(function (li) { return '<li>' + inline(li) + '</li>'; }).join('') + '</ul>'); list = []; } }
+    lines.forEach(function (raw) {
+      var line = raw.trim();
+      if (!line) { flushP(); flushL(); return; }
+      var m = line.match(/^[-*]\s+(.*)$/);
+      if (m) { flushP(); list.push(m[1]); return; }
+      var h = line.match(/^#{4,6}\s+(.*)$/);
+      if (h) { flushP(); flushL(); html.push('<h4>' + inline(h[1]) + '</h4>'); return; }
+      flushL(); para.push(line);
+    });
+    flushP(); flushL();
+    return html.join('');
+  }
+
+  function stripComments(md) { return String(md || '').replace(/<!--[\s\S]*?-->/g, ''); }
+
+  function splitList(v) {
+    return String(v || '').split(/[,，、]/).map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+
+  /* 讀取「標題 + 欄位清單 + 本文」 */
+  function readSection(lines) {
+    var fields = {}, i = 0;
+    while (i < lines.length && !lines[i].trim()) i++;
+    for (; i < lines.length; i++) {
+      var m = lines[i].match(/^\s*-\s*([^:：\s][^:：]{0,12})\s*[:：]\s*(.*)$/);
+      if (!m) break;
+      fields[m[1].trim()] = m[2].trim();
+    }
+    return { fields: fields, body: lines.slice(i).join('\n').trim() };
+  }
+
+  function bucketOf(w) {
+    for (var i = 0; i < BUCKETS.length; i++) if (BUCKETS[i].test(w)) return BUCKETS[i];
+    return BUCKETS[0];
+  }
+
+  function parseWorks(md) {
+    var series = [], cur = null, curBook = null, buf = [];
+    function close() {
+      var sec = readSection(buf); buf = [];
+      if (curBook) {
+        var f = sec.fields, w = parseFloat(f['字數']) || 0;
+        curBook.id = f.id || (cur.id + '-' + cur.books.length);
+        curBook.kind = f['類型'] || '外傳';
+        curBook.words = w;
+        curBook.bucket = bucketOf(w);
+        curBook.orients = splitList(f['性向']);
+        curBook.tags = splitList(f['標籤']);
+        curBook.standalone = /^(是|yes|y|true)$/i.test(f['獨立試讀'] || '');
+        curBook.rating = f['分級'] || '';
+        curBook.penana = safeUrl(f.Penana || f.penana);
+        curBook.ebook = safeUrl(f['電子書']);
+        curBook.body = sec.body;
+        curBook.series = cur;
+        curBook.isMain = curBook.kind === '本傳';
+        cur.books.push(curBook);
+        curBook = null;
+      } else if (cur && !cur._done) {
+        var g = sec.fields;
+        cur.id = g.id || ('s' + series.length);
+        cur.english = g['英文'] || '';
+        cur.cover = g['封面'] || '';
+        cur.color = /^#[0-9a-f]{3,8}$/i.test(g['色'] || '') ? g['色'] : '#6b5b4b';
+        cur.genres = splitList(g['題材']);
+        cur.reader = g['讀者向'] || '';
+        cur.status = g['狀態'] || '';
+        cur.total = parseFloat(g['總字數']) || 0;
+        cur.hook = g['一句話'] || '';
+        cur.body = sec.body;
+        cur._done = true;
+      }
+    }
+    stripComments(md).split('\n').forEach(function (line) {
+      var s = line.match(/^##\s+(.+)$/), b = line.match(/^###\s+(.+)$/);
+      if (s && !b) { close(); cur = { title: s[1].trim(), books: [] }; series.push(cur); return; }
+      if (b && cur) { close(); curBook = { title: b[1].trim() }; return; }
+      buf.push(line);
+    });
+    close();
+    series.forEach(function (s) {
+      s.main = s.books.filter(function (b) { return b.isMain; })[0] || s.books[0];
+      s.orients = [];
+      s.books.forEach(function (b) {
+        b.genres = s.genres;
+        b.orients.forEach(function (o) { if (s.orients.indexOf(o) < 0) s.orients.push(o); });
+      });
+    });
+    return series;
+  }
+
+  function parseWorlds(md) {
+    var worlds = [], cur = null, buf = [];
+    function close() {
+      if (!cur) return;
+      var sec = readSection(buf);
+      cur.mood = sec.fields['氛圍'] || '';
+      cur.fit = sec.fields['適合'] || '';
+      cur.html = block(sec.body);
+      worlds.push(cur);
+    }
+    stripComments(md).split('\n').forEach(function (line) {
+      var m = line.match(/^##\s+([\w-]+)\s*\|\s*(.+)$/);
+      if (m) { close(); cur = { id: m[1], title: m[2].trim() }; buf = []; return; }
+      buf.push(line);
+    });
+    close();
+    return worlds;
+  }
+
+  function load(url) {
+    return fetch(url + (url.indexOf('?') < 0 ? '?' : '&') + 'v=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error(url + ' ' + r.status); return r.text(); });
+  }
+
+  /* 回上一頁：同站有上一頁就 history.back，否則回指定頁 */
+  function goBack(fallback) {
+    var sameOrigin = false;
+    try { sameOrigin = document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
+    if (sameOrigin && history.length > 1) history.back();
+    else location.href = fallback || '/';
+  }
+
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('[data-back]');
+    if (!el) return;
+    e.preventDefault();
+    goBack(el.getAttribute('data-back') || el.getAttribute('href'));
+  });
+
+  function wordLabel(w) { return '約 ' + (Math.round(w * 10) / 10) + ' 萬字'; }
+
+  window.Site = {
+    LINKS: LINKS, GENRES: GENRES, ORIENTS: ORIENTS, BUCKETS: BUCKETS,
+    esc: esc, inline: inline, block: block, parseWorks: parseWorks, parseWorlds: parseWorlds,
+    load: load, goBack: goBack, wordLabel: wordLabel, bucketOf: bucketOf
+  };
+})();
