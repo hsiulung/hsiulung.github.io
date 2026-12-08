@@ -95,7 +95,7 @@
   font-size: .76rem; font-weight: 600; letter-spacing: .06em; color: var(--ink-soft);
 }
 .shelf {
-  position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; align-content: flex-end; gap: 26px 8px;
+  position: relative; display: flex; flex-wrap: wrap; align-items: flex-end; align-content: flex-end; gap: 26px 6px;
   padding: 56px 22px 0; min-height: 286px; overflow: visible;
   background:
     linear-gradient(180deg, rgba(0,0,0,.05), rgba(0,0,0,0) 30%),
@@ -117,12 +117,12 @@ a.book, button.book { text-decoration: none; color: inherit; }
 .book.dim { opacity: .22; filter: grayscale(.8); }
 .book.dim:hover { opacity: .6; }
 
-.book-face { width: 172px; }
-.book-face img { width: 172px; height: 258px; object-fit: cover; border-radius: 2px 5px 5px 2px; box-shadow: -5px 0 0 rgba(0,0,0,.22) inset, 1px 0 0 rgba(255,255,255,.22) inset, 4px 6px 14px rgba(36,32,28,.25); transition: box-shadow .35s ease; }
+.book-face { width: 164px; }
+.book-face img { width: 164px; height: 246px; object-fit: cover; border-radius: 2px 5px 5px 2px; box-shadow: -5px 0 0 rgba(0,0,0,.22) inset, 1px 0 0 rgba(255,255,255,.22) inset, 4px 6px 14px rgba(36,32,28,.25); transition: box-shadow .35s ease; }
 .book-face:hover img { box-shadow: -5px 0 0 rgba(0,0,0,.22) inset, 2px 0 0 rgba(255,255,255,.28) inset, 10px 22px 28px rgba(36,32,28,.34); }
 .book-face .face-label { position: absolute; left: 6px; top: 6px; }
 
-/* 書背：確保深色書背一律高對比淺字，並支援 Canvas 風格數字編號 */
+/* 書背：確保深色書背一律高對比淺字，支援單行編號與 BG/BL/GL 性向色標 */
 a.book-spine, button.book-spine, .book-spine {
   --c: #6b5b4b;
   display: flex; flex-direction: column; align-items: center; justify-content: space-between;
@@ -137,10 +137,10 @@ a.book-spine, button.book-spine, .book-spine {
 }
 a.book-spine:hover, button.book-spine:hover, .book-spine:hover { box-shadow: 6px 18px 22px rgba(36,32,28,.36); color: #ffffff; }
 .book-spine.has-series { width: max(var(--w, 46px), 46px); padding-top: 7px; }
-.book-spine .sp-series { font-size: .56rem; font-weight: 700; line-height: 1.25; letter-spacing: .04em; padding: 1px 4px; border-radius: 3px; background: rgba(255,255,255,.24); color: #fcf8ef; flex: 0 0 auto; margin-bottom: 2px; }
+.book-spine .sp-series { font-size: .56rem; font-weight: 700; line-height: 1.25; letter-spacing: .04em; padding: 1px 4px; border-radius: 3px; background: rgba(255,255,255,.24); color: #fcf8ef; flex: 0 0 auto; margin-bottom: 2px; white-space: nowrap; }
 .book-spine .sp-no {
-  font-family: var(--font-mono); font-size: .68rem; font-weight: 700; line-height: 1.25;
-  letter-spacing: .04em; padding: 1px 5px; border-radius: 3px;
+  font-family: var(--font-mono); font-size: .60rem; font-weight: 700; line-height: 1.25;
+  letter-spacing: 0; padding: 1px 3px; border-radius: 3px; white-space: nowrap;
   background: rgba(255,248,230,.2); border: 1px solid rgba(255,244,214,.42);
   color: #fffaf0; text-shadow: 0 1px 2px rgba(0,0,0,.45);
   flex: 0 0 auto; margin-bottom: 2px;
@@ -156,7 +156,12 @@ a.book-spine:hover, button.book-spine:hover, .book-spine:hover { box-shadow: 6px
 .book-spine.has-series.has-no .sp-title { max-height: 48%; }
 .book-spine .sp-foot { display: flex; flex-direction: column; align-items: center; gap: 3px; width: 100%; flex: 0 0 auto; }
 .book-spine .sp-band { display: block; width: 68%; height: 2px; background: rgba(255,240,210,.68); margin: 2px 0; }
-.book-spine .sp-mark { font-size: .58rem; line-height: 1.1; padding: 1px 4px; border-radius: 2px; background: rgba(0,0,0,.36); color: #fcf8ef; white-space: nowrap; }
+.book-spine .sp-orients { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px; max-width: 92%; }
+.book-spine .sp-mark { font-size: .56rem; line-height: 1.15; padding: 1px 4px; border-radius: 2px; background: rgba(0,0,0,.36); color: #fcf8ef; white-space: nowrap; }
+.book-spine .sp-mark.sp-o-BG { background: #c86d3b; color: #fffaf4; border: 1px solid rgba(255,232,208,.5); font-weight: 700; }
+.book-spine .sp-mark.sp-o-BL { background: #2f72b8; color: #f5faff; border: 1px solid rgba(208,232,255,.5); font-weight: 700; }
+.book-spine .sp-mark.sp-o-GL { background: #b84a84; color: #fff5fa; border: 1px solid rgba(255,214,236,.5); font-weight: 700; }
+.book-spine .sp-mark.sp-planned { background: rgba(255,255,255,.16); color: #fff6de; border: 1px dashed rgba(255,245,216,.75); }
 .book-spine .sp-mark.sp-r18 { background: rgba(0,0,0,.45); font-size: .75rem; padding: 1px 2px; }
 .book-spine .sp-solo { position: absolute; top: -9px; right: -6px; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .62rem; font-weight: 700; display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
 .book-spine.is-main-part { border-top: 3px solid #ead19b; box-shadow: 2px 4px 12px rgba(36,32,28,.32); }
@@ -510,6 +515,170 @@ a.book-spine.is-planned:hover, button.book-spine.is-planned:hover, .book-spine.i
 .stage-desc { margin: .45rem 0 0; font-size: .94rem; color: var(--ink-muted); line-height: 1.78; max-width: 78ch; }
 .stage-actions { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; padding-top: .85rem; border-top: 1px dotted var(--border); }
 
+/* 統一分層可收合書單樹（本傳／四階段／前外後傳＋短篇收錄＋關聯卡） */
+.shelf-tree { margin-top: 1rem; display: grid; gap: .55rem; }
+.shelf-tree-hint { font-size: .78rem; color: var(--ink-soft); margin: .1rem 0 .15rem; }
+
+.tree-group {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  overflow: hidden;
+  transition: opacity .2s ease, border-color .2s ease;
+}
+.tree-group.is-empty-match,
+.tree-sub.is-empty-match { opacity: .35; }
+.tree-group > summary {
+  list-style: none;
+  display: flex; align-items: center; gap: .55rem; flex-wrap: wrap;
+  padding: .68rem .95rem;
+  cursor: pointer; user-select: none;
+  background: var(--surface-alt);
+  font: 600 .95rem var(--font-serif); color: var(--ink);
+  transition: background .15s, color .15s;
+}
+.tree-group > summary::-webkit-details-marker,
+.tree-sub > summary::-webkit-details-marker,
+.tree-stories > summary::-webkit-details-marker { display: none; }
+.tree-group > summary:hover { background: var(--surface-hover); color: var(--accent); }
+.tree-chev {
+  display: inline-block; width: 1em; text-align: center;
+  font-size: .78rem; color: var(--accent);
+  transition: transform .18s ease;
+}
+.tree-group[open] > summary .tree-chev,
+.tree-sub[open] > summary .tree-chev { transform: rotate(90deg); }
+.tree-label { font-weight: 700; color: var(--ink); }
+.tree-group > summary:hover .tree-label { color: var(--accent); }
+.tree-meta {
+  margin-left: auto; font-size: .78rem; color: var(--ink-soft);
+  font-family: var(--font-mono); font-weight: 500;
+}
+
+.tree-body { padding: .35rem .75rem .7rem; border-top: 1px solid var(--border); display: grid; gap: .45rem; }
+.tree-sub-overview { border-bottom: 1px dashed var(--border); padding-bottom: .35rem; margin-bottom: .15rem; }
+
+.tree-sub {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  overflow: hidden;
+}
+.tree-sub > summary {
+  list-style: none;
+  display: flex; align-items: center; gap: .45rem; flex-wrap: wrap;
+  padding: .52rem .75rem;
+  cursor: pointer; user-select: none;
+  font: 600 .88rem var(--font-sans); color: var(--ink);
+  background: rgba(128,110,90,.05);
+  transition: background .15s, color .15s;
+}
+.tree-sub > summary:hover { background: var(--surface-hover); color: var(--accent); }
+.tree-sub-name { font-family: var(--font-serif); font-weight: 600; }
+.tree-children { padding: .2rem .55rem .45rem; display: grid; gap: 0; }
+.tree-sub .tree-children { border-top: 1px dotted var(--border); background: var(--surface); }
+
+.tree-row-wrap { border-bottom: 1px dotted var(--border); transition: opacity .2s ease; }
+.tree-row-wrap:last-child { border-bottom: 0; }
+.tree-row-wrap.dim { opacity: .28; }
+.tree-row-wrap.is-planned .list-title { color: var(--ink-muted); }
+.tree-row {
+  width: 100%; text-align: left;
+  display: flex; flex-wrap: wrap; gap: .38rem .55rem; align-items: center;
+  border: 0; background: none; padding: .52rem .4rem; cursor: pointer;
+  color: var(--ink-muted); font: .9rem var(--font-sans);
+  border-radius: var(--radius-sm);
+  transition: background .15s, color .15s;
+}
+.tree-row:hover { background: var(--surface-hover); color: var(--accent); }
+.tree-row .k {
+  font-size: .72rem; color: var(--ink-soft); min-width: 3.4em; flex: 0 0 auto;
+  padding: 1px 6px; border-radius: 4px; background: var(--surface-alt); text-align: center;
+}
+.tree-row .list-no {
+  font: 700 .74rem var(--font-mono); color: var(--accent); min-width: 2.2em; flex: 0 0 auto;
+  padding: 1px 6px; border-radius: 4px; background: var(--accent-soft); text-align: center;
+}
+.tree-row .list-title { font-weight: 500; color: var(--ink); }
+.tree-row:hover .list-title { color: var(--accent); }
+.tree-row .list-meta { display: inline-flex; align-items: center; gap: .28rem; flex-wrap: wrap; }
+.tree-row .w { margin-left: auto; font-size: .78rem; color: var(--ink-soft); font-family: var(--font-mono); flex: 0 0 auto; }
+
+.tree-stories {
+  margin: 0 .4rem .55rem 2.2rem;
+  padding: .4rem .75rem;
+  border-left: 2px solid var(--accent-soft);
+  background: var(--surface-alt);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  font-size: .83rem;
+}
+.tree-stories > summary {
+  list-style: none; cursor: pointer; user-select: none;
+  font-weight: 600; color: var(--accent);
+}
+.tree-stories > summary::before { content: "▸ "; font-size: .72rem; }
+.tree-stories[open] > summary::before { content: "▾ "; }
+.tree-stories-list {
+  margin: .45rem 0 .1rem; padding-left: 1.2rem;
+  display: grid; gap: .22rem; color: var(--ink-muted); line-height: 1.55;
+}
+
+.chip.group-pill,
+.chip.group-chip {
+  background: #efe6fa; color: #533185; border: 1px solid #d2bdf2; font-weight: 600;
+}
+:root[data-theme="dark"] .chip.group-pill,
+:root[data-theme="dark"] .chip.group-chip {
+  background: rgba(139, 92, 246, .22); color: #ddd0ff; border-color: rgba(167, 139, 250, .45);
+}
+
+/* 詳情抽屜：角色組跨冊連結與收錄短篇明細 */
+.detail-group-box {
+  margin: .9rem 0; padding: .8rem .95rem;
+  border: 1px solid var(--border); border-left: 3px solid var(--accent);
+  border-radius: var(--radius-sm); background: var(--surface-alt);
+}
+.detail-group-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem;
+  margin-bottom: .45rem; font-size: .88rem; color: var(--ink);
+}
+.detail-group-sub {
+  display: block; font-size: .78rem; color: var(--ink-soft); margin-bottom: .15rem;
+}
+.detail-group-box h4,
+.detail-stories h4 {
+  margin: 0 0 .45rem; font: 700 .86rem var(--font-serif); color: var(--ink);
+}
+.detail-group-box p { margin: 0 0 .55rem; font-size: .84rem; color: var(--ink-muted); line-height: 1.6; }
+.detail-group-links { display: grid; gap: .4rem; }
+.group-link-card {
+  width: 100%; text-align: left; cursor: pointer;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .55rem;
+  padding: .48rem .7rem;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+  color: var(--ink); font: .84rem var(--font-sans);
+  transition: border-color .15s, background .15s, transform .15s;
+}
+.group-link-card:hover { border-color: var(--accent); background: var(--surface-hover); color: var(--accent); transform: translateX(2px); }
+.glc-k {
+  font-family: var(--font-mono); font-size: .72rem;
+  background: var(--accent-soft); color: var(--accent);
+  padding: 1px 6px; border-radius: 4px; flex: 0 0 auto;
+}
+.glc-meta {
+  margin-left: auto; font-size: .76rem; color: var(--ink-soft);
+}
+
+.detail-stories {
+  margin: .9rem 0; padding: .8rem .95rem;
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--surface-alt);
+}
+.detail-stories ul {
+  margin: 0; padding-left: 1.2rem;
+  display: grid; gap: .25rem; font-size: .86rem; color: var(--ink-muted); line-height: 1.6;
+}
+
 @media (max-width: 960px) {
   .rel-layout { grid-template-columns: 1fr; }
   .series-svg-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -525,7 +694,8 @@ a.book-spine.is-planned:hover, button.book-spine.is-planned:hover, .book-spine.i
   .shelf { min-height: 240px; padding: 48px 12px 0; gap: 18px 6px; }
   .book-tip { display: none; }
   .filter-row > span { width: 100%; }
-  .shelf-list .w { margin-left: 0; width: 100%; text-align: right; }
+  .shelf-list .w, .tree-row .w { margin-left: 0; width: 100%; text-align: right; }
+  .tree-stories { margin-left: .4rem; }
   .back-to-top { right: 14px; bottom: 14px; height: 36px; padding: 0 .85rem; }
   .hub-tab { padding: 0 .75rem; font-size: .82rem; height: 34px; }
   .series-intro-stage { padding: 1rem 1.05rem; }

@@ -29,7 +29,7 @@ window.PORTAL_DATA = {
       altTitle: "MOON SAGA",
       english: "MOON SAGA",
       category: "epic",
-      categoryLabel: "史詩群像",
+      categoryLabel: "五界史詩",
       orientations: ["BG", "BL", "GL"],
       orientationLabel: "BG 為主・含 BL／GL 外後傳",
       lengthTier: "epic",
@@ -41,22 +41,22 @@ window.PORTAL_DATA = {
       status: "本傳 17 冊完結・含外傳與後傳",
       volumeSummary: "26 冊（本傳 17 ＋ 外傳 4 ＋ 後傳 5）",
       wordCount: "約 189.1 萬字",
-      tags: ["西幻群像", "五界史詩", "宮廷與學園", "跨世代羈絆"],
+      tags: ["西方奇幻", "五界史詩", "宮廷與學園", "跨世代羈絆"],
       hook: "被迫隱姓埋名、靠藥物掩去黑髮的高塔少年，在十五歲成年禮夜裡推開了通往五界風暴的門扉。",
-      atmosphere: "橫跨神族聖都、水之都學院、神秘黑森林與魔界滄雨的長篇大河。權謀、師徒、族裔隔閡與漫長歲月裡的守候交織其間，適合喜歡龐大世界觀與多線群像的讀者。",
+      atmosphere: "橫跨神族聖都、水之都學院、神秘黑森林與魔界滄雨的長篇奇幻。權謀、師徒、族裔隔閡與漫長歲月裡的守候交織其間，適合喜歡龐大世界觀與多線敘事的讀者。",
       readingUrl: "https://www.penana.com/user/66228/",
       mainlineCount: 17,
       mainlineList: [
-        "起篇・聖都高塔與黑森林流亡（Vol.01–03｜BG 群像）：十五歲少年啟程離開聖都，在邊境城鎮與學者同行。",
-        "學院・水之都歐蘭諾歲月（Vol.04–07｜BG 群像）：進入五界第一學府磨練魔導術式，在風波中釐清自身道路。",
-        "轉折・群山危機與聖都重整（Vol.08–11｜BG 群像）：列國暗湧逐步浮上檯面，少年世代挺身守護各自歸處。",
-        "宏圖・西疆拓土與五界風雲（Vol.12–17｜BG 群像）：新興都市崛起，橫跨數百年的恩怨與誓約逐一收束。"
+        "起篇・聖都高塔與黑森林流亡（Vol.01–03｜BG）：十五歲少年啟程離開聖都，在邊境城鎮與學者同行。",
+        "學院・水之都歐蘭諾歲月（Vol.04–07｜BG）：進入五界第一學府磨練魔導術式，在風波中釐清自身道路。",
+        "轉折・群山危機與聖都重整（Vol.08–11｜BG）：列國暗湧逐步浮上檯面，少年世代挺身守護各自歸處。",
+        "宏圖・西疆拓土與五界風雲（Vol.12–17｜BG）：新興都市崛起，橫跨數百年的恩怨與誓約逐一收束。"
       ],
       sideStories: [
         {
           title: "前傳｜諸神的惡作劇（混沌魔傳及戰神時代）",
           kind: "外傳",
-          orientation: "BG / 群像",
+          orientation: "BG",
           wordCount: "約 5.2 萬字",
           standalone: true,
           rating: null,
@@ -78,7 +78,7 @@ window.PORTAL_DATA = {
           wordCount: "約 14.2 萬字",
           standalone: true,
           rating: "18+",
-          summary: "以魔界宮廷與離宮深處為舞台，側寫雙王座陰影下的孤獨、禁忌張力與羈絆（嗜耽美者可優先試讀）。"
+          summary: "以魔界宮廷與離宮深處為舞台，側寫雙王座陰影下魔皇父子（徹 × 龍）的孤獨與禁忌羈絆（BL・親父子）。"
         },
         {
           title: "外傳｜女武神的黑玫瑰",
@@ -87,7 +87,7 @@ window.PORTAL_DATA = {
           wordCount: "約 12.5 萬字",
           standalone: true,
           rating: null,
-          summary: "東方神族聖女赴魔都武鬥祭的過往篇，記錄一株黑玫瑰如何在戰火邊緣與魔王並肩。"
+          summary: "花組（龍 × 伊芙蕾希雅）前篇：東方神族聖女赴魔都武鬥祭的過往篇，記錄黑玫瑰在戰火邊緣與年輕魔王並肩。"
         },
         {
           title: "後傳｜常悠的龍妃大人 ／ 龍的溫柔捕獵法",
@@ -99,13 +99,13 @@ window.PORTAL_DATA = {
           summary: "聚焦本傳之後的悠閒日常與新都建設，收錄傲嬌龍女與年輕領主之間的甜鬧插曲。"
         },
         {
-          title: "後傳｜神之子與魔女（戀愛學分）",
+          title: "後傳｜神之子與魔女（非人組短篇合輯）",
           kind: "後傳",
           orientation: "BG",
           wordCount: "約 3.8 萬字",
           standalone: true,
           rating: null,
-          summary: "對人情世故一竅不通的聖騎士青年，笨拙地抱著書單向黑森林旅人學習何謂喜歡（日常甜餅可單獨試讀）。"
+          summary: "聖王「聖」、死神少女「翼姬」與黑森林女巫一線的短篇合輯，收錄〈神之子的戀愛學分〉與〈神之子來自深淵〉。"
         },
         {
           title: "後傳｜花組後傳（魔王陛下的休息日等四篇）",
@@ -114,25 +114,25 @@ window.PORTAL_DATA = {
           wordCount: "約 5.4 萬字",
           standalone: false,
           rating: null,
-          summary: "和平降臨後的家族日常剪影，看忙於政務的領主如何抽空帶孩子溜出宮殿散心。"
+          summary: "花組（龍 × 伊芙蕾希雅）和平日常合輯，看忙於政務的魔王如何被拖出宮殿散心，以及〈聖女大人的煩惱〉等篇。"
         },
         {
           title: "後傳｜常悠的國王陛下",
           kind: "後傳",
-          orientation: "群像",
+          orientation: "日常",
           wordCount: "約 2.6 萬字",
           standalone: false,
           rating: null,
           summary: "多年之後的雲海重聚短篇，寫盡昔日少年們褪去戰袍後把酒話家常的靜好時光。"
         },
         {
-          title: "後傳｜異端精靈與無名龍王 ／ 此愛異端",
+          title: "後傳｜異端的精靈與無名龍王 ／ 此愛異端",
           kind: "後傳",
           orientation: "GL（百合）",
           wordCount: "約 4.1 萬字",
           standalone: true,
           rating: null,
-          summary: "遠端新時代的百合向治癒中篇：背負詛咒的精靈少女，遇見在夜色中徘徊的無名龍王（可完全獨立閱讀）。"
+          summary: "遠端新時代的百合向治癒中篇合輯：背負詛咒的精靈少女艾歐娜，遇見在夜色中守候的無名龍王（可完全獨立閱讀）。"
         }
       ]
     },
@@ -871,7 +871,7 @@ window.PORTAL_DATA = {
       src: "./assets/covers/cover-bluemoon.svg",
       width: 600,
       height: 900,
-      caption: "五界群像西幻史詩《藍月傳說 · MOON SAGA》主書封：弦月、金星儀與水都波影。"
+      caption: "五界跨世代西幻史詩《藍月傳說 · MOON SAGA》主書封：弦月、金星儀與水都波影。"
     },
     {
       id: "cover-nandu",

@@ -17,6 +17,15 @@
     hades: '渡鴉'
   };
 
+  var TREE_NAME = {
+    bluemoon: '藍月',
+    nandu: '南都',
+    requiem: '安魂曲',
+    bride: '費南伊連',
+    cantis: '坎提西諾爾',
+    hades: '冥王的契約渡鴉'
+  };
+
   function shortTitle(t) {
     return String(t).replace(/^[^｜]*｜/, '').replace(/[（(].*?[）)]/g, '').trim();
   }
@@ -110,11 +119,11 @@
     var isMainPart = (b.kind === '本傳階段' || b.kind === '本傳分冊');
     var hasNo = !!b.volNo;
     var w = isMainPart
-      ? Math.max(40, Math.min(48, Math.round(35 + (b.words || 10) * 0.75)))
-      : Math.max(34, Math.min(54, Math.round(28 + (b.words || 2) * 1.35)));
+      ? Math.max(45, Math.min(48, Math.round(41 + (b.words || 10) * 0.52)))
+      : Math.max(36, Math.min(54, Math.round(30 + (b.words || 2) * 1.35)));
     if (showSeries && w < 46) w = 46;
-    var h = 224 + (hashNum(b.id) % 5) * 8;
-    if (showSeries && hasNo && h < 236) h = 236;
+    var h = 228 + (hashNum(b.id) % 5) * 8;
+    if (showSeries && hasNo && h < 238) h = 238;
     var cls = ['book', 'book-spine'];
     if (extraClass) cls.push(extraClass);
     if (showSeries) cls.push('has-series');
@@ -123,10 +132,14 @@
     if (b.planned) cls.push('is-planned');
 
     var bottomBadge = b.planned
-      ? '<span class="sp-mark">預計</span>'
-      : (b.orients[0] ? '<span class="sp-mark">' + esc(b.orients[0]) + '</span>' : '');
+      ? '<span class="sp-mark sp-planned">預計</span>'
+      : (b.orients.length
+        ? '<span class="sp-orients">' + b.orients.map(function (o) {
+            return '<span class="sp-mark sp-o-' + esc(o) + '">' + esc(o) + '</span>';
+          }).join('') + '</span>'
+        : '');
 
-    var noText = hasNo ? (b.volNo + '｜') : '';
+    var noText = hasNo ? (b.volNo + ' ') : '';
     var tip = (showSeries ? ('《' + b.series.title + '》') : '') +
       noText + shortTitle(b.title) + '・' + (b.planned ? '規劃中（預計撰寫）' : S.wordLabel(b.words)) +
       (b.r18 ? '・🔞' : '') + (b.recommended ? '・推薦' : '');
@@ -350,10 +363,43 @@
         return true;
       });
       var uniqTags = b.tags.filter(function (t) {
+        if (b.groupKey && t === b.groupKey) return false;
         if (isRedundantTag(t, shown)) return false;
         shown[t] = true;
         return true;
       });
+
+      var groupPeers = b.groupKey
+        ? s.books.filter(function (x) { return x.id !== b.id && x.groupKey === b.groupKey; })
+        : [];
+      var groupBoxHtml = b.groupKey
+        ? '<div class="detail-group-box">' +
+            '<div class="detail-group-head">' +
+              '<strong>角色與故事組別：#' + esc(b.groupKey) + '</strong>' +
+              (b.groupLabel ? '<span>（' + esc(b.groupLabel) + '）</span>' : '') +
+            '</div>' +
+            (groupPeers.length
+              ? '<div class="detail-group-links">' +
+                  '<span class="detail-group-sub">同角色組系列作，點擊直接前往：</span>' +
+                  groupPeers.map(function (p) {
+                    var pTitle = String(p.title).replace(/^[^｜]*｜/, '').trim();
+                    return '<button class="group-link-card" type="button" data-book="' + esc(p.id) + '">' +
+                      '<span class="glc-k">' + esc(p.kind) + (p.volNo ? ' ' + esc(p.volNo) : '') + '</span>' +
+                      '<strong>' + esc(pTitle) + '</strong>' +
+                      '<span class="glc-meta">' + (p.planned ? '規劃中' : S.wordLabel(p.words)) + ' · 前往 →</span>' +
+                    '</button>';
+                  }).join('') +
+                '</div>'
+              : '') +
+          '</div>'
+        : '';
+
+      var storiesHtml = (b.stories && b.stories.length)
+        ? '<div class="detail-stories">' +
+            '<h4>收錄篇章（共 ' + b.stories.length + ' 篇）</h4>' +
+            '<ul>' + b.stories.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join('') + '</ul>' +
+          '</div>'
+        : '';
 
       var relAction = isHome
         ? '<a class="btn-outline" href="' + esc(SHELF_URL + '?tab=relations&series=' + s.id) + '">人物關係圖 →</a>'
@@ -373,6 +419,7 @@
             (b.r18 ? '<span class="chip r18">🔞 R18</span>' : '') +
             (b.planned ? '<span class="chip planned">規劃中・預計撰寫</span>' : '') +
             (b.recommended ? '<span class="chip solo">推薦</span>' : '<span class="chip">系列延展篇</span>') +
+            (b.groupKey ? '<span class="chip group-chip">#' + esc(b.groupKey) + (b.groupLabel ? '（' + esc(b.groupLabel) + '）' : '') + '</span>' : '') +
             uniqTags.map(function (t) { return '<span class="chip">#' + esc(t) + '</span>'; }).join('') +
           '</div>' +
           '<div class="detail-facts">' +
@@ -384,6 +431,8 @@
         '</div>' +
         (b.isMain && s.hook ? '<p class="detail-text" style="font-family:var(--font-serif);font-size:1.08rem;color:var(--accent)">' + esc(s.hook) + '</p>' : '') +
         '<div class="detail-text">' + S.block(b.body) + '</div>' +
+        groupBoxHtml +
+        storiesHtml +
         '<div class="detail-actions">' +
           linkBtn(b.penana, 'Penana 閱讀', 'Penana｜尚未上架', true) +
           linkBtn(b.ebook, 'Readmoo 電子書', '電子書｜尚未上架', false) +
@@ -400,7 +449,7 @@
           '</div></div>';
 
       document.getElementById('detail-title').textContent = shortTitle(b.title);
-      document.title = shortTitle(b.title) + '｜森千琉小說創作';
+      document.title = shortTitle(b.title) + '｜森千琉｜創作與數位基地';
       detail.classList.add('open');
       document.body.style.overflow = 'hidden';
       detail.querySelector('.detail-panel').scrollTop = 0;
@@ -464,6 +513,7 @@
           if (href.indexOf('#b=') !== 0) return;
         }
         e.preventDefault();
+        e.stopPropagation();
         open(bk.getAttribute('data-book'));
         return;
       }
@@ -710,6 +760,145 @@
     var initSolo = new URLSearchParams(location.search).get('solo') === '1';
     var state = { genre: 'all', len: 'all', orient: 'all', solo: initSolo };
 
+    function formatTreeCount(books) {
+      if (!books.length) return '0 冊';
+      var words = books.reduce(function (a, b) { return a + (b.words || 0); }, 0);
+      var planned = books.filter(function (b) { return b.planned; }).length;
+      var parts = ['共 ' + books.length + ' 冊'];
+      if (words > 0) parts.push(S.wordLabel(words));
+      if (planned === books.length && !words) parts.push('規劃中');
+      else if (planned > 0) parts.push('含規劃 ' + planned + ' 冊');
+      return parts.join('・');
+    }
+
+    function treeRowHtml(b, hideKind) {
+      var displayTitle = String(b.title).replace(/^[^｜]*｜/, '').trim();
+      var wordStr = b.planned && !b.words
+        ? '預計撰寫'
+        : (b.planned ? S.wordLabel(b.words) + '（預計）' : S.wordLabel(b.words));
+      var storyHtml = (b.stories && b.stories.length)
+        ? '<details class="tree-stories">' +
+            '<summary>收錄 ' + b.stories.length + ' 篇短篇／子篇（點此展開篇目）</summary>' +
+            '<ul class="tree-stories-list">' +
+              b.stories.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join('') +
+            '</ul>' +
+          '</details>'
+        : '';
+      var hasParenChild = b.tags && b.tags.indexOf('親父子') >= 0;
+      return '<div class="tree-row-wrap' + (b.planned ? ' is-planned' : '') + '" data-li="' + esc(b.id) + '">' +
+        '<button type="button" class="tree-row" data-book="' + esc(b.id) + '">' +
+          (!hideKind ? '<span class="k">' + esc(b.kind) + '</span>' : '') +
+          (b.volNo ? '<span class="list-no">' + esc(b.volNo) + '</span>' : '') +
+          '<span class="list-title">' + esc(displayTitle) + '</span>' +
+          '<span class="list-meta">' +
+            (b.recommended && !b.isMain ? '<span class="chip solo" style="height:20px;font-size:.68rem">推薦</span>' : '') +
+            b.orients.map(function (o) {
+              return '<span class="chip o-' + esc(o) + '" style="height:20px;font-size:.68rem">' + esc(o) + '</span>';
+            }).join('') +
+            (b.r18 ? '<span class="chip r18" style="height:20px;font-size:.68rem">🔞 R18</span>' : '') +
+            (b.groupLabel ? '<span class="chip group-pill" style="height:20px;font-size:.68rem">' + esc(b.groupLabel) + '</span>' : '') +
+            (hasParenChild ? '<span class="chip" style="height:20px;font-size:.68rem">#親父子</span>' : '') +
+            (b.planned ? '<span class="chip planned" style="height:20px;font-size:.68rem">規劃中</span>' : '') +
+          '</span>' +
+          '<span class="w">' + esc(wordStr) + '</span>' +
+        '</button>' +
+        storyHtml +
+      '</div>';
+    }
+
+    function renderSeriesTree(s) {
+      var tn = TREE_NAME[s.id] || s.title;
+      var mainOverview = s.main ? [s.main] : [];
+      var mainVols = s.books.filter(function (b) { return !b.isMain && (b.kind === '本傳階段' || b.kind === '本傳分冊'); });
+      var groups = [];
+
+      if (mainOverview.length || mainVols.length) {
+        var mainTotalWords = (s.main && s.main.words)
+          ? s.main.words
+          : mainVols.reduce(function (a, b) { return a + (b.words || 0); }, 0);
+        var volPlanned = mainVols.filter(function (b) { return b.planned; }).length;
+        var countText = mainVols.length
+          ? '本傳共 ' + mainVols.length + ' 冊' + (mainTotalWords ? '・' + S.wordLabel(mainTotalWords) : '') + (volPlanned ? '（含規劃 ' + volPlanned + ' 冊）' : '')
+          : (mainTotalWords ? S.wordLabel(mainTotalWords) : '規劃中');
+
+        var hasStages = mainVols.some(function (b) { return !!b.stage; });
+        var innerMain = '';
+        if (hasStages) {
+          var stageOrder = [];
+          var stageMap = {};
+          mainVols.forEach(function (b) {
+            var st = b.stage || '未分類階段';
+            if (!stageMap[st]) { stageMap[st] = []; stageOrder.push(st); }
+            stageMap[st].push(b);
+          });
+          innerMain = (mainOverview.length ? '<div class="tree-sub-overview">' + mainOverview.map(function (b) { return treeRowHtml(b, false); }).join('') + '</div>' : '') +
+            stageOrder.map(function (st) {
+              var list = stageMap[st];
+              return '<details class="tree-sub">' +
+                '<summary>' +
+                  '<span class="tree-chev" aria-hidden="true">▸</span>' +
+                  '<span class="tree-sub-name">' + esc(st) + '</span>' +
+                  '<span class="tree-meta">' + esc(formatTreeCount(list)) + '</span>' +
+                '</summary>' +
+                '<div class="tree-children">' +
+                  list.map(function (b) { return treeRowHtml(b, true); }).join('') +
+                '</div>' +
+              '</details>';
+            }).join('');
+        } else {
+          var allMain = mainOverview.concat(mainVols);
+          innerMain = '<div class="tree-children">' +
+            allMain.map(function (b) { return treeRowHtml(b, !b.isMain && mainVols.length > 0); }).join('') +
+          '</div>';
+        }
+
+        groups.push(
+          '<details class="tree-group" data-tree-group="main">' +
+            '<summary>' +
+              '<span class="tree-chev" aria-hidden="true">▸</span>' +
+              '<span class="tree-label">' + esc(tn) + '本傳</span>' +
+              '<span class="tree-meta">' + esc(countText) + '</span>' +
+            '</summary>' +
+            '<div class="tree-body">' + innerMain + '</div>' +
+          '</details>'
+        );
+      }
+
+      var kindOrder = ['前傳', '外傳', '後傳', '番外'];
+      var kindMap = {};
+      s.books.forEach(function (b) {
+        if (b.isMain || b.kind === '本傳階段' || b.kind === '本傳分冊') return;
+        var k = b.kind || '衍生';
+        if (!kindMap[k]) {
+          kindMap[k] = [];
+          if (kindOrder.indexOf(k) < 0) kindOrder.push(k);
+        }
+        kindMap[k].push(b);
+      });
+
+      kindOrder.forEach(function (k) {
+        var list = kindMap[k];
+        if (!list || !list.length) return;
+        groups.push(
+          '<details class="tree-group" data-tree-group="' + esc(k) + '">' +
+            '<summary>' +
+              '<span class="tree-chev" aria-hidden="true">▸</span>' +
+              '<span class="tree-label">' + esc(tn + k) + '</span>' +
+              '<span class="tree-meta">' + esc(formatTreeCount(list)) + '</span>' +
+            '</summary>' +
+            '<div class="tree-body"><div class="tree-children">' +
+              list.map(function (b) { return treeRowHtml(b, true); }).join('') +
+            '</div></div>' +
+          '</details>'
+        );
+      });
+
+      return '<div class="shelf-tree" aria-label="' + esc(s.title) + ' 分層書單">' +
+        '<div class="shelf-tree-hint">點選下方分類可逐層展開分冊與短篇收錄篇目；點書名可開啟詳情與關聯作品卡：</div>' +
+        groups.join('') +
+      '</div>';
+    }
+
     host.innerHTML = series.map(function (s) {
       var extras = s.books.filter(function (b) { return !b.isMain; });
       var tier1 = extras.filter(function (b) { return b.kind === '本傳階段' || b.kind === '本傳分冊'; });
@@ -736,23 +925,7 @@
         (s.commission ? '<div class="commission-note"><strong>委託作品說明</strong>｜' + esc(s.commission) + '（大綱與世界觀設定屬原作所有，由森千琉負責小說撰寫，故本站不公開世界觀導覽）</div>' : '') +
         '<p class="shelf-desc">' + S.inline(s.body.split('\n')[0] || '') + '</p>' +
         shelvesHtml +
-        '<ul class="shelf-list">' + s.books.map(function (b) {
-          var displayTitle = String(b.title).replace(/^[^｜]*｜/, '').trim();
-          return '<li data-li="' + esc(b.id) + '"' + (b.planned ? ' class="is-planned"' : '') + '><button type="button" data-book="' + esc(b.id) + '">' +
-            '<span class="k">' + esc(b.kind) + '</span>' +
-            (b.volNo ? '<span class="list-no">' + esc(b.volNo) + '</span>' : '') +
-            '<span class="list-title">' + esc(displayTitle) + '</span>' +
-            '<span class="list-meta">' +
-              (b.recommended && !b.isMain ? '<span class="chip solo" style="height:20px;font-size:.68rem">推薦</span>' : '') +
-              b.orients.map(function (o) {
-                return '<span class="chip o-' + esc(o) + '" style="height:20px;font-size:.68rem">' + esc(o) + '</span>';
-              }).join('') +
-              (b.r18 ? '<span class="chip r18" style="height:20px;font-size:.68rem">🔞 R18</span>' : '') +
-              (b.planned ? '<span class="chip planned" style="height:20px;font-size:.68rem">規劃中</span>' : '') +
-            '</span>' +
-            '<span class="w">' + esc(b.planned && !b.words ? '預計撰寫' : (b.planned ? S.wordLabel(b.words) + '（預計）' : S.wordLabel(b.words))) + '</span>' +
-            '</button></li>';
-        }).join('') + '</ul>' +
+        renderSeriesTree(s) +
         renderWorldSection(s, worldsById) +
         '</section>';
     }).join('');
@@ -781,10 +954,23 @@
     }
     function applyFilter() {
       var n = 0;
+      var hasActiveFilter = state.genre !== 'all' || state.len !== 'all' || state.orient !== 'all' || state.solo;
       all.forEach(function (b) {
         var ok = match(b); if (ok) n++;
         host.querySelectorAll('.book[data-book="' + b.id + '"]').forEach(function (el) { el.classList.toggle('dim', !ok); });
         var li = host.querySelector('[data-li="' + b.id + '"]'); if (li) li.classList.toggle('dim', !ok);
+      });
+      host.querySelectorAll('.tree-group, .tree-sub').forEach(function (det) {
+        var rows = det.querySelectorAll('[data-li]');
+        var hits = 0;
+        rows.forEach(function (r) { if (!r.classList.contains('dim')) hits++; });
+        det.classList.toggle('is-empty-match', hasActiveFilter && hits === 0);
+        if (hasActiveFilter && hits > 0) {
+          if (!det.open) { det.open = true; det.setAttribute('data-auto-opened', '1'); }
+        } else if (!hasActiveFilter && det.getAttribute('data-auto-opened') === '1') {
+          det.open = false;
+          det.removeAttribute('data-auto-opened');
+        }
       });
       fhost.querySelectorAll('[data-f]').forEach(function (btn) {
         var k = btn.getAttribute('data-f'), v = btn.getAttribute('data-v');

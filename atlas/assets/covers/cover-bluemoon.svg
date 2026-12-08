@@ -91,7 +91,7 @@
     <line x1="186" y1="696" x2="278" y2="696" stroke="#d8c89e" stroke-width="0.9" opacity="0.55"/>
     <polygon points="300,689 307,696 300,703 293,696" fill="none" stroke="#d8c89e" stroke-width="1.2" opacity="0.78"/>
     <line x1="322" y1="696" x2="414" y2="696" stroke="#d8c89e" stroke-width="0.9" opacity="0.55"/>
-    <text x="300" y="742" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="16" fill="#cad6e2" letter-spacing="3">五界群像西幻史詩</text>
+    <text x="300" y="742" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="16" fill="#cad6e2" letter-spacing="3">五界跨世代西幻史詩</text>
     <text x="300" y="798" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="19" fill="#efe5cf" letter-spacing="5">森千琉 著</text>
   </g>
 </svg>

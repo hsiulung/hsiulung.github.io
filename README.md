@@ -1,13 +1,13 @@
-# 森千琉｜個人網站與作品書房
+# 森千琉｜創作與數位基地
 
 🌐 **線上首頁**：[https://hsiulung.github.io/](https://hsiulung.github.io/)
 
-森千琉（筆名：琉／修龍）的個人工作室入口與 S0 無劇透原創小說展示書房。全站採純靜態架構部署於 GitHub Pages，並透過 `robots.txt` 與 `noai, noimageai` 中繼標籤防止內容被用於 AI 模型訓練。
+森千琉（筆名：琉／修龍）的創作與數位基地，整合個人介紹、S0 無劇透原創小說書房、AI 實用工具分站、Readmoo 讀墨電子書與創作隨筆存檔。全站採純靜態架構部署於 GitHub Pages，並透過 `robots.txt` 與 `noai, noimageai` 中繼標籤防止內容被用於 AI 模型訓練。
 
 ## 站內分館與主要頁面
 
-- **個人入口首頁**（[`index.html`](index.html)）：站內六大分館導覽、數位商品與出版平台（Readmoo／Penana）、關於我。
-- **小說創作分館**（[`shelf/index.html`](shelf/index.html)）：四分頁統一入口，進入「作品書架與世界觀」優先展示六大系列精裝 SVG 書封與互動系列簡介，並呈現《藍月傳說》本傳 01–17 全冊含書脊編號之完整書架，搭配「S0 人物關係圖」、「視覺畫廊（39 張圖版）」與「原創原聲帶（10 張 OST 專輯）」。
+- **創作與數位基地首頁**（[`index.html`](index.html)）：站內六大分館導覽、數位商品與出版平台（Readmoo／Penana）、關於我。
+- **小說創作分館**（[`shelf/index.html`](shelf/index.html)）：四分頁統一入口，進入「作品書架與世界觀」優先展示六大系列精裝 SVG 書封與互動系列簡介，並呈現《藍月傳說》本傳 `藍月01`–`藍月17` 全冊含字數階層展開目錄、色彩區分之 `BG／BL／GL` 書脊與角色組串聯，搭配「S0 人物關係圖」、「視覺畫廊（39 張圖版）」與「原創原聲帶（10 張 OST 專輯）」。
 - **經典分頁保留入口**：
   - [`atlas/index.html`](atlas/index.html)：五大原創世界輿圖典藏檢視（PhotoSwipe v5 燈箱）。
   - [`gallery/index.html`](gallery/index.html)：美術館與音樂廳經典檢視。
@@ -19,7 +19,7 @@
 
 書架書目與世界觀導覽文字由 Markdown 驅動，修改後推送至 `master` 分支即可自動更新：
 
-- `content/works.md`：六大系列與各冊書目、書本編號（`- 編號:`）、字數、題材、性向、簡介與 Penana／Readmoo 連結。
+- `content/works.md`：六大系列與各冊書目、書本編號（`- 編號:`）、階層歸屬（`- 階段:`）、角色組串聯（`- 角色組:`）、收錄短篇清單（`- 收錄篇章:`）、字數、題材、性向、簡介與 Penana／Readmoo 連結。
 - `content/worlds.md`：五大原創世界觀的 S0 入坑氛圍與地理概要（委託作《費南伊連的新娘》不公開世界觀）。
 - `atlas/data/works.js`：輿圖地點、人物關係圖節點、畫廊清單與 OST 資料層。
 - `atlas/assets/`：書封、系列 LOGO、宣傳彩繪、世界印象圖與淨化版城邦地圖（上傳圖片前請先清除 EXIF 資訊）。

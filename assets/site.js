@@ -87,14 +87,26 @@
       var sec = readSection(buf); buf = [];
       if (curBook) {
         var f = sec.fields, w = parseFloat(f['字數']) || 0;
+        var kind = f['類型'] || '外傳';
         var rawNo = (f['編號'] || '').trim();
-        if (!rawNo) {
+        if (!rawNo && kind !== '本傳') {
           var vm = curBook.title.match(/(?:藍月|南都|外傳|後傳|前傳|Vol\.)\s*(\d{1,2})\b/i);
           if (vm) rawNo = vm[1].length === 1 ? ('0' + vm[1]) : vm[1];
         }
         curBook.id = f.id || (cur.id + '-' + cur.books.length);
-        curBook.kind = f['類型'] || '外傳';
+        curBook.kind = kind;
         curBook.volNo = rawNo;
+        curBook.stage = (f['階段'] || '').trim();
+        curBook.group = (f['角色組'] || f['關聯組'] || '').trim();
+        if (curBook.group) {
+          var gp = curBook.group.split(/[|｜]/);
+          curBook.groupKey = (gp[0] || '').trim();
+          curBook.groupLabel = (gp[1] || '').trim();
+        } else {
+          curBook.groupKey = '';
+          curBook.groupLabel = '';
+        }
+        curBook.stories = String(f['收錄篇章'] || '').split(/\s*\|\s*/).map(function (x) { return x.trim(); }).filter(Boolean);
         curBook.words = w;
         curBook.planned = /規劃中|預計|籌備/.test(f['狀態'] || '');
         curBook.bucket = (curBook.planned && !w) ? null : bucketOf(w);
