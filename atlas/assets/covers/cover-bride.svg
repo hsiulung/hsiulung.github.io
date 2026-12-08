@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="費南伊連的新娘 THE BRIDE OF FENAN ILIEN 精裝封面">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="費南伊連的新娘 BRIDE OF FENAN ILIEN 精裝封面">
   <defs>
     <linearGradient id="br_bg" x1="0" y1="0" x2="0.2" y2="1">
       <stop offset="0%" stop-color="#451a19"/>
@@ -62,10 +62,10 @@
     <rect x="28" y="28" width="544" height="844" fill="none" stroke="#e4cfb6" stroke-width="1.5" opacity="0.78"/>
     <rect x="40" y="40" width="520" height="820" fill="none" stroke="#e4cfb6" stroke-width="0.8" opacity="0.42"/>
     <line x1="88" y1="144" x2="512" y2="144" stroke="#e4cfb6" stroke-width="0.8" opacity="0.48"/>
-    <text x="300" y="114" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="14" fill="#ead8c5" letter-spacing="3.5">SERIES IV · THE BRIDE OF FENAN ILIEN</text>
+    <text x="300" y="114" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="14" fill="#ead8c5" letter-spacing="3.5">SERIES IV · BRIDE OF FENAN ILIEN</text>
 
     <text x="300" y="600" text-anchor="middle" font-family="'Noto Serif TC','PMingLiU',Georgia,serif" font-size="46" font-weight="700" fill="#faf2ea" letter-spacing="6">費南伊連的新娘</text>
-    <text x="300" y="650" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#e4cfb6" letter-spacing="4">THE BRIDE OF FENAN ILIEN</text>
+    <text x="300" y="650" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#e4cfb6" letter-spacing="4">BRIDE OF FENAN ILIEN</text>
     <line x1="176" y1="696" x2="278" y2="696" stroke="#e4cfb6" stroke-width="0.9" opacity="0.55"/>
     <polygon points="300,689 307,696 300,703 293,696" fill="none" stroke="#e4cfb6" stroke-width="1.2" opacity="0.78"/>
     <line x1="322" y1="696" x2="424" y2="696" stroke="#e4cfb6" stroke-width="0.9" opacity="0.55"/>

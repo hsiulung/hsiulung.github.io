@@ -1,7 +1,7 @@
 window.PORTAL_DATA = {
   meta: {
     author: "森千琉",
-    tagline: "五界史詩、雪夜城邦與安息之森——給新讀者的無劇透作品書房。",
+    tagline: "奇幻、冒險、職人、宮廷權謀、戀愛與 R18——依字數、性向與推薦外傳整理的作品書房。",
     stats: {
       seriesCount: "6 大系列",
       volumeCount: "52 冊作品",
@@ -30,7 +30,7 @@ window.PORTAL_DATA = {
       english: "MOON SAGA",
       category: "epic",
       categoryLabel: "史詩群像",
-      orientations: ["BG", "BL", "GL", "無CP"],
+      orientations: ["BG", "BL", "GL"],
       orientationLabel: "BG 為主・含 BL／GL 外後傳",
       lengthTier: "epic",
       lengthLabel: "190 萬字+ 史詩長篇",
@@ -119,7 +119,7 @@ window.PORTAL_DATA = {
         {
           title: "後傳｜常悠的國王陛下",
           kind: "後傳",
-          orientation: "無CP / 群像",
+          orientation: "群像",
           wordCount: "約 2.6 萬字",
           standalone: false,
           rating: null,
@@ -144,7 +144,7 @@ window.PORTAL_DATA = {
       english: "TALES OF SOUTHHEAVEN",
       category: "adventure",
       categoryLabel: "冒險奇幻",
-      orientations: ["BG", "無CP"],
+      orientations: ["BG"],
       orientationLabel: "BG・強強・青梅竹馬",
       lengthTier: "long",
       lengthLabel: "50–60 萬字中長篇",
@@ -179,11 +179,11 @@ window.PORTAL_DATA = {
         {
           title: "外傳 02｜我們的英雄王",
           kind: "外傳",
-          orientation: "無CP / 冒險日常",
+          orientation: "冒險日常",
           wordCount: "約 1.4 萬字",
           standalone: true,
           rating: null,
-          summary: "少年時期的夥伴相遇紀錄，寫曼德爾如何以實力與信任收服艾妲與可麗組成冒險小隊（無CP 冒險入門首推）。"
+          summary: "少年時期的夥伴相遇紀錄，寫曼德爾如何以實力與信任收服艾妲與可麗組成冒險小隊（冒險入門首推）。"
         },
         {
           title: "外傳 03｜消失的那三日",
@@ -219,7 +219,7 @@ window.PORTAL_DATA = {
       roman: "III",
       title: "獻給人偶的安魂曲",
       altTitle: "安息者：為人偶送葬的人偶師",
-      english: "Requiem for Marionettes",
+      english: "REQUIEM FOR THE MARIONETTES",
       category: "gothic",
       categoryLabel: "乙女向",
       orientations: ["BG"],
@@ -269,8 +269,8 @@ window.PORTAL_DATA = {
       id: "bride",
       roman: "IV",
       title: "費南伊連的新娘",
-      altTitle: "The Bride of Fenan Ilien",
-      english: "The Bride of Fenan Ilien",
+      altTitle: "BRIDE OF FENAN ILIEN",
+      english: "BRIDE OF FENAN ILIEN",
       category: "court",
       categoryLabel: "權謀成長",
       orientations: ["BG"],
@@ -284,9 +284,9 @@ window.PORTAL_DATA = {
       status: "本傳三部曲完結・含後傳 1 冊",
       volumeSummary: "4 冊（本傳 3 ＋ 後傳 1）",
       wordCount: "約 25.2 萬字",
-      tags: ["女性向權謀", "代嫁懸疑", "守城戰略", "列國博弈"],
+      tags: ["委託", "女性向權謀", "代嫁懸疑", "守城戰略", "列國博弈"],
       hook: "戰神遺孤代體弱王女遠嫁他國，卻踏入一場沒有新郎現身的婚禮，迎面而來的是宮廷試探與毒茶。",
-      atmosphere: "冷靜果決的弓箭手女主在列國夾縫間生存：從宮廷深處的試探周旋，到邊境要塞的堅守調度，一步步把被安排的棋局翻轉為自己的棋盤。",
+      atmosphere: "【委託作品｜原作・大綱設定：抹茶雪酪／小說撰寫：森千琉】冷靜果決的弓箭手女主在列國夾縫間生存：從宮廷深處的試探周旋，到邊境要塞的堅守調度，一步步把被安排的棋局翻轉為自己的棋盤。",
       readingUrl: "https://www.penana.com/user/66228/",
       mainlineCount: 3,
       mainlineList: [
@@ -311,7 +311,7 @@ window.PORTAL_DATA = {
       roman: "V",
       title: "坎提西諾爾",
       altTitle: "破籠而出・自由三部曲",
-      english: "Cantisynor",
+      english: "CANTISYNOR",
       category: "court",
       categoryLabel: "權謀成長",
       orientations: ["BL", "BG"],
@@ -369,12 +369,12 @@ window.PORTAL_DATA = {
       id: "hades",
       roman: "VI",
       title: "冥王的契約渡鴉",
-      altTitle: "The Raven of Annwn",
-      english: "The Raven of Annwn",
+      altTitle: "HADES' CONTRACT RAVEN",
+      english: "HADES' CONTRACT RAVEN",
       category: "myth",
-      categoryLabel: "神話療癒",
-      orientations: ["無CP", "BL"],
-      orientationLabel: "無CP／輕BL（雙男主相伴治癒）",
+      categoryLabel: "凱爾特神話",
+      orientations: ["BL"],
+      orientationLabel: "BL・凱爾特神話・療癒",
       lengthTier: "short",
       lengthLabel: "約 10 萬字單本完結",
       accent: "#3d4a57",
@@ -384,13 +384,13 @@ window.PORTAL_DATA = {
       status: "全一冊 V1.0 定稿完結",
       volumeSummary: "1 冊（完整單本全篇）",
       wordCount: "約 9.9 萬字",
-      tags: ["凱爾特神話風", "料理治癒", "薄明雙界", "單本完結"],
+      tags: ["凱爾特神話", "料理治癒", "薄明雙界", "單本完結"],
       hook: "在貧民窟靠外賣拼命求生的少年，為了籌措救援費用在廢棄毒沼神殿簽下契約——代價是每天替冥王煮一鍋熱湯。",
-      atmosphere: "結合凱爾特神話幽雪氛圍與煙火氣十足的家常料理。定稿採含蓄相伴深情（無CP／輕BL），篇幅僅 9.9 萬字且無須前情門檻，最適合週末一口氣讀完。",
+      atmosphere: "結合凱爾特神話幽雪氛圍與煙火氣十足的家常料理。採含蓄相伴深情（BL・凱爾特神話・療癒），篇幅僅 9.9 萬字且無須前情門檻，最適合週末一口氣讀完。",
       readingUrl: "https://www.penana.com/user/66228/",
       mainlineCount: 1,
       mainlineList: [
-        "V1.0 全本｜現世契約與安農冥界篇（無CP／輕BL・9.9 萬字）：九命少年格溫以一碗家常熱湯喚醒失落白鹿之冠的冥王艾利歐格，攜手展開跨越學院與薄明交界的治癒旅途。"
+        "V1.0 全本｜現世契約與安農冥界篇（BL・凱爾特神話・9.9 萬字）：九命少年格溫以一碗家常熱湯喚醒失落白鹿之冠的冥王艾利歐格，攜手展開跨越學院與薄明交界的治癒旅途。"
       ],
       sideStories: []
     }
@@ -1380,7 +1380,7 @@ window.PORTAL_DATA = {
     },
     {
       id: "cantis-ost01",
-      title: "《Cantisinoel OST 01：破籠雪櫻與金絲雀》",
+      title: "《CANTISYNOR OST 01：破籠雪櫻與金絲雀》",
       series: "坎提西諾爾｜雪夜破籠與跨海求學印象輯",
       tool: "Google Flow Music · Lyria 3 / 3.5",
       desc: "清脆古典鋼琴結合哥德搖滾節奏，穿梭於雪夜抗爭的孤傲、海路遠航的自由憧憬與雪櫻庭園微風之中。",

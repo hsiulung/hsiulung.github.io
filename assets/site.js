@@ -1,4 +1,4 @@
-/* 森千琉網站共用工具：markdown 解析、書本資料、回上一頁 */
+/* 森千琉網站共用工具：markdown 解析、書本資料、回上一頁與回到頂端 */
 (function () {
   var LINKS = {
     penanaAuthor: 'https://www.penana.com/user/66228/',
@@ -6,8 +6,9 @@
     tools: 'https://hsiulung.github.io/hsiulung417.github.io/'
   };
 
-  var GENRES = ['奇幻', '冒險', '職人', '宮廷權謀'];
-  var ORIENTS = ['BG', 'BL', 'GL', '無CP'];
+  var GENRES = ['奇幻', '冒險', '職人', '宮廷權謀', '戀愛', 'R18'];
+  var ORIENTS = ['BG', 'BL', 'GL'];
+  var ORIENT_LABELS = { BG: 'BG 戀愛', BL: 'BL 耽美', GL: 'GL 百合' };
   var BUCKETS = [
     { id: 's', label: '10 萬字內', test: function (w) { return w <= 10; } },
     { id: 'm', label: '50 萬字內', test: function (w) { return w > 10 && w <= 50; } },
@@ -67,7 +68,7 @@
     var fields = {}, i = 0;
     while (i < lines.length && !lines[i].trim()) i++;
     for (; i < lines.length; i++) {
-      var m = lines[i].match(/^\s*-\s*([^:：\s][^:：]{0,12})\s*[:：]\s*(.*)$/);
+      var m = lines[i].match(/^\s*-\s*([^:：\s][^:：]{0,14})\s*[:：]\s*(.*)$/);
       if (!m) break;
       fields[m[1].trim()] = m[2].trim();
     }
@@ -88,11 +89,14 @@
         curBook.id = f.id || (cur.id + '-' + cur.books.length);
         curBook.kind = f['類型'] || '外傳';
         curBook.words = w;
-        curBook.bucket = bucketOf(w);
+        curBook.planned = /規劃中|預計|籌備/.test(f['狀態'] || '');
+        curBook.bucket = (curBook.planned && !w) ? null : bucketOf(w);
         curBook.orients = splitList(f['性向']);
         curBook.tags = splitList(f['標籤']);
-        curBook.standalone = /^(是|yes|y|true)$/i.test(f['獨立試讀'] || '');
-        curBook.rating = f['分級'] || '';
+        curBook.recommended = /^(是|yes|y|true)$/i.test(f['推薦'] || f['獨立試讀'] || '');
+        curBook.standalone = curBook.recommended;
+        curBook.r18 = /18|R18|🔞/i.test(f['分級'] || '');
+        curBook.rating = curBook.r18 ? '🔞' : '';
         curBook.penana = safeUrl(f.Penana || f.penana);
         curBook.ebook = safeUrl(f['電子書']);
         curBook.body = sec.body;
@@ -105,6 +109,9 @@
         cur.id = g.id || ('s' + series.length);
         cur.english = g['英文'] || '';
         cur.cover = g['封面'] || '';
+        cur.logo = g['LOGO'] || g['logo'] || '';
+        cur.impression = g['印象圖'] || '';
+        cur.commission = g['委託'] || '';
         cur.color = /^#[0-9a-f]{3,8}$/i.test(g['色'] || '') ? g['色'] : '#6b5b4b';
         cur.genres = splitList(g['題材']);
         cur.reader = g['讀者向'] || '';
@@ -125,9 +132,17 @@
     series.forEach(function (s) {
       s.main = s.books.filter(function (b) { return b.isMain; })[0] || s.books[0];
       s.orients = [];
+      s.hasR18 = false;
       s.books.forEach(function (b) {
-        b.genres = s.genres;
-        b.orients.forEach(function (o) { if (s.orients.indexOf(o) < 0) s.orients.push(o); });
+        var bg = s.genres.slice();
+        if (b.r18 && bg.indexOf('R18') < 0) {
+          bg.push('R18');
+          s.hasR18 = true;
+        }
+        b.genres = bg;
+        b.orients.forEach(function (o) {
+          if (ORIENTS.indexOf(o) >= 0 && s.orients.indexOf(o) < 0) s.orients.push(o);
+        });
       });
     });
     return series;
@@ -172,10 +187,32 @@
     goBack(el.getAttribute('data-back') || el.getAttribute('href'));
   });
 
+  /* 回到頂端按鈕 */
+  window.addEventListener('DOMContentLoaded', function () {
+    if (document.getElementById('back-to-top')) return;
+    var btn = document.createElement('button');
+    btn.id = 'back-to-top';
+    btn.className = 'back-to-top';
+    btn.type = 'button';
+    btn.setAttribute('aria-label', '回到頁面頂端');
+    btn.textContent = '↑ 頂端';
+    document.body.appendChild(btn);
+
+    function syncTop() {
+      var y = window.scrollY || window.pageYOffset || 0;
+      btn.classList.toggle('is-visible', y > 320);
+    }
+    btn.addEventListener('click', function () {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    window.addEventListener('scroll', syncTop, { passive: true });
+    syncTop();
+  });
+
   function wordLabel(w) { return '約 ' + (Math.round(w * 10) / 10) + ' 萬字'; }
 
   window.Site = {
-    LINKS: LINKS, GENRES: GENRES, ORIENTS: ORIENTS, BUCKETS: BUCKETS,
+    LINKS: LINKS, GENRES: GENRES, ORIENTS: ORIENTS, ORIENT_LABELS: ORIENT_LABELS, BUCKETS: BUCKETS,
     esc: esc, inline: inline, block: block, parseWorks: parseWorks, parseWorlds: parseWorlds,
     load: load, goBack: goBack, wordLabel: wordLabel, bucketOf: bucketOf
   };

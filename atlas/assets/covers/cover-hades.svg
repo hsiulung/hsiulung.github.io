@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="冥王的契約渡鴉 THE RAVEN OF ANNWN 精裝封面">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="冥王的契約渡鴉 HADES' CONTRACT RAVEN 精裝封面">
   <defs>
     <linearGradient id="hd_bg" x1="0" y1="0" x2="0.2" y2="1">
       <stop offset="0%" stop-color="#192129"/>
@@ -70,10 +70,10 @@
     <rect x="28" y="28" width="544" height="844" fill="none" stroke="#c9d2d6" stroke-width="1.5" opacity="0.75"/>
     <rect x="40" y="40" width="520" height="820" fill="none" stroke="#c9d2d6" stroke-width="0.8" opacity="0.4"/>
     <line x1="92" y1="144" x2="508" y2="144" stroke="#c9d2d6" stroke-width="0.8" opacity="0.46"/>
-    <text x="300" y="114" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="14" fill="#d4dde0" letter-spacing="4">SERIES VI · THE RAVEN OF ANNWN</text>
+    <text x="300" y="114" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="14" fill="#d4dde0" letter-spacing="4">SERIES VI · HADES' CONTRACT RAVEN</text>
 
     <text x="300" y="600" text-anchor="middle" font-family="'Noto Serif TC','PMingLiU',Georgia,serif" font-size="46" font-weight="700" fill="#f3f6f7" letter-spacing="6">冥王的契約渡鴉</text>
-    <text x="300" y="650" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#c9d2d6" letter-spacing="5">THE RAVEN OF ANNWN</text>
+    <text x="300" y="650" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#c9d2d6" letter-spacing="5">HADES' CONTRACT RAVEN</text>
     <line x1="176" y1="696" x2="278" y2="696" stroke="#c9d2d6" stroke-width="0.9" opacity="0.52"/>
     <polygon points="300,689 307,696 300,703 293,696" fill="none" stroke="#c9d2d6" stroke-width="1.2" opacity="0.78"/>
     <line x1="322" y1="696" x2="424" y2="696" stroke="#c9d2d6" stroke-width="0.9" opacity="0.52"/>
