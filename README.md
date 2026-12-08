@@ -1,0 +1,27 @@
+# 森千琉｜個人網站與作品書房
+
+🌐 **線上首頁**：[https://hsiulung.github.io/](https://hsiulung.github.io/)
+
+森千琉（筆名：琉／修龍）的個人工作室入口與 S0 無劇透原創小說展示書房。全站採純靜態架構部署於 GitHub Pages，並透過 `robots.txt` 與 `noai, noimageai` 中繼標籤防止內容被用於 AI 模型訓練。
+
+## 站內分館與主要頁面
+
+- **個人入口首頁**（[`index.html`](index.html)）：站內六大分館導覽、數位商品與出版平台（Readmoo／Penana）、關於我。
+- **小說創作分館**（[`shelf/index.html`](shelf/index.html)）：四分頁統一入口，整合「作品書架與世界觀」、「S0 人物關係圖」、「視覺畫廊（39 張圖版）」與「原創原聲帶（10 張 OST 專輯）」。
+- **經典分頁保留入口**：
+  - [`atlas/index.html`](atlas/index.html)：五大原創世界輿圖典藏檢視（PhotoSwipe v5 燈箱）。
+  - [`gallery/index.html`](gallery/index.html)：美術館與音樂廳經典檢視。
+- **延伸站點**：
+  - [實用網頁小工具集](https://hsiulung.github.io/hsiulung417.github.io/)（倉庫：`hsiulung/hsiulung417.github.io`）
+  - [琉的灰色日誌](https://hsiulung.github.io/chantmoon/)（倉庫：`hsiulung/chantmoon`）
+
+## 內容驅動與日常維護
+
+書架書目與世界觀導覽文字由 Markdown 驅動，修改後推送至 `master` 分支即可自動更新：
+
+- `content/works.md`：六大系列與各冊書目、字數、題材、性向、簡介與 Penana／Readmoo 連結。
+- `content/worlds.md`：五大原創世界觀的 S0 入坑氛圍與地理概要（委託作《費南伊連的新娘》不公開世界觀）。
+- `atlas/data/works.js`：輿圖地點、人物關係圖節點、畫廊清單與 OST 資料層。
+- `atlas/assets/`：書封、系列 LOGO、宣傳彩繪、世界印象圖與淨化版城邦地圖（上傳圖片前請先清除 EXIF 資訊）。
+
+> ⚠️ **公開邊界**：本倉庫僅收錄可公開之 S0 無劇透簡介與靜態資源；創作原稿與完整設定集保留於私密倉庫 `hsiulung/ArcLibrary`，不得合併進本公開庫。
