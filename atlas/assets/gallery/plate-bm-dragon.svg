@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="藍月常悠龍組｜常悠的龍妃大人：飛龍、雲海尖塔、王冠與暮色天燈印象圖">
+  <defs>
+    <linearGradient id="dr_sky" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#131730"/>
+      <stop offset="50%" stop-color="#2c2444"/>
+      <stop offset="85%" stop-color="#693637"/>
+      <stop offset="100%" stop-color="#351b26"/>
+    </linearGradient>
+    <radialGradient id="dr_sun" cx="50%" cy="56%" r="36%">
+      <stop offset="0%" stop-color="#ffd991" stop-opacity="0.46"/>
+      <stop offset="60%" stop-color="#d46a4e" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#2c2444" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="dr_body" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e2b45e"/>
+      <stop offset="48%" stop-color="#a8413a"/>
+      <stop offset="100%" stop-color="#5d1f26"/>
+    </linearGradient>
+    <linearGradient id="dr_wing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9e393a" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#3d1720" stop-opacity="0.92"/>
+    </linearGradient>
+  </defs>
+
+  <g id="layer-sky-backdrop">
+    <rect width="1200" height="800" fill="url(#dr_sky)"/>
+    <circle cx="600" cy="410" r="320" fill="url(#dr_sun)"/>
+    <g fill="#fce3b4" opacity="0.65">
+      <circle cx="170" cy="130" r="1.5"/><circle cx="310" cy="95" r="1.7"/><circle cx="480" cy="110" r="1.3"/>
+      <circle cx="770" cy="105" r="1.6"/><circle cx="940" cy="145" r="1.8"/><circle cx="1055" cy="190" r="1.4"/>
+    </g>
+  </g>
+
+  <g id="layer-topography">
+    <!-- Changyou Citadel Spire & Cloud Sea -->
+    <g fill="#22172c" stroke="#d5a66a" stroke-width="1" opacity="0.88">
+      <rect x="572" y="450" width="56" height="165"/>
+      <polygon points="566,450 600,378 634,450"/>
+      <rect x="518" y="492" width="42" height="123"/>
+      <polygon points="514,492 539,438 564,492"/>
+      <rect x="640" y="492" width="42" height="123"/>
+      <polygon points="636,492 661,438 686,492"/>
+    </g>
+    <path d="M40 590 Q240 535 450 572 T850 562 T1160 582 L1160 660 L40 660 Z" fill="#2d1c33" opacity="0.8"/>
+    <path d="M90 568 Q340 540 600 565 T1110 555" fill="none" stroke="#f0c888" stroke-width="1.3" opacity="0.45"/>
+  </g>
+
+  <g id="layer-architecture-focal">
+    <!-- Sweeping Crimson-Gold Dragon Silhouette with Spread Wings -->
+    <g>
+      <!-- Left & Right Spread Membrane Wings -->
+      <path d="M565 305 C455 155, 290 140, 210 218 C275 232, 315 268, 330 315 C382 288, 435 292, 470 332 C505 312, 535 312, 565 305 Z" fill="url(#dr_wing)" stroke="#f0c87a" stroke-width="1.5"/>
+      <path d="M625 290 C735 145, 905 135, 985 215 C920 228, 875 262, 860 308 C810 282, 755 288, 720 326 C685 306, 655 304, 625 290 Z" fill="url(#dr_wing)" stroke="#f0c87a" stroke-width="1.5"/>
+      <!-- Wing bone struts -->
+      <g stroke="#f6d899" stroke-width="1.1" fill="none" opacity="0.72">
+        <path d="M555 298 L330 202 M545 304 L375 268 M635 284 L860 198 M645 292 L815 262"/>
+      </g>
+      <!-- Serpentine Coiled Dragon Body -->
+      <path d="M295 455 C345 505, 445 480, 495 395 C530 335, 575 270, 625 255 C675 240, 720 285, 690 340 C658 398, 565 405, 595 470 C625 535, 765 510, 865 430" fill="none" stroke="url(#dr_body)" stroke-width="26" stroke-linecap="round"/>
+      <path d="M295 455 C345 505, 445 480, 495 395 C530 335, 575 270, 625 255 C675 240, 720 285, 690 340" fill="none" stroke="#fae2a8" stroke-width="2" stroke-dasharray="10 8" opacity="0.75"/>
+      <!-- Horned Dragon Head -->
+      <g transform="translate(650,248) rotate(-18)">
+        <path d="M-24 -8 C-8 -24, 34 -22, 54 -4 C34 8, 8 14, -18 10 Z" fill="#9c3737" stroke="#f7d996" stroke-width="1.4"/>
+        <!-- Swept Golden Horns -->
+        <path d="M-6 -16 C-28 -44, -62 -56, -84 -48 C-56 -38, -32 -22, -14 -8" fill="#f2cf84"/>
+        <path d="M6 -14 C-10 -38, -34 -50, -54 -44 C-32 -34, -12 -18, 2 -8" fill="#e5b865"/>
+        <circle cx="24" cy="-6" r="3" fill="#fff3c4"/>
+      </g>
+      <!-- Dragon Tail Flame Tip -->
+      <polygon points="865,430 905,405 890,442 918,452 872,462" fill="#f3ca7e" stroke="#b94842" stroke-width="1.2"/>
+    </g>
+    <!-- Floating Royal Crown Above Cloud Citadel -->
+    <g transform="translate(600,348)" stroke="#fae2a2" stroke-width="1.2" fill="#d9a44e" opacity="0.92">
+      <polygon points="-24,10 -28,-10 -12,0 0,-18 12,0 28,-10 24,10"/>
+      <circle cx="0" cy="-21" r="2.5" fill="#fff5d0"/>
+    </g>
+  </g>
+
+  <g id="layer-foreground-reflection">
+    <!-- Floating Glowing Twilight Lanterns -->
+    <g>
+      <rect x="240" y="385" width="14" height="20" rx="4" fill="#ffe19e" opacity="0.85"/>
+      <rect x="355" y="510" width="12" height="17" rx="3" fill="#ffd282" opacity="0.75"/>
+      <rect x="835" y="495" width="13" height="18" rx="4" fill="#ffe19e" opacity="0.82"/>
+      <rect x="945" y="370" width="15" height="21" rx="4" fill="#ffd68c" opacity="0.88"/>
+      <rect x="468" y="605" width="10" height="14" rx="3" fill="#ffd07b" opacity="0.65"/>
+      <rect x="720" y="602" width="10" height="14" rx="3" fill="#ffd07b" opacity="0.65"/>
+    </g>
+  </g>
+
+  <g id="layer-editorial-frame">
+    <rect x="24" y="24" width="1152" height="752" fill="none" stroke="#d8c89e" stroke-width="1.4" opacity="0.72"/>
+    <rect x="36" y="36" width="1128" height="728" fill="none" stroke="#d8c89e" stroke-width="0.7" opacity="0.4"/>
+    <g stroke="#d8c89e" stroke-width="1.1" fill="none" opacity="0.65">
+      <path d="M24 58 L58 24 M1176 58 L1142 24 M24 742 L58 776 M1176 742 L1142 776"/>
+    </g>
+    <text x="600" y="718" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="24" font-weight="700" fill="#f7f1e3" letter-spacing="4">藍月常悠龍組 · 常悠的龍妃大人</text>
+    <text x="600" y="748" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#c7d4e2" letter-spacing="3.5">MOON SAGA · THE DRAGON CONSORT &amp; KING OF CHANGYOU</text>
+  </g>
+</svg>

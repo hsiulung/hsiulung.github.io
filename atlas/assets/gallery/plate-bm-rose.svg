@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="藍月花組｜女武神的黑玫瑰：黑玫瑰、交錯聖劍與暗紅星火印象圖">
+  <defs>
+    <radialGradient id="rs_bg" cx="50%" cy="44%" r="58%">
+      <stop offset="0%" stop-color="#3b1521"/>
+      <stop offset="55%" stop-color="#1e0b12"/>
+      <stop offset="100%" stop-color="#0d0609"/>
+    </radialGradient>
+    <linearGradient id="rs_blade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2f4f8"/>
+      <stop offset="50%" stop-color="#9ca6b8"/>
+      <stop offset="100%" stop-color="#586170"/>
+    </linearGradient>
+    <linearGradient id="rs_gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fae4a8"/>
+      <stop offset="100%" stop-color="#b9863a"/>
+    </linearGradient>
+    <radialGradient id="rs_petal_dark" cx="45%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#3a1722"/>
+      <stop offset="55%" stop-color="#180a10"/>
+      <stop offset="100%" stop-color="#090407"/>
+    </radialGradient>
+  </defs>
+
+  <g id="layer-sky-backdrop">
+    <rect width="1200" height="800" fill="url(#rs_bg)"/>
+    <circle cx="600" cy="340" r="245" fill="none" stroke="#c89b54" stroke-width="1" opacity="0.35"/>
+    <circle cx="600" cy="340" r="226" fill="none" stroke="#a63c52" stroke-width="0.9" stroke-dasharray="4 6" opacity="0.45"/>
+    <g fill="#f0c87e" opacity="0.7">
+      <circle cx="260" cy="210" r="1.8"/><circle cx="310" cy="460" r="1.4"/><circle cx="420" cy="145" r="1.6"/>
+      <circle cx="790" cy="170" r="1.9"/><circle cx="930" cy="260" r="1.5"/><circle cx="885" cy="480" r="1.7"/>
+      <circle cx="485" cy="540" r="1.3"/><circle cx="725" cy="525" r="1.4"/>
+    </g>
+  </g>
+
+  <g id="layer-topography">
+    <!-- Crossed Valkyrie rapiers behind the black rose -->
+    <g stroke-linecap="round">
+      <g transform="translate(600,350) rotate(36)">
+        <polygon points="0,-275 8,160 0,180 -8,160" fill="url(#rs_blade)" stroke="#e8ecf4" stroke-width="0.7" opacity="0.82"/>
+        <path d="M-36 165 Q0 148 36 165 L28 176 Q0 162 -28 176 Z" fill="url(#rs_gold)"/>
+        <rect x="-5" y="172" width="10" height="58" rx="3" fill="#2e161c" stroke="url(#rs_gold)" stroke-width="1.2"/>
+        <circle cx="0" cy="236" r="9" fill="url(#rs_gold)"/>
+      </g>
+      <g transform="translate(600,350) rotate(-36)">
+        <polygon points="0,-275 8,160 0,180 -8,160" fill="url(#rs_blade)" stroke="#e8ecf4" stroke-width="0.7" opacity="0.82"/>
+        <path d="M-36 165 Q0 148 36 165 L28 176 Q0 162 -28 176 Z" fill="url(#rs_gold)"/>
+        <rect x="-5" y="172" width="10" height="58" rx="3" fill="#2e161c" stroke="url(#rs_gold)" stroke-width="1.2"/>
+        <circle cx="0" cy="236" r="9" fill="url(#rs_gold)"/>
+      </g>
+    </g>
+  </g>
+
+  <g id="layer-architecture-focal">
+    <!-- Thorny Stem & Leaves -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M600 400 C606 470, 586 540, 598 635" stroke="#2d3b2b" stroke-width="6"/>
+      <path d="M600 400 C606 470, 586 540, 598 635" stroke="#98af8c" stroke-width="1.2" opacity="0.55"/>
+      <!-- Thorns -->
+      <polygon points="598,465 578,456 597,478" fill="#4e2632" stroke="#c88d98" stroke-width="0.8"/>
+      <polygon points="595,525 616,515 594,538" fill="#4e2632" stroke="#c88d98" stroke-width="0.8"/>
+      <polygon points="595,582 574,574 595,595" fill="#4e2632" stroke="#c88d98" stroke-width="0.8"/>
+      <!-- Rose Leaves -->
+      <path d="M597 492 C540 468, 492 486, 476 520 C520 532, 566 524, 597 492 Z" fill="#1b261c" stroke="#758f6e" stroke-width="1.2"/>
+      <path d="M594 550 C650 526, 704 544, 720 578 C674 590, 628 580, 594 550 Z" fill="#1b261c" stroke="#758f6e" stroke-width="1.2"/>
+    </g>
+    <!-- Lush Layered Velvety Black Rose -->
+    <g transform="translate(600,322)" stroke="#b8445c" stroke-width="1.4" stroke-linejoin="round">
+      <!-- Outer guard petals -->
+      <path d="M0 -138 C-58 -150, -128 -106, -124 -42 C-120 12, -62 46, 0 38 C62 46, 120 12, 124 -42 C128 -106, 58 -150, 0 -138 Z" fill="url(#rs_petal_dark)"/>
+      <path d="M-128 -16 C-152 38, -110 110, -40 116 C0 120, 26 88, 0 58 Z" fill="url(#rs_petal_dark)"/>
+      <path d="M128 -16 C152 38, 110 110, 40 116 C0 120, -26 88, 0 58 Z" fill="url(#rs_petal_dark)"/>
+      <path d="M-84 74 C-52 132, 52 132, 84 74 C52 94, -52 94, -84 74 Z" fill="#14070c"/>
+      <!-- Mid layered petals -->
+      <path d="M0 -106 C-62 -106, -98 -56, -86 4 C-74 52, -26 76, 0 64 C26 76, 74 52, 86 4 C98 -56, 62 -106, 0 -106 Z" fill="#1c0b12"/>
+      <path d="M-76 -48 C-102 -8, -72 58, -10 66 C18 70, 34 38, 8 18 Z" fill="#12060b"/>
+      <path d="M76 -48 C102 -8, 72 58, 10 66 C-18 70, -34 38, -8 18 Z" fill="#12060b"/>
+      <!-- Inner rose whorl with crimson rim glow -->
+      <path d="M0 -72 C-46 -72, -64 -26, -48 18 C-34 50, 34 50, 48 18 C64 -26, 46 -72, 0 -72 Z" fill="#230d16" stroke="#d85b74" stroke-width="1.5"/>
+      <path d="M-34 -32 C-42 -4, -18 28, 14 26 C38 24, 42 -18, 12 -38 C-8 -50, -28 -44, -34 -32 Z" fill="#13060a" stroke="#e06b82"/>
+      <path d="M-14 -20 C-22 -4, -10 14, 8 12 C22 10, 22 -14, 4 -22 Z" fill="#2c101b" stroke="#f0c87e" stroke-width="1.2"/>
+    </g>
+  </g>
+
+  <g id="layer-foreground-reflection">
+    <!-- Falling dark rose petals -->
+    <g fill="#260c15" stroke="#c84c66" stroke-width="1" opacity="0.88">
+      <path d="M350 520 C332 508, 320 530, 342 544 C362 542, 366 530, 350 520 Z"/>
+      <path d="M845 480 C866 470, 876 492, 854 506 C834 504, 830 490, 845 480 Z"/>
+      <path d="M460 618 C446 608, 440 628, 458 636 C474 634, 474 624, 460 618 Z"/>
+      <path d="M750 610 C768 604, 770 624, 750 630 C734 626, 734 614, 750 610 Z"/>
+    </g>
+  </g>
+
+  <g id="layer-editorial-frame">
+    <rect x="24" y="24" width="1152" height="752" fill="none" stroke="#d8c89e" stroke-width="1.4" opacity="0.72"/>
+    <rect x="36" y="36" width="1128" height="728" fill="none" stroke="#d8c89e" stroke-width="0.7" opacity="0.4"/>
+    <g stroke="#d8c89e" stroke-width="1.1" fill="none" opacity="0.65">
+      <path d="M24 58 L58 24 M1176 58 L1142 24 M24 742 L58 776 M1176 742 L1142 776"/>
+    </g>
+    <text x="600" y="718" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="24" font-weight="700" fill="#f7f1e3" letter-spacing="4">藍月花組 · 女武神的黑玫瑰</text>
+    <text x="600" y="748" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#c7d4e2" letter-spacing="3.5">MOON SAGA · BLACK ROSE OF THE VALKYRIE · HANA DUO</text>
+  </g>
+</svg>

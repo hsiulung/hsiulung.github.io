@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="藍月罪衍組｜罪詠 × 罪衍：暗紅蝕月、雙王座王冠與鐘塔印象圖">
+  <defs>
+    <radialGradient id="si_sky" cx="50%" cy="38%" r="58%">
+      <stop offset="0%" stop-color="#3c111b"/>
+      <stop offset="52%" stop-color="#1c0a12"/>
+      <stop offset="100%" stop-color="#0b0508"/>
+    </radialGradient>
+    <radialGradient id="si_eclipse" cx="50%" cy="50%" r="50%">
+      <stop offset="68%" stop-color="#0e060a"/>
+      <stop offset="92%" stop-color="#c43448"/>
+      <stop offset="100%" stop-color="#f2c47c" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="layer-sky-backdrop">
+    <rect width="1200" height="800" fill="url(#si_sky)"/>
+    <!-- Crimson Eclipse Moon -->
+    <circle cx="600" cy="270" r="148" fill="#c9364a" opacity="0.32"/>
+    <circle cx="600" cy="270" r="118" fill="url(#si_eclipse)" stroke="#eb7685" stroke-width="1.6"/>
+    <g fill="#f0c888" opacity="0.55">
+      <circle cx="240" cy="145" r="1.4"/><circle cx="385" cy="115" r="1.6"/>
+      <circle cx="825" cy="120" r="1.5"/><circle cx="960" cy="165" r="1.7"/>
+    </g>
+  </g>
+
+  <g id="layer-topography">
+    <path d="M0 570 L210 520 L420 555 L600 515 L790 555 L990 520 L1200 568 L1200 800 L0 800 Z" fill="#12070c" opacity="0.92"/>
+  </g>
+
+  <g id="layer-architecture-focal">
+    <!-- Towering Gothic Clock / Bell Tower -->
+    <g fill="#160910" stroke="#c89b5d" stroke-width="1.3">
+      <rect x="546" y="255" width="108" height="330"/>
+      <polygon points="536,255 600,130 664,255"/>
+      <rect x="502" y="348" width="44" height="237"/>
+      <polygon points="498,348 524,295 550,348"/>
+      <rect x="654" y="348" width="44" height="237"/>
+      <polygon points="650,348 676,295 702,348"/>
+      <!-- Glowing Rose Window -->
+      <circle cx="600" cy="340" r="32" fill="#8f2034" stroke="#eccb84" stroke-width="1.4"/>
+      <circle cx="600" cy="340" r="16" fill="none" stroke="#eccb84" stroke-width="1"/>
+      <path d="M582 505 L582 425 Q600 398 618 425 L618 505 Z" fill="#4f1220" stroke="#eccb84"/>
+    </g>
+    <!-- Twin Imperial Crowns (Father & Son) Entwined by Gold Thorns -->
+    <g stroke="#f0cd84" stroke-width="1.5" fill="#2c101b">
+      <g transform="translate(360,395)">
+        <polygon points="-46,24 -54,-22 -24,0 0,-36 24,0 54,-22 46,24"/>
+        <circle cx="0" cy="-42" r="4" fill="#d94458"/>
+      </g>
+      <g transform="translate(840,420) scale(0.88)">
+        <polygon points="-46,24 -54,-22 -24,0 0,-36 24,0 54,-22 46,24"/>
+        <circle cx="0" cy="-42" r="4" fill="#d94458"/>
+      </g>
+    </g>
+    <path d="M360 430 C445 475, 515 445, 600 468 C685 445, 755 480, 840 448" fill="none" stroke="#c89b5d" stroke-width="1.4" stroke-dasharray="6 4" opacity="0.72"/>
+  </g>
+
+  <g id="layer-foreground-reflection">
+    <!-- Drifting Dark Feathers -->
+    <g fill="#220b14" stroke="#9e5a6a" stroke-width="0.9" opacity="0.85">
+      <path d="M265 495 C290 480, 325 495, 340 520 C310 522, 282 512, 265 495 Z"/>
+      <path d="M935 505 C910 490, 875 505, 860 530 C890 532, 918 522, 935 505 Z"/>
+      <path d="M510 618 C535 606, 560 622, 570 640 C545 642, 522 632, 510 618 Z"/>
+    </g>
+  </g>
+
+  <g id="layer-editorial-frame">
+    <rect x="24" y="24" width="1152" height="752" fill="none" stroke="#d8c89e" stroke-width="1.4" opacity="0.72"/>
+    <rect x="36" y="36" width="1128" height="728" fill="none" stroke="#d8c89e" stroke-width="0.7" opacity="0.4"/>
+    <g stroke="#d8c89e" stroke-width="1.1" fill="none" opacity="0.65">
+      <path d="M24 58 L58 24 M1176 58 L1142 24 M24 742 L58 776 M1176 742 L1142 776"/>
+    </g>
+    <text x="600" y="718" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="24" font-weight="700" fill="#f7f1e3" letter-spacing="4">藍月罪衍組 · 罪詠 × 罪衍</text>
+    <text x="600" y="748" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#c7d4e2" letter-spacing="3.5">MOON SAGA · HYMN OF SIN &amp; TWIN IMPERIAL THRONES</text>
+  </g>
+</svg>

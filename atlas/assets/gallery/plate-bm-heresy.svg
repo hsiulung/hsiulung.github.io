@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="藍月龍王組｜異端的精靈與無名龍王：月夜龍翼與精靈血荊花枝印象圖">
+  <defs>
+    <linearGradient id="hr_sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08171c"/>
+      <stop offset="50%" stop-color="#133138"/>
+      <stop offset="100%" stop-color="#1d2f45"/>
+    </linearGradient>
+    <radialGradient id="hr_moon" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="72%" stop-color="#dbeaf8"/>
+      <stop offset="100%" stop-color="#92b6d9"/>
+    </radialGradient>
+    <radialGradient id="hr_glow" cx="50%" cy="42%" r="45%">
+      <stop offset="0%" stop-color="#9fe0da" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#133138" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g id="layer-sky-backdrop">
+    <rect width="1200" height="800" fill="url(#hr_sky)"/>
+    <circle cx="600" cy="330" r="310" fill="url(#hr_glow)"/>
+    <g fill="#e6f5f0" opacity="0.72">
+      <circle cx="190" cy="120" r="1.4"/><circle cx="315" cy="175" r="1.7"/><circle cx="485" cy="95" r="1.3"/>
+      <circle cx="755" cy="105" r="1.5"/><circle cx="920" cy="150" r="1.8"/><circle cx="1040" cy="215" r="1.4"/>
+    </g>
+    <!-- Full Luminous Moon -->
+    <circle cx="600" cy="330" r="118" fill="url(#hr_moon)" opacity="0.94"/>
+    <circle cx="600" cy="330" r="154" fill="none" stroke="#c8e6e2" stroke-width="0.9" stroke-dasharray="4 6" opacity="0.45"/>
+  </g>
+
+  <g id="layer-topography">
+    <path d="M0 565 Q300 540 600 565 T1200 555 L1200 800 L0 800 Z" fill="#0c1b24" opacity="0.92"/>
+    <line x1="0" y1="565" x2="1200" y2="565" stroke="#80bebd" stroke-width="1.2" opacity="0.55"/>
+  </g>
+
+  <g id="layer-architecture-focal">
+    <!-- Left: Heretic Elf's Black-Forest Bramble Branch & Glowing Leaves / Crimson Thorns -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M120 490 C250 450, 395 360, 560 328" stroke="#2c4e43" stroke-width="7"/>
+      <path d="M120 490 C250 450, 395 360, 560 328" stroke="#85d2b3" stroke-width="1.5" opacity="0.7"/>
+      <path d="M310 412 C345 340, 415 275, 488 265" stroke="#366253" stroke-width="4"/>
+      <g fill="#4db591" stroke="#c9f7e3" stroke-width="1">
+        <path d="M275 415 C258 390, 272 365, 294 374 C298 392, 290 408, 275 415 Z"/>
+        <path d="M385 372 C368 345, 384 322, 405 332 C408 350, 398 365, 385 372 Z"/>
+        <path d="M475 338 C466 312, 488 295, 505 310 C504 328, 490 338, 475 338 Z"/>
+        <path d="M442 280 C432 256, 452 240, 468 254 C468 270, 455 278, 442 280 Z"/>
+      </g>
+      <!-- Crimson Blood-Thorn Blossoms -->
+      <g fill="#a32842" stroke="#f09cae" stroke-width="1">
+        <circle cx="335" cy="402" r="9"/>
+        <circle cx="496" cy="264" r="10"/>
+        <circle cx="560" cy="328" r="7"/>
+      </g>
+    </g>
+
+    <!-- Right: Nameless Dragon Wing Arching Gently Toward the Branch -->
+    <g>
+      <path d="M1080 485 C965 370, 815 245, 636 316 C706 322, 748 350, 772 396 C824 372, 878 380, 916 420 C962 405, 1020 428, 1080 485 Z" fill="#1e3148" stroke="#c8ddf2" stroke-width="1.6" opacity="0.94"/>
+      <g stroke="#dce9f7" stroke-width="1.1" fill="none" opacity="0.65">
+        <path d="M980 405 L698 308 M962 418 L758 368 M945 432 L855 400"/>
+      </g>
+      <!-- Golden-silver meeting spark between fingertip/branch & wingtip -->
+      <circle cx="598" cy="322" r="18" fill="#ffffff" opacity="0.18"/>
+      <circle cx="598" cy="322" r="5" fill="#fff4cf"/>
+    </g>
+  </g>
+
+  <g id="layer-foreground-reflection">
+    <!-- Moonlit Ripples on Calm Water -->
+    <g stroke="#d5e9f8" stroke-linecap="round" opacity="0.52">
+      <line x1="515" y1="600" x2="685" y2="600" stroke-width="2.2"/>
+      <line x1="540" y1="622" x2="660" y2="622" stroke-width="1.6"/>
+      <line x1="564" y1="644" x2="636" y2="644" stroke-width="1.2"/>
+    </g>
+  </g>
+
+  <g id="layer-editorial-frame">
+    <rect x="24" y="24" width="1152" height="752" fill="none" stroke="#d8c89e" stroke-width="1.4" opacity="0.72"/>
+    <rect x="36" y="36" width="1128" height="728" fill="none" stroke="#d8c89e" stroke-width="0.7" opacity="0.4"/>
+    <g stroke="#d8c89e" stroke-width="1.1" fill="none" opacity="0.65">
+      <path d="M24 58 L58 24 M1176 58 L1142 24 M24 742 L58 776 M1176 742 L1142 776"/>
+    </g>
+    <text x="600" y="718" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="24" font-weight="700" fill="#f7f1e3" letter-spacing="4">藍月龍王組 · 異端的精靈與無名龍王</text>
+    <text x="600" y="748" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#c7d4e2" letter-spacing="3.5">MOON SAGA · THE HERETIC ELF &amp; THE NAMELESS DRAGON KING</text>
+  </g>
+</svg>

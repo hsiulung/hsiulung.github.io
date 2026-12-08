@@ -47,7 +47,7 @@
     cover: '作品書封',
     logo: '作品 LOGO',
     art: '宣傳彩繪',
-    impression: '世界印象圖',
+    impression: '世界與子系列印象圖',
     map: '世界全圖'
   };
 

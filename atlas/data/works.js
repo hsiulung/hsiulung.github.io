@@ -63,13 +63,13 @@ window.PORTAL_DATA = {
           summary: "回溯五界初開的神話年代，描繪光與暗兩方在古戰場締結千日之約的起源物語（可當獨立神話讀）。"
         },
         {
-          title: "外傳｜PureSnow 雪與葉 ／ 初雪消融之夏",
+          title: "外傳 01｜初雪消融之夏（原 PureSnow 雪與葉）",
           kind: "外傳",
           orientation: "BG",
           wordCount: "約 18.7 萬字",
           standalone: true,
           rating: null,
-          summary: "跟隨水之都孤僻天才學者「由希」的成長足跡，看他如何跨過漫長孤寂並建立移動圖書館。"
+          summary: "跟隨水之都孤僻天才學者「由希」的成長足跡，收錄〈おやすみなさい〉、〈Rose-Tinted Dreams〉等十二篇短篇，看他如何跨過漫長孤寂並建立移動圖書館。"
         },
         {
           title: "外傳｜罪詠 × 罪衍（含帝國之花的餘香）",
@@ -78,7 +78,7 @@ window.PORTAL_DATA = {
           wordCount: "約 14.2 萬字",
           standalone: true,
           rating: "18+",
-          summary: "以魔界宮廷與離宮深處為舞台，側寫雙王座陰影下魔皇父子（徹 × 龍）的孤獨與禁忌羈絆（BL・親父子）。"
+          summary: "以魔界宮廷與離宮深處為舞台，側寫雙王座陰影下魔皇父子（徹 × 龍）的孤獨與禁忌羈絆（BL・親父子），收錄八篇作品。"
         },
         {
           title: "外傳｜女武神的黑玫瑰",
@@ -87,7 +87,7 @@ window.PORTAL_DATA = {
           wordCount: "約 12.5 萬字",
           standalone: true,
           rating: null,
-          summary: "花組（龍 × 伊芙蕾希雅）前篇：東方神族聖女赴魔都武鬥祭的過往篇，記錄黑玫瑰在戰火邊緣與年輕魔王並肩。"
+          summary: "花組（龍 × 伊芙蕾希雅）前篇：東方神族聖女赴魔都武鬥祭的過往篇，記錄黑玫瑰在戰火邊緣與年輕魔王並肩（收錄四篇）。"
         },
         {
           title: "後傳｜常悠的龍妃大人 ／ 龍的溫柔捕獵法",
@@ -96,7 +96,7 @@ window.PORTAL_DATA = {
           wordCount: "約 4.5 萬字",
           standalone: false,
           rating: null,
-          summary: "聚焦本傳之後的悠閒日常與新都建設，收錄傲嬌龍女與年輕領主之間的甜鬧插曲。"
+          summary: "聚焦本傳之後的悠閒日常與新都建設，收錄〈常悠的龍妃大人〉、〈常悠龍妃的睡眠〉與〈溫柔地捕獲龍的方法〉。"
         },
         {
           title: "後傳｜神之子與魔女（非人組短篇合輯）",
@@ -126,13 +126,13 @@ window.PORTAL_DATA = {
           summary: "多年之後的雲海重聚短篇，寫盡昔日少年們褪去戰袍後把酒話家常的靜好時光。"
         },
         {
-          title: "後傳｜異端的精靈與無名龍王 ／ 此愛異端",
+          title: "後傳 01｜異端的精靈與無名龍王",
           kind: "後傳",
           orientation: "GL（百合）",
           wordCount: "約 4.1 萬字",
           standalone: true,
           rating: null,
-          summary: "遠端新時代的百合向治癒中篇合輯：背負詛咒的精靈少女艾歐娜，遇見在夜色中守候的無名龍王（可完全獨立閱讀）。"
+          summary: "遠端新時代的百合向治癒中篇合輯：背負詛咒的精靈少女艾歐娜，遇見在夜色中守候的無名龍王（收錄〈異端的精靈與無名龍王〉與〈此愛異端〉）。"
         }
       ]
     },
@@ -1194,6 +1194,83 @@ window.PORTAL_DATA = {
       width: 1200,
       height: 800,
       caption: "Unlimited-SVG 世界印象畫：篝火暖光映照幽雪彼岸的四方堡輪廓與白鹿守望。"
+    },
+    {
+      id: "plate-bm-gods",
+      category: "impression",
+      categoryLabel: "子系列印象圖",
+      title: "藍月前傳｜諸神的惡作劇（星環天秤印象圖）",
+      series: "藍月傳說",
+      src: "./assets/gallery/plate-bm-gods.svg",
+      width: 1200,
+      height: 800,
+      caption: "Unlimited-SVG 子系列印象畫：五界星環軌道、古天球儀與日輪新月的光暗天秤。"
+    },
+    {
+      id: "plate-bm-snow",
+      category: "impression",
+      categoryLabel: "子系列印象圖",
+      title: "藍月外傳 01｜初雪消融之夏（雪花結晶印象圖）",
+      series: "藍月傳說",
+      src: "./assets/gallery/plate-bm-snow.svg",
+      width: 1200,
+      height: 800,
+      caption: "Unlimited-SVG 子系列印象畫：六瓣幾何雪花結晶、融雪水滴滋養的春日嫩葉與移動圖書館書卷。"
+    },
+    {
+      id: "plate-bm-sin",
+      category: "impression",
+      categoryLabel: "子系列印象圖",
+      title: "藍月外傳 02｜罪詠 × 罪衍（雙王冠與鐘塔印象圖）",
+      series: "藍月傳說",
+      src: "./assets/gallery/plate-bm-sin.svg",
+      width: 1200,
+      height: 800,
+      caption: "Unlimited-SVG 子系列印象畫：暗紅蝕月、哥德玫瑰窗鐘塔與金色荊棘牽連的雙王座王冠。"
+    },
+    {
+      id: "plate-bm-rose",
+      category: "impression",
+      categoryLabel: "子系列印象圖",
+      title: "藍月花組｜女武神的黑玫瑰 × 花組後傳（黑玫瑰印象圖）",
+      series: "藍月傳說",
+      src: "./assets/gallery/plate-bm-rose.svg",
+      width: 1200,
+      height: 800,
+      caption: "Unlimited-SVG 子系列印象畫：深絨黑玫瑰、荊棘莖葉、交錯細劍與暗紅星火。"
+    },
+    {
+      id: "plate-bm-heresy",
+      category: "impression",
+      categoryLabel: "子系列印象圖",
+      title: "藍月後傳 01｜異端的精靈與無名龍王（龍翼與精靈枝椏印象圖）",
+      series: "藍月傳說",
+      src: "./assets/gallery/plate-bm-heresy.svg",
+      width: 1200,
+      height: 800,
+      caption: "Unlimited-SVG 子系列印象畫：滿月映照霧林水面，無名龍翼與綻放血荊的精靈枝椏於月心相觸。"
+    },
+    {
+      id: "plate-bm-dragon",
+      category: "impression",
+      categoryLabel: "子系列印象圖",
+      title: "藍月常悠龍組｜常悠的龍妃大人 × 常悠的國王陛下（飛龍印象圖）",
+      series: "藍月傳說",
+      src: "./assets/gallery/plate-bm-dragon.svg",
+      width: 1200,
+      height: 800,
+      caption: "Unlimited-SVG 子系列印象畫：暮色雲海間振翼盤旋的金紅巨龍、浮空尖塔與暖黃天燈。"
+    },
+    {
+      id: "plate-bm-child",
+      category: "impression",
+      categoryLabel: "子系列印象圖",
+      title: "藍月非人組｜神之子與魔女（十字架與鐮刀交錯印象圖）",
+      series: "藍月傳說",
+      src: "./assets/gallery/plate-bm-child.svg",
+      width: 1200,
+      height: 800,
+      caption: "Unlimited-SVG 子系列印象畫：黃金十字架與銀月死神鐮刀交錯、藍閃王蝶與黑森林女巫燈火。"
     },
     // 5. All 11 Hand-Painted / Parchment World Representative Maps (11)
     {

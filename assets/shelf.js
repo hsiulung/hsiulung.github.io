@@ -359,7 +359,11 @@
       var s = b.series, idx = s.books.indexOf(b);
       var prev = s.books[idx - 1], next = s.books[idx + 1];
       var logoSrc = s.logo ? (GALLERY_DIR + 'logos/' + s.logo) : '';
-      var impSrc = s.impression ? (GALLERY_DIR + s.impression) : '';
+      var impFile = b.impression || s.impression || '';
+      var impSrc = impFile ? (GALLERY_DIR + impFile) : '';
+      var impCaptionTitle = b.impression
+        ? ('《' + shortTitle(b.title) + '》子系列印象視覺圖（點擊開大圖 ↗）')
+        : ('《' + s.title + '》系列印象視覺圖（點擊開大圖 ↗）');
 
       var shown = buildShownSet(b.genres, b.orients, s.reader);
       var visibleGenres = b.genres.filter(function (g) {
@@ -388,8 +392,11 @@
                   '<span class="detail-group-sub">同角色組系列作，點擊直接前往：</span>' +
                   groupPeers.map(function (p) {
                     var pTitle = String(p.title).replace(/^[^｜]*｜/, '').trim();
+                    var pCode = p.volNo
+                      ? (/^(本傳|前傳|外傳|後傳|番外|特典)/.test(p.volNo) ? p.volNo : (p.kind + ' ' + p.volNo))
+                      : p.kind;
                     return '<button class="group-link-card" type="button" data-book="' + esc(p.id) + '">' +
-                      '<span class="glc-k">' + esc(p.kind) + (p.volNo ? ' ' + esc(p.volNo) : '') + '</span>' +
+                      '<span class="glc-k">' + esc(pCode) + '</span>' +
                       '<strong>' + esc(pTitle) + '</strong>' +
                       '<span class="glc-meta">' + (p.planned ? '規劃中' : S.wordLabel(p.words)) + ' · 前往 →</span>' +
                     '</button>';
@@ -401,8 +408,11 @@
 
       var storiesHtml = (b.stories && b.stories.length)
         ? '<div class="detail-stories">' +
-            '<h4>收錄篇章（共 ' + b.stories.length + ' 篇）</h4>' +
-            '<ul>' + b.stories.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join('') + '</ul>' +
+            '<h4>本子系列收錄短篇（共 ' + b.stories.length + ' 篇）</h4>' +
+            '<ul>' + b.stories.map(function (st, si) {
+              var no = si < 9 ? ('0' + (si + 1)) : String(si + 1);
+              return '<li><span class="ds-no">' + no + '</span><span>' + esc(st) + '</span></li>';
+            }).join('') + '</ul>' +
           '</div>'
         : '';
 
@@ -436,6 +446,7 @@
         '</div>' +
         (b.isMain && s.hook ? '<p class="detail-text" style="font-family:var(--font-serif);font-size:1.08rem;color:var(--accent)">' + esc(s.hook) + '</p>' : '') +
         '<div class="detail-text">' + S.block(b.body) + '</div>' +
+        (impSrc ? '<figure class="detail-impression"><a href="' + esc(impSrc) + '" target="_blank" rel="noopener noreferrer" title="點擊開啟原尺寸印象圖"><img src="' + esc(impSrc) + '" alt="' + esc(shortTitle(b.title)) + ' 印象視覺圖"></a><figcaption><span>' + esc(impCaptionTitle) + '</span><span>' + esc(s.english) + '</span></figcaption></figure>' : '') +
         groupBoxHtml +
         storiesHtml +
         '<div class="detail-actions">' +
@@ -443,7 +454,6 @@
           linkBtn(b.ebook, 'Readmoo 電子書', '電子書｜尚未上架', false) +
           relAction +
         '</div>' +
-        (impSrc ? '<figure class="detail-impression"><a href="' + esc(impSrc) + '" target="_blank" rel="noopener noreferrer" title="點擊開啟原尺寸印象圖"><img src="' + esc(impSrc) + '" alt="' + esc(s.title) + ' 印象圖"></a><figcaption><span>《' + esc(s.title) + '》系列印象視覺圖（點擊開大圖 ↗）</span><span>' + esc(s.english) + '</span></figcaption></figure>' : '') +
         '<div class="detail-related"><h3>同系列書架（' + s.books.length + ' 本）</h3>' +
           '<div class="mini-shelf">' + s.books.map(function (x) {
             return x.isMain ? faceHtml(x, null, x === b ? 'current' : '') : spineHtml(x, x === b ? 'current' : '', false);
@@ -782,8 +792,8 @@
         ? '預計撰寫'
         : (b.planned ? S.wordLabel(b.words) + '（預計）' : S.wordLabel(b.words));
       var storyHtml = (b.stories && b.stories.length)
-        ? '<details class="tree-stories">' +
-            '<summary>收錄 ' + b.stories.length + ' 篇短篇／子篇（點此展開篇目）</summary>' +
+        ? '<details class="tree-stories" open>' +
+            '<summary>本子系列收錄短篇（共 ' + b.stories.length + ' 篇）</summary>' +
             '<ul class="tree-stories-list">' +
               b.stories.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join('') +
             '</ul>' +

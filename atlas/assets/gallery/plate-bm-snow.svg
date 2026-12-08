@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img" aria-label="藍月外傳｜初雪消融之夏：雪花結晶、融雪春葉與水都移動圖書館印象圖">
+  <defs>
+    <linearGradient id="sn_sky" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#0d1e32"/>
+      <stop offset="52%" stop-color="#1b4365"/>
+      <stop offset="84%" stop-color="#2e627e"/>
+      <stop offset="100%" stop-color="#1c4452"/>
+    </linearGradient>
+    <radialGradient id="sn_aura" cx="50%" cy="44%" r="42%">
+      <stop offset="0%" stop-color="#c9edff" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#76bddc" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#1b4365" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sn_ice" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#9ad8f3"/>
+    </linearGradient>
+    <linearGradient id="sn_leaf" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c4f2cb"/>
+      <stop offset="100%" stop-color="#4e9f76"/>
+    </linearGradient>
+  </defs>
+
+  <g id="layer-sky-backdrop">
+    <rect width="1200" height="800" fill="url(#sn_sky)"/>
+    <circle cx="600" cy="340" r="340" fill="url(#sn_aura)"/>
+    <g fill="#eaf7ff" opacity="0.72">
+      <circle cx="150" cy="120" r="1.5"/><circle cx="230" cy="210" r="2.1"/><circle cx="310" cy="105" r="1.4"/>
+      <circle cx="420" cy="175" r="1.8"/><circle cx="790" cy="125" r="1.6"/><circle cx="910" cy="195" r="2.2"/>
+      <circle cx="1030" cy="135" r="1.5"/><circle cx="965" cy="310" r="1.9"/><circle cx="220" cy="340" r="1.7"/>
+      <circle cx="360" cy="410" r="1.4"/><circle cx="850" cy="400" r="1.6"/><circle cx="1070" cy="260" r="1.5"/>
+    </g>
+  </g>
+
+  <g id="layer-topography">
+    <path d="M0 545 Q280 515 600 542 T1200 530 L1200 800 L0 800 Z" fill="#133144" opacity="0.88"/>
+    <path d="M0 580 Q320 555 620 578 T1200 568" fill="none" stroke="#96d4eb" stroke-width="1.2" opacity="0.45"/>
+    <g opacity="0.45" stroke="#d5f1ff" stroke-width="1.3" fill="none">
+      <line x1="230.0" y1="240.0" x2="230.0" y2="198.0"/>
+      <line x1="230.0" y1="240.0" x2="266.4" y2="219.0"/>
+      <line x1="230.0" y1="240.0" x2="266.4" y2="261.0"/>
+      <line x1="230.0" y1="240.0" x2="230.0" y2="282.0"/>
+      <line x1="230.0" y1="240.0" x2="193.6" y2="261.0"/>
+      <line x1="230.0" y1="240.0" x2="193.6" y2="219.0"/>
+      <polygon points="230.0,229.9 238.7,235.0 238.7,245.0 230.0,250.1 221.3,245.0 221.3,235.0" fill="#d6f0ff" fill-opacity="0.22"/>
+      <polygon points="240.1,222.5 250.2,240.0 240.1,257.5 219.9,257.5 209.8,240.0 219.9,222.5" fill="none" stroke-opacity="0.6" stroke-dasharray="6 4"/>
+      <line x1="970.0" y1="230.0" x2="970.0" y2="192.0"/>
+      <line x1="970.0" y1="230.0" x2="1002.9" y2="211.0"/>
+      <line x1="970.0" y1="230.0" x2="1002.9" y2="249.0"/>
+      <line x1="970.0" y1="230.0" x2="970.0" y2="268.0"/>
+      <line x1="970.0" y1="230.0" x2="937.1" y2="249.0"/>
+      <line x1="970.0" y1="230.0" x2="937.1" y2="211.0"/>
+      <polygon points="970.0,220.9 977.9,225.4 977.9,234.6 970.0,239.1 962.1,234.6 962.1,225.4" fill="#d6f0ff" fill-opacity="0.22"/>
+      <polygon points="979.1,214.2 988.2,230.0 979.1,245.8 960.9,245.8 951.8,230.0 960.9,214.2" fill="none" stroke-opacity="0.6" stroke-dasharray="6 4"/>
+      <line x1="175.0" y1="425.0" x2="175.0" y2="401.0"/>
+      <line x1="175.0" y1="425.0" x2="195.8" y2="413.0"/>
+      <line x1="175.0" y1="425.0" x2="195.8" y2="437.0"/>
+      <line x1="175.0" y1="425.0" x2="175.0" y2="449.0"/>
+      <line x1="175.0" y1="425.0" x2="154.2" y2="437.0"/>
+      <line x1="175.0" y1="425.0" x2="154.2" y2="413.0"/>
+      <polygon points="175.0,419.2 180.0,422.1 180.0,427.9 175.0,430.8 170.0,427.9 170.0,422.1" fill="#d6f0ff" fill-opacity="0.22"/>
+      <polygon points="180.8,415.0 186.5,425.0 180.8,435.0 169.2,435.0 163.5,425.0 169.2,415.0" fill="none" stroke-opacity="0.6" stroke-dasharray="6 4"/>
+      <line x1="1015.0" y1="420.0" x2="1015.0" y2="394.0"/>
+      <line x1="1015.0" y1="420.0" x2="1037.5" y2="407.0"/>
+      <line x1="1015.0" y1="420.0" x2="1037.5" y2="433.0"/>
+      <line x1="1015.0" y1="420.0" x2="1015.0" y2="446.0"/>
+      <line x1="1015.0" y1="420.0" x2="992.5" y2="433.0"/>
+      <line x1="1015.0" y1="420.0" x2="992.5" y2="407.0"/>
+      <polygon points="1015.0,413.8 1020.4,416.9 1020.4,423.1 1015.0,426.2 1009.6,423.1 1009.6,416.9" fill="#d6f0ff" fill-opacity="0.22"/>
+      <polygon points="1021.2,409.2 1027.5,420.0 1021.2,430.8 1008.8,430.8 1002.5,420.0 1008.8,409.2" fill="none" stroke-opacity="0.6" stroke-dasharray="6 4"/>
+    </g>
+  </g>
+
+  <g id="layer-architecture-focal">
+    <!-- Crystalline Snowflake Mandala -->
+    <circle cx="600" cy="340" r="206" fill="none" stroke="#b9e5fa" stroke-width="0.9" stroke-dasharray="4 7" opacity="0.5"/>
+    <g stroke="url(#sn_ice)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <line x1="600.0" y1="340.0" x2="600.0" y2="162.0"/>
+      <line x1="600.0" y1="279.5" x2="569.1" y2="255.4"/>
+      <line x1="600.0" y1="279.5" x2="630.9" y2="255.4"/>
+      <line x1="600.0" y1="233.2" x2="557.9" y2="200.3"/>
+      <line x1="600.0" y1="233.2" x2="642.1" y2="200.3"/>
+      <line x1="600.0" y1="194.0" x2="577.6" y2="176.5"/>
+      <line x1="600.0" y1="194.0" x2="622.4" y2="176.5"/>
+      <polygon points="600.0,150.0 608.0,168.0 600.0,162.0 592.0,168.0" fill="#e9f7ff" fill-opacity="0.45"/>
+      <line x1="600.0" y1="340.0" x2="754.2" y2="251.0"/>
+      <line x1="652.4" y1="309.7" x2="657.9" y2="271.0"/>
+      <line x1="652.4" y1="309.7" x2="688.7" y2="324.4"/>
+      <line x1="692.5" y1="286.6" x2="699.9" y2="233.7"/>
+      <line x1="692.5" y1="286.6" x2="742.0" y2="306.6"/>
+      <line x1="726.4" y1="267.0" x2="730.4" y2="238.8"/>
+      <line x1="726.4" y1="267.0" x2="752.8" y2="277.7"/>
+      <polygon points="764.5,245.0 753.0,260.9 754.2,251.0 745.0,247.1" fill="#e9f7ff" fill-opacity="0.45"/>
+      <line x1="600.0" y1="340.0" x2="754.2" y2="429.0"/>
+      <line x1="652.4" y1="370.3" x2="688.7" y2="355.6"/>
+      <line x1="652.4" y1="370.3" x2="657.9" y2="409.0"/>
+      <line x1="692.5" y1="393.4" x2="742.0" y2="373.4"/>
+      <line x1="692.5" y1="393.4" x2="699.9" y2="446.3"/>
+      <line x1="726.4" y1="413.0" x2="752.8" y2="402.3"/>
+      <line x1="726.4" y1="413.0" x2="730.4" y2="441.2"/>
+      <polygon points="764.5,435.0 745.0,432.9 754.2,429.0 753.0,419.1" fill="#e9f7ff" fill-opacity="0.45"/>
+      <line x1="600.0" y1="340.0" x2="600.0" y2="518.0"/>
+      <line x1="600.0" y1="400.5" x2="630.9" y2="424.6"/>
+      <line x1="600.0" y1="400.5" x2="569.1" y2="424.6"/>
+      <line x1="600.0" y1="446.8" x2="642.1" y2="479.7"/>
+      <line x1="600.0" y1="446.8" x2="557.9" y2="479.7"/>
+      <line x1="600.0" y1="486.0" x2="622.4" y2="503.5"/>
+      <line x1="600.0" y1="486.0" x2="577.6" y2="503.5"/>
+      <polygon points="600.0,530.0 592.0,512.0 600.0,518.0 608.0,512.0" fill="#e9f7ff" fill-opacity="0.45"/>
+      <line x1="600.0" y1="340.0" x2="445.8" y2="429.0"/>
+      <line x1="547.6" y1="370.3" x2="542.1" y2="409.0"/>
+      <line x1="547.6" y1="370.3" x2="511.3" y2="355.6"/>
+      <line x1="507.5" y1="393.4" x2="500.1" y2="446.3"/>
+      <line x1="507.5" y1="393.4" x2="458.0" y2="373.4"/>
+      <line x1="473.6" y1="413.0" x2="469.6" y2="441.2"/>
+      <line x1="473.6" y1="413.0" x2="447.2" y2="402.3"/>
+      <polygon points="435.5,435.0 447.0,419.1 445.8,429.0 455.0,432.9" fill="#e9f7ff" fill-opacity="0.45"/>
+      <line x1="600.0" y1="340.0" x2="445.8" y2="251.0"/>
+      <line x1="547.6" y1="309.7" x2="511.3" y2="324.4"/>
+      <line x1="547.6" y1="309.7" x2="542.1" y2="271.0"/>
+      <line x1="507.5" y1="286.6" x2="458.0" y2="306.6"/>
+      <line x1="507.5" y1="286.6" x2="500.1" y2="233.7"/>
+      <line x1="473.6" y1="267.0" x2="447.2" y2="277.7"/>
+      <line x1="473.6" y1="267.0" x2="469.6" y2="238.8"/>
+      <polygon points="435.5,245.0 455.0,247.1 445.8,251.0 447.0,260.9" fill="#e9f7ff" fill-opacity="0.45"/>
+      <polygon points="600.0,297.3 637.0,318.6 637.0,361.4 600.0,382.7 563.0,361.4 563.0,318.6" fill="#d6f0ff" fill-opacity="0.22"/>
+      <polygon points="642.7,266.0 685.4,340.0 642.7,414.0 557.3,414.0 514.6,340.0 557.3,266.0" fill="none" stroke-opacity="0.6" stroke-dasharray="6 4"/>
+    </g>
+    <circle cx="600" cy="340" r="10" fill="#ffffff" stroke="#8fd2f0" stroke-width="2"/>
+  </g>
+
+  <g id="layer-foreground-reflection">
+    <!-- Melting frost droplets & tender spring leaves atop open library tome -->
+    <g fill="#c9edff" opacity="0.85">
+      <path d="M518 505 C512 518, 524 518, 518 505 Z"/>
+      <path d="M600 530 C593 546, 607 546, 600 530 Z"/>
+      <path d="M684 505 C678 518, 690 518, 684 505 Z"/>
+    </g>
+    <!-- Open book (Orano mobile library) -->
+    <g transform="translate(600,598)" stroke="#d8c89e" stroke-width="1.5">
+      <path d="M0 12 C-42 -4, -95 0, -130 18 L-112 -24 C-78 -36, -32 -34, 0 -18 C32 -34, 78 -36, 112 -24 L130 18 C95 0, 42 -4, 0 12 Z" fill="#1e3c53" fill-opacity="0.85"/>
+      <path d="M0 -18 L0 12" stroke="#f2e6c6"/>
+    </g>
+    <!-- Spring leaves sprouting from melting snow -->
+    <g stroke="#d8f5de" stroke-width="1.1">
+      <path d="M485 572 C455 552, 442 528, 466 516 C488 525, 492 550, 485 572 Z" fill="url(#sn_leaf)" opacity="0.92"/>
+      <path d="M510 564 C500 542, 508 524, 526 520 C534 536, 524 556, 510 564 Z" fill="url(#sn_leaf)" opacity="0.85"/>
+      <path d="M715 572 C745 552, 758 528, 734 516 C712 525, 708 550, 715 572 Z" fill="url(#sn_leaf)" opacity="0.92"/>
+      <path d="M690 564 C700 542, 692 524, 674 520 C666 536, 676 556, 690 564 Z" fill="url(#sn_leaf)" opacity="0.85"/>
+    </g>
+    <g stroke="#a5e4d2" stroke-linecap="round" opacity="0.42">
+      <line x1="470" y1="646" x2="730" y2="646" stroke-width="1.5"/>
+      <line x1="520" y1="664" x2="680" y2="664" stroke-width="1.1"/>
+    </g>
+  </g>
+
+  <g id="layer-editorial-frame">
+    <rect x="24" y="24" width="1152" height="752" fill="none" stroke="#d8c89e" stroke-width="1.4" opacity="0.72"/>
+    <rect x="36" y="36" width="1128" height="728" fill="none" stroke="#d8c89e" stroke-width="0.7" opacity="0.4"/>
+    <g stroke="#d8c89e" stroke-width="1.1" fill="none" opacity="0.65">
+      <path d="M24 58 L58 24 M1176 58 L1142 24 M24 742 L58 776 M1176 742 L1142 776"/>
+    </g>
+    <text x="600" y="718" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="24" font-weight="700" fill="#f7f1e3" letter-spacing="4">藍月外傳 · 初雪消融之夏</text>
+    <text x="600" y="748" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#c7d4e2" letter-spacing="3.5">MOON SAGA · THE SUMMER THE FIRST SNOW MELTED · SNOWFLAKE &amp; SPRING</text>
+  </g>
+</svg>
