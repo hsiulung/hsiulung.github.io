@@ -229,11 +229,36 @@
     syncTop();
   });
 
-  function wordLabel(w) { return '約 ' + (Math.round(w * 10) / 10) + ' 萬字'; }
+  function wordRangeLabel(w) {
+    var n = Number(w) || 0;
+    if (n <= 0) return '規劃中';
+    if (n < 1) return '約 1 萬字內';
+    if (n <= 3) return '約 1–3 萬字';
+    if (n <= 5) return '約 3–5 萬字';
+    if (n <= 10) return '約 5–10 萬字';
+    if (n <= 15) return '約 10–15 萬字';
+    if (n <= 20) return '約 15–20 萬字';
+    if (n <= 30) return '約 20–30 萬字';
+    if (n <= 50) return '約 30–50 萬字';
+    if (n <= 60) return '約 50–60 萬字';
+    if (n <= 100) return '約 60–100 萬字';
+    if (n <= 150) return '約 100–150 萬字';
+    if (n <= 180) return '約 150–180 萬字';
+    return '約 200 萬字以上';
+  }
+  function wordLabel(w) { return wordRangeLabel(w); }
+  function totalRangeLabel(totalW) {
+    var n = Number(totalW) || 0;
+    if (n <= 0) return '0 萬';
+    var lo = Math.floor(n / 20) * 20;
+    var hi = lo + 20;
+    return lo + '–' + hi + ' 萬';
+  }
 
   window.Site = {
     LINKS: LINKS, GENRES: GENRES, ORIENTS: ORIENTS, ORIENT_LABELS: ORIENT_LABELS, BUCKETS: BUCKETS,
     esc: esc, inline: inline, block: block, parseWorks: parseWorks, parseWorlds: parseWorlds,
-    load: load, goBack: goBack, wordLabel: wordLabel, bucketOf: bucketOf
+    load: load, goBack: goBack, wordLabel: wordLabel, wordRangeLabel: wordRangeLabel,
+    totalRangeLabel: totalRangeLabel, bucketOf: bucketOf
   };
 })();

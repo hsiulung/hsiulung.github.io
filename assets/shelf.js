@@ -100,7 +100,7 @@
           if (isRedundantTag(t, seen)) return false;
           seen[t] = true;
           return true;
-        }).slice(0, 2)
+        }).slice(0, 4)
       : [];
     return (
       (s.commission ? '<span class="chip commission">委託</span>' : '') +
@@ -115,18 +115,21 @@
     );
   }
 
+  function formatSpineNo(no) {
+    var m = String(no || '').match(/^([^\d\s]+?)(\d{1,2})$/);
+    if (m) return esc(m[1]) + '<span class="sp-num">' + esc(m[2]) + '</span>';
+    return esc(no);
+  }
+
   function spineHtml(b, extraClass, showSeries) {
     var isMainPart = (b.kind === '本傳階段' || b.kind === '本傳分冊');
     var hasNo = !!b.volNo;
-    var longNo = hasNo && b.volNo.length >= 3;
     var w = isMainPart
-      ? Math.max(45, Math.min(48, Math.round(41 + (b.words || 10) * 0.52)))
-      : (longNo
-        ? Math.max(45, Math.min(48, Math.round(43 + (b.words || 2) * 0.45)))
-        : Math.max(38, Math.min(52, Math.round(32 + (b.words || 2) * 1.2))));
-    if (showSeries && w < 46) w = 46;
-    var h = 228 + (hashNum(b.id) % 5) * 8;
-    if (showSeries && hasNo && h < 238) h = 238;
+      ? Math.max(32, Math.min(38, Math.round(30 + (b.words || 8) * 0.5)))
+      : Math.max(34, Math.min(42, Math.round(30 + (b.words || 2) * 0.6)));
+    if (showSeries && w < 40) w = 40;
+    var h = 238 + (hashNum(b.id) % 5) * 7;
+    if (showSeries && hasNo && h < 248) h = 248;
     var cls = ['book', 'book-spine'];
     if (extraClass) cls.push(extraClass);
     if (showSeries) cls.push('has-series');
@@ -151,7 +154,7 @@
       ? '<span class="sp-series">' + esc(SERIES_SHORT[b.series.id] || b.series.title.slice(0, 2)) + '</span>'
       : '';
     var noBadge = hasNo
-      ? '<span class="sp-no">' + esc(b.volNo) + '</span>'
+      ? '<span class="sp-no">' + formatSpineNo(b.volNo) + '</span>'
       : '';
     var hasKindInNo = hasNo && /^(本傳|前傳|外傳|後傳|番外|特典)/.test(b.volNo);
     var showKind = !(isMainPart && hasNo) && !hasKindInNo;
@@ -766,7 +769,7 @@
       });
       if (statSolo) statSolo.textContent = recN;
       if (statBooks) statBooks.textContent = bookN;
-      if (statWords) statWords.textContent = (Math.round(totalW * 10) / 10) + ' 萬';
+      if (statWords) statWords.textContent = S.totalRangeLabel ? S.totalRangeLabel(totalW) : ((Math.round(totalW * 10) / 10) + ' 萬');
     }
 
     var host = document.getElementById('shelves');
