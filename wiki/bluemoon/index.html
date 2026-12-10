@@ -462,7 +462,7 @@ function esc(t) {
 }
 function radar(c) {
   var g = CHAR_GRADES[c.name]; if (!g) return '';
-  var stage = c._stage || (g[2] ? 1 : 0);
+  var stage = (c._stage === undefined) ? (g[2] ? 1 : 0) : c._stage;
   var vals = (stage === 1 && g[2]) ? g[2] : g[1];
   var cx = 92, cy = 84, R = 54;
   function pt(i, frac) { var a = -Math.PI / 2 + i * Math.PI / 3; return (cx + R * frac * Math.cos(a)).toFixed(1) + ',' + (cy + R * frac * Math.sin(a)).toFixed(1); }

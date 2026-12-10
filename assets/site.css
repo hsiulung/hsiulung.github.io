@@ -1424,3 +1424,7 @@ a.book-spine.is-planned, button.book-spine.is-planned, .book-spine.is-planned {
 .long-series-grid, .long-standalone-books { margin-top: auto; padding-top: 30px; }
 .long-col-label { min-height: 1.4em; }
 .long-layout .book:hover, .long-layout .book:focus-visible { transform: translateY(-10px) scale(1.02) rotate(-1.5deg); }
+
+/* 系列印象 LOGO：深色模式也看得見，襯米白牌 */
+.detail-logo-box, .stage-wiki-entry-logo { background: #f7f1e3; border-radius: 14px; padding: .8rem 1rem; }
+.stage-wiki-entry-logo { padding: .5rem .7rem; }
