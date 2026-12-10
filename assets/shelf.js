@@ -469,7 +469,7 @@
         if (order.indexOf(key) < 0) order.push(key);
       });
       var tn = TREE_NAME[s.id] || s.title;
-      return '<div class="showcase-booklist" id="showcase-booklist" hidden>' +
+      return '<div class="showcase-booklist" id="showcase-booklist">' +
         '<p class="showcase-book-hint">點選下方分類可逐層展開分冊與收錄篇目；點書名可開啟詳情：</p>' +
         order.filter(function (key) { return groups[key] && groups[key].length; }).map(function (key, gi) {
           var books = groups[key];
@@ -498,15 +498,7 @@
         (NO_WIKI_MAP[s.id] ? '' : '<p class="showcase-book-note">想看世界觀、人物與完整閱讀順序，請前往右側的系列 WIKI。</p>') + '</div>';
     }
 
-    function showcaseActionsHtml(s) {
-      var start = s.main
-        ? '<button class="btn-primary" type="button" data-book="' + esc(s.main.id) + '">從本傳開始 →</button>'
-        : '';
-      return '<div class="showcase-actions">' + start +
-        '<button class="btn-outline" type="button" data-toggle-booklist aria-expanded="false" aria-controls="showcase-booklist">查看書目</button>' +
-        '<a class="btn-outline" href="#classified-shelf">依篇幅挑一本 ↓</a>' +
-      '</div>';
-    }
+    function showcaseActionsHtml(s) { return ''; }
 
     /* 簡介舞台右側 WIKI 入口卡；雪櫻與費南伊連不顯示 */
     function stageWikiEntryHtml(s, logoSrc, tn) {
