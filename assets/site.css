@@ -568,8 +568,10 @@ a.book-spine.is-planned:hover, button.book-spine.is-planned:hover, .book-spine.i
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: 2px;
   width: 164px;
+  height: 100px;
   padding: .42rem .5rem .48rem;
   border: 1px solid color-mix(in srgb, var(--bookend-brass) 62%, var(--border));
   border-top: 3px solid var(--bookend-brass);
@@ -1283,6 +1285,8 @@ a.stage-wiki-entry:hover { transform: translateY(-2px); border-color: var(--stag
   background: linear-gradient(180deg, #5c4632, #3d2e21 60%, #2e2219);
 }
 .bookend-books .commission-archive-card, .bookend-books .bookend-main-entry { position: relative; }
+/* 本傳入口：書架板只畫在入口底部（展示牌之下），書封本身不另畫板，避免橫條切過展示牌 */
+.bookend-books .bookend-main-entry .book::after { content: none; }
 /* 書浮起時書架板留在原地（反向位移抵銷） */
 .shelf .book:hover::after, .shelf .book:focus-visible::after,
 .bookend-books .book:hover::after, .bookend-books .book:focus-visible::after,
