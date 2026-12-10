@@ -714,20 +714,22 @@ window.PORTAL_DATA = {
     bluemoon: {
       seriesId: "bluemoon",
       title: "藍月傳說｜開局人物關係圖（S0 無劇透版）",
-      note: "依物語初期的「勢力與出身背景」分區標框；僅呈現表層立場與相遇起點，核心伏筆與真實血脈刻意留白。",
+      note: "依物語初期的「勢力與出身背景」分區標框；僅呈現表層立場與相遇起點，核心伏筆與真實血脈刻意留白。黑森林女巫以「未知／中立」勢力列入。",
       groups: [
-        { id: "sanfatiga", label: "聖法提加・神族聖都", x: 36, y: 36, w: 400, h: 256, color: "#8c6d32" },
-        { id: "companions", label: "高塔護衛・異界契約", x: 36, y: 326, w: 400, h: 214, color: "#7a3b33" },
-        { id: "orano", label: "水之都・歐蘭諾學府", x: 485, y: 36, w: 400, h: 504, color: "#2c5a78" }
+        { id: "sanfatiga", label: "聖法提加・神族聖都", x: 36, y: 36, w: 400, h: 250, color: "#8c6d32" },
+        { id: "companions", label: "高塔護衛・異界契約", x: 36, y: 310, w: 400, h: 230, color: "#7a3b33" },
+        { id: "orano", label: "水之都・歐蘭諾學府", x: 485, y: 36, w: 400, h: 320, color: "#2c5a78" },
+        { id: "blackforest", label: "黑森林・未知／中立", x: 485, y: 380, w: 400, h: 160, color: "#4a5d4f", unknown: true }
       ],
       nodes: [
-        { id: "adel", name: "亞德", role: "高塔上的黑髮少年", faction: "聖都起點", group: "sanfatiga", icon: "crescent_tower", x: 140, y: 128, note: "自幼服藥掩去黑髮、在王宮高塔長大的十五歲少年，即將動身前往水之都求學。" },
-        { id: "fes", name: "斐斯特蕾雅", role: "聖都銀髮公主", faction: "聖都", group: "sanfatiga", icon: "white_lily", x: 116, y: 240, note: "小名紫晶，亞德捧在掌心疼愛的妹妹，看似嬌柔卻有著極堅韌的脾氣。" },
-        { id: "sheng", name: "聖", role: "聖都金髮青年", faction: "聖都", group: "sanfatiga", icon: "halo_cross", x: 344, y: 148, note: "受眾人仰望的聖王候選人，在壽宴之夜與亞德初次正面照面。" },
-        { id: "lotia", name: "珞緹雅", role: "神秘龍族少女", faction: "旅伴", group: "companions", icon: "dragon_wing", x: 238, y: 444, note: "性情強勢直率的少女契約者，在危機之際成為亞德不可替代的護衛與同行者。" },
-        { id: "yuki", name: "由希", role: "水之都學者導師", faction: "水之都", group: "orano", icon: "book_quill", x: 605, y: 148, note: "掌管海亞圖書館的孤僻天才學者，言辭冷淡卻願意指導流亡而來的少年。" },
-        { id: "ruri", name: "琉璃", role: "花天使族少女", faction: "水之都", group: "orano", icon: "flower_wreath", x: 605, y: 408, note: "擅長結界術的溫婉少女，由希的學生，與亞德自幼訂有家族婚約。" },
-        { id: "yuer", name: "尤爾", role: "水都的紅髮損友", faction: "水之都", group: "orano", icon: "flame_chalice", x: 782, y: 268, note: "總愛逗弄由希與後輩們的開朗旅人，在學院附近默默照看大家。" }
+        { id: "adel", name: "亞德", role: "高塔上的黑髮少年", faction: "聖都起點", group: "sanfatiga", icon: "crescent_tower", x: 140, y: 120, note: "自幼服藥掩去黑髮、在王宮高塔長大的十五歲少年，即將動身前往水之都求學。" },
+        { id: "fes", name: "斐斯特蕾雅", role: "聖都銀髮公主", faction: "聖都", group: "sanfatiga", icon: "white_lily", x: 130, y: 222, note: "小名紫晶，亞德捧在掌心疼愛的妹妹，看似嬌柔卻有著極堅韌的脾氣。" },
+        { id: "sheng", name: "聖", role: "聖都金髮青年", faction: "聖都", group: "sanfatiga", icon: "halo_cross", x: 340, y: 135, note: "受眾人仰望的聖王候選人，在壽宴之夜與亞德初次正面照面。" },
+        { id: "lotia", name: "珞緹雅", role: "神秘龍族少女", faction: "旅伴", group: "companions", icon: "dragon_wing", x: 236, y: 425, note: "性情強勢直率的少女契約者，在危機之際成為亞德不可替代的護衛與同行者。" },
+        { id: "yuki", name: "由希", role: "水之都學者導師", faction: "水之都", group: "orano", icon: "book_quill", x: 600, y: 125, note: "掌管海亞圖書館的孤僻天才學者，言辭冷淡卻願意指導流亡而來的少年。" },
+        { id: "ruri", name: "琉璃", role: "花天使族少女", faction: "水之都", group: "orano", icon: "flower_wreath", x: 600, y: 275, note: "擅長結界術的溫婉少女，由希的學生，與亞德自幼訂有家族婚約。" },
+        { id: "yuer", name: "尤爾", role: "水都的紅髮損友", faction: "水之都", group: "orano", icon: "flame_chalice", x: 790, y: 200, note: "總愛逗弄由希與後輩們的開朗旅人，在學院附近默默照看大家。" },
+        { id: "witch", name: "黑森林女巫", role: "身分未明的森林之主？", faction: "未知／中立", group: "blackforest", icon: "witch_moon", x: 685, y: 458, note: "物語初期僅聞其名、未見其人的黑森林之主？立場與目的皆未明，暫列未知／中立。" }
       ],
       edges: [
         { source: "adel", target: "fes", label: "守護兄妹", style: "solid" },
@@ -736,7 +738,8 @@ window.PORTAL_DATA = {
         { source: "adel", target: "ruri", label: "自幼婚約", style: "dashed" },
         { source: "yuki", target: "adel", label: "師徒指導", style: "double", curve: 76 },
         { source: "yuki", target: "ruri", label: "師徒同行", style: "solid" },
-        { source: "yuki", target: "yuer", label: "長年損友", style: "solid" }
+        { source: "yuki", target: "yuer", label: "長年損友", style: "solid" },
+        { source: "witch", target: "adel", label: "黑森林試煉？", style: "dashed", curve: 60 }
       ]
     },
     nandu: {

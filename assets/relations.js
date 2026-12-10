@@ -197,6 +197,12 @@
       return '<circle cx="0" cy="0" r="6.5" fill="' + a + '" fill-opacity="0.2" stroke="' + c + '" stroke-width="1.5"/>' +
         '<circle cx="0" cy="0" r="2" fill="' + a + '"/>' +
         '<path d="M0,-11 L0,-6.5 M0,6.5 L0,11 M-11,0 L-6.5,0 M6.5,0 L11,0 M-7.5,-7.5 L-4.5,-4.5 M4.5,4.5 L7.5,7.5 M-7.5,7.5 L-4.5,4.5 M4.5,-4.5 L7.5,-7.5" stroke="' + c + '" stroke-width="1.4"/>';
+    },
+    witch_moon: function (c, a) {
+      return '<path d="M-2,-13 L3,0 L-7,0 Z" fill="' + a + '" fill-opacity="0.25" stroke="' + c + '" stroke-width="1.5" stroke-linejoin="round"/>' +
+        '<path d="M-11,2 C-5,-1 5,-1 11,2 C5,5 -5,5 -11,2 Z" fill="none" stroke="' + c + '" stroke-width="1.5"/>' +
+        '<path d="M7,-11 A6,6 0 1,0 7,1 A4.6,4.6 0 1,1 7,-11 Z" fill="' + a + '" fill-opacity="0.35" stroke="' + a + '" stroke-width="1.2"/>' +
+        '<path d="M-6,12 C-6,8 -3,7 0,9 C3,7 6,8 6,12" fill="none" stroke="' + c + '" stroke-width="1.3"/>';
     }
   };
 
@@ -290,7 +296,7 @@
       var pw = Math.max(96, label.length * 13.5 + 22);
       var px = g.labelAlign === 'right' ? (box.x + box.w - pw - 14) : (box.x + 12);
       parts.push(
-        '<rect x="' + box.x + '" y="' + box.y + '" width="' + box.w + '" height="' + box.h + '" rx="10" fill="' + hexToRgba(tint, dark ? 0.16 : 0.08) + '" stroke="' + esc(strokeTint) + '" stroke-width="1.5" stroke-dasharray="7 5" />' +
+        '<rect x="' + box.x + '" y="' + box.y + '" width="' + box.w + '" height="' + box.h + '" rx="10" fill="' + hexToRgba(tint, dark ? 0.16 : 0.08) + '" stroke="' + esc(strokeTint) + '" stroke-width="1.5" stroke-dasharray="' + (g.unknown ? '3 7' : '7 5') + '" />' +
         '<rect x="' + px + '" y="' + (box.y - 12) + '" width="' + pw + '" height="24" rx="12" fill="' + esc(cardBg) + '" stroke="' + esc(strokeTint) + '" stroke-width="1.2" />' +
         '<text x="' + (px + pw / 2) + '" y="' + (box.y + 4) + '" text-anchor="middle" fill="' + esc(strokeTint) + '" font-size="11.5" font-weight="600" font-family="Noto Serif TC, serif">' + esc(label) + '</text>'
       );
@@ -347,7 +353,7 @@
       parts.push(
         '<g data-char-id="' + esc(n.id) + '" transform="translate(' + n.x + ',' + n.y + ')" opacity="' + (isCon ? '1' : '0.38') + '" style="cursor:pointer;">' +
           (isSel ? '<circle r="' + (NODE_R + 6) + '" fill="none" stroke="' + esc(accent) + '" stroke-width="1.6" stroke-dasharray="3 3" />' : '') +
-          '<circle r="' + NODE_R + '" fill="' + esc(isSel ? cardBg : contentBg) + '" stroke="' + esc(isSel ? accent : grpColor) + '" stroke-width="' + (isSel ? '2.4' : '1.7') + '" />' +
+          '<circle r="' + NODE_R + '" fill="' + esc(isSel ? cardBg : contentBg) + '" stroke="' + esc(isSel ? accent : grpColor) + '" stroke-width="' + (isSel ? '2.4' : '1.7') + '"' + ((grp && grp.unknown && !isSel) ? ' stroke-dasharray="4 3"' : '') + ' />' +
           '<g pointer-events="none">' + emblem + '</g>' +
           '<text y="' + (NODE_R + 15) + '" text-anchor="middle" fill="' + esc(ink) + '" stroke="' + esc(cardBg) + '" stroke-width="4" paint-order="stroke" font-size="13" font-weight="700" font-family="Noto Serif TC, serif">' + esc(n.name) + '</text>' +
           '<text y="' + (NODE_R + 29) + '" text-anchor="middle" fill="' + esc(muted) + '" stroke="' + esc(cardBg) + '" stroke-width="3.5" paint-order="stroke" font-size="10">' + esc(n.role) + '</text>' +

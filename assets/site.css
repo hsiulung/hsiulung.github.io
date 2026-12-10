@@ -669,6 +669,13 @@ a.book-spine.is-planned:hover, button.book-spine.is-planned:hover, .book-spine.i
   padding: .65rem .95rem; border-bottom: 1px solid var(--border); font-size: .8rem; color: var(--ink-muted);
 }
 .rel-svg-wrap { width: 100%; overflow-x: auto; background: var(--surface); }
+.rel-legend { display: flex; flex-wrap: wrap; gap: .4rem 1.1rem; padding: .55rem .95rem; border-bottom: 1px solid var(--border); font-size: .78rem; color: var(--ink-muted); }
+.rel-legend span { display: inline-flex; align-items: center; gap: .4rem; }
+.rel-legend i { display: inline-block; width: 22px; }
+.rel-lg-box { height: 12px; border: 1.5px dashed var(--accent); border-radius: 3px; background: var(--surface-alt); }
+.rel-lg-line { border-top: 2px solid var(--ink-muted); }
+.rel-lg-double { height: 3px; border-top: 1.5px solid var(--accent); border-bottom: 1.5px solid var(--accent); }
+.rel-lg-dashed { border-top: 2px dashed #8c5530; }
 .rel-svg-wrap svg { width: 100%; min-width: 680px; height: auto; display: block; touch-action: none; }
 .rel-dossier {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
