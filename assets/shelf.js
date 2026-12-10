@@ -28,12 +28,12 @@
 
   /* Phase 4：系列主 TAG（書籤貼紙）與世界地圖站對應頁 */
   var SERIES_MAIN_TAGS = {
-    bluemoon: ['成長', '群像', '長篇'],
-    nandu: ['冒險', '死對頭', '青梅竹馬'],
-    requiem: ['乙女', '職人'],
-    bride: ['長篇委託'],
-    cantis: ['戀愛', 'BL', 'BG'],
-    hades: ['微BL', '凱爾特神話']
+    bluemoon: ['成長', '長篇奇幻', '慢熱', '完結'],
+    nandu: ['冒險', '死對頭', '青梅竹馬', '奇幻職人'],
+    requiem: ['乙女向', '職人', '人偶師', '歌魔法'],
+    bride: ['長篇委託', '代嫁新娘', '宮廷'],
+    cantis: ['戀愛', 'BL', 'BG', '離家出走'],
+    hades: ['凱爾特神話', '微BL', '料理美食']
   };
   var ATLAS_MAP_PAGES = {
     bluemoon: 'bluemoon.html',
