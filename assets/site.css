@@ -1418,3 +1418,9 @@ a.book-spine.is-planned, button.book-spine.is-planned, .book-spine.is-planned {
 /* 長篇區內不畫逐本書架板，避免木板切過第二列展示牌 */
 .long-layout .bookend-main-entry::after, .long-layout .book::after { content: none !important; }
 .long-layout { padding-bottom: 1.2rem; }
+
+/* 長篇區防跑版：兩欄等高、書架板對齊、hover 不頂到標籤 */
+.long-series, .long-standalone { display: flex; flex-direction: column; }
+.long-series-grid, .long-standalone-books { margin-top: auto; padding-top: 30px; }
+.long-col-label { min-height: 1.4em; }
+.long-layout .book:hover, .long-layout .book:focus-visible { transform: translateY(-10px) scale(1.02) rotate(-1.5deg); }
