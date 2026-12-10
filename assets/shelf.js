@@ -682,7 +682,7 @@
       function longBody() {
         return '<div class="long-layout">' +
           '<div class="long-series"><p class="long-col-label">系列本傳・挑一個世界</p><div class="long-series-grid">' +
-          mainEntriesHtml(zoneBooks.long.filter(function (b) { return b.seriesId !== 'cantis'; })) + '</div></div>' +
+          mainEntriesHtml(zoneBooks.long.filter(function (b) { return b.series.id !== 'cantis'; })) + '</div></div>' +
           '<div class="long-divider" aria-hidden="true"></div>' +
           '<div class="long-standalone"><p class="long-col-label">獨立作・可單獨閱讀</p><div class="long-standalone-books">' +
           spinesOf(zoneBooks.long) + '</div></div></div>';
