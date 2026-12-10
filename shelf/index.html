@@ -6,12 +6,12 @@
   <meta name="robots" content="noai, noimageai">
   <title>小說創作｜森千琉｜創作與數位基地</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2324201c'/><path d='M19 6a10 10 0 1 0 7 17 8 8 0 1 1-7-17z' fill='%23e8d8b0'/></svg>">
-  <meta name="description" content="森千琉小說創作館：整合六大系列書架與五大原創世界觀地點輿圖、人物關係圖、視覺畫廊與 Google Flow Music／SUNO 原創原聲帶。">
+  <meta name="description" content="森千琉小說創作展示櫃：六大系列作品、依篇幅挑書的分類書架，以及人物關係圖、視覺畫廊與原創原聲帶；世界觀與人物細節收錄於各系列 WIKI。">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="森千琉｜創作與數位基地">
   <meta property="og:locale" content="zh_TW">
   <meta property="og:title" content="小說創作｜森千琉｜創作與數位基地">
-  <meta property="og:description" content="森千琉小說創作館：整合六大系列書架與五大原創世界觀地點輿圖、人物關係圖、視覺畫廊與 Google Flow Music／SUNO 原創原聲帶。">
+  <meta property="og:description" content="森千琉小說創作展示櫃：六大系列作品、依篇幅挑書的分類書架，以及人物關係圖、視覺畫廊與原創原聲帶；世界觀與人物細節收錄於各系列 WIKI。">
   <meta property="og:url" content="https://hsiulung.github.io/shelf/">
   <meta property="og:image" content="https://hsiulung.github.io/atlas/assets/gallery/art/promo-bluemoon-vol09.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -71,15 +71,14 @@
       <h1>小說創作</h1>
       <div class="fact-row">
         <span>六大系列</span>
-        <span>依篇幅・性向・委託選書</span>
-        <span>約 <strong id="stat-words">380–400 萬</strong> 字</span>
+        <span>先挑作品・細節進 WIKI</span>
       </div>
     </section>
 
     <div class="hub-tabs" role="tablist" aria-label="小說創作分館切換">
       <button class="hub-tab" type="button" role="tab" data-hub-tab="books" aria-selected="true" aria-controls="panel-books">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v16a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 1 2 16.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v16a2 2 0 0 1 2-2h5.5A2.5 2.5 0 0 0 22 16.5Z"/></svg>
-        <span>作品書架與世界觀</span>
+        <span>作品展示</span>
       </button>
       <button class="hub-tab" type="button" role="tab" data-hub-tab="relations" aria-selected="false" aria-controls="panel-relations">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M8.7 10.7 15.3 7.3M8.7 13.3l6.6 3.4"/></svg>
@@ -95,41 +94,22 @@
       </button>
     </div>
 
-    <!-- Sub-tab 1: Books & Worldviews (6 SVG Covers FIRST -> Series Intro -> Route & Shelves) -->
+    <!-- Sub-tab 1: Showcase (series cabinet -> pick a book; details live in each series WIKI) -->
     <div id="panel-books" class="hub-panel" role="tabpanel">
-      <nav class="shelf-menu" aria-label="書架區導覽選單">
-        <button class="shelf-menu-btn is-active" type="button" data-shelf-menu="works-shelf" aria-current="true">作品書架</button>
-        <button class="shelf-menu-btn" type="button" data-shelf-menu="classified-shelf" aria-current="false">分類書架</button>
-        <button class="shelf-menu-btn" type="button" data-shelf-menu="filters" aria-current="false">篩選作品</button>
-      </nav>
-
       <section id="works-shelf" class="series-showcase" aria-label="六大系列精裝書封與簡介">
         <div class="series-showcase-head">
           <h2>六大系列作品</h2>
-          <p>點選任一精裝書封，下方即展開該系列簡介、書架與五合一頁籤（系列／WIKI／畫廊／電子書）。書脊以系列色為基底依類型分色：本傳系列色、前傳較淺、外傳偏暖、後傳較深、番外灰調、特典灰金。</p>
+          <p>先看書封與一句話，挑一個想進入的世界。點選系列後可從本傳開始、展開書目，或前往 WIKI 查看世界觀、人物與閱讀順序。</p>
         </div>
         <div id="series-svg-grid" class="series-svg-grid" role="tablist" aria-label="選擇系列書封"></div>
         <article id="series-intro-stage" class="series-intro-stage" role="tabpanel" aria-live="polite"></article>
       </section>
 
-      <section aria-label="創作版圖與新讀者入坑路線">
-        <div class="section-title">
-          <div>
-            <h2>創作版圖與新讀者入坑路線</h2>
-            <p>橫軸拆為 3 萬字以下、10 萬字以下、30 萬字以下、50 萬字以上，縱軸依感情線性向區分；點擊書籤可直接抽出簡介。</p>
-          </div>
-        </div>
-        <div class="route-wrap">
-          <div id="route-svg"></div>
-        </div>
-        <div id="route-legend" class="route-legend"></div>
-      </section>
-
       <section id="classified-shelf" aria-label="分類書架">
         <div class="section-title">
           <div>
-            <h2>圖書館書擋｜分類書架</h2>
-            <p>先從「本傳・從這裡開始」挑一個系列入口——本傳分冊依序收在各系列完整書架，請從 Vol.01 開始讀起；前傳、外傳、後傳等可獨立閱讀的作品，再依篇幅分為長篇（10 萬字以上）、中篇（3–10 萬字）、短篇（3 萬字以下），委託作品獨立一區。書背下方色標為感情線性向（BG／BL／GL），紅色「推」印章與書封「推薦」緞帶為作者推薦。滑鼠移上書背會浮起，點擊抽出詳情。</p>
+            <h2>挑一本開始</h2>
+            <p>不知道從哪裡開始，就先依篇幅挑：本傳入口適合完整旅程，長／中／短篇適合獨立閱讀，委託作品獨立陳列。點任一本書即可查看簡介與閱讀連結。</p>
             <div class="spine-legend" aria-label="書脊顏色圖例">
               <span>書脊分色（以系列色為基底）：</span>
               <span class="lg-item"><span class="lg-swatch lg-main"></span>本傳</span>
@@ -144,11 +124,8 @@
         <div id="shelf-picks" class="bookend-library" aria-label="本傳入口與依篇幅、委託分隔的分類書架"></div>
       </section>
 
-      <div id="filters" class="filters" style="margin-top:2rem;" aria-label="作品篩選"></div>
-      <p class="shelf-hint">操作提示：紅色「推」印章／「推薦」緞帶＝作者推薦 · 🔞＝R18 成人向 · 虛線半透明書背＝規劃中新作 · 灰色 Penana／電子書按鈕為尚未上架</p>
+      <p class="shelf-hint">紅色「推」印章／「推薦」緞帶＝作者推薦 · 🔞＝R18 成人向 · 虛線半透明書背＝規劃中新作</p>
       <p id="load-error" hidden style="color:var(--accent);margin-top:1rem;"></p>
-
-      <main id="shelves" aria-label="各系列書架與世界觀"></main>
     </div>
 
     <!-- Sub-tab 2: Interactive S0 Relations Graph -->
@@ -246,7 +223,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>© 森千琉 All Rights Reserved · 書架與世界觀由 content/works.md 與 content/worlds.md 驅動 · 最後更新 2026-12-10</span>
+      <span>© 森千琉 All Rights Reserved · 作品展示由 content/works.md 驅動 · 最後更新 2026-12-10</span>
       <span>
         <a href="../" data-back="../">← 回上一頁</a> ·
         <a href="../">首頁</a> ·

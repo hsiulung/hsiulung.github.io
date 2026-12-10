@@ -1335,3 +1335,53 @@ a.book-spine.is-planned, button.book-spine.is-planned, .book-spine.is-planned {
 @media (prefers-reduced-motion: reduce) {
   .shelf .book::after, .bookend-books .book::after, .mini-shelf .book::after { transition: none; }
 }
+
+/* 小說頁展示櫃化：系列資訊只保留開始閱讀、書目與 WIKI 入口 */
+#works-shelf, #classified-shelf { scroll-margin-top: 96px; }
+.showcase-actions {
+  display: flex; flex-wrap: wrap; gap: .55rem;
+  margin-top: 1.1rem; padding-top: .95rem;
+  border-top: 1px dotted var(--border);
+}
+.showcase-actions .btn-primary,
+.showcase-actions .btn-outline { text-decoration: none; }
+.showcase-booklist {
+  margin-top: 1rem; padding: 1rem;
+  background: color-mix(in srgb, var(--surface-alt) 62%, transparent);
+  border: 1px solid var(--border); border-radius: var(--radius-md);
+}
+.showcase-booklist[hidden] { display: none; }
+.showcase-book-group + .showcase-book-group { margin-top: 1rem; }
+.showcase-book-group h4 {
+  margin: 0 0 .45rem; font-family: var(--font-serif);
+  font-size: .95rem; color: var(--stage-accent, var(--accent));
+}
+.showcase-book-rows {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: .4rem;
+}
+.showcase-book-row {
+  display: flex; justify-content: space-between; align-items: baseline; gap: .75rem;
+  width: 100%; padding: .55rem .7rem; text-align: left;
+  background: var(--surface); color: var(--ink);
+  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  font: inherit; cursor: pointer;
+  transition: border-color .18s ease, transform .18s ease, background .18s ease;
+}
+.showcase-book-row:hover,
+.showcase-book-row:focus-visible {
+  border-color: var(--stage-accent, var(--accent));
+  background: var(--surface-hover); transform: translateY(-1px); outline: none;
+}
+.showcase-book-row span { font-weight: 600; line-height: 1.45; }
+.showcase-book-row small { flex: 0 0 auto; color: var(--ink-soft); font-size: .76rem; }
+.showcase-book-note { margin: .9rem 0 0; color: var(--ink-soft); font-size: .85rem; }
+.detail-nav { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+@media (max-width: 640px) {
+  .showcase-actions > * { flex: 1 1 auto; justify-content: center; text-align: center; }
+  .showcase-book-rows { grid-template-columns: 1fr; }
+  .showcase-book-row { align-items: flex-start; flex-direction: column; gap: .15rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .showcase-book-row { transition: none; }
+}
