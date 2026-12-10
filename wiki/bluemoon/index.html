@@ -101,6 +101,8 @@
 }
 :root[data-theme="dark"] .wiki-char-art .wiki-emblem { color: #9db8d6; }
 .wiki-char-art .wiki-art-note { font-size: .68rem; letter-spacing: .08em; color: var(--ink-soft); }
+.wiki-char-art.has-img { border-style: solid; padding: 0; }
+.wiki-char-art.has-img img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 .wiki-char-body { min-width: 0; }
 .wiki-char-body h3 { margin: 0; font-family: var(--font-serif); font-size: 1.12rem; color: var(--ink); }
 .wiki-char-role { margin: .15rem 0 0; font-size: .82rem; font-weight: 600; color: var(--wiki-accent); }
@@ -293,7 +295,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 <div class="wiki-section-head">
 <span class="wiki-k">Characters</span>
 <h2 id="wiki-characters">人物卡</h2>
-<p>無劇透介紹，只寫物語開局與公開設定。數值為作者趣味評比（滿分 100），不是戰力定論；人物圖整理中，先以紋章佔位，之後換上代表圖。</p>
+<p>無劇透介紹，只寫物語開局與公開設定。數值為作者趣味評比（滿分 100），不是戰力定論；人物代表圖已上線（聖、尤爾與黑森林女巫整理中，先以紋章佔位）。</p>
 </div>
 <div class="wiki-char-grid" id="wiki-char-grid"></div>
 <p class="wiki-note">人物之間的關係與勢力分區，見 <a href="../../shelf/?tab=relations&amp;series=bluemoon">S0 無劇透人物關係圖</a>。更多人物條目整理中。</p>
@@ -348,40 +350,40 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 <script>
 /* 人物卡資料：介紹取自站內公開資料（關係圖 S0 檔案、書目簡介）；數值為趣味評比 */
 var WIKI_CHARACTERS = [
-{ name: '亞德', emblem: '☾', role: '高塔上的黑髮少年・幽靈王子', faction: '聖法提加・聖都起點',
+{ name: '亞德', img: 'assets/characters/adel.jpg', emblem: '☾', role: '高塔上的黑髮少年・幽靈王子', faction: '聖法提加・聖都起點',
 intro: '聖女伊芙蕾希雅的長子，帶著象徵魔族原罪的黑髮降生，自幼服藥掩去黑髮、在王宮高塔長大。十五歲生日那天，他在神殿遇見與自己容貌如出一轍的「聖王」，一度停止的命運開始轉動。',
 stats: { '力量': 62, '智慧': 78, '魅力': 85, '敏捷': 70, '幸運': 92}},
-{ name: '斐斯特蕾雅', emblem: '⚜', role: '聖都銀髮公主・小名紫晶', faction: '聖法提加・神族聖都',
+{ name: '斐斯特蕾雅', img: 'assets/characters/zijing.jpg', emblem: '⚜', role: '聖都銀髮公主・小名紫晶', faction: '聖法提加・神族聖都',
 intro: '亞德捧在掌心疼愛的妹妹。看似嬌柔，卻有著極堅韌的脾氣，是高塔歲月裡最明亮的牽掛。',
 stats: { '力量': 45, '智慧': 72, '魅力': 90, '敏捷': 58, '幸運': 80}},
 { name: '聖', emblem: '✝', role: '聖都金髮青年・聖王候選人', faction: '聖法提加・神族聖都',
 intro: '受眾人仰望的聖王候選人，擁有燦爛金髮。在壽宴之夜與亞德初次正面照面，兩人容貌如出一轍，謎團由此而生。',
 stats: { '力量': 88, '智慧': 84, '魅力': 95, '敏捷': 76, '幸運': 70}},
-{ name: '珞緹雅', emblem: '🐉', role: '神秘龍族少女・契約護衛', faction: '高塔護衛・異界契約',
+{ name: '珞緹雅', img: 'assets/characters/luotiya.jpg', emblem: '🐉', role: '神秘龍族少女・契約護衛', faction: '高塔護衛・異界契約',
 intro: '性情強勢直率的少女契約者，在危機之際成為亞德不可替代的護衛與同行者。後傳《常悠的龍妃大人》寫她成為龍妃後的婚後日常。',
 stats: { '力量': 96, '智慧': 60, '魅力': 88, '敏捷': 90, '幸運': 75}},
-{ name: '由希', emblem: '📖', role: '水之都學者導師・移動圖書館', faction: '水之都・歐蘭諾學府',
+{ name: '由希', img: 'assets/characters/youxi.jpg', emblem: '📖', role: '水之都學者導師・移動圖書館', faction: '水之都・歐蘭諾學府',
 intro: '掌管海亞圖書館的孤僻天才學者，言辭冷淡卻願意指導流亡而來的少年。外傳《初雪消融之夏》寫他成為「移動圖書館」之前的故事。',
 stats: { '力量': 40, '智慧': 99, '魅力': 65, '敏捷': 55, '幸運': 60}},
-{ name: '琉璃', emblem: '❀', role: '花天使族少女・結界術師', faction: '水之都・歐蘭諾學府',
+{ name: '琉璃', img: 'assets/characters/liuli.jpg', emblem: '❀', role: '花天使族少女・結界術師', faction: '水之都・歐蘭諾學府',
 intro: '擅長結界術的溫婉少女，由希的學生，與亞德自幼訂有家族婚約。',
 stats: { '力量': 55, '智慧': 82, '魅力': 92, '敏捷': 64, '幸運': 85}},
 { name: '尤爾', emblem: '🔥', role: '水都的紅髮損友', faction: '水之都・歐蘭諾學府',
 intro: '總愛逗弄由希與後輩們的開朗旅人，在學院附近默默照看大家。',
 stats: { '力量': 70, '智慧': 75, '魅力': 80, '敏捷': 88, '幸運': 90}},
-{ name: '伊芙蕾希雅', emblem: '🌹', role: '東方神族聖女・花組', faction: '聖法提加・神族聖都',
+{ name: '伊芙蕾希雅', img: 'assets/characters/eve.jpg', emblem: '🌹', role: '東方神族聖女・花組', faction: '聖法提加・神族聖都',
 intro: '亞德的母親，東方神族的聖女。外傳《女武神的黑玫瑰》與後傳《花組後傳》記錄她赴魔都武鬥祭、與年輕魔王並肩的過往，以及和平之後的家庭日常。',
 stats: { '力量': 90, '智慧': 86, '魅力': 97, '敏捷': 82, '幸運': 68}},
-{ name: '龍', emblem: '♛', role: '魔界之王・花組／罪衍', faction: '魔界・常悠',
+{ name: '龍', img: 'assets/characters/long.jpg', emblem: '♛', role: '魔界之王・花組／罪衍', faction: '魔界・常悠',
 intro: '魔界的王，與聖女伊芙蕾希雅並稱「花組」。外傳《罪詠 × 罪衍》從魔族三皇子徹的視角，寫雙王座陰影下的父子羈絆。',
 stats: { '力量': 98, '智慧': 88, '魅力': 94, '敏捷': 85, '幸運': 72}},
-{ name: '徹', emblem: '⛓', role: '魔族三皇子・罪詠', faction: '魔界',
+{ name: '徹', img: 'assets/characters/che.jpg', emblem: '⛓', role: '魔族三皇子・罪詠', faction: '魔界',
 intro: '據聞博學多聞、雙腳踏遍五界的魔族三皇子。實際上他的世界裡只有兩個人：他自己與他的父親——「既然無法在天堂生存，那就親手打造只屬於我們的地獄」。',
 stats: { '力量': 85, '智慧': 93, '魅力': 90, '敏捷': 80, '幸運': 55}},
-{ name: '翼姬', emblem: '🪽', role: '非人組・神之子與魔女', faction: '非人組',
+{ name: '翼姬', img: 'assets/characters/yiji.jpg', emblem: '🪽', role: '非人組・神之子與魔女', faction: '非人組',
 intro: '與聖王「聖」同屬非人組，後傳《神之子與魔女》收錄兩人的戀愛路線與完結後的日常。詳細設定整理中。',
 stats: { '力量': 89, '智慧': 80, '魅力': 93, '敏捷': 87, '幸運': 66}},
-{ name: '艾歐娜', emblem: '🌿', role: '精靈族少女・異端', faction: '黑森林・精靈',
+{ name: '艾歐娜', img: 'assets/characters/aiona.jpg', emblem: '🌿', role: '精靈族少女・異端', faction: '黑森林・精靈',
 intro: '銀髮紫眸的精靈族少女，背負血荊棘詛咒。後傳《異端的精靈與無名龍王》寫她與在夜色中守候的無名龍王相遇。',
 stats: { '力量': 72, '智慧': 76, '魅力': 89, '敏捷': 91, '幸運': 58}},
 { name: '黑森林女巫', emblem: '🌑', role: '身分未明的森林之主？', faction: '黑森林・未知／中立',
@@ -410,11 +412,13 @@ return '<div class="wiki-stat"><span>' + k + '</span>' +
 '<span class="wiki-stat-bar"><span class="wiki-stat-fill" style="display:block;width:' + v + '%"></span></span>' +
 '<span class="wiki-stat-val">' + v + '</span></div>';
 }).join('');
-return '<article class="wiki-char-card">' +
-'<div class="wiki-char-art" role="img" aria-label="' + esc(c.name) + '人物圖建置中">' +
+var art = c.img
+? '<div class="wiki-char-art has-img"><img src="' + esc(c.img) + '" alt="' + esc(c.name) + '人物代表圖" loading="lazy"></div>'
+: '<div class="wiki-char-art" role="img" aria-label="' + esc(c.name) + '人物圖建置中">' +
 '<span class="wiki-emblem" aria-hidden="true">' + esc(c.emblem) + '</span>' +
 '<span class="wiki-art-note">人物圖建置中</span>' +
-'</div>' +
+'</div>';
+return '<article class="wiki-char-card">' + art +
 '<div class="wiki-char-body">' +
 '<h3>' + esc(c.name) + '</h3>' +
 '<p class="wiki-char-role">' + esc(c.role) + '</p>' +
