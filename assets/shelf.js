@@ -678,6 +678,14 @@
         return books.filter(function (b) { return b.kind !== '本傳'; }).map(function (b) { return spineHtml(b, 'bookend-spine', true); }).join('');
       }
       function zoneBody(books) { return mainEntriesHtml(books) + spinesOf(books); }
+      function longBody() {
+        return '<div class="long-layout">' +
+          '<div class="long-series"><p class="long-col-label">系列本傳・挑一個世界</p><div class="long-series-grid">' +
+          mainEntriesHtml(zoneBooks.long) + '</div></div>' +
+          '<div class="long-divider" aria-hidden="true"></div>' +
+          '<div class="long-standalone"><p class="long-col-label">獨立作・可單獨閱讀</p><div class="long-standalone-books">' +
+          spinesOf(zoneBooks.long) + '</div></div></div>';
+      }
       function commissionBody() {
         return zoneBooks.commission.map(function (b) {
           return b.isMain ? faceHtml(b, null, 'bookend-face') : spineHtml(b, 'bookend-spine', true);
@@ -728,7 +736,7 @@
         zoneHtml({
           id: 'long', label: '長篇', title: '長篇・10 萬字以上', accent: '#2c4c70',
           desc: '各系列本傳正面陳列（藍月、南都、安魂曲、坎提西諾爾），旁邊是可獨立閱讀的長篇外傳；書背色標為感情線性向，紅色「推」印章為作者推薦。',
-          body: zoneBody(zoneBooks.long)
+          body: longBody()
         }),
         zoneHtml({
           id: 'medium', label: '中篇', title: '中篇・3–10 萬字', accent: '#6b3b4e',
