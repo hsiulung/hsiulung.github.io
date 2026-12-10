@@ -396,7 +396,7 @@ if (!grid) return;
 var statNames = ['戰鬥力', '外表', '社交', '財富', '智慧', '禮儀'];
 function axesOf(c){ return (CHAR_AXES[c.name]||[]).map(function(a){return a[0];}); }
 var GRADE_VAL = {'EX':100,'SSS+':97,'SSS':94,'SS+':90,'SS':86,'SS-':82,'S+':78,'S':74,'S-':70,'A+':66,'A':62,'A-':58,'B+':52,'B':48,'B-':44,'C+':38,'C':34,'C-':30,'D':24,'E':18};
-var routes = [{"id": "icefire", "lead": "曼德爾", "title": "冰火組", "desc": "曼德爾 × 伊文潔琳，死對頭青梅竹馬", "color": "#2f5d5a", "members": ["曼德爾", "伊文潔琳"]}, {"id": "city", "lead": "瑟爾芬", "title": "南都與黑街", "desc": "女帝與黑主，鋼鐵城堡與地下秩序", "color": "#8a6d3b", "members": ["瑟爾芬", "諾姆", "希爾達", "克洛托", "裘達斯", "伯特", "狄蘭", "阿斯塔", "塔塔妮", "布莉姬特"]}];
+var routes = [{"id": "main", "lead": "曼德爾", "title": "主要角色", "desc": "冰火組與南都核心", "color": "#2f5d5a", "members": ["曼德爾", "伊文潔琳", "裘達斯", "瑟爾芬", "克洛托"]}, {"id": "support", "lead": "諾姆", "title": "配角", "desc": "黑街、賽西亞家與冒險者", "color": "#8a6d3b", "members": ["諾姆", "希爾達", "伯特", "狄蘭", "阿斯塔", "塔塔妮", "布莉姬特"]}];
 function esc(t) {
   return String(t).replace(/[&<>"']/g, function (c) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
