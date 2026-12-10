@@ -97,6 +97,7 @@
         curBook.kind = kind;
         curBook.volNo = rawNo;
         curBook.stage = (f['階段'] || '').trim();
+        curBook.cover = (f['書封'] || '').trim();
         curBook.impression = (f['印象圖'] || '').trim();
         curBook.group = (f['角色組'] || f['關聯組'] || '').trim();
         if (curBook.group) {

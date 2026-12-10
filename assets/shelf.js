@@ -179,10 +179,12 @@
 
   function faceHtml(b, href, extraClass) {
     var tag = href ? 'a' : 'button';
+    var coverFile = b.cover || b.series.cover;
+    var coverTitle = b.cover ? shortTitle(b.title) : b.series.title;
     return '<' + tag + ' class="book book-face ' + (extraClass || '') + '" ' + (href ? 'href="' + esc(href) + '"' : 'type="button"') +
-      ' data-book="' + esc(b.id) + '" aria-label="' + esc(b.series.title + '，' + S.wordLabel(b.words)) + '">' +
-      '<img src="' + esc(COVER_DIR + b.series.cover) + '" alt="' + esc(b.series.title) + ' 書封" loading="lazy">' +
-      '<span class="book-tip">' + esc(b.series.title) + '・' + esc(S.wordLabel(b.words)) + '</span>' +
+      ' data-book="' + esc(b.id) + '" aria-label="' + esc(b.series.title + '，' + shortTitle(b.title) + '，' + S.wordLabel(b.words)) + '">' +
+      '<img src="' + esc(COVER_DIR + coverFile) + '" alt="' + esc(coverTitle) + ' 書封" loading="lazy">' +
+      '<span class="book-tip">' + esc(coverTitle) + '・' + esc(S.wordLabel(b.words)) + '</span>' +
       '</' + tag + '>';
   }
 
@@ -362,7 +364,9 @@
       var s = b.series, idx = s.books.indexOf(b);
       var prev = s.books[idx - 1], next = s.books[idx + 1];
       var logoSrc = s.logo ? (GALLERY_DIR + 'logos/' + s.logo) : '';
-      var impFile = b.impression || s.impression || '';
+      var detailCoverFile = b.cover || (b.isMain ? s.cover : '');
+      var detailCoverTitle = b.cover ? shortTitle(b.title) : s.title;
+      var impFile = b.cover ? '' : (b.impression || s.impression || '');
       var impSrc = impFile ? (GALLERY_DIR + impFile) : '';
       var impCaptionTitle = b.impression
         ? ('《' + shortTitle(b.title) + '》子系列印象視覺圖（點擊開大圖 ↗）')
@@ -424,10 +428,10 @@
         : '<button class="btn-outline" type="button" data-open-rel="' + esc(s.id) + '">人物關係圖 →</button>';
 
       panelBody.innerHTML =
-        (logoSrc ? '<div class="detail-logo-box"><img src="' + esc(logoSrc) + '" alt="' + esc(s.title + ' ' + s.english) + ' LOGO"></div>' : '') +
+        (logoSrc ? '<div class="detail-logo-box"><img src="' + esc(logoSrc) + '" alt="' + esc(s.title + ' ' + s.english) + ' 系列印象 LOGO"></div>' : '') +
         (s.commission ? '<div class="commission-note" style="margin-bottom:1.1rem"><strong>委託作品</strong>｜' + esc(s.commission) + '</div>' : '') +
         '<div class="detail-hero">' +
-          '<div class="cover">' + (b.isMain ? '<img src="' + esc(COVER_DIR + s.cover) + '" alt="' + esc(s.title) + ' 書封">' : spineHtml(b, '', true).replace(/<button/, '<div').replace(/<\/button>$/, '</div>')) + '</div>' +
+          '<div class="cover' + (b.cover ? ' has-subcover' : '') + '">' + (detailCoverFile ? '<img src="' + esc(COVER_DIR + detailCoverFile) + '" alt="' + esc(detailCoverTitle) + ' 精裝書封">' : spineHtml(b, '', true).replace(/<button/, '<div').replace(/<\/button>$/, '</div>')) + '</div>' +
           '<div><div class="series-line">' + esc(s.title) + '・' + esc(s.english) + '</div>' +
           '<h2>' + esc(b.title) + '</h2>' +
           '<div class="chips">' +

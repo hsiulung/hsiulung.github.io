@@ -307,6 +307,7 @@
 
 ### 前傳｜諸神的惡作劇
 - id: bluemoon-gods
+- 書封: cover-bluemoon-gods.svg
 - 類型: 外傳
 - 編號: 前傳00
 - 印象圖: plate-bm-gods.svg
@@ -324,6 +325,7 @@
 
 ### 外傳 01｜初雪消融之夏
 - id: bluemoon-snow
+- 書封: cover-bluemoon-snow.svg
 - 類型: 外傳
 - 編號: 外傳01
 - 印象圖: plate-bm-snow.svg
@@ -345,6 +347,7 @@
 
 ### 外傳 02｜罪詠 × 罪衍
 - id: bluemoon-sin
+- 書封: cover-bluemoon-sin.svg
 - 類型: 外傳
 - 編號: 外傳02
 - 印象圖: plate-bm-sin.svg
@@ -366,6 +369,7 @@
 
 ### 外傳 03｜女武神的黑玫瑰
 - id: bluemoon-rose
+- 書封: cover-bluemoon-rose.svg
 - 類型: 外傳
 - 編號: 外傳03
 - 印象圖: plate-bm-rose.svg
@@ -383,6 +387,7 @@
 
 ### 後傳 01｜異端的精靈與無名龍王
 - id: bluemoon-heresy
+- 書封: cover-bluemoon-heresy.svg
 - 類型: 後傳
 - 編號: 後傳01
 - 印象圖: plate-bm-heresy.svg
@@ -400,6 +405,7 @@
 
 ### 後傳 02｜常悠的國王陛下
 - id: bluemoon-king
+- 書封: cover-bluemoon-king.svg
 - 類型: 後傳
 - 編號: 後傳02
 - 印象圖: plate-bm-dragon.svg
@@ -418,6 +424,7 @@
 
 ### 後傳 03｜花組後傳
 - id: bluemoon-flower
+- 書封: cover-bluemoon-flower.svg
 - 類型: 後傳
 - 編號: 後傳03
 - 印象圖: plate-bm-rose.svg
@@ -435,6 +442,7 @@
 
 ### 後傳 04｜常悠的龍妃大人
 - id: bluemoon-dragonbride
+- 書封: cover-bluemoon-dragonbride.svg
 - 類型: 後傳
 - 編號: 後傳04
 - 印象圖: plate-bm-dragon.svg
@@ -452,6 +460,7 @@
 
 ### 後傳 05｜神之子與魔女
 - id: bluemoon-credit
+- 書封: cover-bluemoon-child.svg
 - 類型: 後傳
 - 編號: 後傳05
 - 印象圖: plate-bm-child.svg
@@ -487,6 +496,7 @@
 
 ### 後傳 07｜貓的迷途
 - id: bluemoon-cat
+- 書封: cover-bluemoon-cat.svg
 - 類型: 後傳
 - 編號: 後傳07
 - 角色組: 罪衍延伸｜廷（龍）× 弗羅多（BL 單戀）

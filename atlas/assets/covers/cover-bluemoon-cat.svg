@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="藍月傳說後傳 07《貓的迷途》精裝書封">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0%" stop-color="#2c1b2c"/><stop offset="56%" stop-color="#1c1222"/><stop offset="100%" stop-color="#0e0a14"/>
+    </linearGradient>
+    <radialGradient id="halo" cx="50%" cy="38%" r="38%">
+      <stop offset="0%" stop-color="#c44b61" stop-opacity="0.30"/>
+      <stop offset="52%" stop-color="#c44b61" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#1c1222" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0c0"/><stop offset="55%" stop-color="#e3b659"/><stop offset="100%" stop-color="#9e7127"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#bg)"/>
+  <rect width="600" height="900" fill="url(#halo)"/>
+  <g fill="#f5ead0" opacity=".7"><circle cx="112" cy="196" r="1.4"/><circle cx="164" cy="258" r="1.1"/><circle cx="205" cy="188" r="1.7"/><circle cx="428" cy="196" r="1.4"/><circle cx="486" cy="266" r="1.2"/><circle cx="132" cy="356" r="1.2"/><circle cx="472" cy="374" r="1.5"/><circle cx="194" cy="452" r="1.1"/><circle cx="416" cy="450" r="1.3"/></g>
+  
+   <circle cx="300" cy="330" r="164" fill="#a63c52" opacity=".16"/>
+   <g>
+      <rect x="176" y="196" width="248" height="286" rx="8" fill="#201722" stroke="#c9a36a" stroke-width="5"/>
+      <rect x="196" y="216" width="208" height="246" fill="#3a202c"/>
+      <circle cx="300" cy="292" r="62" fill="#8e3042" opacity=".72"/>
+      <path d="M214 442 C248 388 286 374 330 392 C368 408 392 430 404 442 L404 462 L196 462 L196 442 Z" fill="#171019"/>
+      <g transform="translate(300 386)">
+        <path d="M-58 54 C-62 4 -34 -30 0 -34 C38 -30 62 6 56 54 C34 72 -36 72 -58 54 Z" fill="#09070c"/>
+        <path d="M-42 -24 L-58 -74 L-12 -42 M42 -24 L58 -74 L12 -42" fill="#09070c"/>
+        <path d="M54 48 C96 42 112 8 96 -24" fill="none" stroke="#09070c" stroke-width="17" stroke-linecap="round"/>
+        <circle cx="-20" cy="-2" r="5" fill="#f0c46f"/><circle cx="20" cy="-2" r="5" fill="#f0c46f"/>
+        <path d="M-8 18 Q0 24 8 18" fill="none" stroke="#c98a8a" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+      <path d="M214 482 L160 570 M386 482 L440 570 M300 482 L300 574" stroke="#8a6428" stroke-width="13" stroke-linecap="round"/>
+      <g stroke="#c7d7e8" stroke-width="2.4" stroke-linecap="round" opacity=".58">
+        <line x1="118" y1="190" x2="98" y2="246"/><line x1="160" y1="160" x2="140" y2="216"/><line x1="452" y1="176" x2="432" y2="232"/><line x1="492" y1="226" x2="472" y2="282"/><line x1="126" y1="318" x2="106" y2="374"/><line x1="486" y1="348" x2="466" y2="404"/>
+      </g>
+    </g>
+ 
+  <g id="editorial-frame">
+    <rect x="28" y="28" width="544" height="844" fill="none" stroke="#d8c89e" stroke-width="1.5" opacity="0.78"/>
+    <rect x="40" y="40" width="520" height="820" fill="none" stroke="#d8c89e" stroke-width="0.8" opacity="0.42"/>
+    <g stroke="#d8c89e" stroke-width="1.2" fill="none" opacity="0.68">
+      <path d="M40 72 L72 40 M40 58 L58 40"/><path d="M560 72 L528 40 M560 58 L542 40"/>
+      <path d="M40 828 L72 860 M40 842 L58 860"/><path d="M560 828 L528 860 M560 842 L542 860"/>
+    </g>
+    <text x="300" y="104" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="16" fill="#e8cdb8" letter-spacing="6">藍月傳說 · MOON SAGA</text>
+    <text x="300" y="136" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="15" fill="#d8c89e" letter-spacing="8">後傳 07</text>
+    <line x1="110" y1="156" x2="490" y2="156" stroke="#d8c89e" stroke-width="0.8" opacity="0.48"/>
+    <text x="300" y="612" text-anchor="middle" font-family="'Noto Serif TC','PMingLiU',Georgia,serif" font-size="58" font-weight="700" fill="#f7f1e3" letter-spacing="10">貓的迷途</text>
+    <text x="300" y="656" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#d9c698" letter-spacing="5">THE STRAY CAT</text>
+    <line x1="186" y1="696" x2="278" y2="696" stroke="#d8c89e" stroke-width="0.9" opacity="0.55"/>
+    <polygon points="300,689 307,696 300,703 293,696" fill="none" stroke="#d8c89e" stroke-width="1.2" opacity="0.78"/>
+    <line x1="322" y1="696" x2="414" y2="696" stroke="#d8c89e" stroke-width="0.9" opacity="0.55"/>
+    <text x="300" y="742" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="16" fill="#e8cdb8" letter-spacing="3">罪詠後傳・滄雨酒店與流浪藝術家</text>
+    <text x="300" y="798" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="19" fill="#efe5cf" letter-spacing="5">森千琉 著</text>
+  </g>
+</svg>

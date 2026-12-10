@@ -261,6 +261,7 @@ a.book-spine.is-planned:hover, button.book-spine.is-planned:hover, .book-spine.i
 .detail-hero { display: grid; grid-template-columns: 170px 1fr; gap: 1.4rem; align-items: start; }
 .detail-hero .cover { width: 170px; }
 .detail-hero .cover img { width: 170px; aspect-ratio: 2/3; object-fit: cover; border-radius: 2px 5px 5px 2px; box-shadow: 6px 10px 22px rgba(0,0,0,.25); animation: lift .5s cubic-bezier(.2,.8,.25,1.2); }
+.detail-hero .cover.has-subcover img { display: block; width: 100%; height: auto; }
 .detail-hero .cover .book-spine { width: 64px; height: 250px; margin: 0 auto; animation: lift .5s cubic-bezier(.2,.8,.25,1.2); }
 .detail-hero h2 { margin: .1rem 0 .3rem; font-family: var(--font-serif); font-size: 1.55rem; line-height: 1.35; }
 .detail-hero .series-line { font-size: .82rem; color: var(--ink-soft); }
