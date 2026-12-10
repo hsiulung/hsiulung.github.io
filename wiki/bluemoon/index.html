@@ -116,6 +116,23 @@
 .wiki-stat.is-unknown .wiki-stat-fill { background: repeating-linear-gradient(45deg, var(--border-strong) 0 5px, transparent 5px 10px); width: 100% !important; opacity: .55; }
 .wiki-stat-val { text-align: right; font-family: var(--font-mono); color: var(--ink-muted); }
 .wiki-route { margin-top: 1.6rem; }
+.wiki-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .8rem; margin-top: .9rem; }
+.wiki-mini-card { display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: 1rem .6rem .85rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); cursor: pointer; font: inherit; color: var(--ink); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.wiki-mini-card:hover, .wiki-mini-card:focus-visible { transform: translateY(-3px); border-color: var(--route-c, var(--wiki-accent)); outline: none; }
+.wiki-mini-card.is-active { border: 2px solid var(--route-c, var(--wiki-accent)); box-shadow: 0 8px 20px color-mix(in srgb, var(--route-c, var(--wiki-accent)) 25%, transparent); }
+.wiki-mini-card img, .wiki-mini-emblem { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 3px solid color-mix(in srgb, var(--route-c, var(--wiki-accent)) 55%, var(--surface)); background: var(--surface-alt); }
+.wiki-mini-emblem { display: grid; place-items: center; font-size: 2.2rem; }
+.wiki-mini-card strong { font-family: var(--font-serif); font-size: 1.02rem; }
+.wiki-mini-card small { color: var(--ink-muted); font-size: .76rem; text-align: center; line-height: 1.4; }
+.wiki-char-detail { margin-top: 1rem; padding: 1.1rem; background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--route-c, var(--wiki-accent)); border-radius: var(--radius-md); }
+.wiki-char-detail[hidden] { display: none; }
+.wiki-detail-top { display: grid; grid-template-columns: 220px 1fr 190px; gap: 1.2rem; align-items: start; }
+.wiki-detail-top .wiki-char-art { border-radius: var(--radius-sm); overflow: hidden; }
+.wiki-detail-top .wiki-char-art img { width: 100%; display: block; }
+.wiki-setting-sheet { margin-top: 1rem; }
+.wiki-setting-sheet img { width: 100%; border-radius: var(--radius-sm); border: 1px solid var(--border); display: block; }
+.wiki-setting-sheet figcaption { margin-top: .4rem; font-size: .8rem; color: var(--ink-soft); }
+@media (max-width: 760px) { .wiki-detail-top { grid-template-columns: 1fr; } .wiki-detail-top .wiki-char-art { max-width: 240px; } }
 .wiki-route-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .8rem; padding: .65rem .9rem; border-left: 5px solid var(--route-c, var(--wiki-accent)); background: color-mix(in srgb, var(--route-c, var(--wiki-accent)) 9%, var(--surface)); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
 .wiki-route-head h3 { margin: 0; font-family: var(--font-serif); font-size: 1.18rem; color: var(--ink); }
 .wiki-route-head span { font-size: .84rem; color: var(--ink-muted); }
@@ -448,21 +465,29 @@ function radar(c) {
   });
   return out + '</svg></div>';
 }
+var SLUGS = { '亞德': 'adel', '伊芙蕾希雅': 'eve', '尤爾': 'youer', '徹': 'che', '珞緹雅': 'luotiya', '琉璃': 'liuli', '由希': 'youxi', '斐斯特蕾雅': 'zijing', '翼姬': 'yiji', '聖': 'sheng', '艾歐娜': 'aiona', '龍': 'long' };
 function card(c, route) {
-  var art = c.img
-    ? '<div class="wiki-char-art has-img"><img src="' + esc(c.img) + '" alt="' + esc(c.name) + '人物代表圖" loading="lazy"></div>'
-    : '<div class="wiki-char-art" role="img" aria-label="' + esc(c.name) + '人物圖建置中">' +
-      '<span class="wiki-emblem" aria-hidden="true">' + esc(c.emblem) + '</span>' +
-      '<span class="wiki-art-note">人物圖建置中</span></div>';
+  var slug = SLUGS[c.name];
+  var avatar = slug
+    ? '<img src="assets/characters/avatars/' + slug + '.jpg" alt="' + esc(c.name) + '頭像" loading="lazy">'
+    : '<span class="wiki-mini-emblem" aria-hidden="true">' + esc(c.emblem) + '</span>';
   var lead = c.name === route.lead;
-  return '<article class="wiki-char-card' + (lead ? ' is-lead' : '') + '" style="--route-c:' + route.color + '">' + art +
-    '<div class="wiki-char-body">' +
-    '<h3>' + esc(c.name) + (lead ? '<span class="wiki-lead-badge">路線代表</span>' : '') + '</h3>' +
-    '<p class="wiki-char-role">' + esc(c.role) + '</p>' +
-    '<p class="wiki-char-faction">' + esc(c.faction) + '</p>' +
-    '<p class="wiki-char-intro">' + esc(c.intro) + '</p>' +
-    radar(c) +
-    '</div></article>';
+  return '<button class="wiki-mini-card" type="button" data-char="' + esc(c.name) + '" style="--route-c:' + route.color + '" aria-expanded="false">' +
+    avatar + '<strong>' + esc(c.name) + (lead ? '<span class="wiki-lead-badge">路線代表</span>' : '') + '</strong>' +
+    '<small>' + esc(c.role) + '</small></button>';
+}
+function detailHtml(c, route) {
+  var slug = SLUGS[c.name];
+  var art = c.img
+    ? '<div class="wiki-char-art has-img"><img src="' + esc(c.img) + '" alt="' + esc(c.name) + '人物半身代表圖" loading="lazy"></div>'
+    : '<div class="wiki-char-art" role="img" aria-label="' + esc(c.name) + '人物圖建置中"><span class="wiki-emblem" aria-hidden="true">' + esc(c.emblem) + '</span><span class="wiki-art-note">人物圖建置中</span></div>';
+  var sheet = slug
+    ? '<figure class="wiki-setting-sheet"><a href="assets/characters/settings/' + slug + '.jpg" target="_blank" rel="noopener"><img src="assets/characters/settings/' + slug + '.jpg" alt="' + esc(c.name) + '設定圖：三視圖、衣櫃與配色" loading="lazy"></a><figcaption>' + esc(c.name) + '設定圖（正面／背面／側面三視、衣櫃配件與配色）・點圖放大</figcaption></figure>'
+    : '<p class="wiki-note">設定圖整理中。</p>';
+  return '<div class="wiki-detail-top">' + art +
+    '<div><h3>' + esc(c.name) + '</h3><p class="wiki-char-role">' + esc(c.role) + '</p>' +
+    '<p class="wiki-char-faction">' + esc(c.faction) + '</p><p class="wiki-char-intro">' + esc(c.intro) + '</p></div>' +
+    radar(c) + '</div>' + sheet;
 }
 var byName = {};
 WIKI_CHARACTERS.forEach(function (c) { byName[c.name] = c; });
@@ -470,10 +495,23 @@ grid.classList.remove('wiki-char-grid');
 grid.innerHTML = routes.map(function (route) {
   return '<section class="wiki-route" style="--route-c:' + route.color + '" aria-label="' + esc(route.title) + '">' +
     '<div class="wiki-route-head"><h3>' + esc(route.title) + '</h3><span>' + esc(route.desc) + '</span></div>' +
-    '<div class="wiki-char-grid">' +
+    '<div class="wiki-card-grid">' +
     route.members.map(function (name) { return byName[name] ? card(byName[name], route) : ''; }).join('') +
-    '</div></section>';
-}).join('');
+    '</div><div class="wiki-char-detail" style="--route-c:' + route.color + '" hidden></div></section>';
+ }).join('');
+grid.addEventListener('click', function (e) {
+  var btn = e.target.closest && e.target.closest('[data-char]');
+  if (!btn) return;
+  var section = btn.closest('.wiki-route');
+  var panel = section.querySelector('.wiki-char-detail');
+  var route = routes.filter(function (r) { return r.members.indexOf(btn.getAttribute('data-char')) >= 0; })[0];
+  var wasActive = btn.classList.contains('is-active');
+  section.querySelectorAll('.wiki-mini-card').forEach(function (b) { b.classList.remove('is-active'); b.setAttribute('aria-expanded', 'false'); });
+  if (wasActive) { panel.hidden = true; panel.innerHTML = ''; return; }
+  btn.classList.add('is-active'); btn.setAttribute('aria-expanded', 'true');
+  panel.innerHTML = detailHtml(byName[btn.getAttribute('data-char')], route);
+  panel.hidden = false;
+});
 })();
 </script>
 </body>
