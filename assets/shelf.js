@@ -454,6 +454,11 @@
       var relAction = isHome
         ? '<a class="btn-outline" href="' + esc(SHELF_URL + '?tab=relations&series=' + s.id) + '">人物關係圖 →</a>'
         : '<button class="btn-outline" type="button" data-open-rel="' + esc(s.id) + '">人物關係圖 →</button>';
+      /* 本傳總覽詳情：前往該系列完整書架（分冊依序陳列處） */
+      var seriesShelfAction = !b.isMain ? ''
+        : isHome
+          ? '<a class="btn-outline" href="' + esc(SHELF_URL + '#s=' + s.id) + '">前往《' + esc(s.title) + '》完整書架 →</a>'
+          : '<button class="btn-outline" type="button" data-goto-series="' + esc(s.id) + '">前往《' + esc(s.title) + '》完整書架 →</button>';
 
       panelBody.innerHTML =
         (logoSrc ? '<div class="detail-logo-box"><img src="' + esc(logoSrc) + '" alt="' + esc(s.title + ' ' + s.english) + ' 系列印象 LOGO"></div>' : '') +
@@ -487,6 +492,7 @@
         '<div class="detail-actions">' +
           linkBtn(b.penana, 'Penana 閱讀', 'Penana｜尚未上架', true) +
           linkBtn(b.ebook, 'Readmoo 電子書', '電子書｜尚未上架', false) +
+          seriesShelfAction +
           relAction +
         '</div>' +
         '<div class="detail-related"><h3>同系列書架</h3>' +
@@ -542,6 +548,13 @@
     }
 
     document.addEventListener('click', function (e) {
+      var gotoBtn = e.target.closest && e.target.closest('[data-goto-series]');
+      if (gotoBtn) {
+        e.preventDefault();
+        /* 切換至系列專區 hash：route() 會關閉抽屜、選取系列並捲動至完整書架 */
+        location.hash = 's=' + encodeURIComponent(gotoBtn.getAttribute('data-goto-series'));
+        return;
+      }
       var relBtn = e.target.closest && e.target.closest('[data-open-rel]');
       if (relBtn) {
         e.preventDefault();
@@ -869,27 +882,32 @@
     var lg = document.getElementById('route-legend');
     if (lg) lg.innerHTML = legendHtml(series);
 
-    /* Phase 4 前半：全書目分類書擋書架（依篇幅分區，委託獨立，推薦改徽章） */
+    /* 分類書擋書架（2026-12-10 改版：本傳入口區＋篇幅三區，委託獨立，推薦改徽章） */
     var picksRow = document.getElementById('shelf-picks');
     if (picksRow) {
-      /* 分類規則：委託系列書目只進委託區；其餘依字數（萬字）分長篇 ≥10／中篇 3–10／短篇 <3。
-         字數缺漏（皆為規劃中）依類型與同系列既有書目字數中位數歸類：
-         本傳分冊（中位數約 9.7 萬）→ 中篇；藍月後傳（中位數約 3.8 萬）→ 中篇；
-         南都前傳／外傳／後傳（既有外傳約 0.6–1.6 萬）→ 短篇；其餘前傳／外傳／番外／特典 → 短篇，本傳 → 長篇。 */
+      /* 分類規則：委託系列書目只進委託區；本傳總覽進「本傳・從這裡開始」入口區；
+         本傳分冊／本傳階段折疊進本傳總覽，不在分類書架單獨陳列（分冊依序收在各系列完整書架，
+         避免讀者跳冊閱讀）；其餘獨立作（前傳／外傳／後傳／番外／特典）依字數（萬字）
+         分長篇 ≥10／中篇 3–10／短篇 <3。字數缺漏（皆為規劃中）沿用既有歸類：
+         藍月後傳（中位數約 3.8 萬）→ 中篇；南都前傳／外傳／後傳（既有外傳約 0.6–1.6 萬）→ 短篇；
+         其餘前傳／外傳／番外／特典 → 短篇。 */
       function classifyBook(b) {
         if (b.series.commission) return 'commission';
+        if (b.kind === '本傳分冊' || b.kind === '本傳階段') return null;
+        if (b.kind === '本傳') return 'main';
         if (b.words >= 10) return 'long';
         if (b.words >= 3) return 'medium';
         if (b.words > 0) return 'short';
-        if (b.kind === '本傳') return 'long';
-        if (b.kind === '本傳分冊' || b.kind === '本傳階段') return 'medium';
         if (b.kind === '後傳' && b.series.id !== 'nandu') return 'medium';
         return 'short';
       }
 
-      var zoneBooks = { long: [], medium: [], short: [], commission: [] };
+      var zoneBooks = { main: [], long: [], medium: [], short: [], commission: [] };
       series.forEach(function (s) {
-        s.books.forEach(function (b) { zoneBooks[classifyBook(b)].push(b); });
+        s.books.forEach(function (b) {
+          var zone = classifyBook(b);
+          if (zone) zoneBooks[zone].push(b);
+        });
       });
 
       function bookendHtml(label, side) {
@@ -939,11 +957,56 @@
           return b.isMain ? faceHtml(b, null, 'bookend-face') : spineHtml(b, 'bookend-spine', true);
         }).join('') + commissionCardHtml();
       }
+      /* 本傳入口：標明完整旅程範圍（優先取書名括號內的 Vol. 範圍／三部曲／全一冊，
+         無標示時由分冊編號推算 Vol. 起訖），下方附系列名、字數與性向色標。 */
+      function journeyScope(b) {
+        var m = String(b.title).match(/[（(]([^）)]+)[）)]/);
+        var scope = m ? m[1].replace(/本傳總覽|本傳/g, '').trim() : '';
+        if (!scope) {
+          var nums = b.series.books.filter(function (x) {
+            return x.kind === '本傳分冊' || x.kind === '本傳階段';
+          }).map(function (x) {
+            var nm = String(x.volNo || '').match(/(\d{1,2})$/);
+            return nm ? parseInt(nm[1], 10) : 0;
+          }).filter(function (n) { return n > 0; });
+          if (nums.length) {
+            var lo = Math.min.apply(null, nums), hi = Math.max.apply(null, nums);
+            var pad = function (n) { return n < 10 ? '0' + n : String(n); };
+            scope = 'Vol.' + pad(lo) + '–' + pad(hi);
+          }
+        }
+        return scope;
+      }
+      function mainBody() {
+        return zoneBooks.main.map(function (b) {
+          var scope = journeyScope(b);
+          var scopeText = scope
+            ? scope + (/^Vol\./.test(scope) ? ' 完整旅程' : '') + '・'
+            : '';
+          return '<div class="bookend-main-entry">' +
+            faceHtml(b, null, 'bookend-face') +
+            '<div class="bookend-main-cap">' +
+              '<strong>《' + esc(b.series.title) + '》</strong>' +
+              '<span>' + esc(scopeText + S.wordLabel(b.words)) + '</span>' +
+              (b.orients.length
+                ? '<span class="bookend-main-orients">' + b.orients.map(function (o) {
+                    return '<span class="sp-mark sp-o-' + esc(o) + '">' + esc(o) + '</span>';
+                  }).join('') + '</span>'
+                : '') +
+            '</div>' +
+          '</div>';
+        }).join('');
+      }
 
       picksRow.innerHTML = [
         zoneHtml({
-          id: 'long', label: '長篇', title: '10 萬字以上・冒險與奇幻史詩', accent: '#2c4c70',
-          desc: '完整大河與長篇旅程；書背下方色標為感情線性向（BG／BL／GL），紅色「推」印章為作者推薦。',
+          id: 'main', label: '本傳', title: '本傳・從這裡開始', accent: '#7d5836',
+          desc: '五大系列本傳入口，正面陳列完整旅程範圍；分冊依序收在各系列完整書架，請從 Vol.01 開始讀起，點書封可抽出詳情並前往系列書架。',
+          body: mainBody()
+        }),
+        zoneHtml({
+          id: 'long', label: '長篇', title: '長篇獨立作・10 萬字以上', accent: '#2c4c70',
+          desc: '可獨立閱讀的長篇外傳；書背下方色標為感情線性向（BG／BL／GL），紅色「推」印章為作者推薦。',
           body: spinesOf(zoneBooks.long)
         }),
         zoneHtml({
@@ -953,7 +1016,7 @@
         }),
         zoneHtml({
           id: 'short', label: '短篇', title: '3 萬字以下・一口氣讀完', accent: '#2f5d5a',
-          desc: '外傳、番外與短篇故事，適合先嚐一口世界觀與角色魅力。',
+          desc: '前傳、外傳、後傳、番外與短篇故事，適合先嚐一口世界觀與角色魅力。',
           body: spinesOf(zoneBooks.short)
         }),
         zoneHtml({
