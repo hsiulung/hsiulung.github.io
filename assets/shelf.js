@@ -28,12 +28,12 @@
 
   /* Phase 4：系列主 TAG（書籤貼紙）與世界地圖站對應頁 */
   var SERIES_MAIN_TAGS = {
-    bluemoon: ['成長'],
-    nandu: ['冒險'],
+    bluemoon: ['成長', '群像', '長篇'],
+    nandu: ['冒險', '死對頭', '青梅竹馬'],
     requiem: ['乙女', '職人'],
     bride: ['長篇委託'],
     cantis: ['戀愛', 'BL', 'BG'],
-    hades: ['微BL']
+    hades: ['微BL', '凱爾特神話']
   };
   var ATLAS_MAP_PAGES = {
     bluemoon: 'bluemoon.html',
@@ -675,19 +675,29 @@
     series.forEach(function (s) { seriesById[s.id] = s; });
 
     /* Phase 4 五合一頁籤內容：系列／WIKI／畫廊／電子書 */
+    /* 2026-12-10 動線簡化：系列頁籤不再重複舞台簡介，本傳構成濃縮成一列小字，
+       完整本傳簡介（含分部結構）點本傳書封進詳情抽屜看。 */
+    function stageStructureLineHtml(s) {
+      if (!s.main || !s.main.body) return '';
+      var parts = [];
+      String(s.main.body).split('\n').forEach(function (line) {
+        var m = line.trim().match(/^- \*\*(.+?)\*\*/);
+        if (m) parts.push(m[1].trim());
+      });
+      if (!parts.length) return '';
+      return '<p class="stage-structure-line">本傳構成：' + esc(parts.join('・')) +
+        '<span>（點本傳書封開啟詳情）</span></p>';
+    }
+
     function stageSeriesPanelHtml(s) {
       var rest = s.books.filter(function (b) { return !b.isMain; });
-      return '<div class="stage-main-intro">' +
-          '<h4>本傳簡介</h4>' +
-          (s.main ? '<div class="stage-main-body">' + S.block(s.main.body) + '</div>' : '<p>本傳簡介籌備中。</p>') +
-          (s.main ? '<button class="btn-outline" type="button" data-book="' + esc(s.main.id) + '">開啟本傳詳情卡</button>' : '') +
-        '</div>' +
-        '<div class="stage-bookshelf">' +
+      return '<div class="stage-bookshelf">' +
           '<h4>《' + esc(s.title) + '》完整書架</h4>' +
+          stageStructureLineHtml(s) +
           '<div class="shelf stage-shelf">' + (s.main ? faceHtml(s.main) : '') +
             rest.map(function (b) { return spineHtml(b); }).join('') +
           '</div><div class="shelf-plank"></div>' +
-          '<p class="stage-panel-note">點書背可抽出詳情；分層書單與世界觀地點圖見下方<a href="#s-' + esc(s.id) + '">《' + esc(s.title) + '》專區 ↓</a>。</p>' +
+          '<p class="stage-panel-note">點本傳書封或任一書背可抽出詳情；分層書單與世界觀地點圖見下方<a href="#s-' + esc(s.id) + '">《' + esc(s.title) + '》專區 ↓</a>。</p>' +
         '</div>';
     }
 
