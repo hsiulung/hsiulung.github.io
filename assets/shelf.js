@@ -158,6 +158,11 @@
     var h = 238 + (hashNum(b.id) % 5) * 7;
     if (showSeries && hasNo && h < 248) h = 248;
     var cls = ['book', 'book-spine'];
+    /* 書脊依類型分色（系列色為基底）：本傳維持系列色，前傳淺、外傳暖、後傳深、番外灰、特典灰金；
+       編號牌帶類型前綴者（如前傳00）以編號牌為準，與書脊上看到的標示一致 */
+    var kindKey = (b.volNo && /^(前傳|外傳|後傳|番外|特典)/.test(b.volNo)) ? b.volNo.slice(0, 2) : b.kind;
+    var kindCls = { '前傳': 'kind-pre', '外傳': 'kind-side', '後傳': 'kind-after', '番外': 'kind-extra', '特典': 'kind-special' }[kindKey];
+    if (kindCls) cls.push(kindCls);
     if (extraClass) cls.push(extraClass);
     if (showSeries) cls.push('has-series');
     if (isMainPart) cls.push('is-main-part');
@@ -699,6 +704,12 @@
         ? window.PORTAL_DATA.ost.filter(function (o) { return o.series && o.series.indexOf(s.title) === 0; })
         : [];
       var cards = '';
+      if (s.id === 'bluemoon') {
+        cards += '<a class="stage-wiki-card" href="' + esc(root + 'wiki/bluemoon/') + '">' +
+          '<span class="stage-wiki-card-k">系列 WIKI</span>' +
+          '<strong>藍月傳說 WIKI →</strong>' +
+          '<span>五界世界觀、無劇透人物卡與趣味數值、閱讀順序</span></a>';
+      }
       if (mapPage) {
         cards += '<a class="stage-wiki-card" href="' + esc(ATLAS_MAP_BASE + mapPage) + '" target="_blank" rel="noopener noreferrer">' +
           '<span class="stage-wiki-card-k">世界地圖</span>' +
@@ -728,7 +739,9 @@
           '<strong>建置中</strong><span>印象音樂整理中，敬請期待。</span></div>';
       }
       return '<div class="stage-wiki-grid">' + cards + '</div>' +
-        '<p class="stage-panel-note">系列 WIKI 本體（世界觀條目、人物設定與數值卡）建置中；先由上方世界地圖、人物關係圖與印象音樂入口逛逛。</p>';
+        (s.id === 'bluemoon'
+          ? '<p class="stage-panel-note">藍月 WIKI 已上線（世界觀條目、人物卡與數值卡）；人物代表圖整理中，之後陸續換上。</p>'
+          : '<p class="stage-panel-note">系列 WIKI 本體（世界觀條目、人物設定與數值卡）建置中；先由上方世界地圖、人物關係圖與印象音樂入口逛逛。</p>');
     }
 
     function stageGalleryPanelHtml(s) {
@@ -758,6 +771,31 @@
       }).join('') + '</ul>';
     }
 
+    /* Phase 7：簡介舞台右側 WIKI 入口卡（藍月連 WIKI 頁；其他系列建置中；新娘不公開） */
+    function stageWikiEntryHtml(s, logoSrc, tn) {
+      var logo = logoSrc
+        ? '<img class="stage-wiki-entry-logo" src="' + esc(logoSrc) + '" alt="' + esc(s.title) + '系列印象 LOGO" loading="lazy">'
+        : '';
+      if (s.id === 'bride') {
+        return '<aside class="stage-wiki-entry is-private" aria-label="世界觀公開說明">' + logo +
+          '<strong class="stage-wiki-entry-title">原作所有，不公開世界觀設定</strong>' +
+          '<span class="stage-wiki-entry-desc">長篇委託作品，依約不公開世界觀、地圖與人物設定。</span>' +
+        '</aside>';
+      }
+      if (s.id === 'bluemoon') {
+        return '<a class="stage-wiki-entry" href="' + esc(root + 'wiki/bluemoon/') + '" aria-label="進入藍月傳說 WIKI">' + logo +
+          '<strong class="stage-wiki-entry-title">藍月 WIKI</strong>' +
+          '<span class="stage-wiki-entry-desc">五界世界觀、無劇透人物卡與趣味數值、閱讀順序。</span>' +
+          '<span class="stage-wiki-entry-btn">進入 WIKI →</span>' +
+        '</a>';
+      }
+      return '<aside class="stage-wiki-entry is-soon" aria-label="' + esc(tn) + ' WIKI 建置中">' + logo +
+        '<strong class="stage-wiki-entry-title">' + esc(tn) + ' WIKI</strong>' +
+        '<span class="stage-wiki-entry-desc">世界觀條目、人物設定與數值卡整理中。</span>' +
+        '<span class="stage-wiki-entry-btn is-soon">WIKI 建置中</span>' +
+      '</aside>';
+    }
+
     function selectSeries(sid, opts) {
       var s = seriesById[sid] || series[0];
       if (!s || !svgGrid || !introStage) return;
@@ -775,6 +813,8 @@
       introStage.innerHTML =
         (logoSrc ? '<img class="stage-watermark" src="' + esc(logoSrc) + '" alt="" aria-hidden="true" loading="lazy">' : '') +
         '<div class="stage-inner">' +
+        '<div class="stage-top">' +
+        '<div class="stage-top-main">' +
         '<div class="stage-head">' +
           '<div>' +
             '<span class="stage-en">' + esc(s.english) + '</span>' +
@@ -791,6 +831,9 @@
         '<div class="chips" style="margin-top:.7rem">' +
           seriesAttrChips(s) +
           '<span class="chip">' + esc(S.wordLabel(s.total)) + '</span>' +
+        '</div>' +
+        '</div>' +
+        stageWikiEntryHtml(s, logoSrc, tn) +
         '</div>' +
         '<div class="stage-tabs" role="tablist" aria-label="《' + esc(s.title) + '》五合一頁籤">' +
           '<button class="stage-tab" type="button" role="tab" data-stage-tab="series" aria-selected="true">' + esc(tn) + '系列</button>' +

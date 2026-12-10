@@ -55,7 +55,7 @@ window.PORTAL_DATA = {
           title: "前傳｜諸神的惡作劇（混沌魔傳及戰神時代）",
           kind: "外傳",
           orientation: "起源神話",
-          wordCount: "約 5–10 萬字",
+          wordCount: "約 0.5 萬字",
           standalone: true,
           rating: null,
           summary: "回溯五界初開的神話年代，描繪光與暗兩方在古戰場締結千日之約的起源物語（可當獨立神話讀）。"

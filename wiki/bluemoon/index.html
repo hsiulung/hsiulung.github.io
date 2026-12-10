@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="zh-TW" data-root="../../" data-asset-base="../../atlas/">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noai, noimageai">
+<title>藍月傳說 WIKI｜森千琉｜創作與數位基地</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%2324201c'/><path d='M19 6a10 10 0 1 0 7 17 8 8 0 1 1-7-17z' fill='%23e8d8b0'/></svg>">
+<meta name="description" content="《藍月傳說 MOON SAGA》系列 WIKI：五界世界觀、無劇透人物介紹與趣味數值卡、人物關係圖、旅途地圖與印象音樂入口。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="森千琉｜創作與數位基地">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="藍月傳說 WIKI｜森千琉｜創作與數位基地">
+<meta property="og:description" content="《藍月傳說 MOON SAGA》系列 WIKI：五界世界觀、無劇透人物介紹與趣味數值卡、人物關係圖、旅途地圖與印象音樂入口。">
+<meta property="og:url" content="https://hsiulung.github.io/wiki/bluemoon/">
+<meta property="og:image" content="https://hsiulung.github.io/atlas/assets/gallery/art/promo-bluemoon-vol09.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../atlas/css/editorial.css">
+<link rel="stylesheet" href="../../assets/site.css">
+<script src="../../atlas/js/theme.js"></script>
+<style>
+/* Phase 7 WIKI MVP：《藍月傳說》WIKI 頁專屬樣式（紙本風格＋系列色 #2c4c70） */
+.wiki-page { --wiki-accent: #2c4c70; --wiki-gold: #d8c89e;}
+.wiki-hero {
+position: relative; overflow: hidden;
+display: grid; grid-template-columns: 168px 1fr; gap: 1.6rem; align-items: center;
+margin-top: 1.4rem; padding: 1.6rem 1.7rem;
+background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+box-shadow: var(--paper-shadow);
+}
+.wiki-hero::before {
+content: ""; position: absolute; inset: 0 0 auto 0; height: 5px;
+background: linear-gradient(90deg, var(--wiki-accent), var(--wiki-gold), var(--wiki-accent));
+}
+.wiki-hero-cover img {
+width: 168px; aspect-ratio: 2/3; object-fit: cover; display: block;
+border-radius: 2px 5px 5px 2px; box-shadow: var(--book-shadow);
+}
+.wiki-hero-logo { max-width: 300px; max-height: 120px; object-fit: contain; display: block;}
+:root[data-theme="dark"].wiki-hero-logo { filter: invert(1) brightness(1.7); mix-blend-mode: screen;}
+.wiki-hero h1 { margin:.35rem 0.2rem; font-family: var(--font-serif); font-size: 1.9rem; color: var(--ink);}
+.wiki-hero.wiki-en { font: 600.74rem var(--font-mono); letter-spacing:.14em; color: var(--ink-soft); text-transform: uppercase;}
+.wiki-hero-hook { margin:.7rem 0 0; font-family: var(--font-serif); font-size: 1.02rem; color: var(--wiki-accent); line-height: 1.7;}
+:root[data-theme="dark"].wiki-hero-hook { color: #9db8d6;}
+.wiki-hero-desc { margin:.55rem 0 0; color: var(--ink-muted); line-height: 1.8; font-size:.95rem; max-width: 72ch;}
+.wiki-hero.chips { margin-top:.85rem;}
+.wiki-actions { display: flex; flex-wrap: wrap; gap:.55rem; margin-top: 1rem;}
+.wiki-btn {
+display: inline-flex; align-items: center; gap:.35rem; height: 38px; padding: 0 1.05rem;
+border-radius: 999px 999px 999px 6px; border: 1.5px dashed var(--border-strong);
+background: var(--surface-alt); color: var(--ink-muted);
+font: 700.9rem var(--font-serif); text-decoration: none;
+box-shadow: 0 2px 6px rgba(36,32,28,.12); transition: all.18s ease;
+}
+.wiki-btn:hover { transform: translateY(-2px) rotate(-1deg); color: var(--ink); border-color: var(--wiki-accent);}
+.wiki-btn.is-primary { background: var(--wiki-accent); color: #fbf6ec; border: 1.5px solid var(--wiki-accent);}
+.wiki-banner { margin-top: 1.2rem;}
+.wiki-banner img { width: 100%; display: block; border-radius: var(--radius-md); border: 1px solid var(--border); box-shadow: var(--paper-shadow);}
+.wiki-banner figcaption { margin-top:.45rem; font-size:.82rem; color: var(--ink-soft); text-align: center;}
+.wiki-section { margin-top: 2.6rem;}
+.wiki-section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap:.4rem 1rem; padding-top: 1.4rem; border-top: 1px solid var(--border);}
+.wiki-section-head h2 { margin: 0; font-family: var(--font-serif); font-size: 1.45rem; color: var(--ink);}
+.wiki-section-head.wiki-k { font: 600.72rem var(--font-mono); letter-spacing:.12em; color: var(--wiki-accent); text-transform: uppercase;}
+:root[data-theme="dark"].wiki-section-head.wiki-k { color: #9db8d6;}
+.wiki-section-head p { flex-basis: 100%; margin:.25rem 0 0; color: var(--ink-muted); font-size:.92rem; line-height: 1.75;}
+.wiki-world-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap:.85rem; margin-top: 1.1rem;}
+.wiki-world-card {
+padding: 1rem 1.1rem; background: var(--surface); border: 1px solid var(--border);
+border-top: 4px solid var(--wiki-accent); border-radius: var(--radius-md); box-shadow: var(--paper-shadow);
+}
+.wiki-world-card h3 { margin: 0 0.35rem; font-family: var(--font-serif); font-size: 1.05rem; color: var(--ink);}
+.wiki-world-card p { margin: 0; color: var(--ink-muted); font-size:.9rem; line-height: 1.7;}
+.wiki-char-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin-top: 1.1rem;}
+.wiki-char-card {
+display: grid; grid-template-columns: 118px 1fr; gap: 1rem; align-items: start;
+padding: 1rem; background: var(--surface); border: 1px solid var(--border);
+border-radius: var(--radius-md); box-shadow: var(--paper-shadow);
+}
+.wiki-char-art {
+position: relative; aspect-ratio: 3/4; overflow: hidden;
+border: 1.5px dashed var(--border-strong); border-radius: var(--radius-sm);
+background:
+radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--wiki-accent) 20%, transparent), transparent 62%),
+linear-gradient(180deg, var(--surface-alt), var(--surface));
+display: flex; flex-direction: column; align-items: center; justify-content: center; gap:.3rem;
+text-align: center; padding:.5rem;
+}
+.wiki-char-art.wiki-emblem { font-family: var(--font-serif); font-size: 2.5rem; line-height: 1; color: var(--wiki-accent); opacity:.85;}
+:root[data-theme="dark"].wiki-char-art.wiki-emblem { color: #9db8d6;}
+.wiki-char-art.wiki-art-note { font-size:.68rem; letter-spacing:.08em; color: var(--ink-soft);}
+.wiki-char-body h3 { margin: 0; font-family: var(--font-serif); font-size: 1.12rem; color: var(--ink);}
+.wiki-char-role { margin:.15rem 0 0; font-size:.82rem; font-weight: 600; color: var(--wiki-accent);}
+:root[data-theme="dark"].wiki-char-role { color: #9db8d6;}
+.wiki-char-faction { margin:.1rem 0 0; font-size:.78rem; color: var(--ink-soft);}
+.wiki-char-intro { margin:.5rem 0 0; font-size:.88rem; color: var(--ink-muted); line-height: 1.7;}
+.wiki-stats { margin-top:.65rem; display: grid; gap:.28rem;}
+.wiki-stat { display: grid; grid-template-columns: 2.6em 1fr 2.2em; align-items: center; gap:.5rem; font-size:.76rem; color: var(--ink-soft);}
+.wiki-stat-bar { height: 7px; border-radius: 999px; background: var(--surface-alt); border: 1px solid var(--border); overflow: hidden;}
+.wiki-stat-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--wiki-accent), var(--wiki-gold));}
+.wiki-stat.is-unknown.wiki-stat-fill { background: repeating-linear-gradient(45deg, var(--border-strong) 0 5px, transparent 5px 10px); width: 100%!important; opacity:.55;}
+.wiki-stat-val { text-align: right; font-family: var(--font-mono); color: var(--ink-muted);}
+.wiki-note { margin-top:.9rem; font-size:.84rem; color: var(--ink-soft); line-height: 1.75;}
+.wiki-link-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap:.85rem; margin-top: 1.1rem;}
+.wiki-link-card {
+display: flex; flex-direction: column; gap:.3rem; padding: 1rem 1.1rem;
+background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-md);
+color: var(--ink-muted); font-size:.9rem; line-height: 1.65; text-decoration: none;
+box-shadow: var(--paper-shadow); transition: transform.18s ease, border-color.18s ease;
+}
+a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-accent);}
+.wiki-link-card strong { font-family: var(--font-serif); font-size: 1rem; color: var(--ink);}
+.wiki-link-k {
+align-self: flex-start; padding: 1px 8px; border-radius: 999px;
+background: var(--wiki-accent); color: #fbf6ec; font-size:.7rem; font-weight: 700; letter-spacing:.08em;
+}
+.wiki-ost-row { display: flex; flex-wrap: wrap; gap:.2rem.8rem; align-items: baseline;}
+.wiki-ost-row a { color: var(--wiki-accent); font-size:.84rem;}
+:root[data-theme="dark"].wiki-ost-row a { color: #9db8d6;}
+@media (max-width: 640px) {
+.wiki-hero { grid-template-columns: 1fr; gap: 1.1rem; padding: 1.2rem 1.1rem;}
+.wiki-hero-cover img { width: 128px;}
+.wiki-hero h1 { font-size: 1.55rem;}
+.wiki-char-card { grid-template-columns: 96px 1fr; gap:.8rem; padding:.85rem;}
+.wiki-char-art.wiki-emblem { font-size: 2rem;}
+}
+@media (prefers-reduced-motion: reduce) {
+.wiki-btn,.wiki-link-card { transition: none;}
+}
+</style>
+</head>
+<body class="wiki-page">
+<header class="site-nav">
+<div class="site-nav-inner">
+<a class="brand" href="../../">
+<span class="brand-name">森千琉</span>
+<span class="brand-sub">創作與數位基地</span>
+</a>
+<div class="nav-right">
+<nav class="nav-links" aria-label="主導覽列">
+<a class="nav-link" href="../../">
+<svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg>
+<span>首頁</span>
+</a>
+<a class="nav-link" href="../../shelf/" aria-current="page">
+<svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H10a2 2 0 0 1 2 2v16a2 2 0 0 0-2-2H4.5A2.5 2.5 0 0 1 2 16.5Z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H14a2 2 0 0 0-2 2v16a2 2 0 0 1 2-2h5.5A2.5 2.5 0 0 0 22 16.5Z"/></svg>
+<span>小說創作</span>
+</a>
+<a class="nav-link" href="https://hsiulung.github.io/hsiulung417.github.io/" target="_blank" rel="noopener noreferrer">
+<svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M2 14h4M10 8h4M18 16h4"/></svg>
+<span>實用工具</span>
+</a>
+<a class="nav-link" href="../../#shop">
+<svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+<span>數位商品</span>
+</a>
+<a class="nav-link" href="../../#about">
+<svg class="nav-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+<span>關於我</span>
+</a>
+</nav>
+<button id="theme-toggle" class="theme-btn" type="button" aria-label="切換夜間墨色" title="切換夜間墨色"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></button>
+</div>
+</div>
+</header>
+
+<div class="container">
+<nav class="crumbs" aria-label="頁面位置與返回">
+<a class="page-back" href="../../shelf/">← 回書架</a>
+<span>/</span>
+<a href="../../">首頁</a>
+<span>/</span>
+<a href="../../shelf/">小說創作</a>
+<span>/</span>
+<span>藍月傳說 WIKI</span>
+</nav>
+
+<!-- 系列總覽 -->
+<section class="wiki-hero" aria-labelledby="wiki-title">
+<div class="wiki-hero-cover">
+<img src="../../atlas/assets/covers/cover-bluemoon.svg" alt="《藍月傳說》精裝書封">
+</div>
+<div>
+<img class="wiki-hero-logo" src="../../atlas/assets/gallery/logos/logo-bluemoon.png" alt="藍月傳說系列印象 LOGO">
+<span class="wiki-en">MOON SAGA · SERIES WIKI · S0 SPOILER-FREE</span>
+<h1 id="wiki-title">藍月傳說 WIKI</h1>
+<p class="wiki-hero-hook">「隱姓埋名的高塔『幽靈王子』，在十五歲生日那天遇見了與自己容貌如出一轍的『聖王』。」</p>
+<p class="wiki-hero-desc">長篇西方奇幻。主線為「幽靈王子」亞德從聖都高塔踏入五界風暴的成長軌跡（BG），外傳與後傳涵蓋 BG、BL、GL 多元路線，全系列本傳完結。本頁為無劇透版 WIKI：只收錄物語開局與公開設定層級的條目，伏筆與結局一律留白。</p>
+<div class="chips">
+<span class="chip genre">成長</span>
+<span class="chip">完結・本傳 17 冊＋前傳／外傳／後傳</span>
+<span class="chip">奇幻</span>
+<span class="chip">冒險</span>
+<span class="chip">宮廷權謀</span>
+<span class="chip">戀愛</span>
+</div>
+<div class="wiki-actions">
+<a class="wiki-btn is-primary" href="../../shelf/">從 Vol.01 開始讀 →</a>
+<a class="wiki-btn" href="#characters">人物卡</a>
+<a class="wiki-btn" href="#world">五界世界觀</a>
+<a class="wiki-btn" href="../../shelf/?tab=relations&amp;series=bluemoon">人物關係圖</a>
+</div>
+</div>
+</section>
+
+<figure class="wiki-banner">
+<img src="../../atlas/assets/gallery/art/promo-bluemoon-vol09.jpg" alt="月下王座與藍月印象主視覺" loading="lazy">
+<figcaption>月下王座與藍月印象主視覺</figcaption>
+</figure>
+
+<!-- 閱讀順序 -->
+<section class="wiki-section" aria-labelledby="wiki-reading">
+<div class="wiki-section-head">
+<span class="wiki-k">Reading Order</span>
+<h2 id="wiki-reading">閱讀順序</h2>
+<p>本傳請由 Vol.01 依序讀起；前傳可當獨立神話短篇先讀，外傳與後傳多為可獨立閱讀的角色組故事，讀完本傳再補最有味道。</p>
+</div>
+<div class="wiki-world-grid">
+<article class="wiki-world-card">
+<h3>第一部・起篇（Vol.01–03）</h3>
+<p>聖都高塔離鄉、黑森林試煉與初抵水之都。</p>
+</article>
+<article class="wiki-world-card">
+<h3>第二部・學院（Vol.04–07）</h3>
+<p>水之都歐蘭諾皇家學院與蘭茵祭風雲。</p>
+</article>
+<article class="wiki-world-card">
+<h3>第三部・轉折（Vol.08–11）</h3>
+<p>古獸來潮、列國同盟與聖都革新。</p>
+</article>
+<article class="wiki-world-card">
+<h3>第四部・宏圖（Vol.12–17）</h3>
+<p>還都封領、奧羅拉新都拓土、滄雨武鬥祭與神代終焉。</p>
+</article>
+</div>
+<p class="wiki-note">完整書目與分冊書架見<a href="../../shelf/">小說創作書架</a>的藍月系列專區；只想先試讀的話，前傳〈諸神的惡作劇〉與各外傳、後傳也都能獨立成篇。</p>
+</section>
+
+<!-- 世界觀 -->
+<section class="wiki-section" id="world" aria-labelledby="wiki-world">
+<div class="wiki-section-head">
+<span class="wiki-k">World</span>
+<h2 id="wiki-world">世界觀・五界</h2>
+<p>東方神族、中央海域、迷霧黑森林與西方魔界四國，五個區域各有信仰與種族。故事從聖都出發，一路穿過學院城邦與魔都。</p>
+</div>
+<div class="wiki-world-grid">
+<article class="wiki-world-card">
+<h3>聖法提加</h3>
+<p>白百合與高塔鐘聲的千年聖都，故事起點。亞德在王宮高塔中長大，十五歲生日那天命運開始轉動。</p>
+</article>
+<article class="wiki-world-card">
+<h3>水之都歐蘭諾</h3>
+<p>海水結界中的學府城邦，三大圖書館所在。皇家學院與蘭茵祭是少年世代的舞台。</p>
+</article>
+<article class="wiki-world-card">
+<h3>黑森林</h3>
+<p>隔開東西大陸的迷霧森林，精靈與界外領域。物語初期僅聞黑森林女巫之名，未見其人。</p>
+</article>
+<article class="wiki-world-card">
+<h3>魔都滄雨</h3>
+<p>不問出身的魔界大都會，武鬥祭與學術結社。魔界四國的風土與聖都截然不同。</p>
+</article>
+</div>
+<figure class="wiki-banner">
+<img src="../../atlas/assets/maps/world/world-bluemoon.jpg" alt="藍月五界全圖" loading="lazy">
+<figcaption>藍月五界全圖・神界聖法提加、水之都海域與魔界大陸疆域</figcaption>
+</figure>
+<figure class="wiki-banner">
+<img src="../../atlas/assets/gallery/art/promo-bluemoon-emblems.jpg" alt="五界國徽與家族紋章總覽" loading="lazy">
+<figcaption>五界國徽與家族紋章總覽・聖法提加、水之都與常悠各方勢力旗幟設計</figcaption>
+</figure>
+<div class="wiki-actions">
+<a class="wiki-btn is-primary" href="https://hsiulung.github.io/world-atlas/bluemoon.html" target="_blank" rel="noopener noreferrer">《藍月傳說》旅途地圖 ↗</a>
+<a class="wiki-btn" href="../../atlas/">世界輿圖典藏館</a>
+</div>
+</section>
+
+<!-- 人物卡 -->
+<section class="wiki-section" id="characters" aria-labelledby="wiki-characters">
+<div class="wiki-section-head">
+<span class="wiki-k">Characters</span>
+<h2 id="wiki-characters">人物卡</h2>
+<p>無劇透介紹，只寫物語開局與公開設定。數值為作者趣味評比（滿分 100），不是戰力定論；人物圖整理中，先以紋章佔位，之後換上代表圖。</p>
+</div>
+<div class="wiki-char-grid" id="wiki-char-grid"></div>
+<p class="wiki-note">人物之間的關係與勢力分區，見 <a href="../../shelf/?tab=relations&amp;series=bluemoon">S0 無劇透人物關係圖</a>。更多人物條目整理中。</p>
+</section>
+
+<!-- 關係圖與印象音樂 -->
+<section class="wiki-section" aria-labelledby="wiki-more">
+<div class="wiki-section-head">
+<span class="wiki-k">More</span>
+<h2 id="wiki-more">關係圖與印象音樂</h2>
+</div>
+<div class="wiki-link-grid">
+<a class="wiki-link-card" href="../../shelf/?tab=relations&amp;series=bluemoon">
+<span class="wiki-link-k">人物關係圖</span>
+<strong>藍月傳說｜開局人物關係圖 →</strong>
+<span>依勢力與出身背景分區的 S0 無劇透版，核心伏筆與真實血脈刻意留白。</span>
+</a>
+<a class="wiki-link-card" href="https://hsiulung.github.io/world-atlas/bluemoon.html" target="_blank" rel="noopener noreferrer">
+<span class="wiki-link-k">世界地圖</span>
+<strong>《藍月傳說》旅途地圖 ↗</strong>
+<span>主角旅程路線、節點與地點卡（世界地圖站）。</span>
+</a>
+<div class="wiki-link-card">
+<span class="wiki-link-k">印象音樂</span>
+<span class="wiki-ost-row"><strong>《Blue Moon OST 01：蒲公英的旅程》</strong><a href="https://www.flowmusic.app/playlist/367a99ba-98cf-41b2-a661-044a28205594" target="_blank" rel="noopener noreferrer">Google Flow Music ↗</a><a href="https://audius.co/chantmoon/album/%E3%80%8Ablue-moon-the-journey-of-dandelion%E3%80%8B" target="_blank" rel="noopener noreferrer">Audius</a></span>
+<span class="wiki-ost-row"><strong>《神代起源・編年史》</strong><a href="https://audius.co/chantmoon/album/%E7%A5%9E%E4%BB%A3%E8%B5%B7%E6%BA%90%E3%83%BB%E7%B7%A8%E5%B9%B4%E5%8F%B2%E3%80%90pale-regret%E3%80%91" target="_blank" rel="noopener noreferrer">Audius</a></span>
+<span class="wiki-ost-row"><strong>《BLUE MOON 09 MIX》</strong><a href="https://audius.co/chantmoon/album/blue-moon-09-mix" target="_blank" rel="noopener noreferrer">Audius</a></span>
+</div>
+<a class="wiki-link-card" href="../../gallery/">
+<span class="wiki-link-k">畫廊</span>
+<strong>美術館與音樂廳 →</strong>
+<span>書封、系列 LOGO、宣傳彩繪與世界印象圖。</span>
+</a>
+</div>
+</section>
+</div>
+
+<footer class="site-footer">
+<div class="footer-inner">
+<span>© 森千琉 All Rights Reserved · 藍月傳說 WIKI（無劇透版）· 最後更新 2026-12-10</span>
+<span>
+<a href="../../shelf/">← 回書架</a> ·
+<a href="../../">首頁</a> ·
+<a href="../../shelf/">小說創作</a> ·
+<a href="https://hsiulung.github.io/hsiulung417.github.io/" target="_blank" rel="noopener noreferrer">實用工具 ↗</a> ·
+<a href="../../#shop">數位商品</a> ·
+<a href="../../#about">關於我</a>
+</span>
+</div>
+</footer>
+
+<script>
+/* 人物卡資料：介紹取自站內公開資料（關係圖 S0 檔案、書目簡介）；數值為趣味評比 */
+var WIKI_CHARACTERS = [
+{ name: '亞德', emblem: '☾', role: '高塔上的黑髮少年・幽靈王子', faction: '聖法提加・聖都起點',
+intro: '聖女伊芙蕾希雅的長子，帶著象徵魔族原罪的黑髮降生，自幼服藥掩去黑髮、在王宮高塔長大。十五歲生日那天，他在神殿遇見與自己容貌如出一轍的「聖王」，一度停止的命運開始轉動。',
+stats: { '力量': 62, '智慧': 78, '魅力': 85, '敏捷': 70, '幸運': 92}},
+{ name: '斐斯特蕾雅', emblem: '⚜', role: '聖都銀髮公主・小名紫晶', faction: '聖法提加・神族聖都',
+intro: '亞德捧在掌心疼愛的妹妹。看似嬌柔，卻有著極堅韌的脾氣，是高塔歲月裡最明亮的牽掛。',
+stats: { '力量': 45, '智慧': 72, '魅力': 90, '敏捷': 58, '幸運': 80}},
+{ name: '聖', emblem: '✝', role: '聖都金髮青年・聖王候選人', faction: '聖法提加・神族聖都',
+intro: '受眾人仰望的聖王候選人，擁有燦爛金髮。在壽宴之夜與亞德初次正面照面，兩人容貌如出一轍，謎團由此而生。',
+stats: { '力量': 88, '智慧': 84, '魅力': 95, '敏捷': 76, '幸運': 70}},
+{ name: '珞緹雅', emblem: '🐉', role: '神秘龍族少女・契約護衛', faction: '高塔護衛・異界契約',
+intro: '性情強勢直率的少女契約者，在危機之際成為亞德不可替代的護衛與同行者。後傳《常悠的龍妃大人》寫她成為龍妃後的婚後日常。',
+stats: { '力量': 96, '智慧': 60, '魅力': 88, '敏捷': 90, '幸運': 75}},
+{ name: '由希', emblem: '📖', role: '水之都學者導師・移動圖書館', faction: '水之都・歐蘭諾學府',
+intro: '掌管海亞圖書館的孤僻天才學者，言辭冷淡卻願意指導流亡而來的少年。外傳《初雪消融之夏》寫他成為「移動圖書館」之前的故事。',
+stats: { '力量': 40, '智慧': 99, '魅力': 65, '敏捷': 55, '幸運': 60}},
+{ name: '琉璃', emblem: '❀', role: '花天使族少女・結界術師', faction: '水之都・歐蘭諾學府',
+intro: '擅長結界術的溫婉少女，由希的學生，與亞德自幼訂有家族婚約。',
+stats: { '力量': 55, '智慧': 82, '魅力': 92, '敏捷': 64, '幸運': 85}},
+{ name: '尤爾', emblem: '🔥', role: '水都的紅髮損友', faction: '水之都・歐蘭諾學府',
+intro: '總愛逗弄由希與後輩們的開朗旅人，在學院附近默默照看大家。',
+stats: { '力量': 70, '智慧': 75, '魅力': 80, '敏捷': 88, '幸運': 90}},
+{ name: '伊芙蕾希雅', emblem: '🌹', role: '東方神族聖女・花組', faction: '聖法提加・神族聖都',
+intro: '亞德的母親，東方神族的聖女。外傳《女武神的黑玫瑰》與後傳《花組後傳》記錄她赴魔都武鬥祭、與年輕魔王並肩的過往，以及和平之後的家庭日常。',
+stats: { '力量': 90, '智慧': 86, '魅力': 97, '敏捷': 82, '幸運': 68}},
+{ name: '龍', emblem: '♛', role: '魔界之王・花組／罪衍', faction: '魔界・常悠',
+intro: '魔界的王，與聖女伊芙蕾希雅並稱「花組」。外傳《罪詠 × 罪衍》從魔族三皇子徹的視角，寫雙王座陰影下的父子羈絆。',
+stats: { '力量': 98, '智慧': 88, '魅力': 94, '敏捷': 85, '幸運': 72}},
+{ name: '徹', emblem: '⛓', role: '魔族三皇子・罪詠', faction: '魔界',
+intro: '據聞博學多聞、雙腳踏遍五界的魔族三皇子。實際上他的世界裡只有兩個人：他自己與他的父親——「既然無法在天堂生存，那就親手打造只屬於我們的地獄」。',
+stats: { '力量': 85, '智慧': 93, '魅力': 90, '敏捷': 80, '幸運': 55}},
+{ name: '翼姬', emblem: '🪽', role: '非人組・神之子與魔女', faction: '非人組',
+intro: '與聖王「聖」同屬非人組，後傳《神之子與魔女》收錄兩人的戀愛路線與完結後的日常。詳細設定整理中。',
+stats: { '力量': 89, '智慧': 80, '魅力': 93, '敏捷': 87, '幸運': 66}},
+{ name: '艾歐娜', emblem: '🌿', role: '精靈族少女・異端', faction: '黑森林・精靈',
+intro: '銀髮紫眸的精靈族少女，背負血荊棘詛咒。後傳《異端的精靈與無名龍王》寫她與在夜色中守候的無名龍王相遇。',
+stats: { '力量': 72, '智慧': 76, '魅力': 89, '敏捷': 91, '幸運': 58}},
+{ name: '黑森林女巫', emblem: '🌑', role: '身分未明的森林之主？', faction: '黑森林・未知／中立',
+intro: '物語初期僅聞其名、未見其人的黑森林之主？立場與目的皆未明，暫列未知／中立。數值全數不明。',
+stats: null}
+];
+
+(function () {
+var grid = document.getElementById('wiki-char-grid');
+if (!grid) return;
+var statNames = ['力量', '智慧', '魅力', '敏捷', '幸運'];
+function esc(t) {
+return String(t).replace(/[&<>"']/g, function (c) {
+return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c];
+});
+}
+grid.innerHTML = WIKI_CHARACTERS.map(function (c) {
+var stats = statNames.map(function (k) {
+if (!c.stats) {
+return '<div class="wiki-stat is-unknown"><span>' + k + '</span>' +
+'<span class="wiki-stat-bar"><span class="wiki-stat-fill" style="display:block"></span></span>' +
+'<span class="wiki-stat-val">？？</span></div>';
+}
+var v = c.stats[k];
+return '<div class="wiki-stat"><span>' + k + '</span>' +
+'<span class="wiki-stat-bar"><span class="wiki-stat-fill" style="display:block;width:' + v + '%"></span></span>' +
+'<span class="wiki-stat-val">' + v + '</span></div>';
+}).join('');
+return '<article class="wiki-char-card">' +
+'<div class="wiki-char-art" role="img" aria-label="' + esc(c.name) + '人物圖建置中">' +
+'<span class="wiki-emblem" aria-hidden="true">' + esc(c.emblem) + '</span>' +
+'<span class="wiki-art-note">人物圖建置中</span>' +
+'</div>' +
+'<div class="wiki-char-body">' +
+'<h3>' + esc(c.name) + '</h3>' +
+'<p class="wiki-char-role">' + esc(c.role) + '</p>' +
+'<p class="wiki-char-faction">' + esc(c.faction) + '</p>' +
+'<p class="wiki-char-intro">' + esc(c.intro) + '</p>' +
+'<div class="wiki-stats" aria-label="' + esc(c.name) + '趣味數值">' + stats + '</div>' +
+'</div>' +
+'</article>';
+}).join('');
+})();
+</script>
+</body>
+</html>
