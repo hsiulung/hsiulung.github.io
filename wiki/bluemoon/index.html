@@ -116,13 +116,14 @@
 .wiki-stat.is-unknown .wiki-stat-fill { background: repeating-linear-gradient(45deg, var(--border-strong) 0 5px, transparent 5px 10px); width: 100% !important; opacity: .55; }
 .wiki-stat-val { text-align: right; font-family: var(--font-mono); color: var(--ink-muted); }
 .wiki-route { margin-top: 1.6rem; }
-.wiki-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .8rem; margin-top: .9rem; }
+.wiki-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(196px, 1fr)); gap: .8rem; margin-top: .9rem; }
 .wiki-mini-card { display: flex; flex-direction: column; align-items: center; gap: .35rem; padding: 1rem .6rem .85rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); cursor: pointer; font: inherit; color: var(--ink); transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
 .wiki-mini-card:hover, .wiki-mini-card:focus-visible { transform: translateY(-3px); border-color: var(--route-c, var(--wiki-accent)); outline: none; }
 .wiki-mini-card.is-active { border: 2px solid var(--route-c, var(--wiki-accent)); box-shadow: 0 8px 20px color-mix(in srgb, var(--route-c, var(--wiki-accent)) 25%, transparent); }
-.wiki-mini-card img, .wiki-mini-emblem { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; border: 3px solid color-mix(in srgb, var(--route-c, var(--wiki-accent)) 55%, var(--surface)); background: var(--surface-alt); }
+.wiki-mini-card img, .wiki-mini-emblem { width: 168px; height: 168px; border-radius: 50%; object-fit: cover; border: 3px solid color-mix(in srgb, var(--route-c, var(--wiki-accent)) 55%, var(--surface)); background: var(--surface-alt); }
 .wiki-mini-emblem { display: grid; place-items: center; font-size: 2.2rem; }
-.wiki-mini-card strong { font-family: var(--font-serif); font-size: 1.02rem; }
+.wiki-mini-card strong { font-family: var(--font-serif); font-size: 1.08rem; text-align: center; }
+.wiki-mini-en { font-family: var(--font-mono); font-size: .78rem; color: var(--ink-soft); letter-spacing: .03em; }
 .wiki-mini-card small { color: var(--ink-muted); font-size: .76rem; text-align: center; line-height: 1.4; }
 .wiki-char-detail { margin-top: 1rem; padding: 1.1rem; background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--route-c, var(--wiki-accent)); border-radius: var(--radius-md); }
 .wiki-char-detail[hidden] { display: none; }
@@ -468,6 +469,7 @@ function radar(c) {
   return out + '</svg></div>';
 }
 var CHAR_INFO = {"亞德": {"full": "亞德．拉斯奇", "en": "Adel Laschi", "intro": "童年長期被囚於聖法提加高塔、需仰賴魔藥將黑髮紫瞳染金偽裝的神族第一王子，人稱「幽靈王子」。性格溫和禮貌背後藏著清醒的警戒心與魔族好戰血脈，是全書成長弧線最具王者魄力的核心主人公。"}, "龍": {"full": "龍．曼德沙", "en": "Ryu Mandershar", "intro": "魔界現任第十七代魔王，流淌曼德沙皇血與純血雪龍神血的絕對強者。平日看似玩世不恭、毒舌又懶散，實則敏銳冷酷，為了在生死邊線搶回心愛之人連神代法則都敢撕裂。"}, "由希": {"full": "由希．海亞", "en": "Yuki Haia", "intro": "水之都神族貴冑出身的傳奇學者，學識浩瀚如「移動圖書館」。表面上冷漠理性、對人類情慾顯得隔著一層薄霧，毒舌挑剔到曾要求當宰相也不穿制服不住王宮——卻在關鍵時刻會強硬拉住打算赴死的摯友。"}, "徹": {"full": "徹．曼德沙", "en": "Tetsu Mandershar", "intro": "曾率領魔族踏平邊境、令人聞風喪膽的第十六代魔王「紅色惡靈」。褪下血色戰甲後卻是個洞悉人心、擅於跟神后拉娜對弈百年的幽默智者，一輩子最柔軟之處唯獨留給了被封印的雪之龍神。"}, "聖": {"full": "聖", "en": "Sheng", "intro": "光聖教名震五界的第二代聖王，披著燦金長髮、凜然如神子般端坐於高堂之巔；私底下卻毒舌嫌惡教會腐敗，把祈禱當成幫光明女神「打工」的叛逆天才。"}, "珞緹雅": {"full": "珞緹雅（龍珞）", "en": "Lotia / Ryu-Raku", "intro": "自幼被視為「無法化龍」而遭放逐流浪、一頭夕陽晚霞橙髮伴翠綠豎瞳的龍族少女。率真兇悍、嗜肉嗜睡，卻因背負弟弟遺骨「瑛」百年的罪疚而將自己困於流放與死靈禁忌之間。"}, "伊芙蕾希雅": {"full": "伊芙蕾希雅．拉斯奇", "en": "Iphigenia Laschi", "intro": "舉止無懈可擊的聖法提加第一公主兼「聖女」。溫婉的笑靨只不過是最完美的禮儀盔甲——掀開白色長裙底下，她其實是熱愛實戰、絕不甘於當權貴花瓶的「女武神」。"}, "翼姬": {"full": "翼姬．瑪格琳", "en": "Carmilla Margolin", "intro": "手持紅色長柄巨鐮守望黑森林兩千年的「人偶死神」，對生死與時間幾乎麻木，唯有對自己親手看顧睜眼的金髮少年「聖」才流露真實的占有慾與溫度。"}, "琉璃": {"full": "琉璃．葛尼加", "en": "Ruri Geniga", "intro": "生就淺粉長髮、翠綠雙眸與潔白羽翼的花天使族少女。表面怯生生且過度順從，實則擁有獨立堅韌的植物靈感與結界天賦，亦能研發奇蹟的「水玫瑰」。"}, "斐斯特蕾雅": {"full": "斐斯特蕾雅．拉斯奇（紫晶）", "en": "Festrea Laschi", "intro": "集神王祖父萬千寵愛於一身的燦金馬尾小公主，最初活得像不食人間煙火的嬌氣粉紅洋娃娃；卻在高塔孤影與政局突變中展現出遠超同齡人的韌性與帝王器度。"}, "尤爾": {"full": "尤爾．利基特", "en": "Yur Likit", "intro": "帶著四枚耳環與散漫酒氣的灰髮異色瞳大精靈祭司，總擺出不負責任的花花公子模樣，偏偏「從不說謊」的殘酷誠實令高傲學者由希亦甘願與他當百年損友。"}, "艾歐娜": {"full": "艾歐娜．林普德", "en": "Iona Limpid", "intro": "生活在新時代精靈森林、身披闇夜暗紋與惡靈傳聞的「暗夜巡守」成員，卻腰懸曼德沙王室短劍。看似冷冽寡言，其實總用極富耐心的溫柔包圍著某位徘徊夜色裡的「無名龍王」。"}, "沙": {"full": "沙．德古加", "en": "Sha Deguga", "intro": "出自古老墮天使刺客一族「德古加」的削瘦短髮青年，曾習慣把自己當成用完即棄的消耗品；直到那位敢反抗命運的紫晶公主親手替他繫上紫羅蘭緞帶。"}};
+var CHAR_TITLES = {"亞德": "幽靈王子・神族第一王子", "龍": "魔族之花・少年魔王", "由希": "移動圖書館・賢者", "徹": "紅色惡靈・笑面魔王", "聖": "第二代聖王", "珞緹雅": "弱小的龍・龍族公主", "伊芙蕾希雅": "神族之花・女武神", "翼姬": "人偶死神・黑森林守望者", "琉璃": "結界公主・琉璃姬", "斐斯特蕾雅": "紫晶公主", "尤爾": "燄祭司・世界樹的惡魔", "艾歐娜": "異端精靈・暗夜巡守", "沙": "沉默的暗影利刃・德古加刺客", "黑森林女巫": "身分未明的森林之主？"};
 var SLUGS = { '亞德': 'adel', '伊芙蕾希雅': 'eve', '尤爾': 'youer', '徹': 'che', '珞緹雅': 'luotiya', '琉璃': 'liuli', '由希': 'youxi', '斐斯特蕾雅': 'zijing', '翼姬': 'yiji', '聖': 'sheng', '艾歐娜': 'aiona', '龍': 'long', '沙': 'sha' };
 function card(c, route) {
   var slug = SLUGS[c.name];
@@ -477,7 +479,8 @@ function card(c, route) {
   var lead = c.name === route.lead;
   return '<button class="wiki-mini-card" type="button" data-char="' + esc(c.name) + '" style="--route-c:' + route.color + '" aria-expanded="false">' +
     avatar + '<strong>' + esc((CHAR_INFO[c.name] || {}).full || c.name) + (lead ? '<span class="wiki-lead-badge">路線代表</span>' : '') + '</strong>' +
-    '<small>' + esc(((CHAR_INFO[c.name] || {}).en ? CHAR_INFO[c.name].en + '・' : '') + c.role) + '</small></button>';
+    ((CHAR_INFO[c.name] || {}).en ? '<span class="wiki-mini-en">' + esc(CHAR_INFO[c.name].en) + '</span>' : '') +
+    '<small>' + esc(CHAR_TITLES[c.name] || c.role) + '</small></button>';
 }
 function detailHtml(c, route) {
   var slug = SLUGS[c.name];
