@@ -19,30 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../atlas/css/editorial.css">
 <link rel="stylesheet" href="../../assets/site.css">
-<script src="../../atlas/js/theme.js">document.addEventListener('click', function(e){ var img = e.target.closest('img[data-full]'); var box = document.getElementById('img-lightbox'); if (img) { box.querySelector('img').src = img.getAttribute('data-full'); box.querySelector('figcaption').textContent = img.getAttribute('data-cap') || ''; box.hidden = false; return; } if (!box.hidden && (e.target === box || e.target.closest('#img-lightbox button'))) box.hidden = true; });
-document.addEventListener('keydown', function(e){ if (e.key === 'Escape') document.getElementById('img-lightbox').hidden = true; });
-document.addEventListener('click', function(e){
-  var root = e.target.closest('[data-stages]'); if (!root) return;
-  var stages = JSON.parse(root.getAttribute('data-stages'));
-  var idx = +root.getAttribute('data-stage-idx');
-  function render(){
-    var st = stages[idx]; root.setAttribute('data-stage-idx', idx);
-    root.querySelector('[data-stage-name]').textContent = st.name;
-    var img = root.querySelector('[data-stage-img]');
-    img.src = st.items[0][1]; img.setAttribute('data-full', st.items[0][1]);
-    img.setAttribute('data-cap', root.getAttribute('data-charname') + '・' + st.items[0][0]);
-    root.querySelector('[data-stage-cap]').textContent = st.items[0][0];
-    root.querySelector('[data-stage-thumbs]').innerHTML = st.items.map(function(v,i){ return '<button type="button" class="stage-thumb'+(i===0?' on':'')+'" data-thumb="'+i+'"><img src="'+v[1]+'" alt="'+v[0]+'" loading="lazy"><span>'+v[0]+'</span></button>'; }).join('');
-  }
-  if (e.target.closest('[data-stage-prev]')) { idx = (idx - 1 + stages.length) % stages.length; render(); }
-  else if (e.target.closest('[data-stage-next]')) { idx = (idx + 1) % stages.length; render(); }
-  else { var th = e.target.closest('[data-thumb]'); if (!th) return; var st = stages[idx]; var v = st.items[+th.getAttribute('data-thumb')];
-    var img = root.querySelector('[data-stage-img]'); img.src = v[1]; img.setAttribute('data-full', v[1]);
-    img.setAttribute('data-cap', root.getAttribute('data-charname') + '・' + v[0]);
-    root.querySelector('[data-stage-cap]').textContent = v[0];
-    root.querySelectorAll('[data-thumb]').forEach(function(b){ b.classList.toggle('on', b === th); }); }
-});
-</script>
+<script src="../../atlas/js/theme.js"></script>
 <style>
 /* Phase 7 WIKI MVP：《藍月傳說》WIKI 頁專屬樣式（紙本風格＋系列色 #2c4c70） */
 .wiki-page { --wiki-accent: #2c4c70; --wiki-gold: #d8c89e; }
@@ -625,5 +602,29 @@ lightbox.addEventListener('click', function (ev) {
 })();
 </script>
 <div id="img-lightbox" hidden><figure><img alt=""><figcaption></figcaption></figure><button type="button" aria-label="關閉">×</button></div>
+<script>document.addEventListener('click', function(e){ var img = e.target.closest('img[data-full]'); var box = document.getElementById('img-lightbox'); if (img) { box.querySelector('img').src = img.getAttribute('data-full'); box.querySelector('figcaption').textContent = img.getAttribute('data-cap') || ''; box.hidden = false; return; } if (!box.hidden && (e.target === box || e.target.closest('#img-lightbox button'))) box.hidden = true; });
+document.addEventListener('keydown', function(e){ if (e.key === 'Escape') document.getElementById('img-lightbox').hidden = true; });
+document.addEventListener('click', function(e){
+  var root = e.target.closest('[data-stages]'); if (!root) return;
+  var stages = JSON.parse(root.getAttribute('data-stages'));
+  var idx = +root.getAttribute('data-stage-idx');
+  function render(){
+    var st = stages[idx]; root.setAttribute('data-stage-idx', idx);
+    root.querySelector('[data-stage-name]').textContent = st.name;
+    var img = root.querySelector('[data-stage-img]');
+    img.src = st.items[0][1]; img.setAttribute('data-full', st.items[0][1]);
+    img.setAttribute('data-cap', root.getAttribute('data-charname') + '・' + st.items[0][0]);
+    root.querySelector('[data-stage-cap]').textContent = st.items[0][0];
+    root.querySelector('[data-stage-thumbs]').innerHTML = st.items.map(function(v,i){ return '<button type="button" class="stage-thumb'+(i===0?' on':'')+'" data-thumb="'+i+'"><img src="'+v[1]+'" alt="'+v[0]+'" loading="lazy"><span>'+v[0]+'</span></button>'; }).join('');
+  }
+  if (e.target.closest('[data-stage-prev]')) { idx = (idx - 1 + stages.length) % stages.length; render(); }
+  else if (e.target.closest('[data-stage-next]')) { idx = (idx + 1) % stages.length; render(); }
+  else { var th = e.target.closest('[data-thumb]'); if (!th) return; var st = stages[idx]; var v = st.items[+th.getAttribute('data-thumb')];
+    var img = root.querySelector('[data-stage-img]'); img.src = v[1]; img.setAttribute('data-full', v[1]);
+    img.setAttribute('data-cap', root.getAttribute('data-charname') + '・' + v[0]);
+    root.querySelector('[data-stage-cap]').textContent = v[0];
+    root.querySelectorAll('[data-thumb]').forEach(function(b){ b.classList.toggle('on', b === th); }); }
+});
+</script>
 </body>
 </html>
