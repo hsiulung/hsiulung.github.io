@@ -182,6 +182,14 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .wiki-lightbox-panel { position: absolute; inset: 4vh 50% auto auto; transform: translateX(50%); width: min(980px, 94vw); max-height: 92vh; overflow-y: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 1.4rem; box-shadow: 0 30px 80px rgba(0,0,0,.5); }
 .wiki-lightbox-close { position: sticky; top: 0; float: right; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--paper); color: var(--ink); font-size: 1.3rem; cursor: pointer; z-index: 2; }
 .wiki-stage-note { font-size: .8rem; color: var(--ink-soft); margin: .2rem 0; }
+.wiki-part-list { display: grid; gap: 1rem; margin-top: 1.1rem; }
+.wiki-part-card { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 1.2rem; align-items: center; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1rem 1.2rem; }
+.wiki-part-imgs { display: flex; gap: .5rem; overflow-x: auto; }
+.wiki-part-imgs img { height: 150px; width: auto; border-radius: 10px; background: #f7f1e3; padding: .4rem; object-fit: contain; }
+.wiki-part-card h3 { font-family: var(--font-serif); margin: 0 0 .5rem; }
+.wiki-part-card h3 span { font-size: .82rem; color: var(--ink-soft); margin-left: .6rem; font-family: var(--font-mono); }
+.wiki-part-card p { margin: 0; line-height: 1.85; color: var(--ink-muted); }
+@media (max-width: 760px) { .wiki-part-card { grid-template-columns: 1fr; } }
 </style>
 </head>
 <body class="wiki-page">
@@ -261,43 +269,27 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 <figcaption>月下王座與藍月印象主視覺</figcaption>
 </figure>
 
-<!-- 閱讀順序 -->
-<section class="wiki-section" aria-labelledby="wiki-reading">
+<!-- 故事五部 -->
+<section class="wiki-section" aria-labelledby="wiki-parts">
 <div class="wiki-section-head">
-<span class="wiki-k">Reading Order</span>
-<h2 id="wiki-reading">閱讀順序</h2>
-<p>本傳請由 Vol.01 依序讀起；前傳可當獨立神話短篇先讀，外傳與後傳多為可獨立閱讀的角色組故事，讀完本傳再補最有味道。</p>
+<span class="wiki-k">Story</span>
+<h2 id="wiki-parts">故事五部</h2>
+<p>全五部、17 冊完結。以下只講各部在演什麼，不劇透結局。</p>
 </div>
-<div class="wiki-world-grid">
-<article class="wiki-world-card">
-<h3>第一部・聖法提加（Vol.01–03）</h3>
-<p>聖都高塔離鄉、黑森林試煉與初抵水之都。</p>
-</article>
-<article class="wiki-world-card">
-<h3>第二部・水之都（Vol.04–07）</h3>
-<p>水之都歐蘭諾皇家學院與蘭茵祭風雲。</p>
-</article>
-<article class="wiki-world-card">
-<h3>第三部・繼承者（Vol.08–11）</h3>
-<p>古獸來潮、列國同盟與聖都革新。</p>
-</article>
-<article class="wiki-world-card">
-<h3>第四部・奧羅拉（Vol.12–14）</h3>
-<p>還都封領與奧羅拉新都拓土。</p>
-</article>
-<article class="wiki-world-card">
-<h3>第五部・滄雨（Vol.15–17）</h3>
-<p>滄雨武鬥祭與神代終焉。</p>
-</article>
+<div class="wiki-part-list">
+<article class="wiki-part-card"><div class="wiki-part-imgs"><img src="../../atlas/assets/gallery/logos/volumes/bluemoon-v01.png" alt="第一部・聖法提加分冊印象圖" loading="lazy"></div><div><h3>第一部・聖法提加<span>Vol.01–03</span></h3><p>高塔上的幽靈王子十五歲生日那天，在神殿遇見與自己容貌如出一轍的聖王。離開聖都、穿越黑森林試煉，少年第一次看見外面的世界，也第一次被人當成「自己」而非影子。</p></div></article>
+<article class="wiki-part-card"><div class="wiki-part-imgs"><img src="../../atlas/assets/gallery/logos/volumes/bluemoon-v04.png" alt="第二部・水之都分冊印象圖" loading="lazy"><img src="../../atlas/assets/gallery/logos/volumes/bluemoon-v05.png" alt="第二部・水之都分冊印象圖" loading="lazy"><img src="../../atlas/assets/gallery/logos/volumes/bluemoon-v06.png" alt="第二部・水之都分冊印象圖" loading="lazy"><img src="../../atlas/assets/gallery/logos/volumes/bluemoon-v07.png" alt="第二部・水之都分冊印象圖" loading="lazy"></div><div><h3>第二部・水之都<span>Vol.04–07</span></h3><p>抵達海水結界中的學府城邦歐蘭諾，進入皇家學院。移動圖書館、龍族少女、蘭茵祭與圖書館的秘密，少年世代的日常與暗潮一起展開。</p></div></article>
+<article class="wiki-part-card"><div class="wiki-part-imgs"><img src="../../atlas/assets/gallery/logos/volumes/bluemoon-v08.png" alt="第三部・繼承者分冊印象圖" loading="lazy"><img src="../../atlas/assets/gallery/logos/volumes/bluemoon-v09.png" alt="第三部・繼承者分冊印象圖" loading="lazy"><img src="../../atlas/assets/gallery/logos/volumes/bluemoon-v10.png" alt="第三部・繼承者分冊印象圖" loading="lazy"><img src="../../atlas/assets/gallery/logos/volumes/bluemoon-v11.png" alt="第三部・繼承者分冊印象圖" loading="lazy"></div><div><h3>第三部・繼承者<span>Vol.08–11</span></h3><p>古獸來潮、列國同盟，聖都的權力版圖重新洗牌。每個人都被推上繼承者的位置，必須決定自己要守護什麼、放棄什麼。</p></div></article>
+<article class="wiki-part-card"><div class="wiki-part-imgs"><img src="../../atlas/assets/gallery/logos/volumes/bluemoon-v12.png" alt="第四部・奧羅拉分冊印象圖" loading="lazy"><img src="../../atlas/assets/gallery/logos/volumes/bluemoon-v13.png" alt="第四部・奧羅拉分冊印象圖" loading="lazy"><img src="../../atlas/assets/gallery/logos/volumes/bluemoon-v14.png" alt="第四部・奧羅拉分冊印象圖" loading="lazy"></div><div><h3>第四部・奧羅拉<span>Vol.12–14</span></h3><p>還都封領，在奧羅拉建立新都、拓土安民。從被守護的王子到守護一座城的人，新的家園與新的敵人同時成形。</p></div></article>
+<article class="wiki-part-card"><div class="wiki-part-imgs"><img src="../../atlas/assets/gallery/logos/volumes/bluemoon-v15.png" alt="第五部・滄雨分冊印象圖" loading="lazy"><img src="../../atlas/assets/gallery/logos/volumes/bluemoon-v16.png" alt="第五部・滄雨分冊印象圖" loading="lazy"><img src="../../atlas/assets/gallery/logos/volumes/bluemoon-v17.png" alt="第五部・滄雨分冊印象圖" loading="lazy"></div><div><h3>第五部・滄雨<span>Vol.15–17</span></h3><p>前往魔都滄雨，武鬥祭上各方強者齊聚。神代的因果在此收束，五界的命運與少年們的選擇一起走向終焉與新生。</p></div></article>
 </div>
-<p class="wiki-note">完整書目與分冊書架見<a href="../../shelf/">小說創作書架</a>的藍月系列專區；只想先試讀的話，前傳〈諸神的惡作劇〉與各外傳、後傳也都能獨立成篇。</p>
 </section>
 
 <!-- 世界觀 -->
 <section class="wiki-section" id="world" aria-labelledby="wiki-world">
 <div class="wiki-section-head">
 <span class="wiki-k">World</span>
-<h2 id="wiki-world">世界觀・五界</h2>
+<h2 id="wiki-world">世界觀</h2>
 <p>東方神族、中央海域、迷霧黑森林與西方魔界四國，五個區域各有信仰與種族。故事從聖都出發，一路穿過學院城邦與魔都。</p>
 </div>
 <div class="wiki-world-grid">
@@ -398,7 +390,7 @@ stats: { '力量': 62, '智慧': 78, '魅力': 85, '敏捷': 70, '幸運': 92}},
 { name: '斐斯特蕾雅', img: 'assets/characters/zijing.jpg', emblem: '⚜', role: '聖都銀髮公主・小名紫晶', faction: '聖法提加・神族聖都',
 intro: '亞德捧在掌心疼愛的妹妹。看似嬌柔，卻有著極堅韌的脾氣，是高塔歲月裡最明亮的牽掛。',
 stats: { '力量': 45, '智慧': 72, '魅力': 90, '敏捷': 58, '幸運': 80}},
-{ name: '聖', emblem: '✝', role: '聖都金髮青年・聖王候選人', faction: '聖法提加・神族聖都',
+{ name: '聖', img: 'assets/characters/sheng.jpg', emblem: '✝', role: '聖都金髮青年・聖王候選人', faction: '聖法提加・神族聖都',
 intro: '受眾人仰望的聖王候選人，擁有燦爛金髮。在壽宴之夜與亞德初次正面照面，兩人容貌如出一轍，謎團由此而生。',
 stats: { '力量': 88, '智慧': 84, '魅力': 95, '敏捷': 76, '幸運': 70}},
 { name: '珞緹雅', img: 'assets/characters/luotiya.jpg', emblem: '🐉', role: '神秘龍族少女・契約護衛', faction: '高塔護衛・異界契約',
@@ -410,7 +402,7 @@ stats: { '力量': 40, '智慧': 99, '魅力': 65, '敏捷': 55, '幸運': 60}},
 { name: '琉璃', img: 'assets/characters/liuli.jpg', emblem: '❀', role: '花天使族少女・結界術師', faction: '水之都・歐蘭諾學府',
 intro: '擅長結界術的溫婉少女，由希的學生，與亞德自幼訂有家族婚約。',
 stats: { '力量': 55, '智慧': 82, '魅力': 92, '敏捷': 64, '幸運': 85}},
-{ name: '尤爾', emblem: '🔥', role: '水都的紅髮損友', faction: '水之都・歐蘭諾學府',
+{ name: '尤爾', img: 'assets/characters/youer.jpg', emblem: '🔥', role: '水都的紅髮損友', faction: '水之都・歐蘭諾學府',
 intro: '總愛逗弄由希與後輩們的開朗旅人，在學院附近默默照看大家。',
 stats: { '力量': 70, '智慧': 75, '魅力': 80, '敏捷': 88, '幸運': 90}},
 { name: '伊芙蕾希雅', img: 'assets/characters/eve.jpg', emblem: '🌹', role: '東方神族聖女・花組', faction: '聖法提加・神族聖都',
@@ -429,6 +421,9 @@ stats: { '力量': 89, '智慧': 80, '魅力': 93, '敏捷': 87, '幸運': 66}},
 intro: '銀髮紫眸的精靈族少女，背負血荊棘詛咒。後傳《異端的精靈與無名龍王》寫她與在夜色中守候的無名龍王相遇。',
 stats: { '力量': 72, '智慧': 76, '魅力': 89, '敏捷': 91, '幸運': 58}},
 { name: '沙', img: 'assets/characters/sha.jpg', emblem: '🗡', role: '沉默的暗影利刃・德古加刺客', faction: '聖法提加・紫晶公主麾下', intro: '出自古老墮天使刺客一族「德古加」的削瘦短髮青年。', stats: { '力量': 74, '智慧': 68, '魅力': 72, '敏捷': 97, '幸運': 55}},
+{ name: '龍翔', img: 'assets/characters/longxiang.jpg', role: '雪之君主・純血雪龍神', faction: '龍族', intro: '披覆冰藍與七彩虹光鱗片的純血雪龍神「雪之君主」，天生擁有洞穿真名與壽命的真實之眼。' },
+{ name: '威尼爾', img: 'assets/characters/wenier.jpg', role: '雷爾契家貴公子', faction: '聖法提加貴族', intro: '雷爾契侯爵家的貴公子，金髮碧眼、舉止優雅，笑容底下藏著鋒芒。' },
+{ name: '維亞', img: 'assets/characters/via.jpg', role: '歐龍帝國王子', faction: '魔界・歐龍帝國', intro: '歐龍帝國王子，紫髮紅眸、氣質憂鬱，精通古代語；龍在水之都求學時結識的好友。' },
 { name: '拉娜', img: 'assets/characters/lana.jpg', role: '神后', faction: '聖法提加', intro: '聖法提加神后，水之都長公主出身，氣度沉穩、深謀遠慮。' },
 { name: '希尼斯', img: 'assets/characters/hinis.jpg', role: '第十八任神王', faction: '聖法提加', intro: '聖法提加第十八任神王，紫晶與亞德的祖父。' },
 { name: '露', img: 'assets/characters/lou.jpg', role: '魔族第一皇女', faction: '魔界・曼德沙王室', intro: '魔族第一皇女，血魔導師，行事果決俐落。' },
@@ -452,7 +447,7 @@ var routes = [
   { id: 'long', lead: '龍', title: '龍路線', desc: '魔界王座與花組、罪衍', color: '#7a3b33', members: ['龍', '伊芙蕾希雅', '徹', '艾歐娜'] },
   { id: 'youxi', lead: '由希', title: '由希路線', desc: '水之都學府與移動圖書館', color: '#2f5d5a', members: ['由希', '琉璃', '尤爾'] },
   { id: 'zijing', lead: '斐斯特蕾雅', title: '紫晶路線', desc: '聖都王室與紫晶公主', color: '#6b4e8e', members: ['斐斯特蕾雅', '沙'] },
-  { id: 'support', lead: '', title: '重要配角', desc: '神族・魔界・龍族的關鍵人物', color: '#8a6d3b', members: ['拉娜', '希尼斯', '露', '星澄', '龍霞', '溫', '亞瑟', '優華'] },
+  { id: 'support', lead: '', title: '重要配角', desc: '神族・魔界・龍族的關鍵人物', color: '#8a6d3b', members: ['龍翔', '威尼爾', '維亞', '拉娜', '希尼斯', '露', '星澄', '龍霞', '溫', '亞瑟', '優華'] },
   { id: 'next', lead: '', title: '子世代', desc: '後傳的新世代', color: '#4a6b8a', members: ['月凝', '瑀', '璇'] }
 ];
 function esc(t) {
@@ -478,11 +473,11 @@ function radar(c) {
   });
   return out + '</svg></div>';
 }
-var CHAR_INFO = {"亞德": {"full": "亞德．拉斯奇", "en": "Adel Laschi", "intro": "童年長期被囚於聖法提加高塔、需仰賴魔藥將黑髮紫瞳染金偽裝的神族第一王子，人稱「幽靈王子」。性格溫和禮貌背後藏著清醒的警戒心與魔族好戰血脈，是全書成長弧線最具王者魄力的核心主人公。"}, "龍": {"full": "龍．曼德沙", "en": "Ryu Mandershar", "intro": "魔界現任第十七代魔王，流淌曼德沙皇血與純血雪龍神血的絕對強者。平日看似玩世不恭、毒舌又懶散，實則敏銳冷酷，為了在生死邊線搶回心愛之人連神代法則都敢撕裂。"}, "由希": {"full": "由希．海亞", "en": "Yuki Haia", "intro": "水之都神族貴冑出身的傳奇學者，學識浩瀚如「移動圖書館」。表面上冷漠理性、對人類情慾顯得隔著一層薄霧，毒舌挑剔到曾要求當宰相也不穿制服不住王宮——卻在關鍵時刻會強硬拉住打算赴死的摯友。"}, "徹": {"full": "徹．曼德沙", "en": "Tetsu Mandershar", "intro": "曾率領魔族踏平邊境、令人聞風喪膽的第十六代魔王「紅色惡靈」。褪下血色戰甲後卻是個洞悉人心、擅於跟神后拉娜對弈百年的幽默智者，一輩子最柔軟之處唯獨留給了被封印的雪之龍神。"}, "聖": {"full": "聖", "en": "Sheng", "intro": "光聖教名震五界的第二代聖王，披著燦金長髮、凜然如神子般端坐於高堂之巔；私底下卻毒舌嫌惡教會腐敗，把祈禱當成幫光明女神「打工」的叛逆天才。"}, "珞緹雅": {"full": "珞緹雅（龍珞）", "en": "Lotia / Ryu-Raku", "intro": "自幼被視為「無法化龍」而遭放逐流浪、一頭夕陽晚霞橙髮伴翠綠豎瞳的龍族少女。率真兇悍、嗜肉嗜睡，卻因背負弟弟遺骨「瑛」百年的罪疚而將自己困於流放與死靈禁忌之間。"}, "伊芙蕾希雅": {"full": "伊芙蕾希雅．拉斯奇", "en": "Iphigenia Laschi", "intro": "舉止無懈可擊的聖法提加第一公主兼「聖女」。溫婉的笑靨只不過是最完美的禮儀盔甲——掀開白色長裙底下，她其實是熱愛實戰、絕不甘於當權貴花瓶的「女武神」。"}, "翼姬": {"full": "翼姬．瑪格琳", "en": "Carmilla Margolin", "intro": "手持紅色長柄巨鐮守望黑森林兩千年的「人偶死神」，對生死與時間幾乎麻木，唯有對自己親手看顧睜眼的金髮少年「聖」才流露真實的占有慾與溫度。"}, "琉璃": {"full": "琉璃．葛尼加", "en": "Ruri Geniga", "intro": "生就淺粉長髮、翠綠雙眸與潔白羽翼的花天使族少女。表面怯生生且過度順從，實則擁有獨立堅韌的植物靈感與結界天賦，亦能研發奇蹟的「水玫瑰」。"}, "斐斯特蕾雅": {"full": "斐斯特蕾雅．拉斯奇（紫晶）", "en": "Festrea Laschi", "intro": "集神王祖父萬千寵愛於一身的燦金馬尾小公主，最初活得像不食人間煙火的嬌氣粉紅洋娃娃；卻在高塔孤影與政局突變中展現出遠超同齡人的韌性與帝王器度。"}, "尤爾": {"full": "尤爾．利基特", "en": "Yur Likit", "intro": "帶著四枚耳環與散漫酒氣的灰髮異色瞳大精靈祭司，總擺出不負責任的花花公子模樣，偏偏「從不說謊」的殘酷誠實令高傲學者由希亦甘願與他當百年損友。"}, "艾歐娜": {"full": "艾歐娜．林普德", "en": "Iona Limpid", "intro": "生活在新時代精靈森林、身披闇夜暗紋與惡靈傳聞的「暗夜巡守」成員，卻腰懸曼德沙王室短劍。看似冷冽寡言，其實總用極富耐心的溫柔包圍著某位徘徊夜色裡的「無名龍王」。"}, "拉娜": {"full": "拉娜．拉斯奇", "en": "Lana Laschi", "intro": ""}, "希尼斯": {"full": "希尼斯．拉斯奇", "en": "Hinis Laschi", "intro": ""}, "露": {"full": "露．曼德沙", "en": "Lou Mandershar", "intro": ""}, "星澄": {"full": "星澄．曼德沙", "en": "Seira Mandershar", "intro": ""}, "龍霞": {"full": "龍霞", "en": "Ryu-Shia", "intro": ""}, "溫": {"full": "溫．瑪格琳", "en": "Wen Margolin", "intro": ""}, "亞瑟": {"full": "亞瑟．法傑瑪", "en": "Arthur Fajiema", "intro": ""}, "優華": {"full": "優華", "en": "Yuuka", "intro": ""}, "月凝": {"full": "月凝．曼德沙", "en": "Yuening Mandershar", "intro": ""}, "瑀": {"full": "瑀．曼德沙", "en": "Yu Mandershar", "intro": ""}, "璇": {"full": "璇", "en": "Xuan", "intro": ""}, "沙": {"full": "沙．德古加", "en": "Sha Deguga", "intro": "出自古老墮天使刺客一族「德古加」的削瘦短髮青年，曾習慣把自己當成用完即棄的消耗品；直到那位敢反抗命運的紫晶公主親手替他繫上紫羅蘭緞帶。"}};
-var CHAR_GRADES = {"亞德": [["初始・15歲", "巔峰"], ["C+", "SS+", "A+", "B-", "A+", "SS+"], ["SSS", "SSS", "SS+", "SS+", "SS", "SS+"]], "龍": [["少年留學期", "魔王巔峰"], ["A", "EX", "B-", "A", "SS+", "S"], ["SSS", "EX", "SS+", "SSS", "SS+", "S"]], "由希": [["全盛"], ["S+", "SS", "SS+", "SS", "EX", "SS"], null], "珞緹雅": [["魔力透支期", "龍妃完全體"], ["SS-", "SS", "C", "B", "B", "C"], ["SSS", "SS", "A-", "SS+", "EX", "B+"]], "聖": [["初期", "完全體"], ["SS+", "SS+", "A", "S", "S+", "A"], ["SSS", "SS+", "S+", "S", "S+", "A"]], "翼姬": [["初期", "後期"], ["SS+", "SS", "C+", "S", "SS+", "A"], ["SS+", "SS", "B+", "S", "SS+", "A"]], "斐斯特蕾雅": [["12歲初期", "第十九任神王"], ["B", "SS", "A", "SS", "A", "SS"], ["S", "SS", "SS+", "SS", "SS-", "SS"]], "伊芙蕾希雅": [["全盛"], ["SS+", "SSS", "SS", "SS", "SS", "SS+"], null], "徹": [["全盛"], ["SSS", "SS+", "SSS", "SSS", "SS+", "SS+"], null], "艾歐娜": [["全盛"], ["S", "SS-", "A+", "A", "SS", "A"], null], "尤爾": [["全盛"], ["SS+", "S+", "A+", "A", "SS+", "B"], null], "琉璃": [["初期", "成長後"], ["A", "SS-", "A", "B+", "S+", "S+"], ["S+", "SS-", "A", "A+", "S+", "S+"]], "沙": [["初期", "成長後"], ["S+", "S+", "B+", "B", "S+", "S"], ["S+", "S+", "A+", "SS", "S+", "S"]], "露": [["全盛"], ["S", "SS-", "SS", "S+", "SS-", "SS"], null], "星澄": [["全盛"], ["S", "SS-", "SS+", "SS", "SS", "SS+"], null], "龍霞": [["全盛"], ["SSS+", "SSS", "S", "SSS", "SS+", "SS"], null]};
-var CHAR_VARIANTS = {"adel": [["少年期・三視圖", "assets/characters/variants/adel-1.jpg"], ["戰鬥立繪", "assets/characters/variants/adel-2.jpg"], ["全身立繪", "assets/characters/variants/adel-3.jpg"], ["成年期・三視圖", "assets/characters/variants/adel-4.jpg"]], "aiona": [["立繪 01", "assets/characters/variants/aiona-1.jpg"], ["立繪 02", "assets/characters/variants/aiona-2.jpg"]], "che": [["立繪 01", "assets/characters/variants/che-1.jpg"], ["立繪 02", "assets/characters/variants/che-2.jpg"], ["立繪 03", "assets/characters/variants/che-3.jpg"]], "eve": [["立繪 01", "assets/characters/variants/eve-1.jpg"], ["立繪 02", "assets/characters/variants/eve-2.jpg"], ["立繪 03", "assets/characters/variants/eve-3.jpg"]], "liuli": [["全身立繪 01", "assets/characters/variants/liuli-1.jpg"], ["立繪 01", "assets/characters/variants/liuli-2.jpg"], ["立繪 02", "assets/characters/variants/liuli-3.jpg"]], "long": [["三視圖", "assets/characters/variants/long-1.jpg"], ["戰鬥立繪", "assets/characters/variants/long-2.jpg"]], "luotiya": [["全身立繪 01", "assets/characters/variants/luotiya-1.jpg"], ["立繪 01", "assets/characters/variants/luotiya-2.jpg"], ["立繪 02", "assets/characters/variants/luotiya-3.jpg"], ["立繪 03", "assets/characters/variants/luotiya-4.jpg"]], "sheng": [["AI立繪 01", "assets/characters/variants/sheng-1.jpg"], ["AI立繪 02", "assets/characters/variants/sheng-2.jpg"], ["AI立繪 03", "assets/characters/variants/sheng-3.jpg"], ["AI立繪 04", "assets/characters/variants/sheng-4.jpg"]], "yiji": [["全身立繪 01", "assets/characters/variants/yiji-1.jpg"], ["立繪 01", "assets/characters/variants/yiji-2.jpg"]], "youer": [["AI立繪 01", "assets/characters/variants/youer-1.jpg"], ["AI立繪 02", "assets/characters/variants/youer-2.jpg"], ["AI立繪 03", "assets/characters/variants/youer-3.jpg"]], "youxi": [["立繪 01", "assets/characters/variants/youxi-1.jpg"]], "zijing": [["立繪 01", "assets/characters/variants/zijing-1.jpg"]]};
+var CHAR_INFO = {"亞德": {"full": "亞德．拉斯奇", "en": "Adel Laschi", "intro": "童年長期被囚於聖法提加高塔、需仰賴魔藥將黑髮紫瞳染金偽裝的神族第一王子，人稱「幽靈王子」。性格溫和禮貌背後藏著清醒的警戒心與魔族好戰血脈，是全書成長弧線最具王者魄力的核心主人公。"}, "龍": {"full": "龍．曼德沙", "en": "Ryu Mandershar", "intro": "魔界現任第十七代魔王，流淌曼德沙皇血與純血雪龍神血的絕對強者。平日看似玩世不恭、毒舌又懶散，實則敏銳冷酷，為了在生死邊線搶回心愛之人連神代法則都敢撕裂。"}, "由希": {"full": "由希．海亞", "en": "Yuki Haia", "intro": "水之都神族貴冑出身的傳奇學者，學識浩瀚如「移動圖書館」。表面上冷漠理性、對人類情慾顯得隔著一層薄霧，毒舌挑剔到曾要求當宰相也不穿制服不住王宮——卻在關鍵時刻會強硬拉住打算赴死的摯友。"}, "徹": {"full": "徹．曼德沙", "en": "Tetsu Mandershar", "intro": "曾率領魔族踏平邊境、令人聞風喪膽的第十六代魔王「紅色惡靈」。褪下血色戰甲後卻是個洞悉人心、擅於跟神后拉娜對弈百年的幽默智者，一輩子最柔軟之處唯獨留給了被封印的雪之龍神。"}, "聖": {"full": "聖", "en": "Sheng", "intro": "光聖教名震五界的第二代聖王，披著燦金長髮、凜然如神子般端坐於高堂之巔；私底下卻毒舌嫌惡教會腐敗，把祈禱當成幫光明女神「打工」的叛逆天才。"}, "珞緹雅": {"full": "珞緹雅（龍珞）", "en": "Lotia / Ryu-Raku", "intro": "自幼被視為「無法化龍」而遭放逐流浪、一頭夕陽晚霞橙髮伴翠綠豎瞳的龍族少女。率真兇悍、嗜肉嗜睡，卻因背負弟弟遺骨「瑛」百年的罪疚而將自己困於流放與死靈禁忌之間。"}, "伊芙蕾希雅": {"full": "伊芙蕾希雅．拉斯奇", "en": "Iphigenia Laschi", "intro": "舉止無懈可擊的聖法提加第一公主兼「聖女」。溫婉的笑靨只不過是最完美的禮儀盔甲——掀開白色長裙底下，她其實是熱愛實戰、絕不甘於當權貴花瓶的「女武神」。"}, "翼姬": {"full": "翼姬．瑪格琳", "en": "Carmilla Margolin", "intro": "手持紅色長柄巨鐮守望黑森林兩千年的「人偶死神」，對生死與時間幾乎麻木，唯有對自己親手看顧睜眼的金髮少年「聖」才流露真實的占有慾與溫度。"}, "琉璃": {"full": "琉璃．葛尼加", "en": "Ruri Geniga", "intro": "生就淺粉長髮、翠綠雙眸與潔白羽翼的花天使族少女。表面怯生生且過度順從，實則擁有獨立堅韌的植物靈感與結界天賦，亦能研發奇蹟的「水玫瑰」。"}, "斐斯特蕾雅": {"full": "斐斯特蕾雅．拉斯奇（紫晶）", "en": "Festrea Laschi", "intro": "集神王祖父萬千寵愛於一身的燦金馬尾小公主，最初活得像不食人間煙火的嬌氣粉紅洋娃娃；卻在高塔孤影與政局突變中展現出遠超同齡人的韌性與帝王器度。"}, "尤爾": {"full": "尤爾．利基特", "en": "Yur Likit", "intro": "帶著四枚耳環與散漫酒氣的灰髮異色瞳大精靈祭司，總擺出不負責任的花花公子模樣，偏偏「從不說謊」的殘酷誠實令高傲學者由希亦甘願與他當百年損友。"}, "艾歐娜": {"full": "艾歐娜．林普德", "en": "Iona Limpid", "intro": "生活在新時代精靈森林、身披闇夜暗紋與惡靈傳聞的「暗夜巡守」成員，卻腰懸曼德沙王室短劍。看似冷冽寡言，其實總用極富耐心的溫柔包圍著某位徘徊夜色裡的「無名龍王」。"}, "龍翔": {"full": "龍翔", "en": "Ryu-Kaze", "intro": ""}, "威尼爾": {"full": "威尼爾．雷爾契", "en": "Wenier Lerch", "intro": ""}, "維亞": {"full": "維亞．曼特爾", "en": "Via Mantel", "intro": ""}, "拉娜": {"full": "拉娜．拉斯奇", "en": "Lana Laschi", "intro": ""}, "希尼斯": {"full": "希尼斯．拉斯奇", "en": "Hinis Laschi", "intro": ""}, "露": {"full": "露．曼德沙", "en": "Lou Mandershar", "intro": ""}, "星澄": {"full": "星澄．曼德沙", "en": "Seira Mandershar", "intro": ""}, "龍霞": {"full": "龍霞", "en": "Ryu-Shia", "intro": ""}, "溫": {"full": "溫．瑪格琳", "en": "Wen Margolin", "intro": ""}, "亞瑟": {"full": "亞瑟．法傑瑪", "en": "Arthur Fajiema", "intro": ""}, "優華": {"full": "優華", "en": "Yuuka", "intro": ""}, "月凝": {"full": "月凝．曼德沙", "en": "Yuening Mandershar", "intro": ""}, "瑀": {"full": "瑀．曼德沙", "en": "Yu Mandershar", "intro": ""}, "璇": {"full": "璇", "en": "Xuan", "intro": ""}, "沙": {"full": "沙．德古加", "en": "Sha Deguga", "intro": "出自古老墮天使刺客一族「德古加」的削瘦短髮青年，曾習慣把自己當成用完即棄的消耗品；直到那位敢反抗命運的紫晶公主親手替他繫上紫羅蘭緞帶。"}};
+var CHAR_GRADES = {"亞德": [["初始・15歲", "巔峰"], ["C+", "SS+", "A+", "B-", "A+", "SS+"], ["SSS", "SSS", "SS+", "SS+", "SS", "SS+"]], "龍": [["少年留學期", "魔王巔峰"], ["A", "EX", "B-", "A", "SS+", "S"], ["SSS", "EX", "SS+", "SSS", "SS+", "S"]], "由希": [["全盛"], ["S+", "SS", "SS+", "SS", "EX", "SS"], null], "珞緹雅": [["魔力透支期", "龍妃完全體"], ["SS-", "SS", "C", "B", "B", "C"], ["SSS", "SS", "A-", "SS+", "EX", "B+"]], "聖": [["初期", "完全體"], ["SS+", "SS+", "A", "S", "S+", "A"], ["SSS", "SS+", "S+", "S", "S+", "A"]], "翼姬": [["初期", "後期"], ["SS+", "SS", "C+", "S", "SS+", "A"], ["SS+", "SS", "B+", "S", "SS+", "A"]], "斐斯特蕾雅": [["12歲初期", "第十九任神王"], ["B", "SS", "A", "SS", "A", "SS"], ["S", "SS", "SS+", "SS", "SS-", "SS"]], "伊芙蕾希雅": [["全盛"], ["SS+", "SSS", "SS", "SS", "SS", "SS+"], null], "徹": [["全盛"], ["SSS", "SS+", "SSS", "SSS", "SS+", "SS+"], null], "艾歐娜": [["全盛"], ["S", "SS-", "A+", "A", "SS", "A"], null], "尤爾": [["全盛"], ["SS+", "S+", "A+", "A", "SS+", "B"], null], "琉璃": [["初期", "成長後"], ["A", "SS-", "A", "B+", "S+", "S+"], ["S+", "SS-", "A", "A+", "S+", "S+"]], "沙": [["初期", "成長後"], ["S+", "S+", "B+", "B", "S+", "S"], ["S+", "S+", "A+", "SS", "S+", "S"]], "露": [["全盛"], ["S", "SS-", "SS", "S+", "SS-", "SS"], null], "星澄": [["全盛"], ["S", "SS-", "SS+", "SS", "SS", "SS+"], null], "龍翔": [["全盛"], ["EX", "SSS", "A", "SSS", "SS+", "S+"], null], "維亞": [["全盛"], ["A", "S+", "S", "SS", "SS-", "S+"], null], "威尼爾": [["全盛"], ["A+", "S", "S", "SS", "A+", "S+"], null], "龍霞": [["全盛"], ["SSS+", "SSS", "S", "SSS", "SS+", "SS"], null]};
+var CHAR_VARIANTS = {"hinis": [["全身立繪", "assets/characters/variants/hinis-1.jpg"]], "arthur": [["全身立繪", "assets/characters/variants/arthur-1.jpg"]], "lana": [["全身立繪", "assets/characters/variants/lana-1.jpg"]], "wenier": [["全身立繪", "assets/characters/variants/wenier-1.jpg"]], "seira": [["全身立繪", "assets/characters/variants/seira-1.jpg"]], "via": [["全身立繪", "assets/characters/variants/via-1.jpg"], ["圖書館場景", "assets/characters/variants/via-2.jpg"]], "ryushia": [["全身立繪", "assets/characters/variants/ryushia-1.jpg"]], "yuuka": [["全身立繪 01", "assets/characters/variants/yuuka-1.jpg"], ["全身立繪 02", "assets/characters/variants/yuuka-2.jpg"]], "lou": [["三視圖設定", "assets/characters/variants/lou-1.jpg"], ["酒吧場景", "assets/characters/variants/lou-2.jpg"], ["全身立繪", "assets/characters/variants/lou-3.jpg"]], "sha": [["日常立繪", "assets/characters/variants/sha-1.jpg"], ["全身立繪", "assets/characters/variants/sha-2.jpg"], ["擦劍場景", "assets/characters/variants/sha-3.jpg"], ["迴廊場景", "assets/characters/variants/sha-4.jpg"], ["半身立繪", "assets/characters/variants/sha-5.jpg"]], "adel": [["少年期・三視圖", "assets/characters/variants/adel-1.jpg"], ["戰鬥立繪", "assets/characters/variants/adel-2.jpg"], ["全身立繪", "assets/characters/variants/adel-3.jpg"], ["成年期・三視圖", "assets/characters/variants/adel-4.jpg"]], "aiona": [["立繪 01", "assets/characters/variants/aiona-1.jpg"], ["立繪 02", "assets/characters/variants/aiona-2.jpg"]], "che": [["立繪 01", "assets/characters/variants/che-1.jpg"], ["立繪 02", "assets/characters/variants/che-2.jpg"], ["立繪 03", "assets/characters/variants/che-3.jpg"], ["王座場景", "assets/characters/variants/che-4.jpg"], ["三視圖設定", "assets/characters/variants/che-5.jpg"]], "eve": [["立繪 01", "assets/characters/variants/eve-1.jpg"], ["立繪 02", "assets/characters/variants/eve-2.jpg"], ["立繪 03", "assets/characters/variants/eve-3.jpg"]], "liuli": [["全身立繪 01", "assets/characters/variants/liuli-1.jpg"], ["立繪 01", "assets/characters/variants/liuli-2.jpg"], ["立繪 02", "assets/characters/variants/liuli-3.jpg"]], "long": [["三視圖", "assets/characters/variants/long-1.jpg"], ["戰鬥立繪", "assets/characters/variants/long-2.jpg"]], "luotiya": [["全身立繪 01", "assets/characters/variants/luotiya-1.jpg"], ["立繪 01", "assets/characters/variants/luotiya-2.jpg"], ["立繪 02", "assets/characters/variants/luotiya-3.jpg"], ["立繪 03", "assets/characters/variants/luotiya-4.jpg"]], "sheng": [["AI立繪 01", "assets/characters/variants/sheng-1.jpg"], ["AI立繪 02", "assets/characters/variants/sheng-2.jpg"], ["AI立繪 03", "assets/characters/variants/sheng-3.jpg"], ["AI立繪 04", "assets/characters/variants/sheng-4.jpg"]], "yiji": [["全身立繪 01", "assets/characters/variants/yiji-1.jpg"], ["立繪 01", "assets/characters/variants/yiji-2.jpg"]], "youer": [["AI立繪 01", "assets/characters/variants/youer-1.jpg"], ["AI立繪 02", "assets/characters/variants/youer-2.jpg"], ["AI立繪 03", "assets/characters/variants/youer-3.jpg"]], "wen": [["全身立繪", "assets/characters/variants/wen-1.jpg"], ["工房場景", "assets/characters/variants/wen-2.jpg"]], "youxi": [["立繪 01", "assets/characters/variants/youxi-1.jpg"]], "zijing": [["立繪 01", "assets/characters/variants/zijing-1.jpg"]]};
 var CHAR_TITLES = {"亞德": "幽靈王子・神族第一王子", "龍": "魔族之花・少年魔王", "由希": "移動圖書館・賢者", "徹": "紅色惡靈・笑面魔王", "聖": "第二代聖王", "珞緹雅": "弱小的龍・龍族公主", "伊芙蕾希雅": "神族之花・女武神", "翼姬": "人偶死神・黑森林守望者", "琉璃": "結界公主・琉璃姬", "斐斯特蕾雅": "紫晶公主", "尤爾": "燄祭司・世界樹的惡魔", "艾歐娜": "異端精靈・暗夜巡守", "沙": "沉默的暗影利刃・德古加刺客", "拉娜": "神后・水都長公主"};
-var SLUGS = { '亞德': 'adel', '伊芙蕾希雅': 'eve', '尤爾': 'youer', '徹': 'che', '珞緹雅': 'luotiya', '琉璃': 'liuli', '由希': 'youxi', '斐斯特蕾雅': 'zijing', '翼姬': 'yiji', '聖': 'sheng', '艾歐娜': 'aiona', '龍': 'long', '沙': 'sha', '拉娜': 'lana', '希尼斯': 'hinis', '露': 'lou', '星澄': 'seira', '龍霞': 'ryushia', '溫': 'wen', '亞瑟': 'arthur', '優華': 'yuuka', '月凝': 'yuening', '瑀': 'yu', '璇': 'xuan' };
+var SLUGS = { '亞德': 'adel', '伊芙蕾希雅': 'eve', '尤爾': 'youer', '徹': 'che', '珞緹雅': 'luotiya', '琉璃': 'liuli', '由希': 'youxi', '斐斯特蕾雅': 'zijing', '翼姬': 'yiji', '聖': 'sheng', '艾歐娜': 'aiona', '龍': 'long', '沙': 'sha', '拉娜': 'lana', '希尼斯': 'hinis', '露': 'lou', '星澄': 'seira', '龍霞': 'ryushia', '溫': 'wen', '亞瑟': 'arthur', '優華': 'yuuka', '龍翔': 'longxiang', '威尼爾': 'wenier', '維亞': 'via', '月凝': 'yuening', '瑀': 'yu', '璇': 'xuan' };
 function card(c, route) {
   var slug = SLUGS[c.name];
   var avatar = slug

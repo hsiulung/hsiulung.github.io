@@ -1428,3 +1428,13 @@ a.book-spine.is-planned, button.book-spine.is-planned, .book-spine.is-planned {
 /* 系列印象 LOGO：深色模式也看得見，襯米白牌 */
 .detail-logo-box, .stage-wiki-entry-logo { background: #f7f1e3; border-radius: 14px; padding: .8rem 1rem; }
 .stage-wiki-entry-logo { padding: .5rem .7rem; }
+
+/* 書目列前置標註與部別子分組 */
+.row-badge { display: inline-block; font-size: .68rem; font-weight: 700; padding: .08rem .42rem; border-radius: 4px; margin-right: .35rem; vertical-align: .12em; background: var(--surface-alt); color: var(--ink-muted); border: 1px solid var(--border); }
+.row-badge.is-r18 { background: #8c2b2b; color: #fff; border-color: transparent; }
+.row-badge.is-bg { background: #b56a3c; color: #fff; border-color: transparent; }
+.row-badge.is-bl { background: #3c6ab5; color: #fff; border-color: transparent; }
+.row-badge.is-gl { background: #a04a7a; color: #fff; border-color: transparent; }
+.row-badge.is-rec { background: #a33; color: #fff; border-color: transparent; }
+.showcase-book-subgroup { margin: .35rem 0 .35rem .9rem; }
+.showcase-book-subgroup > summary { cursor: pointer; font-family: var(--font-serif); font-weight: 700; padding: .4rem .2rem; display: flex; justify-content: space-between; }
