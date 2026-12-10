@@ -409,9 +409,11 @@ var WIKI_CHARACTERS = [
 { name: "茉莉", img: 'assets/characters/sally.jpg', role: "夏之公主", faction: "瑪麗瑪麗露台", intro: "表面上是莉莉雅．海伍德家裡受盡寵愛、總在午後出現於「瑪麗瑪麗」露台的絕美翠髮少女「茉莉（賽莉）」，連傲慢貴族也得看她臉色三分；然而她總在太陽過度熾熱或深夜前準時消失。" },
 { name: "弗洛", img: 'assets/characters/flo.jpg', role: "箱中金髮青年", faction: "芙妮塔的皮箱", intro: "表面上沉睡在芙妮塔隨身皮箱裡、擁有溫柔微笑與絕美金髮的神秘年輕人。對外世人早以為聖者只存在於神話與石像裡，唯獨芙妮塔十年如一日默默帶在身邊照顧。" },
 { name: "芙蕾雅", img: 'assets/characters/freya.jpg', role: "「紅蓮」少女", faction: "盧比家", intro: "盧比家的長女，性格活潑靈動、勇於直面命運的少女，十年前巴基斯塔動亂中一度失蹤而被家人與親友以為遇難。與沉穩克制的妹妹芙妮塔截然相反，充滿鮮活的生命熱度。" },
-{ name: "博爾洛希爾", img: 'assets/characters/borlo.jpg', role: "安息者登場人物", faction: "諾泰夏", intro: "安息者登場人物（介紹待作者補）。" },
+{ name: "博爾洛希爾", img: 'assets/characters/borlo.jpg', role: "諾泰夏王儲", faction: "王室與貴族", intro: "諾泰夏王儲，小名希爾，十九歲，銀髮天空藍眸，溫和深沉。" },
 { name: "萊恩", img: 'assets/characters/laine.jpg', role: "派伊森導師・頂尖煉金師", faction: "人偶師協會", intro: "伊羅之弟，二十歲出頭的頂尖煉金師，專精人造肌、魔藥與怪異果凍。戴眼鏡、外表斯文，實則個性脫線。" },
 { name: "依萊雅", img: 'assets/characters/elaya.jpg', role: "協會菁英煉金師", faction: "人偶師協會", intro: "戴爾城領主斐爾迪南的表妹，二十歲出頭的協會菁英煉金師，佩戴藍色鏤空蝴蝶髮飾。性格爽朗強悍，煉金與體術兼備。" },
+{ name: "芭芭拉", img: 'assets/characters/barbara.png', role: "德曼實習生", faction: "德曼學院", intro: "十六歲，深棕雙馬尾捲髮、綠眸。學科僅次於伊羅的天才，芙妮塔的學妹兼閨蜜。（圖待補）" },
+{ name: "莫尼特", img: 'assets/characters/monit.png', role: "德曼副院長", faction: "德曼學院・協會", intro: "查德．莫尼特，德曼副院長，伊羅與芙妮塔的恩師，隨身操控傳訊布偶「紳士先生」。（圖待補）" },
 { name: "艾昂", img: 'assets/characters/aion.jpg', role: "神之劍・第三聖者", faction: "教會・大聖堂", intro: "教會典籍中被尊奉為秩序象徵的兩千年第三聖者「神之劍」。性格耿直木訥、一板一眼且缺乏人類生活常識，十年前為阻止巴基斯塔失控人偶軍團而在大聖堂沉睡守護至今。" }
 ];
 
@@ -422,7 +424,7 @@ var statNames = ['戰鬥力', '外表', '社交', '財富', '智慧', '禮儀'];
 var GRADE_VAL = {'EX':100,'SSS+':97,'SSS':94,'SS+':90,'SS':86,'SS-':82,'S+':78,'S':74,'S-':70,'A+':66,'A':62,'A-':58,'B+':52,'B':48,'B-':44,'C+':38,'C':34,'C-':30,'E':18};
 var routes = [
   { id: 'main', lead: '', title: '主要角色', desc: '伊羅 × 芙妮塔・艾昂 × 芙蕾雅', color: '#6b3b4e', members: ['伊羅', '芙妮塔', '艾昂', '芙蕾雅'] },
-  { id: 'support', lead: '', title: '配角', desc: '諾泰夏的眾人', color: '#8a5a3b', members: ['茉莉', '弗洛', '博爾洛希爾', '萊恩', '依萊雅'] }
+  { id: 'support', lead: '', title: '配角', desc: '諾泰夏的眾人', color: '#8a5a3b', members: ['茉莉', '弗洛', '博爾洛希爾', '萊恩', '依萊雅', '芭芭拉', '莫尼特'] }
 ];
 function esc(t) {
   return String(t).replace(/[&<>"']/g, function (c) {
@@ -454,7 +456,7 @@ var CHAR_AXES = {"芙妮塔": ["靈視讚歌", "操偶工藝", "神術防禦", "
 var CHAR_VARIANTS = {};
 var CHAR_STAGES = {"funita": [{"name": "人設圖", "items": [["正背面設定", "assets/characters/variants/funita-6.jpg"], ["半身立繪", "assets/characters/variants/funita-7.jpg"], ["工房製作", "assets/characters/variants/funita-8.jpg"], ["工房全景", "assets/characters/variants/funita-9.jpg"], ["教室寫字", "assets/characters/variants/funita-10.jpg"], ["星空卡面", "assets/characters/variants/funita-11.jpg"], ["白玫瑰小憩", "assets/characters/variants/funita-12.jpg"]]}], "iro": [{"name": "人設圖", "items": [["三視圖設定", "assets/characters/variants/iro-1.jpg"], ["白袍立繪", "assets/characters/variants/iro-2.jpg"], ["彩虹果凍卡面", "assets/characters/variants/iro-3.jpg"], ["操偶教學", "assets/characters/variants/iro-4.jpg"], ["書房小憩", "assets/characters/variants/iro-5.jpg"]]}], "sally": [{"name": "人設圖", "items": [["正背面設定", "assets/characters/variants/sally-1.jpg"], ["半身立繪", "assets/characters/variants/sally-2.jpg"]]}], "flo": [{"name": "代表圖", "items": [["頭像代表圖", "assets/characters/flo.jpg"]]}], "freya": [{"name": "人設圖", "items": [["三視圖設定", "assets/characters/variants/freya-11.jpg"], ["半身立繪", "assets/characters/variants/freya-12.jpg"], ["玫瑰庭院", "assets/characters/variants/freya-13.jpg"], ["廢墟小憩", "assets/characters/variants/freya-14.jpg"]]}], "borlo": [{"name": "人設圖", "items": [["正背面設定", "assets/characters/variants/borlo-1.jpg"], ["半身立繪", "assets/characters/variants/borlo-2.jpg"], ["月夜小憩", "assets/characters/variants/borlo-3.jpg"], ["拔劍", "assets/characters/variants/borlo-4.jpg"]]}], "laine": [{"name": "人設圖", "items": [["全身設定", "assets/characters/variants/laine-1.jpg"], ["半身立繪", "assets/characters/variants/laine-2.jpg"], ["煉金工房", "assets/characters/variants/laine-3.jpg"]]}], "elaya": [{"name": "人設圖", "items": [["冒險裝設定", "assets/characters/variants/elaya-2.jpg"], ["半身立繪", "assets/characters/variants/elaya-3.jpg"], ["洋裝設定", "assets/characters/variants/elaya-4.jpg"], ["森林採集", "assets/characters/variants/elaya-5.jpg"], ["學院走廊", "assets/characters/variants/elaya-6.jpg"], ["森林魔法卡面", "assets/characters/variants/elaya-1.jpg"]]}], "aion": [{"name": "人設圖", "items": [["三視圖設定", "assets/characters/variants/aion-1.jpg"], ["半身立繪", "assets/characters/variants/aion-2.jpg"], ["聖堂祈禱", "assets/characters/variants/aion-3.jpg"], ["跪禱", "assets/characters/variants/aion-4.jpg"], ["戰鬥卡面", "assets/characters/variants/aion-5.jpg"], ["拔劍", "assets/characters/variants/aion-6.jpg"], ["遺跡小憩", "assets/characters/variants/aion-7.jpg"]]}]};
 var CHAR_TITLES = {"芙妮塔": "德曼黑曜石首席・安息者", "伊羅": "人偶王子・天才人偶師", "茉莉": "夏之公主", "弗洛": "箱中金髮青年", "芙蕾雅": "「紅蓮」少女", "艾昂": "神之劍・第三聖者"};
-var SLUGS = {"芙妮塔": "funita", "伊羅": "iro", "茉莉": "sally", "弗洛": "flo", "芙蕾雅": "freya", "艾昂": "aion", "博爾洛希爾": "borlo", "萊恩": "laine", "依萊雅": "elaya"};
+var SLUGS = {"芙妮塔": "funita", "伊羅": "iro", "茉莉": "sally", "弗洛": "flo", "芙蕾雅": "freya", "艾昂": "aion", "博爾洛希爾": "borlo", "萊恩": "laine", "依萊雅": "elaya", "芭芭拉": "barbara", "莫尼特": "monit"};
 function card(c, route) {
   var slug = SLUGS[c.name];
   var avatar = slug
