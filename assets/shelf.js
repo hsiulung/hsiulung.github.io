@@ -39,11 +39,12 @@
     bluemoon: 'bluemoon.html',
     nandu: 'nandu.html',
     requiem: 'requiem.html',
-    cantis: 'cantis.html',
     hades: 'hades.html'
-    /* bride：委託作不公開世界觀，無地圖頁 */
+    /* cantis / bride：作者裁示不列地圖 */
   };
   var ATLAS_MAP_BASE = 'https://hsiulung.github.io/world-atlas/';
+  /* 作者裁示：雪櫻（坎提西諾爾）與費南伊連只展示作品，不建 WIKI、不列地圖 */
+  var NO_WIKI_MAP = { cantis: true, bride: true };
 
   function mainTagsHtml(s, extraClass) {
     var tags = SERIES_MAIN_TAGS[s.id] || [];
@@ -320,10 +321,10 @@
       var relAction = isHome
         ? '<a class="btn-outline" href="' + esc(SHELF_URL + '?tab=relations&series=' + s.id) + '">人物關係圖 →</a>'
         : '<button class="btn-outline" type="button" data-open-rel="' + esc(s.id) + '">人物關係圖 →</button>';
-      var wikiAction = s.id === 'bluemoon'
-        ? '<a class="btn-outline" href="' + esc(root + 'wiki/bluemoon/') + '">進入藍月 WIKI →</a>'
-        : (s.id === 'bride'
-          ? '<span class="btn-disabled" aria-disabled="true">原作所有，不公開世界觀設定</span>'
+      var wikiAction = NO_WIKI_MAP[s.id]
+        ? ''
+        : (s.id === 'bluemoon'
+          ? '<a class="btn-outline" href="' + esc(root + 'wiki/bluemoon/') + '">進入藍月 WIKI →</a>'
           : '<span class="btn-disabled" aria-disabled="true">' + esc(TREE_NAME[s.id] || s.title) + ' WIKI 建置中</span>');
 
       panelBody.innerHTML =
@@ -481,7 +482,7 @@
             }).join('') +
             '</div></section>';
         }).join('') +
-        '<p class="showcase-book-note">想看世界觀、人物與完整閱讀順序，請前往右側的系列 WIKI。</p></div>';
+        (NO_WIKI_MAP[s.id] ? '' : '<p class="showcase-book-note">想看世界觀、人物與完整閱讀順序，請前往右側的系列 WIKI。</p>') + '</div>';
     }
 
     function showcaseActionsHtml(s) {
@@ -494,17 +495,12 @@
       '</div>';
     }
 
-    /* Phase 7：簡介舞台右側 WIKI 入口卡（藍月連 WIKI 頁；其他系列建置中；新娘不公開） */
+    /* 簡介舞台右側 WIKI 入口卡；雪櫻與費南伊連不顯示 */
     function stageWikiEntryHtml(s, logoSrc, tn) {
+      if (NO_WIKI_MAP[s.id]) return '';
       var logo = logoSrc
         ? '<img class="stage-wiki-entry-logo" src="' + esc(logoSrc) + '" alt="' + esc(s.title) + '系列印象 LOGO" loading="lazy">'
         : '';
-      if (s.id === 'bride') {
-        return '<aside class="stage-wiki-entry is-private" aria-label="世界觀公開說明">' + logo +
-          '<strong class="stage-wiki-entry-title">原作所有，不公開世界觀設定</strong>' +
-          '<span class="stage-wiki-entry-desc">長篇委託作品，依約不公開世界觀、地圖與人物設定。</span>' +
-        '</aside>';
-      }
       if (s.id === 'bluemoon') {
         return '<a class="stage-wiki-entry" href="' + esc(root + 'wiki/bluemoon/') + '" aria-label="進入藍月傳說 WIKI">' + logo +
           '<strong class="stage-wiki-entry-title">藍月 WIKI</strong>' +
@@ -536,7 +532,7 @@
       introStage.innerHTML =
         (logoSrc ? '<img class="stage-watermark" src="' + esc(logoSrc) + '" alt="" aria-hidden="true" loading="lazy">' : '') +
         '<div class="stage-inner">' +
-        '<div class="stage-top">' +
+        '<div class="stage-top' + (NO_WIKI_MAP[s.id] ? ' stage-top-single' : '') + '">' +
         '<div class="stage-top-main">' +
         '<div class="stage-head">' +
           '<div>' +

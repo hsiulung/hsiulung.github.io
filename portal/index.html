@@ -725,7 +725,7 @@
         btn.classList.toggle('text-[var(--muted-foreground)]', !active);
       });
       if (tab === 'atlas') {
-        if (seriesOverride && seriesOverride !== 'bride' && PORTAL_DATA.maps[seriesOverride]) atlasSeriesId = seriesOverride;
+        if (seriesOverride && seriesOverride !== 'bride' && seriesOverride !== 'cantis' && PORTAL_DATA.maps[seriesOverride]) atlasSeriesId = seriesOverride;
         renderAtlas(atlasSeriesId, 0);
       } else if (tab === 'relations') {
         if (seriesOverride && PORTAL_DATA.relations[seriesOverride]) relSeriesId = seriesOverride;
@@ -897,7 +897,7 @@
             '<div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2">' +
               '<div class="flex flex-wrap gap-1.5">' +
                 '<button type="button" data-open-guide="' + esc(s.id) + '" class="px-2.5 py-1.5 text-xs font-medium bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded hover:border-[var(--primary)] cursor-pointer">分卷導讀</button>' +
-                (s.id !== 'bride' ? '<button type="button" data-tab-jump="atlas" data-series="' + esc(s.id) + '" class="px-2.5 py-1.5 text-xs font-medium bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded hover:border-[var(--primary)] cursor-pointer">世界輿圖</button>' : '') +
+                ((s.id !== 'bride' && s.id !== 'cantis') ? '<button type="button" data-tab-jump="atlas" data-series="' + esc(s.id) + '" class="px-2.5 py-1.5 text-xs font-medium bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded hover:border-[var(--primary)] cursor-pointer">世界輿圖</button>' : '') +
                 '<button type="button" data-tab-jump="relations" data-series="' + esc(s.id) + '" class="px-2.5 py-1.5 text-xs font-medium bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded hover:border-[var(--primary)] cursor-pointer">人物關係</button>' +
                 '<button type="button" data-tab-jump="gallery" data-series="' + esc(s.id) + '" class="px-2.5 py-1.5 text-xs font-medium bg-[var(--content)] text-[var(--foreground)] border border-[var(--border)] rounded hover:border-[var(--primary)] cursor-pointer">畫廊／原聲</button>' +
               '</div>' +
@@ -1090,12 +1090,12 @@
     }
 
     function renderAtlas(id, placeIdx) {
-      if (id === 'bride' || !PORTAL_DATA.maps[id]) id = 'bluemoon';
+      if (id === 'bride' || id === 'cantis' || !PORTAL_DATA.maps[id]) id = 'bluemoon';
       var cfg = PORTAL_DATA.maps[id];
       if (!cfg) return;
       atlasSeriesId = id;
       var places = cfg.places || [];
-      atlasTabsEl.innerHTML = PORTAL_DATA.series.filter(function (s) { return s.id !== 'bride'; }).map(function (s) {
+      atlasTabsEl.innerHTML = PORTAL_DATA.series.filter(function (s) { return s.id !== 'bride' && s.id !== 'cantis'; }).map(function (s) {
         var active = s.id === id;
         return '<button type="button" data-atlas-series="' + s.id + '" aria-selected="' + active + '" ' +
           'class="px-3.5 py-2 text-xs font-medium rounded border cursor-pointer shrink-0 ' +

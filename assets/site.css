@@ -1385,3 +1385,5 @@ a.book-spine.is-planned, button.book-spine.is-planned, .book-spine.is-planned {
 @media (prefers-reduced-motion: reduce) {
   .showcase-book-row { transition: none; }
 }
+
+.stage-top-single { grid-template-columns: minmax(0, 1fr); }

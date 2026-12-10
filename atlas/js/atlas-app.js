@@ -21,7 +21,7 @@
 
   if (!tabsEl || !placesGridEl) return;
 
-  var ALLOWED_SERIES = data.series.filter(function (s) { return s.id !== 'bride' && data.maps[s.id]; });
+  var ALLOWED_SERIES = data.series.filter(function (s) { return s.id !== 'bride' && s.id !== 'cantis' && data.maps[s.id]; });
   var seriesOrder = ALLOWED_SERIES.map(function (s) { return s.id; });
   var seriesMap = {};
   ALLOWED_SERIES.forEach(function (s) { seriesMap[s.id] = s; });
