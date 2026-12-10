@@ -405,6 +405,8 @@ var WIKI_CHARACTERS = [
 { name: "茉莉", img: 'assets/characters/sally.jpg', role: "夏之公主", faction: "瑪麗瑪麗露台", intro: "表面上是莉莉雅．海伍德家裡受盡寵愛、總在午後出現於「瑪麗瑪麗」露台的絕美翠髮少女「茉莉（賽莉）」，連傲慢貴族也得看她臉色三分；然而她總在太陽過度熾熱或深夜前準時消失。" },
 { name: "弗洛", img: 'assets/characters/flo.jpg', role: "箱中金髮青年", faction: "芙妮塔的皮箱", intro: "表面上沉睡在芙妮塔隨身皮箱裡、擁有溫柔微笑與絕美金髮的神秘年輕人。對外世人早以為聖者只存在於神話與石像裡，唯獨芙妮塔十年如一日默默帶在身邊照顧。" },
 { name: "芙蕾雅", img: 'assets/characters/freya.jpg', role: "「紅蓮」少女", faction: "盧比家", intro: "盧比家的長女，性格活潑靈動、勇於直面命運的少女，十年前巴基斯塔動亂中一度失蹤而被家人與親友以為遇難。與沉穩克制的妹妹芙妮塔截然相反，充滿鮮活的生命熱度。" },
+{ name: "博爾洛希爾", img: 'assets/characters/borlo.jpg', role: "安息者登場人物", faction: "諾泰夏", intro: "安息者登場人物（介紹待作者補）。" },
+{ name: "萊恩", img: 'assets/characters/laine.jpg', role: "安息者登場人物", faction: "諾泰夏", intro: "安息者登場人物（介紹待作者補）。" },
 { name: "艾昂", img: 'assets/characters/aion.jpg', role: "神之劍・第三聖者", faction: "教會・大聖堂", intro: "教會典籍中被尊奉為秩序象徵的兩千年第三聖者「神之劍」。性格耿直木訥、一板一眼且缺乏人類生活常識，十年前為阻止巴基斯塔失控人偶軍團而在大聖堂沉睡守護至今。" }
 ];
 
@@ -414,7 +416,7 @@ if (!grid) return;
 var statNames = ['戰鬥力', '外表', '社交', '財富', '智慧', '禮儀'];
 var GRADE_VAL = {'EX':100,'SSS+':97,'SSS':94,'SS+':90,'SS':86,'SS-':82,'S+':78,'S':74,'S-':70,'A+':66,'A':62,'A-':58,'B+':52,'B':48,'B-':44,'C+':38,'C':34,'C-':30,'E':18};
 var routes = [
-  { id: 'marionette', lead: '芙妮塔', title: '人偶師路線', desc: '伊羅 × 芙妮塔・工房與安息讚歌', color: '#6b3b4e', members: ['芙妮塔', '伊羅', '茉莉', '弗洛'] },
+  { id: 'marionette', lead: '芙妮塔', title: '人偶師路線', desc: '伊羅 × 芙妮塔・工房與安息讚歌', color: '#6b3b4e', members: ['芙妮塔', '伊羅', '茉莉', '弗洛', '博爾洛希爾', '萊恩'] },
   { id: 'saint', lead: '芙蕾雅', title: '聖者魔女路線', desc: '艾昂 × 芙蕾雅・外篇《最後的聖者》', color: '#8a5a3b', members: ['芙蕾雅', '艾昂'] }
 ];
 function esc(t) {
@@ -445,9 +447,9 @@ var CHAR_INFO = {"芙妮塔": {"full": "芙妮塔．盧比", "en": "Funita Ruby"
 var CHAR_GRADES = {"芙妮塔": [["全盛"], ["EX", "S", "A+", "A", "A", "B"], null], "伊羅": [["全盛"], ["EX", "SS", "S+", "S", "B", "B"], null], "艾昂": [["全盛"], ["EX", "EX", "EX", "EX", "B", "EX"], null], "芙蕾雅": [["全盛"], ["SSS", "EX", "S", "SS", "A", "B"], null], "弗洛": [["全盛"], ["EX", "EX", "A", "C", "EX", "E"], null], "茉莉": [["全盛"], ["EX", "EX", "SS+", "EX", "E", "A"], null]};
 var CHAR_AXES = {"芙妮塔": ["靈視讚歌", "操偶工藝", "神術防禦", "社交情商", "魔力儲量", "近戰體術"], "伊羅": ["操偶工藝", "靈視讚歌", "神術魔法", "魔力儲量", "社交情商", "近戰體術"], "艾昂": ["神術戰力", "魔力儲量", "近戰劍術", "魔法理論", "戀愛學習", "護妻醋勁"], "芙蕾雅": ["操偶工藝", "直球追愛", "魔力儲量", "社交情商", "神術防禦", "歲月容顏"], "弗洛": ["結界與淨化", "神術守護", "近戰體術", "魔力餘燼", "溫柔隱忍", "自私保留"], "茉莉": ["精靈魔導", "元素知識", "靈魂恨意", "外貌氣質", "方向感路癡", "戀愛坦率"]};
 var CHAR_VARIANTS = {};
-var CHAR_STAGES = {"funita": [{"name": "代表圖", "items": [["頭像代表圖", "assets/characters/funita.jpg"]]}], "iro": [{"name": "人設圖", "items": [["三視圖設定", "assets/characters/variants/iro-1.jpg"], ["白袍立繪", "assets/characters/variants/iro-2.jpg"], ["彩虹果凍卡面", "assets/characters/variants/iro-3.jpg"]]}], "sally": [{"name": "代表圖", "items": [["頭像代表圖", "assets/characters/sally.jpg"]]}], "flo": [{"name": "代表圖", "items": [["頭像代表圖", "assets/characters/flo.jpg"]]}], "freya": [{"name": "代表圖", "items": [["頭像代表圖", "assets/characters/freya.jpg"]]}], "aion": [{"name": "代表圖", "items": [["頭像代表圖", "assets/characters/aion.jpg"]]}]};
+var CHAR_STAGES = {"funita": [{"name": "人設圖", "items": [["冒險裝設定", "assets/characters/variants/funita-1.jpg"], ["半身立繪", "assets/characters/variants/funita-2.jpg"], ["洋裝設定", "assets/characters/variants/funita-3.jpg"]]}], "iro": [{"name": "人設圖", "items": [["三視圖設定", "assets/characters/variants/iro-1.jpg"], ["白袍立繪", "assets/characters/variants/iro-2.jpg"], ["彩虹果凍卡面", "assets/characters/variants/iro-3.jpg"]]}], "sally": [{"name": "人設圖", "items": [["正背面設定", "assets/characters/variants/sally-1.jpg"], ["半身立繪", "assets/characters/variants/sally-2.jpg"]]}], "flo": [{"name": "代表圖", "items": [["頭像代表圖", "assets/characters/flo.jpg"]]}], "freya": [{"name": "人設圖", "items": [["正背面設定", "assets/characters/variants/freya-1.jpg"], ["半身立繪", "assets/characters/variants/freya-2.jpg"]]}], "borlo": [{"name": "人設圖", "items": [["正背面設定", "assets/characters/variants/borlo-1.jpg"], ["半身立繪", "assets/characters/variants/borlo-2.jpg"]]}], "laine": [{"name": "人設圖", "items": [["全身設定", "assets/characters/variants/laine-1.jpg"], ["半身立繪", "assets/characters/variants/laine-2.jpg"]]}], "aion": [{"name": "人設圖", "items": [["三視圖設定", "assets/characters/variants/aion-1.jpg"], ["半身立繪", "assets/characters/variants/aion-2.jpg"]]}]};
 var CHAR_TITLES = {"芙妮塔": "德曼黑曜石首席・安息者", "伊羅": "人偶王子・天才人偶師", "茉莉": "夏之公主", "弗洛": "箱中金髮青年", "芙蕾雅": "「紅蓮」少女", "艾昂": "神之劍・第三聖者"};
-var SLUGS = {"芙妮塔": "funita", "伊羅": "iro", "茉莉": "sally", "弗洛": "flo", "芙蕾雅": "freya", "艾昂": "aion"};
+var SLUGS = {"芙妮塔": "funita", "伊羅": "iro", "茉莉": "sally", "弗洛": "flo", "芙蕾雅": "freya", "艾昂": "aion", "博爾洛希爾": "borlo", "萊恩": "laine"};
 function card(c, route) {
   var slug = SLUGS[c.name];
   var avatar = slug
