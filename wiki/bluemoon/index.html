@@ -469,6 +469,7 @@ function radar(c) {
   return out + '</svg></div>';
 }
 var CHAR_INFO = {"亞德": {"full": "亞德．拉斯奇", "en": "Adel Laschi", "intro": "童年長期被囚於聖法提加高塔、需仰賴魔藥將黑髮紫瞳染金偽裝的神族第一王子，人稱「幽靈王子」。性格溫和禮貌背後藏著清醒的警戒心與魔族好戰血脈，是全書成長弧線最具王者魄力的核心主人公。"}, "龍": {"full": "龍．曼德沙", "en": "Ryu Mandershar", "intro": "魔界現任第十七代魔王，流淌曼德沙皇血與純血雪龍神血的絕對強者。平日看似玩世不恭、毒舌又懶散，實則敏銳冷酷，為了在生死邊線搶回心愛之人連神代法則都敢撕裂。"}, "由希": {"full": "由希．海亞", "en": "Yuki Haia", "intro": "水之都神族貴冑出身的傳奇學者，學識浩瀚如「移動圖書館」。表面上冷漠理性、對人類情慾顯得隔著一層薄霧，毒舌挑剔到曾要求當宰相也不穿制服不住王宮——卻在關鍵時刻會強硬拉住打算赴死的摯友。"}, "徹": {"full": "徹．曼德沙", "en": "Tetsu Mandershar", "intro": "曾率領魔族踏平邊境、令人聞風喪膽的第十六代魔王「紅色惡靈」。褪下血色戰甲後卻是個洞悉人心、擅於跟神后拉娜對弈百年的幽默智者，一輩子最柔軟之處唯獨留給了被封印的雪之龍神。"}, "聖": {"full": "聖", "en": "Sheng", "intro": "光聖教名震五界的第二代聖王，披著燦金長髮、凜然如神子般端坐於高堂之巔；私底下卻毒舌嫌惡教會腐敗，把祈禱當成幫光明女神「打工」的叛逆天才。"}, "珞緹雅": {"full": "珞緹雅（龍珞）", "en": "Lotia / Ryu-Raku", "intro": "自幼被視為「無法化龍」而遭放逐流浪、一頭夕陽晚霞橙髮伴翠綠豎瞳的龍族少女。率真兇悍、嗜肉嗜睡，卻因背負弟弟遺骨「瑛」百年的罪疚而將自己困於流放與死靈禁忌之間。"}, "伊芙蕾希雅": {"full": "伊芙蕾希雅．拉斯奇", "en": "Iphigenia Laschi", "intro": "舉止無懈可擊的聖法提加第一公主兼「聖女」。溫婉的笑靨只不過是最完美的禮儀盔甲——掀開白色長裙底下，她其實是熱愛實戰、絕不甘於當權貴花瓶的「女武神」。"}, "翼姬": {"full": "翼姬．瑪格琳", "en": "Carmilla Margolin", "intro": "手持紅色長柄巨鐮守望黑森林兩千年的「人偶死神」，對生死與時間幾乎麻木，唯有對自己親手看顧睜眼的金髮少年「聖」才流露真實的占有慾與溫度。"}, "琉璃": {"full": "琉璃．葛尼加", "en": "Ruri Geniga", "intro": "生就淺粉長髮、翠綠雙眸與潔白羽翼的花天使族少女。表面怯生生且過度順從，實則擁有獨立堅韌的植物靈感與結界天賦，亦能研發奇蹟的「水玫瑰」。"}, "斐斯特蕾雅": {"full": "斐斯特蕾雅．拉斯奇（紫晶）", "en": "Festrea Laschi", "intro": "集神王祖父萬千寵愛於一身的燦金馬尾小公主，最初活得像不食人間煙火的嬌氣粉紅洋娃娃；卻在高塔孤影與政局突變中展現出遠超同齡人的韌性與帝王器度。"}, "尤爾": {"full": "尤爾．利基特", "en": "Yur Likit", "intro": "帶著四枚耳環與散漫酒氣的灰髮異色瞳大精靈祭司，總擺出不負責任的花花公子模樣，偏偏「從不說謊」的殘酷誠實令高傲學者由希亦甘願與他當百年損友。"}, "艾歐娜": {"full": "艾歐娜．林普德", "en": "Iona Limpid", "intro": "生活在新時代精靈森林、身披闇夜暗紋與惡靈傳聞的「暗夜巡守」成員，卻腰懸曼德沙王室短劍。看似冷冽寡言，其實總用極富耐心的溫柔包圍著某位徘徊夜色裡的「無名龍王」。"}, "沙": {"full": "沙．德古加", "en": "Sha Deguga", "intro": "出自古老墮天使刺客一族「德古加」的削瘦短髮青年，曾習慣把自己當成用完即棄的消耗品；直到那位敢反抗命運的紫晶公主親手替他繫上紫羅蘭緞帶。"}};
+var CHAR_VARIANTS = {"adel": [["少年期・三視圖", "assets/characters/variants/adel-1.jpg"], ["戰鬥立繪", "assets/characters/variants/adel-2.jpg"], ["全身立繪", "assets/characters/variants/adel-3.jpg"], ["成年期・三視圖", "assets/characters/variants/adel-4.jpg"]], "aiona": [["立繪 01", "assets/characters/variants/aiona-1.jpg"], ["立繪 02", "assets/characters/variants/aiona-2.jpg"]], "che": [["立繪 01", "assets/characters/variants/che-1.jpg"], ["立繪 02", "assets/characters/variants/che-2.jpg"], ["立繪 03", "assets/characters/variants/che-3.jpg"]], "eve": [["立繪 01", "assets/characters/variants/eve-1.jpg"], ["立繪 02", "assets/characters/variants/eve-2.jpg"], ["立繪 03", "assets/characters/variants/eve-3.jpg"]], "liuli": [["全身立繪 01", "assets/characters/variants/liuli-1.jpg"], ["立繪 01", "assets/characters/variants/liuli-2.jpg"], ["立繪 02", "assets/characters/variants/liuli-3.jpg"]], "long": [["三視圖", "assets/characters/variants/long-1.jpg"], ["戰鬥立繪", "assets/characters/variants/long-2.jpg"]], "luotiya": [["全身立繪 01", "assets/characters/variants/luotiya-1.jpg"], ["立繪 01", "assets/characters/variants/luotiya-2.jpg"], ["立繪 02", "assets/characters/variants/luotiya-3.jpg"], ["立繪 03", "assets/characters/variants/luotiya-4.jpg"]], "sheng": [["AI立繪 01", "assets/characters/variants/sheng-1.jpg"], ["AI立繪 02", "assets/characters/variants/sheng-2.jpg"], ["AI立繪 03", "assets/characters/variants/sheng-3.jpg"], ["AI立繪 04", "assets/characters/variants/sheng-4.jpg"]], "yiji": [["全身立繪 01", "assets/characters/variants/yiji-1.jpg"], ["立繪 01", "assets/characters/variants/yiji-2.jpg"]], "youer": [["AI立繪 01", "assets/characters/variants/youer-1.jpg"], ["AI立繪 02", "assets/characters/variants/youer-2.jpg"], ["AI立繪 03", "assets/characters/variants/youer-3.jpg"]], "youxi": [["立繪 01", "assets/characters/variants/youxi-1.jpg"]], "zijing": [["立繪 01", "assets/characters/variants/zijing-1.jpg"]]};
 var CHAR_TITLES = {"亞德": "幽靈王子・神族第一王子", "龍": "魔族之花・少年魔王", "由希": "移動圖書館・賢者", "徹": "紅色惡靈・笑面魔王", "聖": "第二代聖王", "珞緹雅": "弱小的龍・龍族公主", "伊芙蕾希雅": "神族之花・女武神", "翼姬": "人偶死神・黑森林守望者", "琉璃": "結界公主・琉璃姬", "斐斯特蕾雅": "紫晶公主", "尤爾": "燄祭司・世界樹的惡魔", "艾歐娜": "異端精靈・暗夜巡守", "沙": "沉默的暗影利刃・德古加刺客", "黑森林女巫": "身分未明的森林之主？"};
 var SLUGS = { '亞德': 'adel', '伊芙蕾希雅': 'eve', '尤爾': 'youer', '徹': 'che', '珞緹雅': 'luotiya', '琉璃': 'liuli', '由希': 'youxi', '斐斯特蕾雅': 'zijing', '翼姬': 'yiji', '聖': 'sheng', '艾歐娜': 'aiona', '龍': 'long', '沙': 'sha' };
 function card(c, route) {
@@ -496,8 +497,13 @@ function detailHtml(c, route) {
     ((CHAR_INFO[c.name] || {}).en ? '<p class="wiki-char-en">' + esc(CHAR_INFO[c.name].en) + '</p>' : '') +
     '<p class="wiki-char-role">' + esc(c.role) + '</p>' +
     '<p class="wiki-char-faction">' + esc(c.faction) + '</p><p class="wiki-char-intro">' + esc((CHAR_INFO[c.name] || {}).intro || c.intro) + '</p></div>' +
-    radar(c) + '</div>' + sheet + wardrobe;
+    '<div>' + stageSwitch(c) + '<div data-radar>' + radar(c) + '</div></div></div>' + variantBlock(c) + sheet + wardrobe;
 }
+
+var STAGES = [{label:'初登場', f:.72}, {label:'成長期', f:.88}, {label:'全盛期', f:1}];
+function stageSwitch(c){ if(!c.stats) return ''; return '<div class="wiki-switch" data-stage-switch>' + STAGES.map(function(st,i){ return '<button type="button" data-stage="'+i+'" class="'+(i===2?'on':'')+'">'+st.label+'</button>'; }).join('') + '</div>'; }
+function variantBlock(c){ var slug=SLUGS[c.name]; var vs=slug?CHAR_VARIANTS[slug]:null; if(!vs||!vs.length) return '';
+ return '<h4>年齡段・服裝切換</h4><div class="wiki-switch" data-variant-switch>' + vs.map(function(v,i){ return '<button type="button" data-variant="'+i+'" class="'+(i===0?'on':'')+'">'+esc(v[0])+'</button>'; }).join('') + '</div><a href="'+vs[0][1]+'" target="_blank" rel="noopener"><img class="wiki-variant-img" data-variant-img src="'+vs[0][1]+'" alt="'+esc(c.name)+' '+esc(vs[0][0])+'" loading="lazy"></a>'; }
 var byName = {};
 WIKI_CHARACTERS.forEach(function (c) { byName[c.name] = c; });
 grid.classList.remove('wiki-char-grid');
@@ -518,8 +524,23 @@ grid.addEventListener('click', function (e) {
   section.querySelectorAll('.wiki-mini-card').forEach(function (b) { b.classList.remove('is-active'); b.setAttribute('aria-expanded', 'false'); });
   if (wasActive) { panel.hidden = true; panel.innerHTML = ''; return; }
   btn.classList.add('is-active'); btn.setAttribute('aria-expanded', 'true');
-  panel.innerHTML = detailHtml(byName[btn.getAttribute('data-char')], route);
+  panel.setAttribute('data-detail', btn.getAttribute('data-char')); panel.classList.add('wiki-detail'); panel.innerHTML = detailHtml(byName[btn.getAttribute('data-char')], route);
   panel.hidden = false;
+});
+
+grid.addEventListener('click', function (ev) {
+  var sb = ev.target.closest('[data-stage]'); var vb = ev.target.closest('[data-variant]');
+  if (sb) { var detail = sb.closest('.wiki-detail'); var c = byName[detail.getAttribute('data-detail')];
+    detail.querySelectorAll('[data-stage]').forEach(function(b){ b.classList.toggle('on', b===sb); });
+    var f = STAGES[+sb.getAttribute('data-stage')].f; var scaled = {};
+    Object.keys(c.stats).forEach(function(k){ scaled[k] = Math.min(100, Math.round(c.stats[k]*f)); });
+    detail.querySelector('[data-radar]').innerHTML = radar({ name: c.name, stats: scaled });
+  }
+  if (vb) { var d2 = vb.closest('.wiki-detail'); var c2 = byName[d2.getAttribute('data-detail')];
+    var vs = CHAR_VARIANTS[SLUGS[c2.name]]; var v = vs[+vb.getAttribute('data-variant')];
+    d2.querySelectorAll('[data-variant]').forEach(function(b){ b.classList.toggle('on', b===vb); });
+    var img = d2.querySelector('[data-variant-img]'); img.src = v[1]; img.alt = c2.name + ' ' + v[0]; img.parentElement.href = v[1];
+  }
 });
 })();
 </script>
