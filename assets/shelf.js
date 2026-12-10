@@ -648,7 +648,6 @@
       function classifyBook(b) {
         if (b.series.commission) return 'commission';
         if (b.kind === '本傳分冊' || b.kind === '本傳階段') return null;
-        if (b.kind === '本傳') return 'main';
         if (b.words >= 10) return 'long';
         if (b.words >= 3) return 'medium';
         if (b.words > 0) return 'short';
@@ -656,7 +655,7 @@
         return 'short';
       }
 
-      var zoneBooks = { main: [], long: [], medium: [], short: [], commission: [] };
+      var zoneBooks = { long: [], medium: [], short: [], commission: [] };
       series.forEach(function (s) {
         s.books.forEach(function (b) {
           var zone = classifyBook(b);
@@ -685,8 +684,9 @@
         '</section>';
       }
       function spinesOf(books) {
-        return books.map(function (b) { return spineHtml(b, 'bookend-spine', true); }).join('');
+        return books.filter(function (b) { return b.kind !== '本傳'; }).map(function (b) { return spineHtml(b, 'bookend-spine', true); }).join('');
       }
+      function zoneBody(books) { return mainEntriesHtml(books) + spinesOf(books); }
       function commissionBody() {
         return zoneBooks.commission.map(function (b) {
           return b.isMain ? faceHtml(b, null, 'bookend-face') : spineHtml(b, 'bookend-spine', true);
@@ -712,8 +712,8 @@
         }
         return scope;
       }
-      function mainBody() {
-        return zoneBooks.main.map(function (b) {
+      function mainEntriesHtml(books) {
+        return books.filter(function (b) { return b.kind === '本傳'; }).map(function (b) {
           var scope = journeyScope(b);
           var scopeText = scope
             ? scope + (/^Vol\./.test(scope) ? ' 完整旅程' : '') + '・'
@@ -735,24 +735,19 @@
 
       picksRow.innerHTML = [
         zoneHtml({
-          id: 'main', label: '本傳', title: '本傳・從這裡開始', accent: '#7d5836',
-          desc: '五大系列本傳入口，正面陳列完整旅程範圍；點書封查看簡介，想看分冊與閱讀順序可回上方展開系列書目，或前往系列 WIKI。',
-          body: mainBody()
+          id: 'long', label: '長篇', title: '長篇・10 萬字以上', accent: '#2c4c70',
+          desc: '各系列本傳正面陳列（藍月、南都、安魂曲、坎提西諾爾），旁邊是可獨立閱讀的長篇外傳；書背色標為感情線性向，紅色「推」印章為作者推薦。',
+          body: zoneBody(zoneBooks.long)
         }),
         zoneHtml({
-          id: 'long', label: '長篇', title: '長篇獨立作・10 萬字以上', accent: '#2c4c70',
-          desc: '可獨立閱讀的長篇外傳；書背下方色標為感情線性向（BG／BL／GL），紅色「推」印章為作者推薦。',
-          body: spinesOf(zoneBooks.long)
+          id: 'medium', label: '中篇', title: '中篇・3–10 萬字', accent: '#6b3b4e',
+          desc: '冥王的契約渡鴉本傳與篇幅適中的獨立作；虛線半透明書背為規劃中新作。',
+          body: zoneBody(zoneBooks.medium)
         }),
         zoneHtml({
-          id: 'medium', label: '中篇', title: '3–10 萬字・完整旅程・週末完讀', accent: '#6b3b4e',
-          desc: '篇幅適中、情感與世界觀同樣完整的獨立入口；虛線半透明書背為規劃中新作。',
-          body: spinesOf(zoneBooks.medium)
-        }),
-        zoneHtml({
-          id: 'short', label: '短篇', title: '3 萬字以下・一口氣讀完', accent: '#2f5d5a',
+          id: 'short', label: '短篇', title: '短篇・3 萬字以下', accent: '#2f5d5a',
           desc: '前傳、外傳、後傳、番外與短篇故事，適合先嚐一口世界觀與角色魅力。',
-          body: spinesOf(zoneBooks.short)
+          body: zoneBody(zoneBooks.short)
         }),
         zoneHtml({
           id: 'commission', label: '委託', title: '委託作品', accent: '#8a3b36',

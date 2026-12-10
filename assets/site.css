@@ -1313,6 +1313,12 @@ a.book-spine.is-planned, button.book-spine.is-planned, .book-spine.is-planned {
 .book-spine.kind-after { --spine-c: color-mix(in srgb, var(--c) 70%, #0d0a07); }
 .book-spine.kind-extra { --spine-c: color-mix(in srgb, var(--c) 48%, #8a8378); }
 .book-spine.kind-special { --spine-c: color-mix(in srgb, var(--c) 55%, #c9a86a); }
+/* 淺色書脊（前傳／外傳）改深色字，確保書名清楚 */
+.book-spine.kind-pre .sp-title, .book-spine.kind-side .sp-title { color: #241d16; text-shadow: none; }
+.book-spine.kind-pre .sp-kind, .book-spine.kind-side .sp-kind { color: rgba(36,29,22,.75); }
+.book-spine.kind-pre .sp-series, .book-spine.kind-side .sp-series { background: rgba(36,29,22,.16); color: #241d16; }
+.book-spine.kind-pre .sp-band, .book-spine.kind-side .sp-band { background: rgba(36,29,22,.45); }
+.book-spine.kind-pre .sp-no, .book-spine.kind-side .sp-no { color: #241d16; }
 
 /* 書脊類型分色圖例 */
 .spine-legend {
@@ -1366,22 +1372,19 @@ a.book-spine.is-planned, button.book-spine.is-planned, .book-spine.is-planned {
 .showcase-book-group-title { flex: 1; font-weight: 700; font-size: 1.02rem; }
 .showcase-book-group-range { flex: 0 0 auto; color: var(--ink-soft); font-size: .84rem; font-variant-numeric: tabular-nums; }
 .showcase-book-group .showcase-book-rows { padding: 0 1rem 1rem; }
-.showcase-book-rows {
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: .4rem;
-}
+.showcase-book-rows { display: flex; flex-direction: column; }
+.showcase-book-row + .showcase-book-row { border-top: 1px dotted var(--border); }
 .showcase-book-row {
-  display: flex; justify-content: space-between; align-items: baseline; gap: .75rem;
-  width: 100%; padding: .55rem .7rem; text-align: left;
-  background: var(--surface); color: var(--ink);
-  border: 1px solid var(--border); border-radius: var(--radius-sm);
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  width: 100%; padding: .6rem .35rem; text-align: left;
+  background: transparent; color: var(--ink);
+  border: 0; border-radius: 0;
   font: inherit; cursor: pointer;
-  transition: border-color .18s ease, transform .18s ease, background .18s ease;
+  transition: background .18s ease, padding-left .18s ease;
 }
 .showcase-book-row:hover,
 .showcase-book-row:focus-visible {
-  border-color: var(--stage-accent, var(--accent));
-  background: var(--surface-hover); transform: translateY(-1px); outline: none;
+  background: var(--surface-hover); padding-left: .65rem; outline: none;
 }
 .showcase-book-row span { font-weight: 600; line-height: 1.45; }
 .showcase-book-row small { flex: 0 0 auto; color: var(--ink-soft); font-size: .76rem; }
@@ -1389,7 +1392,6 @@ a.book-spine.is-planned, button.book-spine.is-planned, .book-spine.is-planned {
 .detail-nav { margin-top: 1.6rem; padding-top: 1rem; border-top: 1px solid var(--border); }
 @media (max-width: 640px) {
   .showcase-actions > * { flex: 1 1 auto; justify-content: center; text-align: center; }
-  .showcase-book-rows { grid-template-columns: 1fr; }
   .showcase-book-row { align-items: flex-start; flex-direction: column; gap: .15rem; }
 }
 @media (prefers-reduced-motion: reduce) {
