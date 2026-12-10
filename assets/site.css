@@ -796,6 +796,8 @@ a.book-spine.is-planned:hover, button.book-spine.is-planned:hover, .book-spine.i
 }
 .sv-cover-wrap { position: relative; width: 100%; border-radius: 3px 6px 6px 3px; overflow: hidden; box-shadow: 2px 4px 10px rgba(36,32,28,.2); }
 .sv-cover-wrap img { width: 100%; aspect-ratio: 2/3; object-fit: cover; display: block; }
+:root[data-theme="dark"] .sv-cover-wrap { border: 1px solid var(--border-strong); }
+:root[data-theme="dark"] .sv-cover-wrap img { filter: brightness(1.08) contrast(1.03); }
 .sv-badge {
   position: absolute; top: 6px; right: 6px; padding: 1px 6px; border-radius: 999px;
   background: rgba(247,230,196,.95); color: #7c4a08; border: 1px solid #d9b56c;
@@ -1090,8 +1092,8 @@ a.book-spine.is-planned:hover, button.book-spine.is-planned:hover, .book-spine.i
   mix-blend-mode: multiply;
 }
 :root[data-theme="dark"] .stage-watermark {
-  opacity: .16; mix-blend-mode: screen;
-  filter: invert(1) brightness(1.7);
+  opacity: .22; mix-blend-mode: screen;
+  filter: invert(1) brightness(1.9);
 }
 .stage-inner { position: relative; z-index: 1; }
 @keyframes stageIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
@@ -1106,7 +1108,7 @@ a.book-spine.is-planned:hover, button.book-spine.is-planned:hover, .book-spine.i
   mix-blend-mode: multiply;
 }
 :root[data-theme="dark"] .shelf-series::after {
-  opacity: .14; mix-blend-mode: screen; filter: invert(1) brightness(1.7);
+  opacity: .2; mix-blend-mode: screen; filter: invert(1) brightness(1.9);
 }
 .shelf-series > * { position: relative; z-index: 1; }
 
@@ -1193,7 +1195,7 @@ a.stage-wiki-card:hover, button.stage-wiki-card:hover { transform: translateY(-2
   #works-shelf, #classified-shelf, #filters { scroll-margin-top: 122px; }
   .stage-tab { height: 35px; padding: 0 .8rem; font-size: .85rem; }
   .stage-watermark { width: 74%; opacity: .08; }
-  :root[data-theme="dark"] .stage-watermark { opacity: .13; }
+  :root[data-theme="dark"] .stage-watermark { opacity: .18; }
   .shelf-series::after { width: 70%; height: 130px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -1217,7 +1219,10 @@ a.stage-wiki-card:hover, button.stage-wiki-card:hover { transform: translateY(-2
 }
 a.stage-wiki-entry:hover { transform: translateY(-2px); border-color: var(--stage-accent, var(--accent)); }
 .stage-wiki-entry-logo { max-width: 190px; max-height: 96px; object-fit: contain; }
-:root[data-theme="dark"] .stage-wiki-entry-logo { filter: invert(1) brightness(1.7); mix-blend-mode: screen; }
+:root[data-theme="dark"] .stage-wiki-entry-logo {
+  filter: invert(1) brightness(1.9) drop-shadow(0 0 12px rgba(232, 216, 176, .35));
+  mix-blend-mode: screen;
+}
 .stage-wiki-entry-title { font-family: var(--font-serif); font-size: 1.08rem; color: var(--ink); }
 .stage-wiki-entry-desc { font-size: .84rem; line-height: 1.65; }
 .stage-wiki-entry-btn {
