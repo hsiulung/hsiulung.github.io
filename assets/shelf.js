@@ -227,8 +227,7 @@
 
   function initHubTabs() {
     var tabBar = document.querySelector('.hub-tabs');
-    if (!tabBar) return;
-    var tabs = Array.prototype.slice.call(tabBar.querySelectorAll('.hub-tab[data-hub-tab]'));
+    var tabs = tabBar ? Array.prototype.slice.call(tabBar.querySelectorAll('.hub-tab[data-hub-tab]')) : [];
     var panels = {};
     ['books', 'relations', 'gallery', 'music'].forEach(function (t) {
       panels[t] = document.getElementById('panel-' + t);
@@ -261,10 +260,10 @@
       var qs = params.toString();
       var newUrl = window.location.pathname + (qs ? '?' + qs : '') + (name === 'books' ? window.location.hash : '');
       try { history.replaceState(null, '', newUrl); } catch (e) {}
-      if (scrollToBar) tabBar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (scrollToBar && panels[name]) panels[name].scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    tabBar.addEventListener('click', function (e) {
+    if (tabBar) tabBar.addEventListener('click', function (e) {
       var btn = e.target.closest && e.target.closest('.hub-tab[data-hub-tab]');
       if (btn) switchTab(btn.getAttribute('data-hub-tab'));
     });
