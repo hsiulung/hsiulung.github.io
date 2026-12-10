@@ -13,7 +13,6 @@
   - [`gallery/index.html`](gallery/index.html)：美術館與音樂廳經典檢視。
 - **延伸站點**：
   - [實用網頁小工具集](https://hsiulung.github.io/hsiulung417.github.io/)（倉庫：`hsiulung/hsiulung417.github.io`）
-  - [琉的灰色日誌](https://hsiulung.github.io/chantmoon/)（倉庫：`hsiulung/chantmoon`）
 
 ## 內容驅動與日常維護
 

@@ -11,8 +11,7 @@ window.PORTAL_DATA = {
       penana: "https://www.penana.com/user/66228/",
       audius: "https://audius.co/chantmoon",
       flow: "https://www.flowmusic.app/playlist/abf00799-411a-4966-9798-5f155c470126",
-      tools: "https://hsiulung.github.io/hsiulung417.github.io/",
-      oldBlog: "https://hsiulung.github.io/chantmoon/"
+      tools: "https://hsiulung.github.io/hsiulung417.github.io/"
     }
   },
 
