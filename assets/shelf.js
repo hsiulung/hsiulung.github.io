@@ -44,6 +44,7 @@
   };
   var ATLAS_MAP_BASE = 'https://hsiulung.github.io/world-atlas/';
   /* 作者裁示：雪櫻（坎提西諾爾）與費南伊連只展示作品，不建 WIKI、不列地圖 */
+  var WIKI_LINKS = { bluemoon: { href: 'wiki/bluemoon/', name: '藍月', desc: '五界世界觀、無劇透人物卡與趣味數值、閱讀順序。' }, requiem: { href: 'wiki/requiem/', name: '安魂曲', desc: '諾泰夏世界觀、無劇透人物卡與趣味數值、閱讀順序。' } };
   var NO_WIKI_MAP = { cantis: true, bride: true };
 
   function mainTagsHtml(s, extraClass) {
@@ -322,8 +323,8 @@
         : '<button class="btn-outline" type="button" data-open-rel="' + esc(s.id) + '">人物關係圖 →</button>';
       var wikiAction = NO_WIKI_MAP[s.id]
         ? ''
-        : (s.id === 'bluemoon'
-          ? '<a class="btn-outline" href="' + esc(root + 'wiki/bluemoon/') + '">進入藍月 WIKI →</a>'
+        : (WIKI_LINKS[s.id]
+          ? '<a class="btn-outline" href="' + esc(root + WIKI_LINKS[s.id].href) + '">進入' + esc(WIKI_LINKS[s.id].name) + ' WIKI →</a>'
           : '<span class="btn-disabled" aria-disabled="true">' + esc(TREE_NAME[s.id] || s.title) + ' WIKI 建置中</span>');
 
       panelBody.innerHTML =
@@ -513,10 +514,10 @@
       var logo = logoSrc
         ? '<img class="stage-wiki-entry-logo" src="' + esc(logoSrc) + '" alt="' + esc(s.title) + '系列印象 LOGO" loading="lazy">'
         : '';
-      if (s.id === 'bluemoon') {
-        return '<a class="stage-wiki-entry" href="' + esc(root + 'wiki/bluemoon/') + '" aria-label="進入藍月傳說 WIKI">' + logo +
-          '<strong class="stage-wiki-entry-title">藍月 WIKI</strong>' +
-          '<span class="stage-wiki-entry-desc">五界世界觀、無劇透人物卡與趣味數值、閱讀順序。</span>' +
+      if (WIKI_LINKS[s.id]) {
+        return '<a class="stage-wiki-entry" href="' + esc(root + WIKI_LINKS[s.id].href) + '" aria-label="進入' + esc(WIKI_LINKS[s.id].name) + ' WIKI">' + logo +
+          '<strong class="stage-wiki-entry-title">' + esc(WIKI_LINKS[s.id].name) + ' WIKI</strong>' +
+          '<span class="stage-wiki-entry-desc">' + esc(WIKI_LINKS[s.id].desc) + '</span>' +
           '<span class="stage-wiki-entry-btn">進入 WIKI →</span>' +
         '</a>';
       }
