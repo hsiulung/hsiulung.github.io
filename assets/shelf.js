@@ -457,7 +457,7 @@
           linkBtn(b.ebook, 'Readmoo 電子書', '電子書｜尚未上架', false) +
           relAction +
         '</div>' +
-        '<div class="detail-related"><h3>同系列書架（' + s.books.length + ' 本）</h3>' +
+        '<div class="detail-related"><h3>同系列書架</h3>' +
           '<div class="mini-shelf">' + s.books.map(function (x) {
             return x.isMain ? faceHtml(x, null, x === b ? 'current' : '') : spineHtml(x, x === b ? 'current' : '', false);
           }).join('') + '</div><div class="shelf-plank"></div>' +
@@ -553,17 +553,6 @@
         '</a>';
       }).join('');
     }
-    var n = 0, books = 0;
-    series.forEach(function (s) {
-      s.books.forEach(function (b) {
-        if (!b.planned) books++;
-        if (!b.isMain && !b.planned && b.recommended) n++;
-      });
-    });
-    var stat = document.getElementById('stat-solo');
-    if (stat) stat.textContent = n;
-    var sb = document.getElementById('stat-books');
-    if (sb) sb.textContent = books;
   }
 
   /* ---------- 小說創作館（書架×世界觀 + 人物關係圖 + 畫廊 + 音樂） ---------- */
@@ -646,7 +635,6 @@
       });
 
       var logoSrc = s.logo ? (GALLERY_DIR + 'logos/' + s.logo) : '';
-      var doneCount = s.books.filter(function (b) { return !b.planned; }).length;
       var hasRel = !!(window.PORTAL_DATA && window.PORTAL_DATA.relations && window.PORTAL_DATA.relations[s.id]);
       introStage.style.setProperty('--stage-accent', s.color);
       introStage.setAttribute('aria-labelledby', 'stage-title-' + s.id);
@@ -667,7 +655,6 @@
         '<div class="chips" style="margin-top:.7rem">' +
           seriesAttrChips(s) +
           '<span class="chip">' + esc(S.wordLabel(s.total)) + '</span>' +
-          '<span class="chip">' + doneCount + ' 冊已公開單元</span>' +
         '</div>' +
         '<div class="stage-actions">' +
           '<a class="btn-primary" href="#s-' + esc(s.id) + '">前往《' + esc(s.title) + '》書架 ↓</a>' +
@@ -726,50 +713,97 @@
     var lg = document.getElementById('route-legend');
     if (lg) lg.innerHTML = legendHtml(series);
 
-    /* 精選推薦書單（含系列徽章與色系圖例） */
+    /* Phase 2：圖書館書擋分類書架（篇幅 × 主線性向 × 委託） */
     var picksRow = document.getElementById('shelf-picks');
-    var picksLegend = document.getElementById('picks-legend');
     if (picksRow) {
-      var picks = [];
+      var bookById = {};
       series.forEach(function (s) {
-        s.books.forEach(function (b) {
-          if (!b.isMain && !b.planned && b.recommended && b.kind !== '本傳分冊') {
-            picks.push(b);
-          }
-        });
+        s.books.forEach(function (b) { bookById[b.id] = b; });
       });
-      var prevSid = '';
-      var seenSeries = [];
-      var seenMap = {};
-      picksRow.innerHTML = picks.map(function (b) {
-        var gapCls = (prevSid && prevSid !== b.series.id) ? 'series-gap' : '';
-        prevSid = b.series.id;
-        if (!seenMap[b.series.id]) { seenMap[b.series.id] = true; seenSeries.push(b.series); }
-        return spineHtml(b, gapCls, true);
-      }).join('');
-      if (picksLegend) {
-        picksLegend.innerHTML = seenSeries.map(function (s) {
-          return '<span class="picks-item"><span class="picks-dot" style="background:' + esc(s.color) + '"></span>' +
-            esc(s.title) + '（' + esc(SERIES_SHORT[s.id] || s.title) + '）</span>';
-        }).join('');
+
+      function pickBook(id, display) {
+        var b = bookById[id];
+        if (!b) return '';
+        return display === 'face' ? faceHtml(b, null, 'bookend-face') : spineHtml(b, 'bookend-spine', true);
       }
+      function bookendHtml(label, side) {
+        return '<div class="bookend bookend-' + side + '" aria-hidden="true">' +
+          '<span class="bookend-plate">' + esc(label) + '</span>' +
+          '<span class="bookend-foot"></span>' +
+        '</div>';
+      }
+      function dividerHtml(label, sub) {
+        return '<div class="shelf-divider" aria-label="' + esc(label + (sub ? ' ' + sub : '')) + '">' +
+          '<span class="divider-plate"><strong>' + esc(label) + '</strong>' +
+          (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' +
+        '</div>';
+      }
+      function zoneHtml(zone) {
+        return '<section class="bookend-zone" data-bookend-zone="' + esc(zone.id) + '" style="--zone-accent:' + esc(zone.accent) + '">' +
+          '<div class="bookend-zone-head">' +
+            '<span class="bookend-zone-label">' + esc(zone.label) + '</span>' +
+            '<div><h3>' + esc(zone.title) + '</h3><p>' + esc(zone.desc) + '</p></div>' +
+          '</div>' +
+          '<div class="shelf bookend-shelf">' +
+            bookendHtml(zone.label, 'left') +
+            '<div class="bookend-books">' + zone.body + '</div>' +
+            bookendHtml(zone.label, 'right') +
+          '</div>' +
+          '<div class="shelf-plank"></div>' +
+        '</section>';
+      }
+      function commissionCardHtml() {
+        var items = [
+          ['〈加冕〉', '2021', ''],
+          ['〈聖人的冠冕〉', '2021', ''],
+          ['〈忘卻之日〉／〈忘卻之後〉', '2021', ''],
+          ['〈假面舞會〉', '2021', 'R18'],
+          ['〈佔有慾〉', '2021', 'R15'],
+          ['〈下剋上〉', '2021', ''],
+          ['〈魔王勇者 Paro〉', '2021', ''],
+          ['〈白色情人節〉', '2021', '']
+        ];
+        return '<article class="commission-archive-card" aria-label="去敏委託文清單，僅列篇名與年份">' +
+          '<div class="commission-archive-head"><span>COMMISSION ARCHIVE</span><h4>去敏委託文清單</h4><p>僅列篇名與年份</p></div>' +
+          '<ul>' + items.map(function (item) {
+            return '<li><span>' + esc(item[0]) + '</span><span class="commission-year">' + esc(item[1]) +
+              (item[2] ? ' · ' + esc(item[2]) : '') + '</span></li>';
+          }).join('') + '</ul>' +
+        '</article>';
+      }
+
+      picksRow.innerHTML = [
+        zoneHtml({
+          id: 'long', label: '長篇', title: '冒險・奇幻史詩', accent: '#2c4c70',
+          desc: '適合願意走進完整世界、陪角色跨越漫長歲月的讀者。',
+          body: pickBook('bluemoon-main', 'face') + dividerHtml('史詩', 'EPIC') + pickBook('nandu-main', 'face')
+        }),
+        zoneHtml({
+          id: 'medium', label: '中篇', title: '完整旅程・週末完讀', accent: '#6b3b4e',
+          desc: '篇幅適中、情感與世界觀同樣完整的獨立入口。',
+          body: pickBook('requiem-saint', 'spine') + dividerHtml('中篇', 'NOVELLA') + pickBook('hades-main', 'face')
+        }),
+        zoneHtml({
+          id: 'romance', label: '戀愛', title: '主線性向分隔', accent: '#a05a3a',
+          desc: '以黃銅隔板依 BG、BL、GL 分區，依偏好的感情線挑選。',
+          body: dividerHtml('BG', '戀愛') +
+            pickBook('bluemoon-dragonbride', 'spine') + pickBook('requiem-walk', 'spine') +
+            dividerHtml('BL', '耽美') + pickBook('bluemoon-sin', 'spine') +
+            dividerHtml('GL', '百合') + pickBook('bluemoon-heresy', 'spine')
+        }),
+        zoneHtml({
+          id: 'commission', label: '委託', title: '委託作品與去敏清單', accent: '#8a3b36',
+          desc: '長篇委託作品與歷年委託短篇目錄；清單僅保留篇名、年份與分級。',
+          body: pickBook('bride-main', 'face') + commissionCardHtml()
+        })
+      ].join('');
     }
 
-    var statSolo = document.getElementById('stat-solo');
-    var statBooks = document.getElementById('stat-books');
     var statWords = document.getElementById('stat-words');
-    if (statSolo || statBooks || statWords) {
-      var recN = 0, bookN = 0, totalW = 0;
-      series.forEach(function (s) {
-        totalW += (s.total || 0);
-        s.books.forEach(function (b) {
-          if (!b.planned) bookN++;
-          if (!b.isMain && !b.planned && b.recommended) recN++;
-        });
-      });
-      if (statSolo) statSolo.textContent = recN;
-      if (statBooks) statBooks.textContent = bookN;
-      if (statWords) statWords.textContent = S.totalRangeLabel ? S.totalRangeLabel(totalW) : ((Math.round(totalW * 10) / 10) + ' 萬');
+    if (statWords) {
+      var totalW = 0;
+      series.forEach(function (s) { totalW += (s.total || 0); });
+      statWords.textContent = S.totalRangeLabel ? S.totalRangeLabel(totalW) : ((Math.round(totalW * 10) / 10) + ' 萬');
     }
 
     var host = document.getElementById('shelves');
@@ -779,13 +813,13 @@
     var state = { genre: 'all', len: 'all', orient: 'all', solo: initSolo };
 
     function formatTreeCount(books) {
-      if (!books.length) return '0 冊';
+      if (!books.length) return '';
       var words = books.reduce(function (a, b) { return a + (b.words || 0); }, 0);
       var planned = books.filter(function (b) { return b.planned; }).length;
-      var parts = ['共 ' + books.length + ' 冊'];
+      var parts = [];
       if (words > 0) parts.push(S.wordLabel(words));
       if (planned === books.length && !words) parts.push('規劃中');
-      else if (planned > 0) parts.push('含規劃 ' + planned + ' 冊');
+      else if (planned > 0) parts.push('含規劃中作品');
       return parts.join('・');
     }
 
@@ -796,7 +830,7 @@
         : (b.planned ? S.wordLabel(b.words) + '（預計）' : S.wordLabel(b.words));
       var storyHtml = (b.stories && b.stories.length)
         ? '<details class="tree-stories" open>' +
-            '<summary>本子系列收錄短篇（共 ' + b.stories.length + ' 篇）</summary>' +
+            '<summary>本子系列收錄短篇</summary>' +
             '<ul class="tree-stories-list">' +
               b.stories.map(function (st) { return '<li>' + esc(st) + '</li>'; }).join('') +
             '</ul>' +
@@ -835,9 +869,9 @@
           ? s.main.words
           : mainVols.reduce(function (a, b) { return a + (b.words || 0); }, 0);
         var volPlanned = mainVols.filter(function (b) { return b.planned; }).length;
-        var countText = mainVols.length
-          ? '本傳共 ' + mainVols.length + ' 冊' + (mainTotalWords ? '・' + S.wordLabel(mainTotalWords) : '') + (volPlanned ? '（含規劃 ' + volPlanned + ' 冊）' : '')
-          : (mainTotalWords ? S.wordLabel(mainTotalWords) : '規劃中');
+        var countText = mainTotalWords
+          ? S.wordLabel(mainTotalWords) + (volPlanned ? '・含規劃中作品' : '')
+          : '規劃中';
 
         var hasStages = mainVols.some(function (b) { return !!b.stage; });
         var innerMain = '';
@@ -929,7 +963,7 @@
         }).join('');
 
       var shelvesHtml = splitTiers
-        ? '<div class="shelf-tier-label">第一層｜本傳總覽與完整分冊（共 ' + tier1.length + ' 冊' + (hasPlannedTier1 ? '，虛線為規劃中' : '') + '）</div>' +
+        ? '<div class="shelf-tier-label">第一層｜本傳總覽與完整分冊' + (hasPlannedTier1 ? '（虛線為規劃中）' : '') + '</div>' +
           '<div class="shelf">' + faceHtml(s.main) + tier1.map(function (b) { return spineHtml(b); }).join('') + '</div>' +
           '<div class="shelf-plank"></div>' +
           '<div class="shelf-tier-label">第二層｜前傳、外傳、後傳（虛線半透明＝規劃中新作）</div>' +
@@ -966,7 +1000,7 @@
       row('篇幅', 'len', [['all', '全部']].concat(S.BUCKETS.map(function (b) { return [b.id, b.label]; }))) +
       row('性向', 'orient', [['all', '全部']].concat(S.ORIENTS.map(function (o) { return [o, (S.ORIENT_LABELS && S.ORIENT_LABELS[o]) || o]; }))) +
       '<div class="filter-row"><span>推薦</span><button class="fbtn" type="button" data-f="solo" data-v="1" aria-pressed="false">只看推薦</button>' +
-      '<button class="fbtn" type="button" data-reset>清除條件</button><span id="filter-count" class="filter-count"></span></div>';
+      '<button class="fbtn" type="button" data-reset>清除條件</button></div>';
 
     function match(b) {
       return (state.genre === 'all' || b.genres.indexOf(state.genre) >= 0) &&
@@ -975,10 +1009,9 @@
         (!state.solo || b.recommended);
     }
     function applyFilter() {
-      var n = 0;
       var hasActiveFilter = state.genre !== 'all' || state.len !== 'all' || state.orient !== 'all' || state.solo;
       all.forEach(function (b) {
-        var ok = match(b); if (ok) n++;
+        var ok = match(b);
         host.querySelectorAll('.book[data-book="' + b.id + '"]').forEach(function (el) { el.classList.toggle('dim', !ok); });
         var li = host.querySelector('[data-li="' + b.id + '"]'); if (li) li.classList.toggle('dim', !ok);
       });
@@ -998,7 +1031,6 @@
         var k = btn.getAttribute('data-f'), v = btn.getAttribute('data-v');
         btn.setAttribute('aria-pressed', String(k === 'solo' ? state.solo : state[k] === v));
       });
-      document.getElementById('filter-count').textContent = '符合 ' + n + ' / ' + all.length + ' 本';
     }
     fhost.addEventListener('click', function (e) {
       var r = e.target.closest('[data-reset]');
