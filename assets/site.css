@@ -1351,11 +1351,21 @@ a.book-spine.is-planned, button.book-spine.is-planned, .book-spine.is-planned {
   border: 1px solid var(--border); border-radius: var(--radius-md);
 }
 .showcase-booklist[hidden] { display: none; }
-.showcase-book-group + .showcase-book-group { margin-top: 1rem; }
-.showcase-book-group h4 {
-  margin: 0 0 .45rem; font-family: var(--font-serif);
-  font-size: .95rem; color: var(--stage-accent, var(--accent));
+.showcase-book-hint { margin: 0 0 .8rem; color: var(--ink-soft); font-size: .88rem; }
+.showcase-book-group { border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--surface); overflow: hidden; }
+.showcase-book-group + .showcase-book-group { margin-top: .65rem; }
+.showcase-book-group summary {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 1rem;
+  padding: .85rem 1rem; cursor: pointer; list-style: none;
+  font-family: var(--font-serif); color: var(--ink);
 }
+.showcase-book-group summary::-webkit-details-marker { display: none; }
+.showcase-book-group summary::before { content: '▸'; color: var(--stage-accent, var(--accent)); font-size: .8rem; }
+.showcase-book-group[open] summary::before { content: '▾'; }
+.showcase-book-group summary:hover { background: var(--surface-hover); }
+.showcase-book-group-title { flex: 1; font-weight: 700; font-size: 1.02rem; }
+.showcase-book-group-range { flex: 0 0 auto; color: var(--ink-soft); font-size: .84rem; font-variant-numeric: tabular-nums; }
+.showcase-book-group .showcase-book-rows { padding: 0 1rem 1rem; }
 .showcase-book-rows {
   display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: .4rem;

@@ -461,26 +461,40 @@
     /* 展示櫃只保留一層書目：依類型列出作品，點書名開精簡詳情；
        世界觀、人物、關係圖與閱讀順序細節統一收進各系列 WIKI。 */
     function showcaseBookListHtml(s) {
-      var order = ['本傳', '本傳分冊', '本傳階段', '前傳', '外傳', '後傳', '番外', '特典'];
+      var order = ['本傳', '前傳', '外傳', '後傳', '番外', '特典', '委託合輯'];
       var groups = {};
       s.books.forEach(function (b) {
-        var key = b.kind || '其他';
+        var key = (b.kind === '本傳分冊' || b.kind === '本傳階段') ? '本傳' : (b.kind || '其他');
         if (!groups[key]) groups[key] = [];
         groups[key].push(b);
         if (order.indexOf(key) < 0) order.push(key);
       });
+      var tn = TREE_NAME[s.id] || s.title;
       return '<div class="showcase-booklist" id="showcase-booklist" hidden>' +
-        order.filter(function (key) { return groups[key] && groups[key].length; }).map(function (key) {
-          return '<section class="showcase-book-group" aria-label="' + esc(key) + '">' +
-            '<h4>' + esc(key) + '</h4><div class="showcase-book-rows">' +
-            groups[key].map(function (b) {
+        '<p class="showcase-book-hint">點選下方分類可逐層展開分冊與收錄篇目；點書名可開啟詳情：</p>' +
+        order.filter(function (key) { return groups[key] && groups[key].length; }).map(function (key, gi) {
+          var books = groups[key];
+          var sumBooks = key === '本傳'
+            ? books.filter(function (b) { return b.kind === '本傳分冊' || b.kind === '本傳階段'; })
+            : books;
+          if (!sumBooks.length) sumBooks = books;
+          var total = sumBooks.reduce(function (n, b) { return n + (b.words || 0); }, 0);
+          var planned = books.some(function (b) { return b.planned; });
+          var lo = Math.max(0, Math.floor((total - 5) / 10) * 10);
+          var hi = lo + (total >= 100 ? 30 : 20);
+          var range = total > 0 ? '約 ' + lo + '–' + hi + ' 萬字' + (planned ? '・含規劃中作品' : '') : books.length + ' 冊';
+          return '<details class="showcase-book-group"' + (gi === 0 ? ' open' : '') + '>' +
+            '<summary><span class="showcase-book-group-title">' + esc(tn + key) + '</span>' +
+            '<span class="showcase-book-group-range">' + esc(range) + '</span></summary>' +
+            '<div class="showcase-book-rows">' +
+            books.map(function (b) {
               var title = String(b.title).replace(/^[^｜]*｜/, '').trim();
-              var meta = [b.volNo, b.planned && !b.words ? '規劃中' : S.wordLabel(b.words), b.r18 ? '🔞 R18' : '', b.recommended ? '推薦' : '']
+              var meta = [b.volNo, b.kind === '委託合輯' ? b.stories.length + ' 篇' : (b.planned && !b.words ? '規劃中' : S.wordLabel(b.words)), b.r18 ? '🔞 R18' : '', b.recommended ? '推薦' : '']
                 .filter(Boolean).join('・');
               return '<button class="showcase-book-row" type="button" data-book="' + esc(b.id) + '">' +
                 '<span>' + esc(title) + '</span><small>' + esc(meta) + '</small></button>';
             }).join('') +
-            '</div></section>';
+            '</div></details>';
         }).join('') +
         (NO_WIKI_MAP[s.id] ? '' : '<p class="showcase-book-note">想看世界觀、人物與完整閱讀順序，請前往右側的系列 WIKI。</p>') + '</div>';
     }
