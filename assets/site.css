@@ -1404,10 +1404,12 @@ a.book-spine.is-planned, button.book-spine.is-planned, .book-spine.is-planned {
 .long-layout { display: flex; align-items: stretch; gap: 1.2rem; width: 100%; }
 .long-col-label { margin: 0 0 .7rem; font-family: var(--font-serif); font-weight: 700; font-size: .92rem; color: var(--ink-muted); letter-spacing: .06em; }
 .long-series { flex: 0 0 auto; }
-.long-series-grid { display: grid; grid-template-columns: repeat(2, auto); gap: 1rem 1.4rem; justify-content: start; }
+.long-series-grid { display: flex; flex-wrap: nowrap; gap: 1.1rem; justify-content: flex-start; align-items: flex-end; }
 .long-divider { flex: 0 0 1px; background: linear-gradient(180deg, transparent, var(--border-strong) 12%, var(--border-strong) 88%, transparent); }
 .long-standalone { flex: 1 1 auto; min-width: 0; }
-.long-standalone-books { display: flex; flex-wrap: wrap; align-items: flex-end; gap: .35rem; }
+.long-standalone-books { display: flex; flex-wrap: wrap; flex-direction: row-reverse; justify-content: flex-start; align-items: flex-end; gap: .35rem; }
+.long-standalone .long-col-label { text-align: right; }
+.long-series-grid, .long-standalone-books { padding-bottom: .55rem; border-bottom: 10px solid #8a6844; border-image: linear-gradient(180deg, #a67c52, #7a5a38) 1; box-shadow: 0 14px 18px -12px rgba(60,40,20,.45); }
 @media (max-width: 820px) {
   .long-layout { flex-direction: column; }
   .long-divider { flex-basis: 1px; height: 1px; background: linear-gradient(90deg, transparent, var(--border-strong) 12%, var(--border-strong) 88%, transparent); }
