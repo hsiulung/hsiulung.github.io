@@ -90,10 +90,16 @@
 
     <!-- Sub-tab 1: Books & Worldviews (6 SVG Covers FIRST -> Series Intro -> Route & Shelves) -->
     <div id="panel-books" class="hub-panel" role="tabpanel">
-      <section class="series-showcase" aria-label="六大系列精裝書封與簡介">
+      <nav class="shelf-menu" aria-label="書架區導覽選單">
+        <button class="shelf-menu-btn is-active" type="button" data-shelf-menu="works-shelf" aria-current="true">作品書架</button>
+        <button class="shelf-menu-btn" type="button" data-shelf-menu="classified-shelf" aria-current="false">分類書架</button>
+        <button class="shelf-menu-btn" type="button" data-shelf-menu="filters" aria-current="false">篩選作品</button>
+      </nav>
+
+      <section id="works-shelf" class="series-showcase" aria-label="六大系列精裝書封與簡介">
         <div class="series-showcase-head">
           <h2>六大系列作品</h2>
-          <p>點選任一精裝書封即可切換下方系列簡介，或直接前往該系列書架與世界觀。</p>
+          <p>點選任一精裝書封，下方即展開該系列簡介、書架與五合一頁籤（系列／WIKI／畫廊／電子書）。</p>
         </div>
         <div id="series-svg-grid" class="series-svg-grid" role="tablist" aria-label="選擇系列書封"></div>
         <article id="series-intro-stage" class="series-intro-stage" role="tabpanel" aria-live="polite"></article>
@@ -112,7 +118,7 @@
         <div id="route-legend" class="route-legend"></div>
       </section>
 
-      <section aria-label="全書目分類書架">
+      <section id="classified-shelf" aria-label="全書目分類書架">
         <div class="section-title">
           <div>
             <h2>圖書館書擋｜全書目分類書架</h2>

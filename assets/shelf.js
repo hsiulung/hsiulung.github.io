@@ -26,6 +26,33 @@
     hades: '冥王的契約渡鴉'
   };
 
+  /* Phase 4：系列主 TAG（書籤貼紙）與世界地圖站對應頁 */
+  var SERIES_MAIN_TAGS = {
+    bluemoon: ['成長'],
+    nandu: ['冒險'],
+    requiem: ['乙女', '職人'],
+    bride: ['長篇委託'],
+    cantis: ['戀愛', 'BL', 'BG'],
+    hades: ['微BL']
+  };
+  var ATLAS_MAP_PAGES = {
+    bluemoon: 'bluemoon.html',
+    nandu: 'nandu.html',
+    requiem: 'requiem.html',
+    cantis: 'cantis.html',
+    hades: 'hades.html'
+    /* bride：委託作不公開世界觀，無地圖頁 */
+  };
+  var ATLAS_MAP_BASE = 'https://hsiulung.github.io/world-atlas/';
+
+  function mainTagsHtml(s, extraClass) {
+    var tags = SERIES_MAIN_TAGS[s.id] || [];
+    if (!tags.length) return '';
+    return '<span class="main-tags' + (extraClass ? ' ' + extraClass : '') + '" style="--tag-c:' + esc(s.color) + '" aria-label="系列主標籤">' +
+      tags.map(function (tag) { return '<span class="main-tag">' + esc(tag) + '</span>'; }).join('') +
+    '</span>';
+  }
+
   function shortTitle(t) {
     return String(t).replace(/^[^｜]*｜/, '').replace(/[（(].*?[）)]/g, '').trim();
   }
@@ -629,7 +656,96 @@
     var seriesById = {};
     series.forEach(function (s) { seriesById[s.id] = s; });
 
-    function selectSeries(sid) {
+    /* Phase 4 五合一頁籤內容：系列／WIKI／畫廊／電子書 */
+    function stageSeriesPanelHtml(s) {
+      var rest = s.books.filter(function (b) { return !b.isMain; });
+      return '<div class="stage-main-intro">' +
+          '<h4>本傳簡介</h4>' +
+          (s.main ? '<div class="stage-main-body">' + S.block(s.main.body) + '</div>' : '<p>本傳簡介籌備中。</p>') +
+          (s.main ? '<button class="btn-outline" type="button" data-book="' + esc(s.main.id) + '">開啟本傳詳情卡</button>' : '') +
+        '</div>' +
+        '<div class="stage-bookshelf">' +
+          '<h4>《' + esc(s.title) + '》完整書架</h4>' +
+          '<div class="shelf stage-shelf">' + (s.main ? faceHtml(s.main) : '') +
+            rest.map(function (b) { return spineHtml(b); }).join('') +
+          '</div><div class="shelf-plank"></div>' +
+          '<p class="stage-panel-note">點書背可抽出詳情；分層書單與世界觀地點圖見下方<a href="#s-' + esc(s.id) + '">《' + esc(s.title) + '》專區 ↓</a>。</p>' +
+        '</div>';
+    }
+
+    function stageWikiPanelHtml(s) {
+      if (s.id === 'bride') {
+        return '<div class="stage-wiki-private">' +
+          '<p class="stage-wiki-private-title">原作所有，不公開世界觀設定</p>' +
+          '<p>《費南伊連的新娘》為長篇委託作品，大綱與世界觀設定屬原作所有，由森千琉負責小說撰寫；依約本站不公開其世界觀、地圖與人物設定。</p>' +
+        '</div>';
+      }
+      var mapPage = ATLAS_MAP_PAGES[s.id];
+      var hasRel = !!(window.PORTAL_DATA && window.PORTAL_DATA.relations && window.PORTAL_DATA.relations[s.id]);
+      var ostList = (window.PORTAL_DATA && Array.isArray(window.PORTAL_DATA.ost))
+        ? window.PORTAL_DATA.ost.filter(function (o) { return o.series && o.series.indexOf(s.title) === 0; })
+        : [];
+      var cards = '';
+      if (mapPage) {
+        cards += '<a class="stage-wiki-card" href="' + esc(ATLAS_MAP_BASE + mapPage) + '" target="_blank" rel="noopener noreferrer">' +
+          '<span class="stage-wiki-card-k">世界地圖</span>' +
+          '<strong>《' + esc(s.title) + '》旅途地圖 ↗</strong>' +
+          '<span>主角旅程路線、節點與地點卡（世界地圖站）</span></a>';
+      }
+      if (hasRel) {
+        cards += '<button class="stage-wiki-card" type="button" data-open-rel="' + esc(s.id) + '">' +
+          '<span class="stage-wiki-card-k">人物關係圖</span>' +
+          '<strong>S0 無劇透人物關係圖 →</strong>' +
+          '<span>依勢力分區的角色關係與檔案卡</span></button>';
+      }
+      if (ostList.length) {
+        cards += '<div class="stage-wiki-card stage-wiki-music">' +
+          '<span class="stage-wiki-card-k">印象音樂</span>' +
+          ostList.map(function (o) {
+            var firstLink = (o.links && o.links[0]) ? o.links[0] : null;
+            return '<span class="stage-ost-row"><strong>' + esc(o.title) + '</strong>' +
+              (firstLink ? '<a href="' + esc(firstLink.url) + '" target="_blank" rel="noopener noreferrer">' + esc(firstLink.label) + '</a>' : '') +
+            '</span>';
+          }).join('') +
+          '<button class="stage-ost-more" type="button" data-open-hub-tab="music">前往原創原聲帶分館 →</button>' +
+        '</div>';
+      } else {
+        cards += '<div class="stage-wiki-card is-soon">' +
+          '<span class="stage-wiki-card-k">印象音樂</span>' +
+          '<strong>建置中</strong><span>印象音樂整理中，敬請期待。</span></div>';
+      }
+      return '<div class="stage-wiki-grid">' + cards + '</div>' +
+        '<p class="stage-panel-note">系列 WIKI 本體（世界觀條目、人物設定與數值卡）建置中；先由上方世界地圖、人物關係圖與印象音樂入口逛逛。</p>';
+    }
+
+    function stageGalleryPanelHtml(s) {
+      return '<div class="stage-gallery-box">' +
+        '<p>《' + esc(s.title) + '》的書封、系列 LOGO、宣傳彩繪與世界印象圖，收錄於視覺畫廊（委託作不展示世界觀圖版）。</p>' +
+        '<div class="stage-panel-actions">' +
+          '<button class="btn-primary" type="button" data-open-hub-tab="gallery">前往視覺畫廊 →</button>' +
+          '<a class="btn-outline" href="' + esc(root + 'gallery/') + '">美術館與音樂廳 ↗</a>' +
+        '</div>' +
+      '</div>';
+    }
+
+    function stageEbookPanelHtml(s) {
+      var ebooks = s.books.filter(function (b) { return b.ebook; });
+      if (!ebooks.length) {
+        return '<div class="stage-ebook-soon">' +
+          '<p class="stage-ebook-soon-title">電子書籌備中</p>' +
+          '<p>《' + esc(s.title) + '》電子書尚在籌備，上架後將於此列出各冊連結。' +
+          (S.LINKS && S.LINKS.readmoo
+            ? '可先逛 <a href="' + esc(S.LINKS.readmoo) + '" target="_blank" rel="noopener noreferrer">Readmoo 出版社頁 ↗</a>。'
+            : '') +
+          '</p></div>';
+      }
+      return '<ul class="stage-ebook-list">' + ebooks.map(function (b) {
+        return '<li><span>' + esc(b.title) + '</span>' +
+          '<a class="btn-outline" href="' + esc(b.ebook) + '" target="_blank" rel="noopener noreferrer">Readmoo 電子書 ↗</a></li>';
+      }).join('') + '</ul>';
+    }
+
+    function selectSeries(sid, opts) {
       var s = seriesById[sid] || series[0];
       if (!s || !svgGrid || !introStage) return;
       svgGrid.querySelectorAll('.series-svg-card').forEach(function (btn) {
@@ -640,19 +756,21 @@
       });
 
       var logoSrc = s.logo ? (GALLERY_DIR + 'logos/' + s.logo) : '';
-      var hasRel = !!(window.PORTAL_DATA && window.PORTAL_DATA.relations && window.PORTAL_DATA.relations[s.id]);
+      var tn = TREE_NAME[s.id] || s.title;
       introStage.style.setProperty('--stage-accent', s.color);
       introStage.setAttribute('aria-labelledby', 'stage-title-' + s.id);
       introStage.innerHTML =
+        (logoSrc ? '<img class="stage-watermark" src="' + esc(logoSrc) + '" alt="" aria-hidden="true" loading="lazy">' : '') +
+        '<div class="stage-inner">' +
         '<div class="stage-head">' +
           '<div>' +
             '<span class="stage-en">' + esc(s.english) + '</span>' +
             '<div class="stage-title-row">' +
               '<h3 id="stage-title-' + esc(s.id) + '">' + esc(s.title) + '</h3>' +
+              mainTagsHtml(s) +
               '<span class="stage-status">' + esc(s.status) + '・' + esc(S.wordLabel(s.total)) + '</span>' +
             '</div>' +
           '</div>' +
-          (logoSrc ? '<div class="stage-logo-box"><img class="stage-logo" src="' + esc(logoSrc) + '" alt="' + esc(s.title) + ' LOGO" loading="lazy"></div>' : '') +
         '</div>' +
         (s.commission ? '<div class="commission-note"><strong>委託作品</strong>｜' + esc(s.commission) + '（大綱與世界觀設定屬原作所有，由森千琉負責小說撰寫）</div>' : '') +
         (s.hook ? '<p class="stage-hook">「' + esc(s.hook) + '」</p>' : '') +
@@ -661,11 +779,24 @@
           seriesAttrChips(s) +
           '<span class="chip">' + esc(S.wordLabel(s.total)) + '</span>' +
         '</div>' +
-        '<div class="stage-actions">' +
-          '<a class="btn-primary" href="#s-' + esc(s.id) + '">前往《' + esc(s.title) + '》書架 ↓</a>' +
-          (s.main ? '<button class="btn-outline" type="button" data-book="' + esc(s.main.id) + '">展開本傳簡介</button>' : '') +
-          (hasRel ? '<button class="btn-outline" type="button" data-open-rel="' + esc(s.id) + '">人物關係圖 →</button>' : '') +
+        '<div class="stage-tabs" role="tablist" aria-label="《' + esc(s.title) + '》五合一頁籤">' +
+          '<button class="stage-tab" type="button" role="tab" data-stage-tab="series" aria-selected="true">' + esc(tn) + '系列</button>' +
+          '<button class="stage-tab" type="button" role="tab" data-stage-tab="wiki" aria-selected="false">' + esc(tn) + ' WIKI</button>' +
+          '<button class="stage-tab" type="button" role="tab" data-stage-tab="gallery" aria-selected="false">畫廊</button>' +
+          '<button class="stage-tab" type="button" role="tab" data-stage-tab="ebook" aria-selected="false">電子書</button>' +
+        '</div>' +
+        '<div class="stage-panel" data-stage-panel="series" role="tabpanel">' + stageSeriesPanelHtml(s) + '</div>' +
+        '<div class="stage-panel" data-stage-panel="wiki" role="tabpanel" hidden>' + stageWikiPanelHtml(s) + '</div>' +
+        '<div class="stage-panel" data-stage-panel="gallery" role="tabpanel" hidden>' + stageGalleryPanelHtml(s) + '</div>' +
+        '<div class="stage-panel" data-stage-panel="ebook" role="tabpanel" hidden>' + stageEbookPanelHtml(s) + '</div>' +
         '</div>';
+
+      introStage.classList.remove('stage-in');
+      void introStage.offsetWidth;
+      introStage.classList.add('stage-in');
+      if (opts && opts.scroll) {
+        introStage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }
     }
 
     window.__selectShowcaseSeries = selectSeries;
@@ -683,6 +814,7 @@
           '<div class="sv-meta">' +
             '<span class="sv-idx">' + idxNo + '</span>' +
             '<span class="sv-title">' + esc(s.title) + '</span>' +
+            mainTagsHtml(s, 'main-tags-card') +
             '<span class="sv-words">' + esc(S.wordLabel(s.total)) + '</span>' +
           '</div>' +
         '</button>';
@@ -690,7 +822,26 @@
 
       svgGrid.addEventListener('click', function (e) {
         var card = e.target.closest && e.target.closest('.series-svg-card[data-select-series]');
-        if (card) selectSeries(card.getAttribute('data-select-series'));
+        if (card) selectSeries(card.getAttribute('data-select-series'), { scroll: true });
+      });
+
+      /* 五合一頁籤切換（事件委派，簡介卡重繪後仍有效） */
+      introStage.addEventListener('click', function (e) {
+        var tab = e.target.closest && e.target.closest('.stage-tab[data-stage-tab]');
+        if (!tab) return;
+        var name = tab.getAttribute('data-stage-tab');
+        introStage.querySelectorAll('.stage-tab[data-stage-tab]').forEach(function (btn) {
+          btn.setAttribute('aria-selected', btn === tab ? 'true' : 'false');
+        });
+        introStage.querySelectorAll('.stage-panel[data-stage-panel]').forEach(function (panel) {
+          var show = panel.getAttribute('data-stage-panel') === name;
+          panel.hidden = !show;
+          if (show) {
+            panel.classList.remove('stage-panel-in');
+            void panel.offsetWidth;
+            panel.classList.add('stage-panel-in');
+          }
+        });
       });
 
       svgGrid.addEventListener('keydown', function (e) {
@@ -986,8 +1137,9 @@
         : '<div class="shelf">' + faceHtml(s.main) + singleSpinesHtml + '</div>' +
           '<div class="shelf-plank"></div>';
 
-      return '<section class="shelf-series" id="s-' + esc(s.id) + '" data-series="' + esc(s.id) + '">' +
-        '<div class="shelf-head"><h2>' + esc(s.title) + '</h2><span class="en">' + esc(s.english) + '</span>' +
+      return '<section class="shelf-series" id="s-' + esc(s.id) + '" data-series="' + esc(s.id) + '"' +
+        (s.logo ? ' style="--wm:url(\'' + esc(GALLERY_DIR + 'logos/' + s.logo) + '\')"' : '') + '>' +
+        '<div class="shelf-head"><h2>' + esc(s.title) + '</h2>' + mainTagsHtml(s) + '<span class="en">' + esc(s.english) + '</span>' +
         '<span class="meta">' + esc(s.status) + '・' + esc(S.wordLabel(s.total)) + '</span></div>' +
         '<div class="chips" style="margin-bottom:.45rem">' +
           seriesAttrChips(s) +
@@ -1055,6 +1207,50 @@
       applyFilter();
     });
     applyFilter();
+
+    /* Phase 4 頂部選單：作品書架／分類書架／篩選作品（平滑捲動＋捲動偵測標示所在區） */
+    (function initShelfMenu() {
+      var menu = document.querySelector('.shelf-menu');
+      if (!menu) return;
+      var btns = Array.prototype.slice.call(menu.querySelectorAll('.shelf-menu-btn[data-shelf-menu]'));
+      var zones = btns.map(function (btn) {
+        return { btn: btn, el: document.getElementById(btn.getAttribute('data-shelf-menu')) };
+      }).filter(function (z) { return z.el; });
+      if (!zones.length) return;
+
+      function setActive(id) {
+        zones.forEach(function (z) {
+          var on = z.el.id === id;
+          z.btn.classList.toggle('is-active', on);
+          z.btn.setAttribute('aria-current', on ? 'true' : 'false');
+        });
+      }
+      menu.addEventListener('click', function (e) {
+        var btn = e.target.closest && e.target.closest('.shelf-menu-btn[data-shelf-menu]');
+        if (!btn) return;
+        var el = document.getElementById(btn.getAttribute('data-shelf-menu'));
+        if (!el) return;
+        setActive(el.id);
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      var ticking = false;
+      function onScroll() {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(function () {
+          ticking = false;
+          var panel = document.getElementById('panel-books');
+          if (!panel || panel.hidden) return;
+          var current = zones[0].el.id;
+          zones.forEach(function (z) {
+            if (z.el.getBoundingClientRect().top <= 150) current = z.el.id;
+          });
+          setActive(current);
+        });
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
+    })();
 
     initHubTabs();
     initDetailDrawer(series, false);
