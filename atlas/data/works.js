@@ -4,7 +4,6 @@ window.PORTAL_DATA = {
     tagline: "奇幻、冒險、職人、宮廷權謀、戀愛與 R18——依字數、性向與推薦外傳整理的作品書房。",
     stats: {
       seriesCount: "6 大系列",
-      volumeCount: "54 冊作品",
       wordCount: "約 380–400 萬字"
     },
     links: {
