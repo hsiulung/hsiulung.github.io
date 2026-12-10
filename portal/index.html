@@ -152,13 +152,8 @@
       <div class="border-b border-[var(--border)] pb-6 space-y-3">
         <p class="text-xs font-semibold tracking-[0.16em] uppercase text-[var(--accent)]">ORIGINAL FICTION CATALOG · S0 SPOILER-FREE EDITION</p>
         <h1 class="font-editorial text-2xl sm:text-4xl font-bold tracking-wide text-[var(--foreground)]">森千琉作品書房</h1>
-        <p class="max-w-3xl text-sm sm:text-base text-[var(--muted-foreground)] leading-relaxed">
-          以奇幻、冒險、職人、宮廷權謀、戀愛與 R18 為核心分類，區分 10 萬字內、50 萬字內與 50 萬字以上篇幅，並依 BG／BL／GL 性向及推薦試讀外後傳整理——方便讀者快速挑書、編輯迅速掌握作品屬性。
-        </p>
         <div class="pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--muted-foreground)]">
           <div class="flex flex-wrap gap-x-5 gap-y-1 tabular-nums">
-            <span><strong class="text-[var(--foreground)]">6 大系列</strong>（原創 5＋委託 1）</span>
-            <span>累計規模 <strong class="text-[var(--foreground)]">約 387.3 萬字</strong></span>
           </div>
           <div class="flex flex-wrap gap-4">
             <a href="../shelf/" class="text-[var(--link)] hover:underline text-xs font-medium">小說創作分館（書架×世界觀×人物×畫廊×OST）→</a>
@@ -186,7 +181,7 @@
               class="px-3 py-2 text-xs font-medium bg-[var(--card)] text-[var(--foreground)] border border-[var(--border)] rounded hover:bg-[var(--content)] cursor-pointer transition-colors">
               展開全部外傳與後傳
             </button>
-            <span id="result-count" class="text-xs text-[var(--muted-foreground)] tabular-nums">顯示 6 / 6 大系列</span>
+            <span id="result-count" class="text-xs text-[var(--muted-foreground)] tabular-nums"></span>
           </div>
         </div>
 
@@ -245,7 +240,6 @@
       <div class="border-b border-[var(--border)] pb-5 space-y-2">
         <p class="text-xs font-semibold tracking-[0.16em] uppercase text-[var(--accent)]">CARTOGRAPHIC PLATES · S0 LOCATION ATLAS</p>
         <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-[var(--foreground)]">五大原創世界無劇透輿圖</h1>
-        <p class="max-w-3xl text-sm text-[var(--muted-foreground)]">依故事舞台與地理區域整合 26 幅全境與城邦輿圖（《費南伊連的新娘》為委託作品，不列入世界觀導覽；請於「作品書架」或<a href="../shelf/#s-bride" class="text-[var(--link)] underline">新版書房</a>查看目錄簡介），點擊任何地點可切換上方舞台或開啟燈箱高解析縮放與左右鍵連續切換。</p>
         <div><a href="../atlas/" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] rounded no-underline hover:opacity-90">開啟森千琉線上詳細世界輿圖典藏館（PhotoSwipe 版）↗</a></div>
       </div>
 
@@ -292,7 +286,6 @@
       <div class="border-b border-[var(--border)] pb-5 space-y-2">
         <p class="text-xs font-semibold tracking-[0.16em] uppercase text-[var(--accent)]">CHARACTER WEB · S0 OPENING EDITION ONLY</p>
         <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-[var(--foreground)]">開局人物關係圖譜（勢力分區 × 角色形象徽章）</h1>
-        <p class="max-w-3xl text-sm text-[var(--muted-foreground)]">以同勢力或出身進行方框分區，並為每位主要角色繪製專屬象徵徽章圖示。預設全體關係以完整色彩呈現；點擊圖示可鎖定查看 S0 無劇透介紹並突顯關聯連線，拖曳圖示時分區方框亦會隨之延展。</p>
       </div>
 
       <div id="rel-tabs" class="flex items-center gap-2 overflow-x-auto whitespace-nowrap pb-1" role="tablist" aria-label="選擇作品人物關係圖"></div>
@@ -329,7 +322,6 @@
       <div class="border-b border-[var(--border)] pb-5 space-y-2">
         <p class="text-xs font-semibold tracking-[0.16em] uppercase text-[var(--accent)]">VISUAL ARCHIVE &amp; SOUNDTRACK</p>
         <h1 class="font-editorial text-2xl sm:text-3xl font-bold text-[var(--foreground)]">視覺設定畫廊與 OST 印象音樂館</h1>
-        <p class="max-w-3xl text-sm text-[var(--muted-foreground)]">彙整 6 部代表書封、6 張系列印象 LOGO、12 幅官方宣傳彩繪，以及 12 幅世界與子系列印象圖與 10 幅世界地理全圖（共 46 張無劇透設定圖版）；點擊任一張均可開啟燈箱放大切換。</p>
       </div>
 
       <div class="space-y-4">
@@ -963,7 +955,7 @@
         c.classList.toggle('hidden', !show);
         if (show) visible++;
       });
-      resultCountEl.textContent = '顯示 ' + visible + ' / ' + PORTAL_DATA.series.length + ' 大系列';
+      resultCountEl.textContent = '';
       emptyStateEl.classList.toggle('hidden', visible !== 0);
     }
 

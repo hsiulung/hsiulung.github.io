@@ -1308,11 +1308,11 @@ a.book-spine.is-planned, button.book-spine.is-planned, .book-spine.is-planned {
     repeating-linear-gradient(-45deg, rgba(255,255,255,.07) 0 5px, rgba(0,0,0,.07) 5px 10px),
     var(--spine-c);
 }
-.book-spine.kind-pre { --spine-c: color-mix(in srgb, var(--c) 60%, #d9c9a3); }
-.book-spine.kind-side { --spine-c: color-mix(in srgb, var(--c) 74%, #b7791f); }
-.book-spine.kind-after { --spine-c: color-mix(in srgb, var(--c) 68%, #100c08); }
-.book-spine.kind-extra { --spine-c: color-mix(in srgb, var(--c) 46%, #5f594f); }
-.book-spine.kind-special { --spine-c: color-mix(in srgb, var(--c) 52%, #9a8a68); }
+.book-spine.kind-pre { --spine-c: color-mix(in srgb, var(--c) 42%, #f2e7c9); }
+.book-spine.kind-side { --spine-c: color-mix(in srgb, var(--c) 58%, #ffffff); }
+.book-spine.kind-after { --spine-c: color-mix(in srgb, var(--c) 70%, #0d0a07); }
+.book-spine.kind-extra { --spine-c: color-mix(in srgb, var(--c) 48%, #8a8378); }
+.book-spine.kind-special { --spine-c: color-mix(in srgb, var(--c) 55%, #c9a86a); }
 
 /* 書脊類型分色圖例 */
 .spine-legend {
@@ -1327,11 +1327,11 @@ a.book-spine.is-planned, button.book-spine.is-planned, .book-spine.is-planned {
   background: linear-gradient(90deg, rgba(0,0,0,.24), rgba(255,255,255,.13) 30%, rgba(0,0,0,.2)), var(--lg-c, #5c544b);
 }
 .spine-legend .lg-main { --lg-c: #5c544b; }
-.spine-legend .lg-pre { --lg-c: color-mix(in srgb, #5c544b 60%, #d9c9a3); }
-.spine-legend .lg-side { --lg-c: color-mix(in srgb, #5c544b 74%, #b7791f); }
-.spine-legend .lg-after { --lg-c: color-mix(in srgb, #5c544b 68%, #100c08); }
-.spine-legend .lg-extra { --lg-c: color-mix(in srgb, #5c544b 46%, #5f594f); }
-.spine-legend .lg-special { --lg-c: color-mix(in srgb, #5c544b 52%, #9a8a68); }
+.spine-legend .lg-pre { --lg-c: color-mix(in srgb, #5c544b 42%, #f2e7c9); }
+.spine-legend .lg-side { --lg-c: color-mix(in srgb, #5c544b 58%, #ffffff); }
+.spine-legend .lg-after { --lg-c: color-mix(in srgb, #5c544b 70%, #0d0a07); }
+.spine-legend .lg-extra { --lg-c: color-mix(in srgb, #5c544b 48%, #8a8378); }
+.spine-legend .lg-special { --lg-c: color-mix(in srgb, #5c544b 55%, #c9a86a); }
 @media (prefers-reduced-motion: reduce) {
   .shelf .book::after, .bookend-books .book::after, .mini-shelf .book::after { transition: none; }
 }

@@ -346,8 +346,8 @@
           '</div>' +
           '<div class="detail-facts">' +
             '<div><small>類型</small><b>' + esc(b.kind) + '</b></div>' +
-            '<div><small>篇幅</small><b>' + esc(b.planned && !b.words ? '預計撰寫' : S.wordLabel(b.words)) + '</b></div>' +
-            '<div><small>字數分類</small><b>' + esc(b.bucket ? b.bucket.label : '規劃中') + '</b></div>' +
+             '<div><small>篇幅</small><b>' + esc(b.kind === '委託合輯' ? (b.stories.length + ' 篇') : (b.planned && !b.words ? '預計撰寫' : S.wordLabel(b.words))) + '</b></div>' +
+             '<div><small>字數分類</small><b>' + esc(b.kind === '委託合輯' ? '年度合輯' : (b.bucket ? b.bucket.label : '規劃中')) + '</b></div>' +
             '<div><small>系列狀態</small><b style="font-size:.85rem">' + esc(s.status) + '</b></div>' +
           '</div></div>' +
         '</div>' +
@@ -670,32 +670,13 @@
           '<div class="shelf-plank"></div>' +
         '</section>';
       }
-      function commissionCardHtml() {
-        var items = [
-          ['〈加冕〉', '2021', ''],
-          ['〈聖人的冠冕〉', '2021', ''],
-          ['〈忘卻之日〉／〈忘卻之後〉', '2021', ''],
-          ['〈假面舞會〉', '2021', 'R18'],
-          ['〈佔有慾〉', '2021', 'R15'],
-          ['〈下剋上〉', '2021', ''],
-          ['〈魔王勇者 Paro〉', '2021', ''],
-          ['〈白色情人節〉', '2021', '']
-        ];
-        return '<article class="commission-archive-card" aria-label="去敏委託文清單，僅列篇名與年份">' +
-          '<div class="commission-archive-head"><span>COMMISSION ARCHIVE</span><h4>去敏委託文清單</h4><p>僅列篇名與年份</p></div>' +
-          '<ul>' + items.map(function (item) {
-            return '<li><span>' + esc(item[0]) + '</span><span class="commission-year">' + esc(item[1]) +
-              (item[2] ? ' · ' + esc(item[2]) : '') + '</span></li>';
-          }).join('') + '</ul>' +
-        '</article>';
-      }
       function spinesOf(books) {
         return books.map(function (b) { return spineHtml(b, 'bookend-spine', true); }).join('');
       }
       function commissionBody() {
         return zoneBooks.commission.map(function (b) {
           return b.isMain ? faceHtml(b, null, 'bookend-face') : spineHtml(b, 'bookend-spine', true);
-        }).join('') + commissionCardHtml();
+        }).join('');
       }
       /* 本傳入口：標明完整旅程範圍（優先取書名括號內的 Vol. 範圍／三部曲／全一冊，
          無標示時由分冊編號推算 Vol. 起訖），下方附系列名、字數與性向色標。 */
@@ -760,8 +741,8 @@
           body: spinesOf(zoneBooks.short)
         }),
         zoneHtml({
-          id: 'commission', label: '委託', title: '委託作品與去敏清單', accent: '#8a3b36',
-          desc: '長篇委託作品與歷年委託短篇目錄；清單僅保留篇名、年份與分級。',
+          id: 'commission', label: '委託', title: '委託作品', accent: '#8a3b36',
+          desc: '長篇委託與歷年委託合輯；點開年度合輯可看該年作品清單。',
           body: commissionBody()
         })
       ].join('');
