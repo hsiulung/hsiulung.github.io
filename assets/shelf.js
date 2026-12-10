@@ -463,6 +463,7 @@
       var order = ['本傳', '前傳', '外傳', '後傳', '番外', '特典', '委託合輯'];
       var groups = {};
       s.books.forEach(function (b) {
+        if (b.kind === '本傳' && s.books.some(function (x) { return x.kind === '本傳分冊' || x.kind === '本傳階段'; })) return;
         var key = (b.kind === '本傳分冊' || b.kind === '本傳階段') ? '本傳' : (b.kind || '其他');
         if (!groups[key]) groups[key] = [];
         groups[key].push(b);
