@@ -447,6 +447,7 @@ stats: { '力量': 72, '智慧': 76, '魅力': 89, '敏捷': 91, '幸運': 58}},
 { name: '龍刑', img: 'assets/characters/longxing.jpg', role: '黑龍君主', faction: '龍族', intro: '黑龍君主，龍族君主之一。' },
 { name: '新', img: 'assets/characters/shin.jpg', role: '曼德沙王室', faction: '魔界・曼德沙王室', intro: '曼德沙王室的年輕世代。' },
 { name: '月', img: 'assets/characters/yue.jpg', role: '戰神・藍月雙子', faction: '神話時代', intro: '戰神，與初代聖王藍為雙子，開創藍月時代。' },
+{ name: '奈', img: 'assets/characters/nei.jpg', role: '曼德沙王室・魔族王姬', faction: '魔界・曼德沙王室', intro: '曼德沙王室的年輕世代，軍裝佩劍的魔族王姬。' },
 { name: '龍翔', img: 'assets/characters/longxiang.jpg', role: '雪之君主・純血雪龍神', faction: '龍族', intro: '披覆冰藍與七彩虹光鱗片的純血雪龍神「雪之君主」，天生擁有洞穿真名與壽命的真實之眼。' },
 { name: '威尼爾', img: 'assets/characters/wenier.jpg', role: '雷爾契家貴公子', faction: '聖法提加貴族', intro: '雷爾契侯爵家的貴公子，金髮碧眼、舉止優雅，笑容底下藏著鋒芒。' },
 { name: '維亞', img: 'assets/characters/via.jpg', role: '歐龍帝國王子', faction: '魔界・歐龍帝國', intro: '歐龍帝國王子，紫髮紅眸、氣質憂鬱，精通古代語；龍在水之都求學時結識的好友。' },
@@ -473,7 +474,7 @@ var routes = [
   { id: 'long', lead: '龍', title: '龍路線', desc: '魔界王座與花組、罪衍', color: '#7a3b33', members: ['龍', '伊芙蕾希雅', '徹', '艾歐娜'] },
   { id: 'youxi', lead: '由希', title: '由希路線', desc: '水之都學府與移動圖書館', color: '#2f5d5a', members: ['由希', '琉璃', '尤爾'] },
   { id: 'zijing', lead: '斐斯特蕾雅', title: '紫晶路線', desc: '聖都王室與紫晶公主', color: '#6b4e8e', members: ['斐斯特蕾雅', '沙'] },
-  { id: 'support', lead: '', title: '重要配角', desc: '神族・魔界・龍族的關鍵人物', color: '#8a6d3b', members: ['龍刑', '月', '新', '龍翔', '威尼爾', '維亞', '拉娜', '希尼斯', '露', '星澄', '龍霞', '溫', '亞瑟', '優華'] },
+  { id: 'support', lead: '', title: '重要配角', desc: '神族・魔界・龍族的關鍵人物', color: '#8a6d3b', members: ['龍刑', '月', '新', '奈', '龍翔', '威尼爾', '維亞', '拉娜', '希尼斯', '露', '星澄', '龍霞', '溫', '亞瑟', '優華'] },
   { id: 'next', lead: '', title: '子世代', desc: '後傳的新世代', color: '#4a6b8a', members: ['月凝', '瑀', '璇'] }
 ];
 function esc(t) {
@@ -532,10 +533,11 @@ var CHAR_STAGES = {"adel": [
   "ryushia": [{"name": "人設圖", "items": [["三視圖設定・龍角持槍", "assets/characters/variants/ryushia-9.jpg"]]}],
   "hinis": [{"name": "人設圖", "items": [["三視圖設定", "assets/characters/variants/hinis-9.jpg"]]}],
   "sha": [{"name": "墮天使形態", "items": [["風之翼・戰鬥", "assets/characters/variants/sha-6.jpg"], ["風之翼・全身", "assets/characters/variants/sha-7.jpg"], ["遺跡場景", "assets/characters/variants/sha-8.jpg"], ["日常立繪", "assets/characters/variants/sha-1.jpg"], ["全身立繪", "assets/characters/variants/sha-2.jpg"], ["擦劍場景", "assets/characters/variants/sha-3.jpg"], ["迴廊場景", "assets/characters/variants/sha-4.jpg"], ["半身立繪", "assets/characters/variants/sha-5.jpg"]]}],
-  "yuuka": [{"name": "人設圖", "items": [["三視圖設定", "assets/characters/variants/yuuka-9.jpg"]]}]
+  "yuuka": [{"name": "人設圖", "items": [["三視圖設定", "assets/characters/variants/yuuka-9.jpg"]]}],
+  "nei": [{"name": "軍裝", "items": [["三視圖設定", "assets/characters/variants/nei-1.jpg"], ["全身立繪", "assets/characters/variants/nei-3.jpg"], ["全身立繪 02", "assets/characters/variants/nei-2.jpg"]]}]
 };
 var CHAR_TITLES = {"亞德": "幽靈王子・神族第一王子", "龍": "魔族之花・少年魔王", "由希": "移動圖書館・賢者", "徹": "紅色惡靈・笑面魔王", "聖": "第二代聖王", "珞緹雅": "弱小的龍・龍族公主", "伊芙蕾希雅": "神族之花・女武神", "翼姬": "人偶死神・黑森林守望者", "琉璃": "結界公主・琉璃姬", "斐斯特蕾雅": "紫晶公主", "尤爾": "燄祭司・世界樹的惡魔", "艾歐娜": "異端精靈・暗夜巡守", "沙": "沉默的暗影利刃・德古加刺客", "拉娜": "神后・水都長公主"};
-var SLUGS = { '亞德': 'adel', '伊芙蕾希雅': 'eve', '尤爾': 'youer', '徹': 'che', '珞緹雅': 'luotiya', '琉璃': 'liuli', '由希': 'youxi', '斐斯特蕾雅': 'zijing', '翼姬': 'yiji', '聖': 'sheng', '艾歐娜': 'aiona', '龍': 'long', '沙': 'sha', '拉娜': 'lana', '希尼斯': 'hinis', '露': 'lou', '星澄': 'seira', '龍霞': 'ryushia', '溫': 'wen', '亞瑟': 'arthur', '優華': 'yuuka', '龍翔': 'longxiang', '龍刑': 'longxing', '月': 'yue', '新': 'shin', '威尼爾': 'wenier', '維亞': 'via', '月凝': 'yuening', '瑀': 'yu', '璇': 'xuan' };
+var SLUGS = { '亞德': 'adel', '伊芙蕾希雅': 'eve', '尤爾': 'youer', '徹': 'che', '珞緹雅': 'luotiya', '琉璃': 'liuli', '由希': 'youxi', '斐斯特蕾雅': 'zijing', '翼姬': 'yiji', '聖': 'sheng', '艾歐娜': 'aiona', '龍': 'long', '沙': 'sha', '拉娜': 'lana', '希尼斯': 'hinis', '露': 'lou', '星澄': 'seira', '龍霞': 'ryushia', '溫': 'wen', '亞瑟': 'arthur', '優華': 'yuuka', '龍翔': 'longxiang', '龍刑': 'longxing', '月': 'yue', '奈': 'nei', '新': 'shin', '威尼爾': 'wenier', '維亞': 'via', '月凝': 'yuening', '瑀': 'yu', '璇': 'xuan' };
 function card(c, route) {
   var slug = SLUGS[c.name];
   var avatar = slug
