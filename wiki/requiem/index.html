@@ -355,7 +355,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 <div class="wiki-section-head">
 <span class="wiki-k">Characters</span>
 <h2 id="wiki-characters">人物卡</h2>
-<p>無劇透介紹，只寫物語開局與公開設定。依兩條主線路線分類，路線代表人物卡以邊框標示。數值為作者圖鑑的角色專屬六維分級（EX～E），不是戰力定論。</p>
+<p>無劇透介紹，只寫物語開局與公開設定。依主要角色與配角分類。數值為作者圖鑑的角色專屬六維分級（EX～E），不是戰力定論。</p>
 </div>
 <div class="wiki-char-grid" id="wiki-char-grid"></div>
 <p class="wiki-note">更多人物條目整理中；沒有圖或沒有無劇透介紹的角色暫不建卡。</p>
@@ -420,8 +420,8 @@ if (!grid) return;
 var statNames = ['戰鬥力', '外表', '社交', '財富', '智慧', '禮儀'];
 var GRADE_VAL = {'EX':100,'SSS+':97,'SSS':94,'SS+':90,'SS':86,'SS-':82,'S+':78,'S':74,'S-':70,'A+':66,'A':62,'A-':58,'B+':52,'B':48,'B-':44,'C+':38,'C':34,'C-':30,'E':18};
 var routes = [
-  { id: 'marionette', lead: '芙妮塔', title: '人偶師路線', desc: '伊羅 × 芙妮塔・工房與安息讚歌', color: '#6b3b4e', members: ['芙妮塔', '伊羅', '茉莉', '弗洛', '博爾洛希爾', '萊恩'] },
-  { id: 'saint', lead: '芙蕾雅', title: '聖者魔女路線', desc: '艾昂 × 芙蕾雅・外篇《最後的聖者》', color: '#8a5a3b', members: ['芙蕾雅', '艾昂'] }
+  { id: 'main', lead: '', title: '主要角色', desc: '伊羅 × 芙妮塔・艾昂 × 芙蕾雅', color: '#6b3b4e', members: ['伊羅', '芙妮塔', '艾昂', '芙蕾雅'] },
+  { id: 'support', lead: '', title: '配角', desc: '諾泰夏的眾人', color: '#8a5a3b', members: ['茉莉', '弗洛', '博爾洛希爾', '萊恩'] }
 ];
 function esc(t) {
   return String(t).replace(/[&<>"']/g, function (c) {
