@@ -1412,3 +1412,7 @@ a.book-spine.is-planned, button.book-spine.is-planned, .book-spine.is-planned {
   .long-layout { flex-direction: column; }
   .long-divider { flex-basis: 1px; height: 1px; background: linear-gradient(90deg, transparent, var(--border-strong) 12%, var(--border-strong) 88%, transparent); }
 }
+
+/* 長篇區內不畫逐本書架板，避免木板切過第二列展示牌 */
+.long-layout .bookend-main-entry::after, .long-layout .book::after { content: none !important; }
+.long-layout { padding-bottom: 1.2rem; }

@@ -52,6 +52,7 @@
 
 ### 藍月 01｜塔內的王子殿下
 - id: bluemoon-v01
+- 分冊LOGO: bluemoon-v01.png
 - 類型: 本傳分冊
 - 編號: 藍月01
 - 階段: 第一部・起篇（Vol.01–03）
@@ -97,6 +98,7 @@
 
 ### 藍月 04｜水沒都市
 - id: bluemoon-v04
+- 分冊LOGO: bluemoon-v04.png
 - 類型: 本傳分冊
 - 編號: 藍月04
 - 階段: 第二部・學院（Vol.04–07）
@@ -112,6 +114,7 @@
 
 ### 藍月 05｜混沌之子
 - id: bluemoon-v05
+- 分冊LOGO: bluemoon-v05.png
 - 類型: 本傳分冊
 - 編號: 藍月05
 - 階段: 第二部・學院（Vol.04–07）
@@ -127,6 +130,7 @@
 
 ### 藍月 06｜不滅的龍
 - id: bluemoon-v06
+- 分冊LOGO: bluemoon-v06.png
 - 類型: 本傳分冊
 - 編號: 藍月06
 - 階段: 第二部・學院（Vol.04–07）
@@ -142,6 +146,7 @@
 
 ### 藍月 07｜水都的亡靈
 - id: bluemoon-v07
+- 分冊LOGO: bluemoon-v07.png
 - 類型: 本傳分冊
 - 編號: 藍月07
 - 階段: 第二部・學院（Vol.04–07）
@@ -157,6 +162,7 @@
 
 ### 藍月 08｜聖女的回歸
 - id: bluemoon-v08
+- 分冊LOGO: bluemoon-v08.png
 - 類型: 本傳分冊
 - 編號: 藍月08
 - 階段: 第三部・轉折（Vol.08–11）
@@ -172,6 +178,7 @@
 
 ### 藍月 09｜掌心裡的暖陽
 - id: bluemoon-v09
+- 分冊LOGO: bluemoon-v09.png
 - 類型: 本傳分冊
 - 編號: 藍月09
 - 階段: 第三部・轉折（Vol.08–11）
@@ -187,6 +194,7 @@
 
 ### 藍月 10｜黎明的號角
 - id: bluemoon-v10
+- 分冊LOGO: bluemoon-v10.png
 - 類型: 本傳分冊
 - 編號: 藍月10
 - 階段: 第三部・轉折（Vol.08–11）
@@ -202,6 +210,7 @@
 
 ### 藍月 11｜遲暮的獅子
 - id: bluemoon-v11
+- 分冊LOGO: bluemoon-v11.png
 - 類型: 本傳分冊
 - 編號: 藍月11
 - 階段: 第三部・轉折（Vol.08–11）
@@ -217,6 +226,7 @@
 
 ### 藍月 12｜奧羅拉的晨曦
 - id: bluemoon-v12
+- 分冊LOGO: bluemoon-v12.png
 - 類型: 本傳分冊
 - 編號: 藍月12
 - 階段: 第四部・宏圖（Vol.12–17）
@@ -232,6 +242,7 @@
 
 ### 藍月 13｜深淵的凝視
 - id: bluemoon-v13
+- 分冊LOGO: bluemoon-v13.png
 - 類型: 本傳分冊
 - 編號: 藍月13
 - 階段: 第四部・宏圖（Vol.12–17）
@@ -247,6 +258,7 @@
 
 ### 藍月 14｜群魔的盛宴
 - id: bluemoon-v14
+- 分冊LOGO: bluemoon-v14.png
 - 類型: 本傳分冊
 - 編號: 藍月14
 - 階段: 第四部・宏圖（Vol.12–17）
@@ -292,6 +304,7 @@
 
 ### 藍月 17｜神代的終焉
 - id: bluemoon-v17
+- 分冊LOGO: bluemoon-v17.png
 - 類型: 本傳分冊
 - 編號: 藍月17
 - 階段: 第四部・宏圖（Vol.12–17）
@@ -325,6 +338,7 @@
 
 ### 外傳 01｜初雪消融之夏
 - id: bluemoon-snow
+- 分冊LOGO: bluemoon-snow.png
 - 書封: cover-bluemoon-snow.svg
 - 類型: 外傳
 - 編號: 外傳01
@@ -347,6 +361,7 @@
 
 ### 外傳 02｜罪詠 × 罪衍
 - id: bluemoon-sin
+- 分冊LOGO: bluemoon-sin.png
 - 書封: cover-bluemoon-sin.svg
 - 類型: 外傳
 - 編號: 外傳02
@@ -369,6 +384,7 @@
 
 ### 外傳 03｜女武神的黑玫瑰
 - id: bluemoon-rose
+- 分冊LOGO: bluemoon-rose.png
 - 書封: cover-bluemoon-rose.svg
 - 類型: 外傳
 - 編號: 外傳03
@@ -387,6 +403,7 @@
 
 ### 後傳 01｜異端的精靈與無名龍王
 - id: bluemoon-heresy
+- 分冊LOGO: bluemoon-heresy.png
 - 書封: cover-bluemoon-heresy.svg
 - 類型: 後傳
 - 編號: 後傳01
@@ -442,6 +459,7 @@
 
 ### 後傳 04｜常悠的龍妃大人
 - id: bluemoon-dragonbride
+- 分冊LOGO: bluemoon-dragonbride.png
 - 書封: cover-bluemoon-dragonbride.svg
 - 類型: 後傳
 - 編號: 後傳04
@@ -460,6 +478,7 @@
 
 ### 後傳 05｜神之子與魔女
 - id: bluemoon-credit
+- 分冊LOGO: bluemoon-child.png
 - 書封: cover-bluemoon-child.svg
 - 類型: 後傳
 - 編號: 後傳05
@@ -496,6 +515,7 @@
 
 ### 後傳 07｜貓的迷途
 - id: bluemoon-cat
+- 分冊LOGO: bluemoon-cat.png
 - 書封: cover-bluemoon-cat.svg
 - 類型: 後傳
 - 編號: 後傳07

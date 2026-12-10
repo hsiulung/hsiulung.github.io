@@ -301,7 +301,7 @@
     function renderDetail(b) {
       var s = b.series, idx = s.books.indexOf(b);
       var prev = s.books[idx - 1], next = s.books[idx + 1];
-      var logoSrc = s.logo ? (GALLERY_DIR + 'logos/' + s.logo) : '';
+      var logoSrc = b.volumeLogo ? (GALLERY_DIR + 'logos/volumes/' + b.volumeLogo) : (s.logo ? (GALLERY_DIR + 'logos/' + s.logo) : '');
       var detailCoverFile = b.cover || (b.isMain ? s.cover : '');
       var detailCoverTitle = b.cover ? shortTitle(b.title) : s.title;
       var shown = buildShownSet(b.genres, b.orients, s.reader);
@@ -488,10 +488,10 @@
             '<div class="showcase-book-rows">' +
             books.map(function (b) {
               var title = String(b.title).replace(/^[^｜]*｜/, '').trim();
-              var meta = [b.volNo, b.kind === '委託合輯' ? b.stories.length + ' 篇' : (b.planned && !b.words ? '規劃中' : S.wordLabel(b.words)), b.r18 ? '🔞 R18' : '', b.recommended ? '推薦' : '']
+              var meta = [b.kind === '委託合輯' ? b.stories.length + ' 篇' : (b.planned && !b.words ? '規劃中' : S.wordLabel(b.words)), b.r18 ? '🔞 R18' : '', b.recommended ? '推薦' : '']
                 .filter(Boolean).join('・');
               return '<button class="showcase-book-row" type="button" data-book="' + esc(b.id) + '">' +
-                '<span>' + esc(title) + '</span><small>' + esc(meta) + '</small></button>';
+                '<span>' + esc((b.volNo ? b.volNo + '｜' : '') + title) + '</span><small>' + esc(meta) + '</small></button>';
             }).join('') +
             '</div></details>';
         }).join('') +
