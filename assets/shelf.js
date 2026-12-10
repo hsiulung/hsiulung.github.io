@@ -163,7 +163,7 @@
     return '<button class="' + cls.join(' ') + '" type="button" data-book="' + esc(b.id) + '" ' +
       'style="--c:' + esc(b.series.color) + ';--w:' + w + 'px;--h:' + h + 'px" ' +
       'aria-label="' + esc('《' + b.series.title + '》' + b.title + '，' + (b.planned ? '規劃中' : S.wordLabel(b.words))) + '">' +
-      (b.recommended ? '<span class="sp-solo" title="推薦優先閱讀">推</span>' : '') +
+      (b.recommended ? '<span class="sp-solo" title="作者推薦">推</span>' : '') +
       seriesTag +
       noBadge +
       (showKind ? '<span class="sp-kind">' + esc(kindShort(b.kind)) + '</span>' : '') +
@@ -182,8 +182,9 @@
     var coverFile = b.cover || b.series.cover;
     var coverTitle = b.cover ? shortTitle(b.title) : b.series.title;
     return '<' + tag + ' class="book book-face ' + (extraClass || '') + '" ' + (href ? 'href="' + esc(href) + '"' : 'type="button"') +
-      ' data-book="' + esc(b.id) + '" aria-label="' + esc(b.series.title + '，' + shortTitle(b.title) + '，' + S.wordLabel(b.words)) + '">' +
+      ' data-book="' + esc(b.id) + '" aria-label="' + esc(b.series.title + '，' + shortTitle(b.title) + '，' + S.wordLabel(b.words) + (b.recommended ? '，作者推薦' : '')) + '">' +
       '<img src="' + esc(COVER_DIR + coverFile) + '" alt="' + esc(coverTitle) + ' 書封" loading="lazy">' +
+      (b.recommended ? '<span class="face-rec" title="作者推薦">推薦</span>' : '') +
       '<span class="book-tip">' + esc(coverTitle) + '・' + esc(S.wordLabel(b.words)) + '</span>' +
       '</' + tag + '>';
   }
@@ -717,29 +718,33 @@
     var lg = document.getElementById('route-legend');
     if (lg) lg.innerHTML = legendHtml(series);
 
-    /* Phase 2：圖書館書擋分類書架（篇幅 × 主線性向 × 委託） */
+    /* Phase 4 前半：全書目分類書擋書架（依篇幅分區，委託獨立，推薦改徽章） */
     var picksRow = document.getElementById('shelf-picks');
     if (picksRow) {
-      var bookById = {};
+      /* 分類規則：委託系列書目只進委託區；其餘依字數（萬字）分長篇 ≥10／中篇 3–10／短篇 <3。
+         字數缺漏（皆為規劃中）依類型與同系列既有書目字數中位數歸類：
+         本傳分冊（中位數約 9.7 萬）→ 中篇；藍月後傳（中位數約 3.8 萬）→ 中篇；
+         南都前傳／外傳／後傳（既有外傳約 0.6–1.6 萬）→ 短篇；其餘前傳／外傳／番外／特典 → 短篇，本傳 → 長篇。 */
+      function classifyBook(b) {
+        if (b.series.commission) return 'commission';
+        if (b.words >= 10) return 'long';
+        if (b.words >= 3) return 'medium';
+        if (b.words > 0) return 'short';
+        if (b.kind === '本傳') return 'long';
+        if (b.kind === '本傳分冊' || b.kind === '本傳階段') return 'medium';
+        if (b.kind === '後傳' && b.series.id !== 'nandu') return 'medium';
+        return 'short';
+      }
+
+      var zoneBooks = { long: [], medium: [], short: [], commission: [] };
       series.forEach(function (s) {
-        s.books.forEach(function (b) { bookById[b.id] = b; });
+        s.books.forEach(function (b) { zoneBooks[classifyBook(b)].push(b); });
       });
 
-      function pickBook(id, display) {
-        var b = bookById[id];
-        if (!b) return '';
-        return display === 'face' ? faceHtml(b, null, 'bookend-face') : spineHtml(b, 'bookend-spine', true);
-      }
       function bookendHtml(label, side) {
         return '<div class="bookend bookend-' + side + '" aria-hidden="true">' +
           '<span class="bookend-plate">' + esc(label) + '</span>' +
           '<span class="bookend-foot"></span>' +
-        '</div>';
-      }
-      function dividerHtml(label, sub) {
-        return '<div class="shelf-divider" aria-label="' + esc(label + (sub ? ' ' + sub : '')) + '">' +
-          '<span class="divider-plate"><strong>' + esc(label) + '</strong>' +
-          (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' +
         '</div>';
       }
       function zoneHtml(zone) {
@@ -775,30 +780,35 @@
           }).join('') + '</ul>' +
         '</article>';
       }
+      function spinesOf(books) {
+        return books.map(function (b) { return spineHtml(b, 'bookend-spine', true); }).join('');
+      }
+      function commissionBody() {
+        return zoneBooks.commission.map(function (b) {
+          return b.isMain ? faceHtml(b, null, 'bookend-face') : spineHtml(b, 'bookend-spine', true);
+        }).join('') + commissionCardHtml();
+      }
 
       picksRow.innerHTML = [
         zoneHtml({
-          id: 'long', label: '長篇', title: '冒險・奇幻史詩', accent: '#2c4c70',
-          desc: '適合願意走進完整世界、陪角色跨越漫長歲月的讀者。',
-          body: pickBook('bluemoon-main', 'face') + dividerHtml('史詩', 'EPIC') + pickBook('nandu-main', 'face')
+          id: 'long', label: '長篇', title: '10 萬字以上・冒險與奇幻史詩', accent: '#2c4c70',
+          desc: '完整大河與長篇旅程；書背下方色標為感情線性向（BG／BL／GL），紅色「推」印章為作者推薦。',
+          body: spinesOf(zoneBooks.long)
         }),
         zoneHtml({
-          id: 'medium', label: '中篇', title: '完整旅程・週末完讀', accent: '#6b3b4e',
-          desc: '篇幅適中、情感與世界觀同樣完整的獨立入口。',
-          body: pickBook('requiem-saint', 'spine') + dividerHtml('中篇', 'NOVELLA') + pickBook('hades-main', 'face')
+          id: 'medium', label: '中篇', title: '3–10 萬字・完整旅程・週末完讀', accent: '#6b3b4e',
+          desc: '篇幅適中、情感與世界觀同樣完整的獨立入口；虛線半透明書背為規劃中新作。',
+          body: spinesOf(zoneBooks.medium)
         }),
         zoneHtml({
-          id: 'romance', label: '戀愛', title: '主線性向分隔', accent: '#a05a3a',
-          desc: '以黃銅隔板依 BG、BL、GL 分區，依偏好的感情線挑選。',
-          body: dividerHtml('BG', '戀愛') +
-            pickBook('bluemoon-dragonbride', 'spine') + pickBook('requiem-walk', 'spine') +
-            dividerHtml('BL', '耽美') + pickBook('bluemoon-sin', 'spine') +
-            dividerHtml('GL', '百合') + pickBook('bluemoon-heresy', 'spine')
+          id: 'short', label: '短篇', title: '3 萬字以下・一口氣讀完', accent: '#2f5d5a',
+          desc: '外傳、番外與短篇故事，適合先嚐一口世界觀與角色魅力。',
+          body: spinesOf(zoneBooks.short)
         }),
         zoneHtml({
           id: 'commission', label: '委託', title: '委託作品與去敏清單', accent: '#8a3b36',
           desc: '長篇委託作品與歷年委託短篇目錄；清單僅保留篇名、年份與分級。',
-          body: pickBook('bride-main', 'face') + commissionCardHtml()
+          body: commissionBody()
         })
       ].join('');
     }

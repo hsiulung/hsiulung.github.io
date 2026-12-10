@@ -120,6 +120,8 @@ a.book, button.book { text-decoration: none; color: inherit; }
 .book-face img { width: 164px; height: 246px; object-fit: cover; border-radius: 2px 5px 5px 2px; box-shadow: -5px 0 0 rgba(0,0,0,.22) inset, 1px 0 0 rgba(255,255,255,.22) inset, 4px 6px 14px rgba(36,32,28,.25); transition: box-shadow .35s ease; }
 .book-face:hover img { box-shadow: -5px 0 0 rgba(0,0,0,.22) inset, 2px 0 0 rgba(255,255,255,.28) inset, 10px 22px 28px rgba(36,32,28,.34); }
 .book-face .face-label { position: absolute; left: 6px; top: 6px; }
+.book-face .face-rec { position: absolute; top: 12px; right: -4px; padding: .2rem .55rem .2rem .7rem; background: linear-gradient(180deg, #c0453a, #9e2f26); color: #fff7ea; font: 700 .72rem var(--font-serif); letter-spacing: .2em; text-indent: .2em; border-radius: 2px 0 0 2px; box-shadow: 0 2px 6px rgba(36,32,28,.38); z-index: 3; }
+.book-face .face-rec::after { content: ""; position: absolute; right: 0; bottom: -5px; border-style: solid; border-width: 0 4px 5px 0; border-color: transparent #6e1f18 transparent transparent; }
 
 /* 書背：確保深色書背一律高對比淺字，支援單行編號與 BG/BL/GL 性向色標 */
 a.book-spine, button.book-spine, .book-spine {
@@ -169,7 +171,7 @@ a.book-spine:hover, button.book-spine:hover, .book-spine:hover { box-shadow: 6px
 .book-spine .sp-mark.sp-o-GL { background: #b84a84; color: #fff5fa; border: 1px solid rgba(255,214,236,.5); font-weight: 700; }
 .book-spine .sp-mark.sp-planned { background: rgba(255,255,255,.16); color: #fff6de; border: 1px dashed rgba(255,245,216,.75); }
 .book-spine .sp-mark.sp-r18 { background: rgba(0,0,0,.45); font-size: .75rem; padding: 1px 2px; }
-.book-spine .sp-solo { position: absolute; top: -9px; right: -6px; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); color: #fff; font-size: .62rem; font-weight: 700; display: grid; place-items: center; box-shadow: 0 1px 3px rgba(0,0,0,.35); }
+.book-spine .sp-solo { position: absolute; top: -9px; right: -6px; width: 19px; height: 19px; border-radius: 4px; background: linear-gradient(160deg, #c0453a, #9e2f26); color: #fff7ea; font-family: var(--font-serif); font-size: .66rem; font-weight: 700; display: grid; place-items: center; border: 1px solid rgba(255,240,220,.65); box-shadow: 0 2px 5px rgba(36,32,28,.4); transform: rotate(6deg); z-index: 3; }
 .book-spine.is-main-part { border-top: 3px solid #ead19b; box-shadow: 2px 4px 12px rgba(36,32,28,.32); }
 a.book-spine.is-planned, button.book-spine.is-planned, .book-spine.is-planned {
   opacity: .64;
@@ -443,7 +445,8 @@ a.book-spine.is-planned:hover, button.book-spine.is-planned:hover, .book-spine.i
   display: flex;
   flex: 1 0 auto;
   align-items: flex-end;
-  justify-content: center;
+  justify-content: flex-start;
+  justify-content: safe center;
   gap: 10px;
   min-width: max-content;
   padding: 0 12px;
