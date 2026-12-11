@@ -423,7 +423,7 @@
             (b.r18 ? '<span class="chip r18">🔞 R18</span>' : '') +
             (b.planned ? '<span class="chip planned">規劃中・預計撰寫</span>' : '') +
             (b.recommended ? '<span class="chip solo">推薦</span>' : '<span class="chip">系列延展篇</span>') +
-            (b.groupKey ? '<span class="chip group-chip">#' + esc(b.groupKey) + (b.groupLabel ? '（' + esc(b.groupLabel) + '）' : '') + '</span>' : '') +
+            (b.groupKey && b.groupKey !== '本傳' ? '<span class="chip group-chip">#' + esc(b.groupKey) + (b.groupLabel ? '（' + esc(b.groupLabel) + '）' : '') + '</span>' : '') +
             uniqTags.map(function (t) { return '<span class="chip">#' + esc(t) + '</span>'; }).join('') +
           '</div>' +
           '<p class="detail-facts-line">' + esc(factsLine) + '</p>' +
