@@ -883,5 +883,13 @@ document.querySelectorAll('.stage-main img').forEach(function(im){im.style.curso
 body .stage-tabs .stage-tab,body .wiki-cp-section .stage-tabs .stage-tab{border:none!important;background:transparent!important;border-radius:0!important;padding:0 2px 7px!important;color:inherit!important;box-shadow:none!important}
 body .stage-tabs .stage-tab.on,body .wiki-cp-section .stage-tabs .stage-tab.on{border-bottom:3px solid var(--wiki-accent,#2c4c70)!important;background:transparent!important;color:inherit!important;font-weight:700}
 </style>
+<style>
+@media(min-width:900px){
+.wiki-variant[data-stages]{display:grid;grid-template-columns:1fr 150px;column-gap:1rem;align-items:start}
+.wiki-variant[data-stages] .stage-tabs,.wiki-variant[data-stages] .stage-head{grid-column:1/-1}
+.wiki-variant[data-stages] .stage-thumbs{flex-direction:column;flex-wrap:nowrap;max-height:720px;overflow-y:auto}
+.wiki-variant[data-stages] .stage-thumb{width:100%}
+}
+</style>
 </body>
 </html>
