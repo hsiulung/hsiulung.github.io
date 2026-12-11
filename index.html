@@ -81,23 +81,30 @@
 .shelf-decor{flex:0 0 auto;align-self:flex-end;margin-left:auto;padding-left:.6rem;line-height:0}
 .shelf-decor svg{height:96px;width:auto}
 .shelf-decor.wide svg{height:104px}
-/* 待辦層右側：紙堆＋牆上便條（取代橫疊書／月亮燈／時鐘裝飾） */
+/* 待辦層右側：紙堆＋牆上便條（與隔壁最近完成同款：橫線紙＋圖釘＋膠帶感＋重疊） */
+/* 注意：不可用 cursive/serif，Windows 中文會落到標楷體；手寫感靠微傾＋小字＋字距 */
 .todo-paper{position:relative;flex:1 1 300px;min-width:280px;max-width:460px;height:178px;align-self:flex-end;margin-left:auto}
-.todo-sticky{position:absolute;z-index:3;width:118px;padding:.55rem .6rem .5rem;color:#3a3122;font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive,"Noto Serif TC",serif;font-weight:700;line-height:1.35;text-align:center;border-radius:2px 2px 10px 2px;box-shadow:0 6px 12px rgba(36,32,28,.25)}
-.todo-sticky::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#c0392b 45%,#7b1d12);box-shadow:0 2px 3px rgba(0,0,0,.35)}
-.todo-sticky.wealth{top:2px;left:6%;background:linear-gradient(175deg,#fff3a6,#f7df7a);font-size:1.18rem;letter-spacing:.12em;transform:rotate(-4deg)}
-.todo-sticky.vacation{top:12px;left:42%;background:linear-gradient(175deg,#ffe3ec,#f9c6d8);font-size:1.02rem;letter-spacing:.08em;transform:rotate(3deg)}
+.todo-sticky{position:absolute;width:112px;padding:.85rem .55rem .65rem;color:#3a3122;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;font-size:.8rem;font-weight:600;line-height:20px;letter-spacing:.06em;text-align:center;border-radius:2px 2px 12px 2px;box-shadow:0 7px 14px rgba(36,32,28,.22),inset 0 12px 0 rgba(255,255,255,.35);transition:transform .2s ease,box-shadow .2s ease}
+.todo-sticky::before{content:"";position:absolute;z-index:2;top:-7px;left:50%;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#c0392b 45%,#7b1d12);box-shadow:0 3px 4px rgba(0,0,0,.35),inset 0 -2px 3px rgba(0,0,0,.3)}
+.todo-sticky::after{content:"";position:absolute;right:0;bottom:0;width:16px;height:16px;border-radius:12px 0 2px 0;background:linear-gradient(315deg,rgba(36,32,28,.18) 0 49%,rgba(255,255,255,.55) 50% 100%)}
+.todo-sticky:hover{transform:rotate(0deg) translateY(-4px);box-shadow:0 14px 22px rgba(36,32,28,.28),inset 0 12px 0 rgba(255,255,255,.35);z-index:10!important}
+.todo-sticky.wealth{top:4px;left:10px;z-index:3;background:repeating-linear-gradient(0deg,transparent 0 19px,rgba(122,92,46,.20) 19px 20px),linear-gradient(175deg,#fff8dc,#f7e9b8);background-position:0 10px,0 0;font-size:.92rem;transform:rotate(-4deg)}
+.todo-sticky.vacation{top:36px;left:106px;z-index:4;background:repeating-linear-gradient(0deg,transparent 0 19px,rgba(170,90,110,.20) 19px 20px),linear-gradient(175deg,#ffeef3,#f9d3df);background-position:0 10px,0 0;font-size:.85rem;transform:rotate(2.5deg)}
 .todo-sticky.vacation::before{background:radial-gradient(circle at 35% 30%,#fff3c4,#c9a227 45%,#7a5c0e)}
-.todo-sticky.credit{top:6px;right:2%;width:132px;background:linear-gradient(175deg,#e8f2fb,#cfe3f5);font-size:.82rem;font-weight:600;transform:rotate(-2deg)}
-.todo-sticky.credit b{display:block;font-size:1rem;letter-spacing:.04em}
-.paper-stack{position:absolute;left:4%;right:2%;bottom:0;height:74px}
-.paper-stack i{position:absolute;left:0;right:0;bottom:0;height:64px;display:block;border-radius:2px;box-shadow:0 5px 10px rgba(36,32,28,.28)}
-.paper-stack i:nth-child(1){background:#e9e2d2;transform:rotate(-2.2deg) translateY(2px)}
-.paper-stack i:nth-child(2){background:#f3ecdc;transform:rotate(1.6deg) translate(8px,-5px)}
-.paper-stack i:nth-child(3){background:#fdfaf2;transform:rotate(-.8deg) translate(16px,-11px)}
-.paper-stack i:nth-child(4){background:repeating-linear-gradient(0deg,transparent 0 13px,rgba(90,120,160,.28) 13px 14px),linear-gradient(180deg,#fffdf6,#fbf4e2);background-position:0 12px,0 0;transform:rotate(.6deg) translate(24px,-17px)}
-.paper-stack i:nth-child(4)::after{content:"待辦待辦待辦……";position:absolute;top:8px;left:16px;color:#8a4a3a;font-family:"Segoe Print","Bradley Hand",cursive,"Noto Serif TC",serif;font-size:.82rem;font-weight:700;letter-spacing:.18em;transform:rotate(-1deg)}
-@media(max-width:700px){.todo-paper{min-width:250px;height:140px}.todo-sticky{width:96px}.todo-sticky.wealth{font-size:1rem}.todo-sticky.vacation{font-size:.9rem}.todo-sticky.credit{width:112px;font-size:.72rem}.paper-stack{height:58px}.paper-stack i{height:50px}}
+.todo-sticky.credit{top:6px;left:204px;z-index:5;width:124px;background:repeating-linear-gradient(0deg,transparent 0 19px,rgba(80,110,150,.20) 19px 20px),linear-gradient(175deg,#eef5fb,#d3e5f2);background-position:0 10px,0 0;font-size:.72rem;transform:rotate(-2deg)}
+.todo-sticky.credit b{display:block;font-size:.88rem;letter-spacing:.04em}
+/* 紙堆：一張張錯開的紙，邊框＋層層紙邊陰影＋橫線＋紅邊線＋折角，一看是紙 */
+.paper-stack{position:absolute;left:3%;right:4%;bottom:0;height:82px}
+.paper-stack i{position:absolute;left:0;right:0;bottom:0;height:62px;display:block;border:1px solid rgba(120,100,70,.35);border-radius:2px;background:#f3ecdc;box-shadow:0 2px 0 #e2d9c4,0 4px 0 #d8cdb2,0 9px 14px rgba(36,32,28,.25)}
+.paper-stack i:nth-child(1){background:#e9e2d2;transform:rotate(-3deg) translate(-6px,3px)}
+.paper-stack i:nth-child(2){background:#f6efe0;transform:rotate(2deg) translate(4px,-3px)}
+.paper-stack i:nth-child(3){background:repeating-linear-gradient(0deg,transparent 0 13px,rgba(90,120,160,.22) 13px 14px),linear-gradient(180deg,#fdfaf2,#f7efdc);background-position:0 10px,0 0;transform:rotate(-1.6deg) translate(12px,-8px)}
+.paper-stack i:nth-child(4){background:repeating-linear-gradient(0deg,transparent 0 13px,rgba(90,120,160,.22) 13px 14px),linear-gradient(180deg,#fffdf6,#fbf4e2);background-position:0 10px,0 0;transform:rotate(1.1deg) translate(20px,-13px)}
+.paper-stack i:nth-child(5){background:linear-gradient(90deg,transparent 0 34px,rgba(192,57,43,.35) 34px 35px,transparent 35px),repeating-linear-gradient(0deg,transparent 0 13px,rgba(90,120,160,.30) 13px 14px),linear-gradient(180deg,#fffef9,#fdf6e3);background-position:0 0,0 10px,0 0;transform:rotate(-.5deg) translate(28px,-18px)}
+.paper-stack i:nth-child(5)::before{content:"";position:absolute;top:0;right:0;width:18px;height:18px;background:linear-gradient(225deg,rgba(36,32,28,.16) 0 49%,#efe4c8 50% 100%);border-left:1px solid rgba(120,100,70,.3);border-bottom:1px solid rgba(120,100,70,.3)}
+.paper-stack i:nth-child(5)::after{content:"☐ 待辦　☐ 待辦　☐ 待辦……";position:absolute;top:9px;left:44px;color:#8a4a3a;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.1em;transform:rotate(-1deg);white-space:nowrap}
+@media(max-width:700px){.todo-paper{min-width:250px;height:150px}.todo-sticky{width:92px;padding:.75rem .45rem .55rem}.todo-sticky.wealth{left:2px;font-size:.82rem}.todo-sticky.vacation{left:82px;top:32px;font-size:.78rem}.todo-sticky.credit{left:162px;width:104px;font-size:.66rem}.todo-sticky.credit b{font-size:.78rem}.paper-stack{height:66px}.paper-stack i{height:50px}.paper-stack i:nth-child(5)::after{left:40px;font-size:.64rem}}
+@media(prefers-reduced-motion:reduce){.todo-sticky{transition:none}}
 :root[data-theme="dark"] .shelf-layer-label{color:#f0e6d6}
 @media(max-width:700px){.study-shelf .front-book{width:84px}.study-shelf .book-spine{height:140px!important;width:30px!important}.shelf-decor svg{height:72px}.shelf-decor.wide svg{height:78px}}
 </style>
@@ -162,10 +169,10 @@
 <span class="todo-sticky wealth">財富自由！</span>
 <span class="todo-sticky vacation">好想放假～</span>
 <span class="todo-sticky credit">製作模型<b>neon × Muse</b></span>
-<span class="paper-stack" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+<span class="paper-stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
 </div>
 </div></div>
-<p class="shelf-legend">虛線書脊＝規劃未完短篇（藍月後傳02／05續補／06・南都前傳00／黑街二部曲／外傳06），點書脊看書櫃詳情；待辦事項為籌備中的筆記與研究。</p></section><aside class="note-wall" aria-label="最近完成"><h2>最近完成 <span style="color:#c0392b;font-family:cursive;transform:rotate(-6deg);display:inline-block">完成!</span></h2><ul class="news-list" id="news-list">
+<p class="shelf-legend">虛線書脊＝規劃未完短篇（藍月後傳02／05續補／06・南都前傳00／黑街二部曲／外傳06），點書脊看書櫃詳情；待辦事項為籌備中的筆記與研究。</p></section><aside class="note-wall" aria-label="最近完成"><h2>最近完成 <span style="color:#c0392b;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;font-size:.85em;font-weight:700;transform:rotate(-6deg);display:inline-block">完成!</span></h2><ul class="news-list" id="news-list">
         <li><time datetime="2026-12">2026年12月</time><span>南都外傳短篇05 賽西亞的長夜：裘達斯．賽西亞外傳</span></li>
         <li><time datetime="2026-11">2026年11月</time><span>南都外傳短篇03 消失的那三日[R18]</span></li>
         <li><time datetime="2026-10">2026年10月</time><span>南都外傳短篇04.1 影之精靈王：諾姆．萊茵斯外傳</span></li>
