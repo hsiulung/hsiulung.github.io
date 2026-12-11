@@ -64,3 +64,4 @@ details>summary{display:flex;justify-content:space-between;align-items:center;pa
 .wiki-detail{padding-top:1rem;padding-bottom:1rem}
 .wiki-detail-top{gap:1rem}
 .stage-thumbs{gap:.7rem}
+.setting-btn{writing-mode:horizontal-tb!important;white-space:nowrap;margin-right:.4rem}
