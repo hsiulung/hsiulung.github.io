@@ -301,6 +301,10 @@ summary.wiki-route-summary::marker,summary.wiki-route-summary::-webkit-details-m
 .stage-tab{border:none!important;background:transparent!important;border-radius:0!important;padding:0 2px 7px!important;color:inherit!important}
 .stage-tab.on{border-bottom:3px solid var(--wiki-accent,#2c4c70)!important;font-weight:700;color:inherit!important}
 .stage-tab:hover{transform:none;border-bottom:3px solid var(--wiki-accent,#2c4c70)!important}
+/* wiki-switch線條 */
+.wiki-switch{display:flex;gap:18px;border-bottom:1px solid var(--border);justify-content:flex-end}
+.wiki-switch button{border:none!important;background:transparent!important;border-radius:0!important;padding:0 2px 7px!important;font-family:var(--font-serif);cursor:pointer;color:inherit}
+.wiki-switch button.on{border-bottom:3px solid var(--wiki-accent,#2c4c70)!important;font-weight:700}
 </style>
 </head>
 <body class="wiki-page">
@@ -667,7 +671,7 @@ function detailHtml(c, route) {
 }
 
 function stageSwitch(c){ var g=CHAR_GRADES[c.name]; if(!g) return ''; if(!g[2]) return '<p class="wiki-stage-note">'+esc(g[0][0])+'・六維分級 EX～C</p>';
- return '<div class="wiki-switch" data-stage-switch>' + g[0].map(function(lb,i){ return '<button type="button" data-stage="'+i+'" class="'+(i===1?'on':'')+'">'+esc(lb)+'</button>'; }).join('') + '</div>'; }
+ return '<div class="wiki-switch" data-stage-switch>' + g[0].map(function(lb,i){ return '<button type="button" data-stage="'+i+'" class="'+(i===0?'on':'')+'">'+esc(lb)+'</button>'; }).join('') + '</div>'; }
 function variantBlock(c){ var slug=SLUGS[c.name]; var stages=CHAR_STAGES[slug]; if(!stages){ var vs=CHAR_VARIANTS[slug]; if(!vs||!vs.length) return ''; stages=[{"name":"立繪","items":vs}]; }
   var st=stages[0];
   return '<div class="wiki-variant" data-stages="'+esc(JSON.stringify(stages))+'" data-stage-idx="0" data-charname="'+esc(c.name)+'"><h4>設定・衣櫃</h4>' +
