@@ -728,5 +728,9 @@ document.querySelectorAll('.stage-main img').forEach(function(im){im.style.curso
 })();
 </script>
 <script>document.querySelectorAll('.wiki-nav a').forEach(function(a){a.addEventListener('click',function(){document.querySelectorAll('.wiki-nav a').forEach(function(x){x.classList.remove('on')});a.classList.add('on');});});</script>
+<style>
+body .stage-tabs .stage-tab,body .wiki-cp-section .stage-tabs .stage-tab{border:none!important;background:transparent!important;border-radius:0!important;padding:0 2px 7px!important;color:inherit!important;box-shadow:none!important}
+body .stage-tabs .stage-tab.on,body .wiki-cp-section .stage-tabs .stage-tab.on{border-bottom:3px solid var(--wiki-accent,#2c4c70)!important;background:transparent!important;color:inherit!important;font-weight:700}
+</style>
 </body>
 </html>
