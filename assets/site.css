@@ -1601,3 +1601,16 @@ a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:
 .detail-main .detail-nav{margin-top:1.6rem}
 .detail-close-x{font-size:1.5rem;line-height:1;padding:.2rem .7rem}
 @media(max-width:700px){.detail-layout{grid-template-columns:1fr}.detail-side{position:static;max-width:220px}}
+
+/* 本篇主角圓頭像＋CP美術館縮圖預覽 */
+.detail-cast,.detail-cp{margin-top:1.2rem}
+.detail-cast-h{font-family:var(--font-serif);font-weight:700;margin:0 0 .6rem}
+.detail-cast-row{display:flex;flex-wrap:wrap;gap:1rem}
+.cast-one{display:flex;flex-direction:column;align-items:center;gap:.35rem;width:76px;text-align:center}
+.cast-one img,.cast-initial{width:68px;height:68px;border-radius:50%;object-fit:cover;object-position:top center;border:2px solid var(--border-strong,var(--border));background:var(--surface-alt)}
+.cast-initial{display:inline-flex;align-items:center;justify-content:center;font-family:var(--font-serif);font-size:1.4rem;color:var(--ink-soft)}
+.cast-name{font-size:.84rem;font-weight:600}
+.detail-cp-row{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem}
+.detail-cp-row img{width:104px;height:78px;object-fit:cover;border-radius:9px;border:1px solid var(--border);transition:transform .15s ease}
+.detail-cp-row a:hover img{transform:translateY(-2px)}
+.detail-cp-more{font-size:.88rem;color:var(--accent);text-decoration:none;font-weight:700}

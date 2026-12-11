@@ -344,6 +344,50 @@
       detail.querySelector('.detail-panel').scrollTop = 0;
     }
 
+    var CAST_AVATARS = {
+      bluemoon: { '亞德': 'adel.jpg', '斐斯特蕾雅': 'zijing.jpg', '紫晶': 'zijing.jpg', '聖': 'sheng.jpg', '珞緹雅': 'luotiya.jpg', '由希': 'youxi.jpg', '琉璃': 'liuli.jpg', '尤爾': 'youer.jpg', '伊芙蕾希雅': 'eve.jpg', '龍': 'long.jpg', '徹': 'che.jpg', '翼姬': 'yiji.jpg', '艾歐娜': 'aiona.jpg', '沙': 'sha.jpg', '龍翔': 'longxiang.jpg', '龍霞': 'ryushia.jpg' },
+      nandu: { '曼德爾': 'mandel.jpg', '伊文潔琳': 'evangeline.jpg', '克洛托': 'krato.jpg', '希爾達': 'hilda.jpg', '裘達斯': 'judas.jpg', '瑟爾芬': 'serfin.jpg' },
+      requiem: { '伊羅': 'iro.jpg', '芙妮塔': 'funita.jpg', '艾昂': 'aion.jpg', '芙蕾雅': 'freya.jpg' }
+    };
+    var CP_GALLERY = {
+      '龍組': { icon: '🐉', wiki: 'wiki/bluemoon/', count: 17, thumbs: ['龍組-拼貼約會-1.jpg', '龍組-整理儀容-1.jpg', '龍組-月夜花園-1.jpg', '龍組-玫瑰餵食-1.jpg'] },
+      '黑森林': { icon: '🌲', wiki: 'wiki/bluemoon/', count: 2, thumbs: ['黑森林-約會互動-1.jpg', '黑森林-約會互動-2.jpg'] },
+      '四人組': { icon: '🍵', wiki: 'wiki/bluemoon/', count: 2, thumbs: ['四人組-下午茶-1.jpg', '四人組-下午茶-2.jpg'] },
+      '公主騎士': { icon: '👑', wiki: 'wiki/bluemoon/', count: 7, thumbs: ['公主騎士-約會-1.jpg', '公主騎士-宴會-1.jpg', '公主騎士-訂婚-1.jpg', '公主騎士-共舞-1.jpg'] },
+      '琉璃尤爾': { icon: '💎', wiki: 'wiki/bluemoon/', count: 8, thumbs: ['琉璃尤爾-溫室-1.jpg', '琉璃尤爾-市集-1.jpg', '琉璃尤爾-卡面-1.jpg', '琉璃尤爾-情感互動-1.jpg'] },
+      '冰火組': { icon: '🔥', wiki: 'wiki/nandu/', count: 50, thumbs: ['adult-冰火日常-1.jpg', 'adult-壁爐魔法食物-1.jpg', 'child-卡牌冰火對決-1.jpg', 'child-吃魔法食物-1.jpg'] }
+    };
+    function detailCastHtml(b) {
+      var s = b.series;
+      var names = String(b.groupLabel || '').split('×').map(function (n) {
+        return n.replace(/[（(].*$/, '').trim().split(/\s+/).pop();
+      }).filter(function (n) { return n && n.length <= 6; });
+      var cpKey = CP_GALLERY[b.groupKey] ? b.groupKey
+        : (b.tags || []).filter(function (t) { return CP_GALLERY[t]; })[0];
+      if (!names.length && !cpKey) return '';
+      var avatars = (CAST_AVATARS[s.id] || {});
+      var cast = names.length
+        ? '<div class="detail-cast"><p class="detail-cast-h">本篇主角</p><div class="detail-cast-row">' +
+          names.map(function (n) {
+            var img = avatars[n];
+            return '<span class="cast-one">' + (img
+              ? '<img src="' + esc(root + 'wiki/' + s.id + '/assets/characters/' + img) + '" alt="' + esc(n) + '" loading="lazy">'
+              : '<span class="cast-initial" aria-hidden="true">' + esc(n.slice(0, 1)) + '</span>') +
+              '<span class="cast-name">' + esc(n) + '</span></span>';
+          }).join('') + '</div></div>'
+        : '';
+      var cp = '';
+      if (cpKey) {
+        var g = CP_GALLERY[cpKey];
+        cp = '<div class="detail-cp"><p class="detail-cast-h">' + g.icon + esc(cpKey) + '</p>' +
+          '<div class="detail-cp-row">' + g.thumbs.map(function (t) {
+            return '<a href="' + esc(root + g.wiki + '#wiki-cp') + '"><img src="' + esc(root + g.wiki + 'assets/cp/' + t) + '" alt="' + esc(cpKey) + '美術館" loading="lazy"></a>';
+          }).join('') +
+          '<a class="detail-cp-more" href="' + esc(root + g.wiki + '#wiki-cp') + '">看全部 ' + g.count + ' 張 →</a></div></div>';
+      }
+      return cast + cp;
+    }
+
     function detailHtml(b) {
       var s = b.series, idx = s.books.indexOf(b);
       var prev = s.books[idx - 1], next = s.books[idx + 1];
@@ -386,11 +430,12 @@
           (b.isMain && s.hook ? '<p class="detail-text" style="font-family:var(--font-serif);font-size:1.08rem;color:var(--accent)">' + esc(s.hook) + '</p>' : '') +
           '<div class="detail-text">' + S.block(b.body) + '</div>' +
           (b.penanaToc && b.penanaToc.length
-            ? '<details class="penana-toc"><summary>收錄篇章・Penana 目錄（' + b.penanaToc.length + ' 篇）</summary>' +
+            ? '<details class="penana-toc"><summary>收錄篇章（' + b.penanaToc.length + ' 篇）</summary>' +
               '<ol>' + b.penanaToc.map(function (t) {
                 return '<li><a href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t.title) + ' <span aria-hidden="true">↗</span></a></li>';
               }).join('') + '</ol></details>'
             : '') +
+          detailCastHtml(b) +
           '<div class="detail-nav">' +
             (prev ? '<button class="btn-outline" type="button" data-book="' + esc(prev.id) + '">← 上一冊</button>' : '<span></span>') +
             (next ? '<button class="btn-outline" type="button" data-book="' + esc(next.id) + '">下一冊 →</button>' : '<span></span>') +
