@@ -64,14 +64,13 @@
       <div class="section-title" style="margin-top:1.4rem;padding-top:1.15rem;">
         <div><h2>最新動態</h2><p>近期完成與進行中的作品。</p></div>
       </div>
-      <ul class="news-list">
+      <ul class="news-list" id="news-list">
         <li><time>2026</time><span>《貓的迷途》完成——坎提西諾爾新篇</span></li>
         <li><time>完結</time><span>《藍月傳說》本傳 17 冊完結，外傳・後傳持續補完</span></li>
         <li><time>連載中</time><span>《南都冒險譚》本傳與黑街二部曲、外傳撰寫中</span></li>
         <li><time>完結</time><span>《獻給人偶的安魂曲》《費南伊連的新娘》完結，電子書上架讀墨</span></li>
         <li><time>籌備中</time><span>投資筆記・生活日誌預計於方格子（Vocus）連載</span></li>
       </ul>
-      <blockquote class="home-quote" id="home-quote"></blockquote>
     </section>
 
     <section aria-label="個人網站分館導覽">
@@ -171,14 +170,20 @@
   <script src="./assets/site.js?v=20261211e"></script>
   <script src="./assets/shelf.js?v=20261211e"></script>
   <script>
-    (function () {
-      var quotes = [
-        '故事的開頭往往來自一個安靜的畫面：高塔上的黑髮少年、雪夜裡的銀髮刺客、或是只會在午後現身的少女。',
-        '我寫字，是為了陪他們把未竟的旅途走完。'
-      ];
-      var el = document.getElementById('home-quote');
-      if (el) el.textContent = '「' + quotes[Math.floor(Math.random() * quotes.length)] + '」';
-    })();
+    fetch('https://docs.google.com/spreadsheets/d/1NDTAhV6rboodyjhhOTK7ItFosFJtS7Pg8OM2vKfjqt8/gviz/tq?tqx=out:json&sheet=' + encodeURIComponent('最新動態'))
+      .then(function (r) { return r.text(); })
+      .then(function (t) {
+        var j = JSON.parse(t.substring(t.indexOf('{'), t.lastIndexOf('}') + 1));
+        var rows = j.table.rows.slice(1).map(function (r) {
+          return r.c.map(function (c) { return c && c.v != null ? String(c.v) : ''; });
+        }).filter(function (r) { return r[1]; });
+        if (!rows.length) return;
+        document.getElementById('news-list').innerHTML = rows.map(function (r) {
+          var esc = function (x) { return x.replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+          var body = r[2] ? '<a href="' + esc(r[2]) + '" target="_blank" rel="noopener noreferrer">' + esc(r[1]) + '</a>' : esc(r[1]);
+          return '<li><time>' + esc(r[0]) + '</time><span>' + body + '</span></li>';
+        }).join('');
+      }).catch(function () {});
   </script>
 </body>
 </html>
