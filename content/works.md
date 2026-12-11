@@ -30,6 +30,7 @@
 
 ### 藍月傳說（本傳總覽 Vol.01–17）
 - id: bluemoon-main
+- 封面: cover-bluemoon-main.svg
 - 角色組: 本傳｜亞德 × 由希 × 龍
 - 類型: 本傳
 - 字數: 173.0
@@ -54,6 +55,7 @@
 
 ### 藍月 01｜塔內的王子殿下
 - id: bluemoon-v01
+- 封面: cover-bluemoon-v01.svg
 - 角色組: 本傳｜亞德 × 由希
 - 分冊LOGO: bluemoon-v01.png
 - 類型: 本傳分冊
@@ -71,6 +73,7 @@
 
 ### 藍月 02｜叛逆的聖者
 - id: bluemoon-v02
+- 封面: cover-bluemoon-v02.svg
 - 角色組: 本傳｜亞德 × 由希
 - 類型: 本傳分冊
 - 編號: 藍月02
@@ -87,6 +90,7 @@
 
 ### 藍月 03｜汙穢的聖女
 - id: bluemoon-v03
+- 封面: cover-bluemoon-v03.svg
 - 角色組: 本傳｜亞德 × 由希
 - 類型: 本傳分冊
 - 編號: 藍月03
@@ -103,6 +107,7 @@
 
 ### 藍月 04｜水沒都市
 - id: bluemoon-v04
+- 封面: cover-bluemoon-v04.svg
 - 角色組: 本傳｜亞德 × 由希
 - 分冊LOGO: bluemoon-v04.png
 - 類型: 本傳分冊
@@ -120,6 +125,7 @@
 
 ### 藍月 05｜混沌之子
 - id: bluemoon-v05
+- 封面: cover-bluemoon-v05.svg
 - 角色組: 本傳｜亞德 × 由希
 - 分冊LOGO: bluemoon-v05.png
 - 類型: 本傳分冊
@@ -137,6 +143,7 @@
 
 ### 藍月 06｜不滅的龍
 - id: bluemoon-v06
+- 封面: cover-bluemoon-v06.svg
 - 角色組: 本傳｜亞德 × 由希
 - 分冊LOGO: bluemoon-v06.png
 - 類型: 本傳分冊
@@ -154,6 +161,7 @@
 
 ### 藍月 07｜水都的亡靈
 - id: bluemoon-v07
+- 封面: cover-bluemoon-v07.svg
 - 角色組: 本傳｜亞德 × 由希
 - 分冊LOGO: bluemoon-v07.png
 - 類型: 本傳分冊
@@ -171,6 +179,7 @@
 
 ### 藍月 08｜聖女的回歸
 - id: bluemoon-v08
+- 封面: cover-bluemoon-v08.svg
 - 角色組: 本傳｜亞德 × 龍
 - 分冊LOGO: bluemoon-v08.png
 - 類型: 本傳分冊
@@ -188,6 +197,7 @@
 
 ### 藍月 09｜掌心裡的暖陽
 - id: bluemoon-v09
+- 封面: cover-bluemoon-v09.svg
 - 角色組: 本傳｜亞德 × 龍
 - 分冊LOGO: bluemoon-v09.png
 - 類型: 本傳分冊
@@ -205,6 +215,7 @@
 
 ### 藍月 10｜黎明的號角
 - id: bluemoon-v10
+- 封面: cover-bluemoon-v10.svg
 - 角色組: 本傳｜亞德 × 龍
 - 分冊LOGO: bluemoon-v10.png
 - 類型: 本傳分冊
@@ -222,6 +233,7 @@
 
 ### 藍月 11｜遲暮的獅子
 - id: bluemoon-v11
+- 封面: cover-bluemoon-v11.svg
 - 角色組: 本傳｜亞德 × 龍
 - 分冊LOGO: bluemoon-v11.png
 - 類型: 本傳分冊
@@ -239,6 +251,7 @@
 
 ### 藍月 12｜奧羅拉的晨曦
 - id: bluemoon-v12
+- 封面: cover-bluemoon-v12.svg
 - 角色組: 本傳｜亞德 × 龍
 - 分冊LOGO: bluemoon-v12.png
 - 類型: 本傳分冊
@@ -256,6 +269,7 @@
 
 ### 藍月 13｜深淵的凝視
 - id: bluemoon-v13
+- 封面: cover-bluemoon-v13.svg
 - 角色組: 本傳｜亞德 × 龍
 - 分冊LOGO: bluemoon-v13.png
 - 類型: 本傳分冊
@@ -273,6 +287,7 @@
 
 ### 藍月 14｜群魔的盛宴
 - id: bluemoon-v14
+- 封面: cover-bluemoon-v14.svg
 - 角色組: 本傳｜亞德 × 龍
 - 分冊LOGO: bluemoon-v14.png
 - 類型: 本傳分冊
@@ -290,6 +305,7 @@
 
 ### 藍月 15｜滄雨的魔王陛下
 - id: bluemoon-v15
+- 封面: cover-bluemoon-v15.svg
 - 角色組: 本傳｜亞德 × 龍
 - 分冊LOGO: bluemoon-v15.png
 - 類型: 本傳分冊
@@ -307,6 +323,7 @@
 
 ### 藍月 16｜霧都的紅色惡靈
 - id: bluemoon-v16
+- 封面: cover-bluemoon-v16.svg
 - 角色組: 本傳｜亞德 × 龍
 - 分冊LOGO: bluemoon-v16.png
 - 類型: 本傳分冊
@@ -324,6 +341,7 @@
 
 ### 藍月 17｜神代的終焉
 - id: bluemoon-v17
+- 封面: cover-bluemoon-v17.svg
 - 角色組: 本傳｜亞德 × 龍
 - 分冊LOGO: bluemoon-v17.png
 - 類型: 本傳分冊
@@ -341,6 +359,7 @@
 
 ### 前傳｜諸神的惡作劇
 - id: bluemoon-gods
+- 封面: cover-bluemoon-gods.svg
 - 書封: cover-bluemoon-gods.svg
 - 類型: 外傳
 - 編號: 前傳00
@@ -359,6 +378,7 @@
 
 ### 外傳 01｜初雪消融之夏
 - id: bluemoon-snow
+- 封面: cover-bluemoon-snow.svg
 - 分冊LOGO: bluemoon-snow.png
 - 書封: cover-bluemoon-snow.svg
 - 類型: 外傳
@@ -383,6 +403,7 @@
 
 ### 外傳 02｜罪詠 × 罪衍
 - id: bluemoon-sin
+- 封面: cover-bluemoon-sin.svg
 - 分冊LOGO: bluemoon-sin.png
 - 書封: cover-bluemoon-sin.svg
 - 類型: 外傳
@@ -407,6 +428,7 @@
 
 ### 外傳 03｜女武神的黑玫瑰
 - id: bluemoon-rose
+- 封面: cover-bluemoon-rose.svg
 - 分冊LOGO: bluemoon-rose.png
 - 書封: cover-bluemoon-rose.svg
 - 類型: 外傳
@@ -427,6 +449,7 @@
 
 ### 後傳 01｜異端的精靈與無名龍王
 - id: bluemoon-heresy
+- 封面: cover-bluemoon-heresy.svg
 - 分冊LOGO: bluemoon-heresy.png
 - 書封: cover-bluemoon-heresy.svg
 - 類型: 後傳
@@ -447,6 +470,7 @@
 
 ### 後傳 02｜常悠的國王陛下
 - id: bluemoon-king
+- 封面: cover-bluemoon-king.svg
 - 書封: cover-bluemoon-king.svg
 - 類型: 後傳
 - 編號: 後傳02
@@ -466,6 +490,7 @@
 
 ### 後傳 03｜花組後傳
 - id: bluemoon-flower
+- 封面: cover-bluemoon-flower.svg
 - 書封: cover-bluemoon-flower.svg
 - 類型: 後傳
 - 編號: 後傳03
@@ -485,6 +510,7 @@
 
 ### 後傳 04｜常悠的龍妃大人
 - id: bluemoon-dragonbride
+- 封面: cover-bluemoon-dragonbride.svg
 - 分冊LOGO: bluemoon-dragonbride.png
 - 書封: cover-bluemoon-dragonbride.svg
 - 類型: 後傳
@@ -505,6 +531,7 @@
 
 ### 後傳 05｜神之子與魔女
 - id: bluemoon-credit
+- 封面: cover-bluemoon-credit.svg
 - 分冊LOGO: bluemoon-child.png
 - 書封: cover-bluemoon-child.svg
 - 類型: 後傳
@@ -525,6 +552,7 @@
 
 ### 後傳 06｜神之子的教學時間
 - id: bluemoon-teach
+- 封面: cover-bluemoon-teach.svg
 - 類型: 後傳
 - 編號: 後傳06
 - 印象圖: plate-bm-child.svg
@@ -543,6 +571,7 @@
 
 ### 後傳 07｜貓的迷途
 - id: bluemoon-cat
+- 封面: cover-bluemoon-cat.svg
 - 分冊LOGO: bluemoon-cat.png
 - 書封: cover-bluemoon-cat.svg
 - 類型: 後傳
@@ -577,6 +606,7 @@
 
 ### 南都冒險譚（本傳總覽）
 - id: nandu-main
+- 封面: cover-nandu-main.svg
 - 角色組: 克洛托 × 希爾達｜冰火組｜曼德爾 × 伊文潔琳
 - 類型: 本傳
 - 字數: 48.0
@@ -601,6 +631,7 @@
 
 ### 南都 01｜遺失的聖劍埃爾薩梅
 - id: nandu-v1
+- 封面: cover-nandu-v1.svg
 - 角色組: 冰火組｜克洛托 × 希爾達 × 狄蘭
 - 類型: 本傳分冊
 - 編號: 南都01
@@ -619,6 +650,7 @@
 
 ### 南都 02｜親愛的瑟爾芬陛下
 - id: nandu-v2
+- 封面: cover-nandu-v2.svg
 - 角色組: 冰火組｜曼德爾 × 伊文潔琳 × 裘達斯 × 瑟爾芬
 - 類型: 本傳分冊
 - 編號: 南都02
@@ -637,6 +669,7 @@
 
 ### 南都 03｜安息之森的魔女閣下・上
 - id: nandu-v3
+- 封面: cover-nandu-v3.svg
 - 角色組: 冰火組｜曼德爾 × 伊文潔琳 × 裘達斯 × 瑟爾芬
 - 類型: 本傳分冊
 - 編號: 南都03
@@ -653,6 +686,7 @@
 
 ### 南都 04｜安息之森的魔女閣下・下
 - id: nandu-v4
+- 封面: cover-nandu-v4.svg
 - 角色組: 冰火組｜曼德爾 × 伊文潔琳
 - 類型: 本傳分冊
 - 編號: 南都04
@@ -669,6 +703,7 @@
 
 ### 南都 05｜親愛的魔女小姐
 - id: nandu-v5
+- 封面: cover-nandu-v5.svg
 - 角色組: 冰火組｜曼德爾 × 伊文潔琳
 - 類型: 本傳分冊
 - 編號: 南都05
@@ -685,6 +720,7 @@
 
 ### 黑街二部曲・上《囚徒十三》
 - id: nandu-bs1
+- 封面: cover-nandu-bs1.svg
 - 角色組: 黑街組｜曼德爾
 - 類型: 本傳分冊
 - 編號: 黑街上
@@ -702,6 +738,7 @@
 
 ### 黑街二部曲・下《第一守夜人》
 - id: nandu-bs2
+- 封面: cover-nandu-bs2.svg
 - 角色組: 黑街組｜阿斯塔
 - 類型: 本傳分冊
 - 編號: 黑街下
@@ -719,6 +756,7 @@
 
 ### 外傳 01｜魔女閣下的安眠藥方
 - id: nandu-sleep
+- 封面: cover-nandu-sleep.svg
 - 角色組: 冰火組｜曼德爾 × 伊文潔琳
 - 類型: 外傳
 - 編號: 外傳01
@@ -734,6 +772,7 @@
 
 ### 外傳 02｜我們的英雄王
 - id: nandu-hero
+- 封面: cover-nandu-hero.svg
 - 角色組: 少年冒險篇｜曼德爾、愛妲、可麗初遇組隊
 - 類型: 外傳
 - 編號: 外傳02
@@ -749,6 +788,7 @@
 
 ### 外傳 03｜消失的那三日
 - id: nandu-three
+- 封面: cover-nandu-three.svg
 - 角色組: 冰火組｜曼德爾 × 伊文潔琳
 - 類型: 外傳
 - 編號: 外傳03
@@ -764,6 +804,7 @@
 
 ### 外傳 04｜影之精靈王
 - id: nandu-gnome
+- 封面: cover-nandu-gnome.svg
 - 角色組: 諾姆外傳
 - 類型: 外傳
 - 編號: 外傳04
@@ -779,6 +820,7 @@
 
 ### 外傳 05｜賽西亞的長夜
 - id: nandu-cecia
+- 封面: cover-nandu-cecia.svg
 - 角色組: 裘達斯外傳
 - 類型: 外傳
 - 編號: 外傳05
@@ -794,6 +836,7 @@
 
 ### 前傳 00｜風之精靈女王
 - id: nandu-pre00
+- 封面: cover-nandu-pre00.svg
 - 角色組: 瑟爾芬外傳
 - 類型: 前傳
 - 編號: 前傳00
@@ -810,6 +853,7 @@
 
 ### 外傳 06｜黑街的向陽之花
 - id: nandu-s06
+- 封面: cover-nandu-s06.svg
 - 角色組: 黑街組｜妮娜
 - 類型: 外傳
 - 編號: 外傳06
@@ -826,6 +870,7 @@
 
 ### 外傳 07｜冰雪女王與籠中暴君
 - id: nandu-s07
+- 封面: cover-nandu-s07.svg
 - 角色組: 妮娜外傳
 - 類型: 外傳
 - 編號: 外傳07
@@ -842,6 +887,7 @@
 
 ### 外傳 09｜黑主夫人塔塔妮外傳
 - id: nandu-tatani
+- 封面: cover-nandu-tatani.svg
 - 角色組: 塔塔妮夫人外傳
 - 類型: 外傳
 - 編號: 外傳09
@@ -858,6 +904,7 @@
 
 ### 後傳｜無與倫比的美味
 - id: nandu-delicious
+- 封面: cover-nandu-delicious.svg
 - 角色組: 冰火組｜曼德爾 × 伊文潔琳
 - 類型: 後傳
 - 編號: 後傳01
@@ -889,6 +936,7 @@
 
 ### 獻給人偶的安魂曲（本傳 Vol.01–04）
 - id: requiem-main
+- 封面: cover-requiem-main.svg
 - 角色組: 人偶師｜伊羅 ×芙妮塔）、聖者魔女（艾昂 × 芙蕾雅
 - 類型: 本傳
 - 字數: 41.2
@@ -908,6 +956,7 @@
 
 ### 安息 01｜人偶王子與夏之公主
 - id: requiem-v1
+- 封面: cover-requiem-v1.svg
 - 角色組: 人偶師｜伊羅 ×芙妮塔
 - 類型: 本傳分冊
 - 編號: 安息01
@@ -923,6 +972,7 @@
 
 ### 安息 02｜獻給您的鎮魂歌
 - id: requiem-v2
+- 封面: cover-requiem-v2.svg
 - 角色組: 人偶師｜伊羅 ×芙妮塔
 - 類型: 本傳分冊
 - 編號: 安息02
@@ -938,6 +988,7 @@
 
 ### 安息 03｜只為你盛開的人造花
 - id: requiem-v3
+- 封面: cover-requiem-v3.svg
 - 角色組: 人偶師｜伊羅 ×芙妮塔）、聖者魔女（艾昂 × 芙蕾雅
 - 類型: 本傳分冊
 - 編號: 安息03
@@ -953,6 +1004,7 @@
 
 ### 安息 04｜其名為神之劍
 - id: requiem-v4
+- 封面: cover-requiem-v4.svg
 - 角色組: 人偶師｜伊羅 ×芙妮塔）、聖者魔女（艾昂 × 芙蕾雅
 - 類型: 本傳分冊
 - 編號: 安息04
@@ -968,6 +1020,7 @@
 
 ### 外篇 I｜最後的聖者
 - id: requiem-saint
+- 封面: cover-requiem-saint.svg
 - 角色組: 聖者魔女｜艾昂 × 芙蕾雅
 - 類型: 外傳
 - 編號: 外傳01
@@ -983,6 +1036,7 @@
 
 ### 外篇 II｜聖者的漫步
 - id: requiem-walk
+- 封面: cover-requiem-walk.svg
 - 角色組: 聖者魔女｜艾昂 × 芙蕾雅
 - 類型: 番外
 - 編號: 番外01
@@ -1015,6 +1069,7 @@
 
 ### 費南伊連的新娘（本傳三部曲）
 - id: bride-main
+- 封面: cover-bride-main.svg
 - 角色組: 費南伊連｜拉米亞
 - 類型: 本傳
 - 收錄篇章: 第一部｜海利王宮與毒茶（約 10–15 萬字） | 第二部｜五十四日守城與玫瑰軍團（約 5–10 萬字） | 第三部｜返國復興與女王加冕（約 3–5 萬字）
@@ -1038,6 +1093,7 @@
 
 ### 後傳｜費南伊連的女王陛下
 - id: bride-queen
+- 封面: cover-bride-queen.svg
 - 角色組: 費南伊連｜拉米亞
 - 類型: 後傳
 - 編號: 後傳01
@@ -1057,7 +1113,7 @@
 
 ### 2020委託合集
 - id: commission-2020
-- 封面: cover-commission.svg
+- 封面: cover-commission-2020.svg
 - 類型: 委託合輯
 - 收錄篇章: 戰役 | 最珍貴的寶藏 | 最佳藥方 | 地下世界的狂歡日 | 約定好的未來 | 普通的男朋友 | 北方的冬季 | 騎士團長的休假日 | 永恆的見證 | 甜點中毒 | 不守約定 | Snow in Summer - 夏雪 | 深淵的凝視 | 意外的保護者 | 籠中樂園
 - 字數: 3.6
@@ -1088,7 +1144,7 @@
 
 ### 2021委託合集
 - id: commission-2021
-- 封面: cover-commission.svg
+- 封面: cover-commission-2021.svg
 - 類型: 委託合輯
 - 收錄篇章: 羽揚之日 | 聖人的冠冕 | 那些預料之外的 | 忘卻之日 | 生日禮物 | 過於甜膩之物 | 虛海的幻夢之中 | 笑容限定 | 虛偽的假面 | 以自由為名 | 忘卻之後 | 永夜的牢籠 | 所謂災星 | 光的盡頭 | 黑色誓約 | La Barbe bleue | 狐神娶親 | 新人守護者的工作 | 我們的輓歌 | 守望者的遠眺 | 災星的憂鬱 | 於光之中
 - 字數: 5.7
@@ -1126,7 +1182,7 @@
 
 ### 2023委託合集
 - id: commission-2023
-- 封面: cover-commission.svg
+- 封面: cover-commission-2023.svg
 - 類型: 委託合輯
 - 收錄篇章: 最大公約數 | 一日戀人
 - 字數: 0.7
@@ -1159,6 +1215,7 @@
 
 ### 坎提西諾爾（三部曲）
 - id: cantis-main
+- 封面: cover-cantis-main.svg
 - 角色組: 坎提｜森 × 亞爾弗列德 × 雅蒂斯 × 由希 × 特羅斯
 - 類型: 本傳
 - 字數: 20.6
@@ -1176,6 +1233,7 @@
 
 ### 坎提 01｜Cageling 籠中鳥
 - id: cantis-v1
+- 封面: cover-cantis-v1.svg
 - 角色組: 亞爾弗雷德 ×森
 - 類型: 本傳分冊
 - 編號: 坎提01
@@ -1194,6 +1252,7 @@
 
 ### 坎提 02｜雪櫻 Out of Cage
 - id: cantis-v2
+- 封面: cover-cantis-v2.svg
 - 角色組: 雅蒂斯 × 由希 × 特羅斯
 - 類型: 本傳分冊
 - 編號: 坎提02
@@ -1211,6 +1270,7 @@
 
 ### 坎提 03｜Canary 金絲雀
 - id: cantis-v3
+- 封面: cover-cantis-v3.svg
 - 角色組: 雅蒂斯 × 特羅斯 × 法卡斯
 - 類型: 本傳分冊
 - 編號: 坎提03
@@ -1226,6 +1286,7 @@
 
 ### I 番外｜籠與毒師、女王與騎士
 - id: cantis-cage
+- 封面: cover-cantis-cage.svg
 - 角色組: （BL）
 - 類型: 番外
 - 編號: 番外01
@@ -1242,6 +1303,7 @@
 
 ### II 番外｜戀愛中毒與黑貓的憂鬱
 - id: cantis-cat
+- 封面: cover-cantis-cat.svg
 - 角色組: 黑貓日常，BG
 - 類型: 番外
 - 編號: 番外02
@@ -1274,6 +1336,7 @@
 
 ### 冥王的契約渡鴉（全一冊）
 - id: hades-main
+- 封面: cover-hades-main.svg
 - 角色組: 渡鴉組｜格溫 × 艾利歐格
 - 類型: 本傳
 - 字數: 9.9
@@ -1301,7 +1364,7 @@
 
 ### 盜王（上）黑夜的王者
 - id: archive-daowang-1
-- 封面: cover-archive.svg
+- 封面: cover-archive-daowang-1.svg
 - Penana目錄: 黑夜的王者（1）=https://hackmd.io/@hsiulung/the-robber-01 | 黑夜的王者（2）=https://hackmd.io/@hsiulung/the-robber-02 | 黑夜的王者（3）=https://hackmd.io/@hsiulung/the-robber-03
 - 類型: 本傳
 - 字數: 8.8
@@ -1316,7 +1379,7 @@
 
 ### 盜王（下）危機四伏
 - id: archive-daowang-2
-- 封面: cover-archive.svg
+- 封面: cover-archive-daowang-2.svg
 - Penana目錄: 危機四伏（1）=https://hackmd.io/@hsiulung/the-robber-04 | 危機四伏（2）=https://hackmd.io/@hsiulung/the-robber-05 | 危機四伏（3）=https://hackmd.io/@hsiulung/the-robber-06 | 危機四伏（4）END=https://hackmd.io/@hsiulung/the-robber-07
 - 類型: 本傳
 - 字數: 7.8
@@ -1331,7 +1394,7 @@
 
 ### 短篇集
 - id: archive-shorts
-- 封面: cover-archive.svg
+- 封面: cover-archive-shorts.svg
 - 類型: 外傳
 - 收錄篇章: 水色夢幻城（2005） | 銀（2005） | 一百題挑戰-1（2008） | 一百題挑戰-2（2008） | 一百題挑戰-3（2008） | 一百題挑戰-4（2008） | 一百題挑戰-5（2008） | 短篇收集-1（2008–2010） | 愛麗絲雙子（2010） | 繃帶（2010） | 最初，所以最美（2010） | 桃花令（2010） | 驚蟄—桃始華（2010） | 鬼與少女（2010） | 守墓人（2010） | 四月一日（2010） | 多話的男子（2010） | 教皇（2010） | 盛裝舞步（2012） | 第一個追隨者（2021）
 - 字數: 9.6
@@ -1346,7 +1409,7 @@
 
 ### 二創短篇集
 - id: archive-fanfic
-- 封面: cover-archive.svg
+- 封面: cover-archive-fanfic.svg
 - 類型: 外傳
 - 收錄篇章: 人柱愛利絲（V家・2010） | 鬼與少女（V家・2011） | 那時候的南瓜派很難吃（二創・2016） | 不守約定（符文之子・2022） | 生日禮物（符文之子・2022） | 半睡的朝陽（符文之子・2022）
 - 字數: 1.9
@@ -1361,7 +1424,7 @@
 
 ### 新月的假面舞會（01）
 - id: archive-masquerade
-- 封面: cover-archive.svg
+- 封面: cover-archive-masquerade.svg
 - 類型: 番外
 - 字數: 0.3
 - 性向: BG
@@ -1375,7 +1438,7 @@
 
 ### 萊桑德的惡夢
 - id: archive-lysander
-- 封面: cover-archive.svg
+- 封面: cover-archive-lysander.svg
 - 類型: 番外
 - 字數: 0.6
 - 性向: BL
@@ -1389,7 +1452,7 @@
 
 ### Alias《一》木偶們的奇遇
 - id: archive-alias-1
-- 封面: cover-archive.svg
+- 封面: cover-archive-alias-1.svg
 - Penana目錄: 木偶們的奇遇（1）=https://hackmd.io/@hsiulung/110-alias01-1 | 木偶們的奇遇（2）=https://hackmd.io/@hsiulung/110-alias01-2 | 木偶們的奇遇（3）=https://hackmd.io/@hsiulung/110-alias01-3
 - 類型: 本傳
 - 字數: 7.9
@@ -1404,7 +1467,7 @@
 
 ### Alias《二》伊卡路斯之翼
 - id: archive-alias-2
-- 封面: cover-archive.svg
+- 封面: cover-archive-alias-2.svg
 - Penana目錄: 伊卡路斯之翼（1）=https://hackmd.io/@hsiulung/111-alias02-1 | 伊卡路斯之翼（2）=https://hackmd.io/@hsiulung/111-alias02-2 | 伊卡路斯之翼（3）=https://hackmd.io/@hsiulung/111-alias02-3
 - 類型: 本傳
 - 字數: 8.0
@@ -1419,7 +1482,7 @@
 
 ### Alias《三》雙胞胎（坑）
 - id: archive-alias-3
-- 封面: cover-archive.svg
+- 封面: cover-archive-alias-3.svg
 - Penana目錄: 雙胞胎=https://hackmd.io/@hsiulung/112-alias03-1
 - 類型: 本傳
 - 字數: 3.2
@@ -1434,7 +1497,7 @@ Alias 系列第三部，未完（坑），約 3.2 萬字存稿。
 
 ### 冒險者系列（坑集）
 - id: archive-adventurer
-- 封面: cover-archive.svg
+- 封面: cover-archive-adventurer.svg
 - Penana目錄: 雙界=https://hackmd.io/@hsiulung/100-twins-world | 黑闇的賢者=https://hackmd.io/@hsiulung/101-dark-sage | 死神骨罌=https://hackmd.io/@hsiulung/115-The-Death | 人類牧場=https://hackmd.io/@hsiulung/114-human-pasture | 天翼・第一部=https://hackmd.io/@hsiulung/102-god-wings | 最後的貴族（1）=https://hackmd.io/@hsiulung/113-TheLastVampire1 | 最後的貴族（2）=https://hackmd.io/@hsiulung/113-TheLastVampire2 | 最後的貴族（3）=https://hackmd.io/@hsiulung/113-TheLastVampire3 | 那米諾斯・戀章=https://hackmd.io/@hsiulung/107-crystal-nmns-love | 那米諾斯・歌章=https://hackmd.io/@hsiulung/108-crystal-nmns-sing
 - 類型: 外傳
 - 收錄篇章: 最後的血族 The Last Vampire（2010・坑） | 那米諾絲（2009・坑） | 雙界（2006・坑） | 人類牧場（2006・坑） | 天翼（2006・坑） | 黑暗的賢者（2006・坑） | 星空之國（2006・坑） | 死神骨罌（坑）
@@ -1450,7 +1513,7 @@ Alias 系列第三部，未完（坑），約 3.2 萬字存稿。
 
 ### 坎提西諾爾・坑與舊版
 - id: archive-cantis-old
-- 封面: cover-archive.svg
+- 封面: cover-archive-cantis-old.svg
 - 類型: 番外
 - 收錄篇章: 坎提西諾爾（舊版・2009） | 坎提西諾爾Ⅱ雪櫻（舊版・2009） | Cageling(SP) 不存在的假面（2011・暫停） | 坎提西諾爾Ⅲ Story Teller（2011・坑）
 - 字數: 21.9
@@ -1465,7 +1528,7 @@ Alias 系列第三部，未完（坑），約 3.2 萬字存稿。
 
 ### 藍月舊版（廢稿）
 - id: archive-bluemoon-old
-- 封面: cover-archive.svg
+- 封面: cover-archive-bluemoon-old.svg
 - 類型: 番外
 - 收錄篇章: 藍月2003版（藍月之秘／叛逆的聖者／黑暗視界／天人之鏡） | 藍月2009版（混沌之子／闇允／聖者） | 藍月2012版（1–8，含坑） | 藍月2021版（1–16，已出版） | 渾沌魔傳（2004） | 武聖皇（2009） | 風之華（2009）
 - 字數: 10.0

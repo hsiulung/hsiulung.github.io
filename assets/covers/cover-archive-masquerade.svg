@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b5744"/><stop offset="1" stop-color="#43352a"/></linearGradient></defs>
+<rect width="600" height="900" fill="url(#bg)"/>
+<rect x="34" y="34" width="532" height="832" fill="none" stroke="#d9c39a" stroke-width="3"/>
+<rect x="50" y="50" width="500" height="800" fill="none" stroke="#d9c39a" stroke-width="1" opacity=".7"/>
+<text x="300" y="170" text-anchor="middle" font-size="72" fill="#d9c39a">📚</text>
+<text x="300" y="238" text-anchor="middle" font-family="serif" font-size="27" letter-spacing="6" fill="#d9c39a">舊稿與短篇</text>
+<text x="300" y="272" text-anchor="middle" font-family="serif" font-size="17" letter-spacing="5" fill="#d9c39a" opacity=".85">ARCHIVE · V2026</text>
+<line x1="210" y1="312" x2="390" y2="312" stroke="#d9c39a"/>
+<text x="300" y="428" text-anchor="middle" font-family="serif" font-size="64" font-weight="bold" letter-spacing="4" fill="#f3e9d2">新月的假</text><text x="300" y="512" text-anchor="middle" font-family="serif" font-size="64" font-weight="bold" letter-spacing="4" fill="#f3e9d2">面舞會01</text>
+<text x="300" y="700" text-anchor="middle" font-family="serif" font-size="23" letter-spacing="4" fill="#d9c39a">番外</text>
+<text x="300" y="788" text-anchor="middle" font-family="serif" font-size="30" letter-spacing="6" fill="#f3e9d2">森千琉</text>
+</svg>
