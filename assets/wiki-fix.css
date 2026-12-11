@@ -74,3 +74,4 @@ details>summary{display:flex;justify-content:space-between;align-items:center;pa
 .wiki-mini-card{min-height:0!important}
 .wardrobe-btn{font-size:.85rem!important;padding:.35rem .9rem!important}
 .wiki-mini-card .name,.wiki-mini-card h3{text-shadow:0 1px 8px rgba(0,0,0,.8)}
+.wiki-mini-card{overflow:hidden}
