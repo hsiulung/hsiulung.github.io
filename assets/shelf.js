@@ -858,7 +858,7 @@
                 ? '<div class="wall-series-bookend" style="--wall-c:' + esc(seg.series.color) + '" aria-label="' + esc(seg.series.title) + '"><span class="wall-bookend-icon" aria-hidden="true">' + esc(SERIES_SHORT[seg.series.id] || '✦') + '</span><span class="wall-bookend-name">' + esc(seg.series.title) + '</span></div>'
                 : '';
               return bookend + '<div class="wall-seg" style="flex:' + seg.books.length + ' 1 0">' +
-                '<span class="wall-seg-label">' + esc(seg.label) + '</span>' +
+                '<span class="wall-seg-label">' + esc(seg.label === '黑街' ? '黑街二部曲' : seg.label) + '</span>' +
                 '<div class="wall-seg-books">' + seg.books.map(function (b) { return spineHtml(b, 'wall-spine', true); }).join('') + '</div></div>';
             }).join('<div class="wall-bookend" aria-hidden="true"></div>') + '</div><div class="shelf-plank wall-plank"></div>';
           }).join('') + '</section>';
