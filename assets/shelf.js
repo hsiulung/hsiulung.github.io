@@ -840,6 +840,8 @@
             return;
           }
           var rest = seg.books.slice(), first = true;
+          /* 分類盡量不切斷：剩餘空位不到該分類一半就整段換下一層 */
+          if (curCount > 0 && rest.length <= max && (max - curCount) < rest.length / 2) flush();
           while (rest.length) {
             var room = max - curCount;
             if (room <= 0) { flush(); room = max; }
