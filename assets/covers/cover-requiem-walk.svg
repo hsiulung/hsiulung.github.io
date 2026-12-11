@@ -4,10 +4,11 @@
 <rect x="34" y="34" width="532" height="832" fill="none" stroke="#8a6d3b" stroke-width="3"/>
 <rect x="50" y="50" width="500" height="800" fill="none" stroke="#8a6d3b" stroke-width="1" opacity=".7"/>
 <text x="300" y="170" text-anchor="middle" font-size="72" fill="#8a6d3b">♪</text>
-<text x="300" y="238" text-anchor="middle" font-family="serif" font-size="27" letter-spacing="6" fill="#8a6d3b">獻給人偶的安魂曲</text>
-<text x="300" y="272" text-anchor="middle" font-family="serif" font-size="17" letter-spacing="5" fill="#8a6d3b" opacity=".85">MARIONETTE · V2026</text>
+<text x="300" y="238" text-anchor="middle" font-family="Noto Serif TC, Songti TC, serif" font-size="27" letter-spacing="6" fill="#8a6d3b">獻給人偶的安魂曲</text>
+<text x="300" y="272" text-anchor="middle" font-family="Noto Serif TC, Songti TC, serif" font-size="17" letter-spacing="5" fill="#8a6d3b" opacity=".85">MARIONETTE</text>
 <line x1="210" y1="312" x2="390" y2="312" stroke="#8a6d3b"/>
-<text x="300" y="428" text-anchor="middle" font-family="serif" font-size="64" font-weight="bold" letter-spacing="4" fill="#4a3a28">外篇 II</text><text x="300" y="512" text-anchor="middle" font-family="serif" font-size="64" font-weight="bold" letter-spacing="4" fill="#4a3a28">｜聖者的漫步</text>
-<text x="300" y="700" text-anchor="middle" font-family="serif" font-size="23" letter-spacing="4" fill="#8a6d3b">番外 番外01</text>
-<text x="300" y="788" text-anchor="middle" font-family="serif" font-size="30" letter-spacing="6" fill="#4a3a28">森千琉</text>
+<text x="300" y="428" text-anchor="middle" font-family="Noto Serif TC, Songti TC, serif" font-size="64" font-weight="bold" letter-spacing="4" fill="#4a3a28">獻給人偶的</text><text x="300" y="512" text-anchor="middle" font-family="Noto Serif TC, Songti TC, serif" font-size="64" font-weight="bold" letter-spacing="4" fill="#4a3a28">安魂曲01</text>
+<text x="300" y="668" text-anchor="middle" font-family=Noto Serif TC, Songti TC, serif font-size="34" letter-spacing="3" fill="#4a3a28">聖者的漫步</text>
+<text x="300" y="726" text-anchor="middle" font-family="Noto Serif TC, Songti TC, serif" font-size="19" letter-spacing="1" fill="#8a6d3b">擁有靈視之眼的少女，敲響「人偶王子」的工房大門。</text>
+<text x="300" y="788" text-anchor="middle" font-family="Noto Serif TC, Songti TC, serif" font-size="30" letter-spacing="6" fill="#4a3a28">森千琉</text>
 </svg>

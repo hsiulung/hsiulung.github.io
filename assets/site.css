@@ -1636,3 +1636,4 @@ a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:
 /* 前往 WIKI 提示放 LOGO 底下，不壓圖 */
 a.stage-wiki-entry::after{position:static;transform:none;margin-top:.2rem;opacity:0}
 a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:1;transform:none}
+.hero-lead{font-family:var(--font-serif,serif);font-size:1.08rem;line-height:1.9;max-width:42rem;margin:.6rem 0 1.1rem;opacity:.88}
