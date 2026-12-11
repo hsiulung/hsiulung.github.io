@@ -22,3 +22,5 @@ html body .wiki-nav a{border:none!important;background:transparent!important;bor
 html body .wiki-nav a.on,html body .wiki-nav a:hover{border-bottom:3px solid var(--wiki-accent,#2c4c70)!important}
 html body .stage-tab,html body .wiki-switch button{border:none!important;background:transparent!important;border-radius:0!important}
 html body .stage-tab.on,html body .wiki-switch button.on{border-bottom:3px solid var(--wiki-accent,#2c4c70)!important;background:transparent!important;color:inherit!important}
+summary::marker,summary::-webkit-details-marker{display:none!important;content:''!important}
+details>summary{list-style:none!important;cursor:pointer}
