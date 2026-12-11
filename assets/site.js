@@ -97,7 +97,7 @@
         curBook.kind = kind;
         curBook.volNo = rawNo;
         curBook.stage = (f['階段'] || '').trim();
-        curBook.cover = (f['書封'] || '').trim();
+        curBook.cover = (f['書封'] || f['封面'] || '').trim();
         curBook.impression = (f['印象圖'] || '').trim();
         curBook.volumeLogo = (f['分冊LOGO'] || '').trim();
         curBook.group = (f['角色組'] || f['關聯組'] || '').trim();
@@ -127,6 +127,10 @@
           return u ? { title: x.slice(0, i).trim(), url: u } : null;
         }).filter(Boolean);
         curBook.ebook = safeUrl(f['電子書']);
+        curBook.commissionCat = {};
+        String(f['委託分類'] || '').split(/\s*\|\s*/).forEach(function (x) {
+          var i = x.lastIndexOf('='); if (i > 0) curBook.commissionCat[x.slice(0, i).trim()] = x.slice(i + 1).trim();
+        });
         curBook.body = sec.body;
         curBook.series = cur;
         curBook.isMain = curBook.kind === '本傳';

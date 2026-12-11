@@ -1637,3 +1637,7 @@ a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:
 a.stage-wiki-entry::after{position:static;transform:none;margin-top:.2rem;opacity:0}
 a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:1;transform:none}
 .hero-lead{font-family:var(--font-serif,serif);font-size:1.08rem;line-height:1.9;max-width:42rem;margin:.6rem 0 1.1rem;opacity:.88}
+.commission-cat{font-family:var(--font-serif,serif);margin:1.2rem 0 .6rem}
+.commission-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.6rem}
+.commission-piece{display:flex;justify-content:space-between;gap:.6rem;padding:.65rem .8rem;border:1px solid var(--border,#ddd);border-radius:10px;background:color-mix(in srgb,var(--accent,#8a3b36) 6%,transparent)}
+.cp-words{opacity:.65;font-size:.85em;white-space:nowrap}
