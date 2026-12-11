@@ -1021,7 +1021,8 @@
         var chip = e.target.closest && e.target.closest('[data-pick-group]');
         if (!chip) return;
         var g = chip.getAttribute('data-pick-group'), v = chip.getAttribute('data-pick-val');
-        if (g === 'rec') pickState.rec = !pickState.rec; else pickState[g] = v;
+        if (g === 'rec') pickState.rec = !pickState.rec;
+        else { pickState[g] = v; pickState.rec = false; } /* 點分類自動取消推薦，否則看不到推薦以外 */
         renderPicks();
       });
       renderPicks();
