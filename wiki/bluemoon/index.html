@@ -225,7 +225,8 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .stage-nav{width:36px;height:36px;font-size:1.1rem}
 .stage-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}.stage-tab{padding:.35rem .9rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:inherit;cursor:pointer}.stage-tab.on{font-weight:700;border-color:currentColor}
 .char-grid,.wiki-char-grid,.wiki-card-grid{display:grid!important;grid-template-columns:repeat(5,1fr);gap:.8rem}@media(max-width:700px){.char-grid,.wiki-char-grid,.wiki-card-grid{grid-template-columns:repeat(3,1fr)}}.wiki-route[data-route="god"] .wiki-card img,.wiki-route[data-route="demon"] .wiki-card img,.wiki-route[data-route="dragon"] .wiki-card img,.wiki-route[data-route="forest"] .wiki-card img{height:120px;object-fit:cover}
-details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:.95rem}</style>
+details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:.95rem}details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}details>summary::before{content:"▸ "}details[open]>summary::before{content:"▾ "}
+</style>
 </head>
 <body class="wiki-page">
 <header class="site-nav">
@@ -490,8 +491,7 @@ var routes = [
   { id: 'youxi', lead: '由希', title: '由希・紫晶路線', desc: '水之都學府與聖都王室', color: '#2f5d5a', members: ['由希', '琉璃', '尤爾', '斐斯特蕾雅', '沙'] },
   { id: 'god', lead: '', title: '重要配角・神族', desc: '含水神族', color: '#8a6d3b', members: ['希尼斯', '拉娜', '威尼爾', '亞瑟'] },
   { id: 'demon', lead: '', title: '重要配角・魔族', desc: '魔界曼德沙家', color: '#7a3b33', members: ['星澄', '露', '優華', '新', '奈', '維亞'] },
-  { id: 'dragon', lead: '', title: '重要配角・龍族', desc: '龍族關鍵人物', color: '#2c4c70', members: ['龍刑', '龍翔', '龍霞'] },
-  { id: 'forest', lead: '', title: '重要配角・黑森林', desc: '黑森林', color: '#4a6b4a', members: ['溫'] },
+  { id: 'dragon', lead: '', title: '重要配角・龍族與黑森林', desc: '龍族與黑森林', color: '#2c4c70', members: ['龍刑', '龍霞', '龍翔', '溫'] },
   { id: 'hidden', lead: '', title: '隱藏', desc: '', color: '#555', members: ['月'] },
   { id: 'next', lead: '', title: '子世代', desc: '後傳的新世代', color: '#4a6b8a', members: ['月凝', '瑀', '璇'] }
 ];
@@ -713,7 +713,7 @@ document.querySelectorAll('.wiki-part-imgs').forEach(function(box){
  box.appendChild(btn);show();
 });
 </script><script>
-document.querySelectorAll('h3,h2').forEach(function(h){if(['子世代','隱藏'].includes(h.textContent.trim())){var sec=h.closest('.wiki-route');if(sec&&sec.tagName!=='DETAILS'){var d=document.createElement('details');sec.parentNode.insertBefore(d,sec);var sum=document.createElement('summary');sum.textContent='▸ '+h.textContent.trim();d.appendChild(sum);d.appendChild(sec);}}});
+document.querySelectorAll('h3,h2').forEach(function(h){if(['子世代','隱藏'].includes(h.textContent.trim())){var sec=h.closest('.wiki-route');if(sec&&sec.tagName!=='DETAILS'){var d=document.createElement('details');sec.parentNode.insertBefore(d,sec);var sum=document.createElement('summary');sum.textContent=h.textContent.trim();d.appendChild(sum);d.appendChild(sec);}}});
 </script><script>
 document.addEventListener('click',function(e){
  var modal=document.querySelector('.wiki-modal.open,.modal.open,[class*=modal]');
