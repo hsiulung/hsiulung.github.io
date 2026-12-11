@@ -56,8 +56,7 @@
 .note-wall .news-list li:nth-child(even)::before{background:radial-gradient(circle at 35% 30%,#fff3c4,#c9a227 45%,#7a5c0e)}
 .note-wall .news-list time{display:block;font-size:.72rem;letter-spacing:.14em;color:#8a6d2f;font-weight:700;line-height:26px}
 .note-wall .news-list a{color:inherit}
-.desk-svg{display:block;width:168px;max-width:62%;height:auto;margin:.9rem 0 0 auto}
-@media(max-width:860px){.study-wall{grid-template-columns:1fr}.desk-svg{width:140px}}
+@media(max-width:860px){.study-wall{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.note-wall .news-list li{transition:none}}
 .front-book{position:relative;display:block;width:148px;flex:0 0 auto;border-radius:4px 10px 10px 4px;overflow:hidden;box-shadow:0 14px 28px rgba(0,0,0,.35);transition:transform .25s}
 .front-book img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}
@@ -66,6 +65,24 @@
 :root[data-theme="dark"] .note-wall{background:linear-gradient(160deg,rgba(107,79,53,.28),rgba(30,25,20,.6));border-color:#4a3f30;color:#f0e6d6}
 :root[data-theme="dark"] .study-shelf{border-bottom-color:#4c3823}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .note-wall{color:#f0e6d6}}
+
+/* 書架兩層：創作清單／待辦事項，書縮小放多本，空處裝飾 */
+.shelf-layer{margin:0 0 1.1rem}
+.shelf-layer-label{display:flex;align-items:center;gap:.55rem;font-family:"Noto Serif TC",serif;font-size:1.02rem;letter-spacing:.14em;margin:.2rem 0 .35rem}
+.shelf-layer-label .layer-ic{display:inline-grid;place-items:center;width:1.7rem;height:1.7rem;border-radius:50%;background:#2c4c70;color:#f6ecd2;font-size:.8rem;letter-spacing:0;box-shadow:0 2px 6px rgba(36,32,28,.3)}
+.shelf-layer-label.todo .layer-ic{background:#8a5a3b}
+.shelf-layer-label::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(201,168,106,.75),transparent)}
+.study-shelf{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:1.15rem .9rem 0;gap:.42rem}
+.study-shelf::-webkit-scrollbar{display:none}
+.study-shelf .front-book{width:112px}
+.study-shelf .book-spine.has-series{width:34px}
+.study-shelf .sp-title{font-size:.72rem;max-height:58%}
+.study-shelf .sp-no{font-size:.54rem}
+.shelf-decor{flex:0 0 auto;align-self:flex-end;margin-left:auto;padding-left:.6rem;line-height:0}
+.shelf-decor svg{height:96px;width:auto}
+.shelf-decor.wide svg{height:104px}
+:root[data-theme="dark"] .shelf-layer-label{color:#f0e6d6}
+@media(max-width:700px){.study-shelf .front-book{width:84px}.study-shelf .book-spine{height:140px!important;width:30px!important}.shelf-decor svg{height:72px}.shelf-decor.wide svg{height:78px}}
 </style>
 </head>
 <body>
@@ -107,37 +124,32 @@
       
     </section>
 
-    <div class="study-wall"><section aria-label="書房書架"><div class="study-shelf reveal">
+    <div class="study-wall"><section aria-label="書房書架">
+<div class="shelf-layer"><h2 class="shelf-layer-label"><span class="layer-ic" aria-hidden="true">☾</span>創作清單</h2><div class="study-shelf reveal">
 <a class="front-book" href="./wiki/bluemoon/" aria-label="藍月傳說"><img src="./atlas/assets/covers/cover-bluemoon.svg" alt="藍月傳說"></a>
-<a class="book-spine has-series has-no no-kind kind-after is-planned" href="./shelf/#b=bluemoon-king" style="--c:#2c4c70;--w:44px;--h:222px" title="《藍月傳說》後傳02 常悠的國王陛下・規劃擴寫中" aria-label="《藍月傳說》後傳02 常悠的國王陛下・規劃擴寫中"><span class="sp-series">☾</span><span class="sp-no">後傳02</span><span class="sp-title">常悠的國王陛下</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark sp-planned">預計</span></span></a>
-<a class="book-spine has-series has-no no-kind kind-after is-planned" href="./shelf/#b=bluemoon-credit" style="--c:#2c4c70;--w:42px;--h:210px" title="《藍月傳說》後傳05 王蝶的人偶公主・規劃續補" aria-label="《藍月傳說》後傳05 王蝶的人偶公主・規劃續補"><span class="sp-series">☾</span><span class="sp-no">後傳05</span><span class="sp-title">王蝶的人偶公主</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark sp-planned">預計</span></span></a>
-<a class="book-spine has-series has-no no-kind kind-after is-planned" href="./shelf/#b=bluemoon-teach" style="--c:#2c4c70;--w:44px;--h:228px" title="《藍月傳說》後傳06 神之子的教學時間・規劃中" aria-label="《藍月傳說》後傳06 神之子的教學時間・規劃中"><span class="sp-series">☾</span><span class="sp-no">後傳06</span><span class="sp-title">神之子的教學時間</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark sp-planned">預計</span></span></a>
+<a class="book-spine has-series has-no no-kind kind-after is-planned" href="./shelf/#b=bluemoon-king" style="--c:#2c4c70;--w:34px;--h:172px" title="《藍月傳說》後傳02 常悠的國王陛下・規劃擴寫中" aria-label="《藍月傳說》後傳02 常悠的國王陛下・規劃擴寫中"><span class="sp-series">☾</span><span class="sp-no">後傳02</span><span class="sp-title">常悠的國王陛下</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark sp-planned">預計</span></span></a>
+<a class="book-spine has-series has-no no-kind kind-after is-planned" href="./shelf/#b=bluemoon-credit" style="--c:#2c4c70;--w:34px;--h:162px" title="《藍月傳說》後傳05 王蝶的人偶公主・規劃續補" aria-label="《藍月傳說》後傳05 王蝶的人偶公主・規劃續補"><span class="sp-series">☾</span><span class="sp-no">後傳05</span><span class="sp-title">王蝶的人偶公主</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark sp-planned">預計</span></span></a>
+<a class="book-spine has-series has-no no-kind kind-after is-planned" href="./shelf/#b=bluemoon-teach" style="--c:#2c4c70;--w:34px;--h:176px" title="《藍月傳說》後傳06 神之子的教學時間・規劃中" aria-label="《藍月傳說》後傳06 神之子的教學時間・規劃中"><span class="sp-series">☾</span><span class="sp-no">後傳06</span><span class="sp-title">神之子的教學時間</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark sp-planned">預計</span></span></a>
 <a class="front-book" href="./wiki/nandu/" aria-label="南都冒險譚"><img src="./atlas/assets/covers/cover-nandu.svg" alt="南都冒險譚"></a>
-<a class="book-spine has-series has-no no-kind is-planned" href="./shelf/#b=nandu-bs1" style="--c:#2f5d5a;--w:44px;--h:224px" title="《南都冒險譚》黑街二部曲・上 囚徒十三・規劃中" aria-label="《南都冒險譚》黑街二部曲・上 囚徒十三・規劃中"><span class="sp-series">♜</span><span class="sp-no">黑街上</span><span class="sp-title">囚徒十三</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark sp-planned">預計</span></span></a>
-<a class="book-spine has-series has-no no-kind is-planned" href="./shelf/#b=nandu-bs2" style="--c:#2f5d5a;--w:42px;--h:212px" title="《南都冒險譚》黑街二部曲・下 第一守夜人・規劃中" aria-label="《南都冒險譚》黑街二部曲・下 第一守夜人・規劃中"><span class="sp-series">♜</span><span class="sp-no">黑街下</span><span class="sp-title">第一守夜人</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark sp-planned">預計</span></span></a>
-<a class="book-spine has-series has-no no-kind is-planned" href="./shelf/#b=nandu-s06" style="--c:#2f5d5a;--w:44px;--h:220px" title="《南都冒險譚》外傳06 黑街的向陽之花・規劃中" aria-label="《南都冒險譚》外傳06 黑街的向陽之花・規劃中"><span class="sp-series">♜</span><span class="sp-no">外傳06</span><span class="sp-title">黑街的向陽之花</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark sp-planned">預計</span></span></a>
-<a class="book-spine has-series has-no no-kind " href="#notes" style="--c:#315c46;--w:46px;--h:218px" title="投資筆記・籌備中" aria-label="投資筆記・籌備中"><span class="sp-series">📈</span><span class="sp-no">筆記</span><span class="sp-title">投資筆記</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark ">籌備中</span></span></a>
-<a class="book-spine has-series has-no no-kind " href="#ai-tools" style="--c:#54457a;--w:46px;--h:230px" title="AI研究・單機工具" aria-label="AI研究・單機工具"><span class="sp-series">🤖</span><span class="sp-no">研究</span><span class="sp-title">AI研究</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark ">單機</span></span></a>
-<a class="book-spine has-series has-no no-kind " href="#notes" style="--c:#8a5a3b;--w:46px;--h:212px" title="生活日誌・籌備中" aria-label="生活日誌・籌備中"><span class="sp-series">✒</span><span class="sp-no">日誌</span><span class="sp-title">生活日誌</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark ">籌備中</span></span></a>
-</div><p class="shelf-legend">虛線書脊＝規劃未完短篇（藍月後傳02／05續補／06・南都黑街二部曲／外傳06），點書脊看書櫃詳情。</p></section><aside class="note-wall" aria-label="最近完成"><h2>最近完成</h2><ul class="news-list" id="news-list">
+<a class="book-spine has-series has-no no-kind kind-pre is-planned" href="./shelf/#b=nandu-pre00" style="--c:#2f5d5a;--w:34px;--h:166px" title="《南都冒險譚》前傳00 風之精靈女王・規劃中" aria-label="《南都冒險譚》前傳00 風之精靈女王・規劃中"><span class="sp-series">♜</span><span class="sp-no">前傳00</span><span class="sp-title">風之精靈女王</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark sp-planned">預計</span></span></a>
+<a class="book-spine has-series has-no no-kind is-planned" href="./shelf/#b=nandu-bs1" style="--c:#2f5d5a;--w:34px;--h:174px" title="《南都冒險譚》黑街二部曲・上 囚徒十三・規劃中" aria-label="《南都冒險譚》黑街二部曲・上 囚徒十三・規劃中"><span class="sp-series">♜</span><span class="sp-no">黑街上</span><span class="sp-title">囚徒十三</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark sp-planned">預計</span></span></a>
+<a class="book-spine has-series has-no no-kind is-planned" href="./shelf/#b=nandu-bs2" style="--c:#2f5d5a;--w:34px;--h:164px" title="《南都冒險譚》黑街二部曲・下 第一守夜人・規劃中" aria-label="《南都冒險譚》黑街二部曲・下 第一守夜人・規劃中"><span class="sp-series">♜</span><span class="sp-no">黑街下</span><span class="sp-title">第一守夜人</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark sp-planned">預計</span></span></a>
+<a class="book-spine has-series has-no no-kind is-planned" href="./shelf/#b=nandu-s06" style="--c:#2f5d5a;--w:34px;--h:170px" title="《南都冒險譚》外傳06 黑街的向陽之花・規劃中" aria-label="《南都冒險譚》外傳06 黑街的向陽之花・規劃中"><span class="sp-series">♜</span><span class="sp-no">外傳06</span><span class="sp-title">黑街的向陽之花</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark sp-planned">預計</span></span></a>
+<span class="shelf-decor" aria-hidden="true"><svg viewBox="0 0 90 110" role="presentation"><path d="M45 62 C45 40 38 26 24 16 M45 62 C45 36 52 20 68 10 M45 62 C44 44 45 30 45 14" stroke="#4a7a52" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="15" rx="11" ry="6" fill="#5d9467" transform="rotate(-32 22 15)"/><ellipse cx="70" cy="10" rx="12" ry="6" fill="#6fa877" transform="rotate(28 70 10)"/><ellipse cx="45" cy="12" rx="6" ry="12" fill="#54875e"/><ellipse cx="31" cy="30" rx="10" ry="5" fill="#6fa877" transform="rotate(-18 31 30)"/><ellipse cx="60" cy="27" rx="10" ry="5" fill="#5d9467" transform="rotate(20 60 27)"/><path d="M26 64h38l-4 34a5 5 0 0 1-5 4H35a5 5 0 0 1-5-4Z" fill="#a85f3d"/><rect x="23" y="58" width="44" height="10" rx="3" fill="#8a4a2e"/><path d="M31 78h28" stroke="#e8c9a8" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg></span>
+</div></div>
+<div class="shelf-layer"><h2 class="shelf-layer-label todo"><span class="layer-ic" aria-hidden="true">✒</span>待辦事項</h2><div class="study-shelf reveal">
+<a class="book-spine has-series has-no no-kind " href="#notes" style="--c:#315c46;--w:34px;--h:168px" title="投資筆記・籌備中" aria-label="投資筆記・籌備中"><span class="sp-series">📈</span><span class="sp-no">筆記</span><span class="sp-title">投資筆記</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark ">籌備中</span></span></a>
+<a class="book-spine has-series has-no no-kind " href="#ai-tools" style="--c:#54457a;--w:34px;--h:178px" title="AI研究・單機工具" aria-label="AI研究・單機工具"><span class="sp-series">🤖</span><span class="sp-no">研究</span><span class="sp-title">AI研究</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark ">單機</span></span></a>
+<a class="book-spine has-series has-no no-kind " href="#notes" style="--c:#8a5a3b;--w:34px;--h:162px" title="生活日誌・籌備中" aria-label="生活日誌・籌備中"><span class="sp-series">✒</span><span class="sp-no">日誌</span><span class="sp-title">生活日誌</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark ">籌備中</span></span></a>
+<span class="shelf-decor wide" aria-hidden="true"><svg viewBox="0 0 210 112" role="presentation"><!-- 橫疊的書 --><g><rect x="8" y="88" width="86" height="15" rx="3" fill="#2c4c70"/><rect x="14" y="73" width="76" height="15" rx="3" fill="#8a4a5a"/><rect x="20" y="58" width="64" height="15" rx="3" fill="#315c46"/><path d="M16 95h70M22 80h60M28 65h48" stroke="#e8d8b0" stroke-width="2" opacity=".65"/></g><!-- 月亮小燈 --><g><path d="M128 103v-38" stroke="#6b4f35" stroke-width="4" stroke-linecap="round"/><path d="M112 103h32" stroke="#6b4f35" stroke-width="5" stroke-linecap="round"/><path d="M146 18a24 24 0 1 0 14 36 19 19 0 1 1-14-36Z" fill="#e9cf7a" stroke="#c9a227" stroke-width="2"/><circle cx="118" cy="22" r="2.4" fill="#c9a86a"/><circle cx="168" cy="14" r="2" fill="#c9a86a"/></g><!-- 小時鐘 --><g><circle cx="188" cy="76" r="24" fill="#f6f2ea" stroke="#6b4f35" stroke-width="4"/><path d="M188 76V60M188 76l10 6" stroke="#3a3122" stroke-width="3" stroke-linecap="round"/><circle cx="188" cy="76" r="3" fill="#c0392b"/><path d="M174 102l-4 8M202 102l4 8" stroke="#6b4f35" stroke-width="4" stroke-linecap="round"/></g></svg></span>
+</div></div>
+<p class="shelf-legend">虛線書脊＝規劃未完短篇（藍月後傳02／05續補／06・南都前傳00／黑街二部曲／外傳06），點書脊看書櫃詳情；待辦事項為籌備中的筆記與研究。</p></section><aside class="note-wall" aria-label="最近完成"><h2>最近完成</h2><ul class="news-list" id="news-list">
         <li><time datetime="2026-12">2026年12月</time><span>南都外傳短篇05 賽西亞的長夜：裘達斯．賽西亞外傳</span></li>
         <li><time datetime="2026-11">2026年11月</time><span>南都外傳短篇03 消失的那三日[R18]</span></li>
         <li><time datetime="2026-10">2026年10月</time><span>南都外傳短篇04.1 影之精靈王：諾姆．萊茵斯外傳</span></li>
         <li><time datetime="2026-10">2026年10月</time><span>南都外傳短篇02 我們的英雄王：曼德爾與艾妲、可麗相遇篇</span></li>
         <li><time datetime="2026-09">2026年9月</time><span>南都外傳短篇01 魔女閣下的安眠藥方[R18]</span></li>
-      </ul><svg class="desk-svg" viewBox="0 0 220 130" role="img" aria-label="鋼筆與墨水瓶">
-<defs>
-<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e27a"/><stop offset=".45" stop-color="#c9a227"/><stop offset=".75" stop-color="#8a6d1f"/><stop offset="1" stop-color="#e9cf7a"/></linearGradient>
-<linearGradient id="lacquer" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3a2c4f"/><stop offset=".5" stop-color="#14101f"/><stop offset="1" stop-color="#4a3566"/></linearGradient>
-<linearGradient id="glass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2c3e63"/><stop offset="1" stop-color="#0d1526"/></linearGradient>
-</defs>
-<!-- 筆記本 -->
-<g transform="rotate(-3 70 92)"><rect x="18" y="58" width="104" height="66" rx="5" fill="#f6f2ea" stroke="#c9b896"/><rect x="18" y="58" width="12" height="66" fill="#5a2e35"/><path d="M40 76h64M40 90h64M40 104h44" stroke="#c9b896" stroke-width="2" stroke-linecap="round"/></g>
-<!-- 墨水瓶：水晶切面＋金蓋 -->
-<g><path d="M150 118 L158 78 H196 L204 118 Z" fill="url(#glass)" stroke="url(#gold)" stroke-width="2"/><path d="M158 78 L177 118 M196 78 L177 118" stroke="rgba(246,226,122,.45)" fill="none"/><rect x="162" y="60" width="30" height="18" rx="3" fill="url(#gold)"/><path d="M162 66h30M162 72h30" stroke="#7a5c0e" stroke-width="1.4"/><ellipse cx="177" cy="122" rx="30" ry="4" fill="rgba(0,0,0,.25)"/></g>
-<!-- 鋼筆：黑漆金夾金尖，斜靠 -->
-<g transform="rotate(38 105 70)"><rect x="97" y="8" width="16" height="74" rx="8" fill="url(#lacquer)" stroke="url(#gold)" stroke-width="1.6"/><rect x="97" y="34" width="16" height="6" fill="url(#gold)"/><rect x="109" y="12" width="4" height="30" rx="2" fill="url(#gold)"/><path d="M97 82 L105 112 L113 82 Z" fill="url(#gold)" stroke="#7a5c0e"/><path d="M105 88 V106" stroke="#7a5c0e" stroke-width="1.4"/><circle cx="105" cy="92" r="2.2" fill="#14101f"/></g>
-</svg></aside></div>
+      </ul></aside></div>
 
 
     <section aria-label="個人網站分館導覽">
