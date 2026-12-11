@@ -1504,3 +1504,10 @@ a.book-spine.is-planned, button.book-spine.is-planned, .book-spine.is-planned {
 .sv-meta-top .sv-series-no{position:static;padding:0;background:none;backdrop-filter:none;color:var(--ink-soft);font-size:.66rem;letter-spacing:.22em}
 .sv-meta-top .sv-cover-meta{border-color:var(--border);background:var(--surface-alt);color:var(--ink-muted);backdrop-filter:none}
 .sv-meta-title{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem}
+
+/* WIKI 入口：圖放大、無按鈕、hover 提示前往 */
+.stage-wiki-entry{position:relative;overflow:hidden}
+.stage-wiki-entry-logo{width:100%;max-width:320px;max-height:180px}
+a.stage-wiki-entry::after{content:"前往 WIKI →";position:absolute;left:50%;bottom:14px;transform:translate(-50%,8px);padding:.45rem 1.1rem;border-radius:999px;background:var(--stage-accent,var(--accent));color:#fbf6ec;font:700 .88rem var(--font-serif);box-shadow:0 6px 18px rgba(20,16,12,.35);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+@media(max-width:820px){.stage-wiki-entry-logo{max-width:260px;max-height:140px}}

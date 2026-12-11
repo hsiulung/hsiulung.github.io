@@ -530,15 +530,13 @@
         : '';
       if (WIKI_LINKS[s.id]) {
         return '<a class="stage-wiki-entry" href="' + esc(root + WIKI_LINKS[s.id].href) + '" aria-label="進入' + esc(WIKI_LINKS[s.id].name) + ' WIKI">' + logo +
-          '<strong class="stage-wiki-entry-title">' + esc(WIKI_LINKS[s.id].name) + ' WIKI</strong>' +
+          '<strong class="stage-wiki-entry-title">作品 WIKI</strong>' +
           '<span class="stage-wiki-entry-desc">' + esc(WIKI_LINKS[s.id].desc) + '</span>' +
-          '<span class="stage-wiki-entry-btn">進入 WIKI →</span>' +
         '</a>';
       }
       return '<aside class="stage-wiki-entry is-soon" aria-label="' + esc(tn) + ' WIKI 建置中">' + logo +
-        '<strong class="stage-wiki-entry-title">' + esc(tn) + ' WIKI</strong>' +
-        '<span class="stage-wiki-entry-desc">世界觀條目、人物設定與數值卡整理中。</span>' +
-        '<span class="stage-wiki-entry-btn is-soon">WIKI 建置中</span>' +
+        '<strong class="stage-wiki-entry-title">作品 WIKI</strong>' +
+        '<span class="stage-wiki-entry-desc">世界觀條目、人物設定與數值卡整理中（建置中）。</span>' +
       '</aside>';
     }
 
