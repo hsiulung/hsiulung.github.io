@@ -976,7 +976,7 @@
       if (!document.querySelector('.book-wall')) picksRow.insertAdjacentHTML('beforebegin', wallHtml());
 
       /* 分類挑書改篩選列：篇幅＋性向＋推薦，即時篩書脊 */
-      var pickState = { zone: 'all', orient: '', rec: true }; /* 一開始先展現推薦作品 */
+      var pickState = { zone: 'all', orient: '', rec: true, r18: false }; /* 一開始先展現推薦作品 */
       var pickBooks = [];
       /* 篩選時本傳分冊算同一本：藍月01–17、南都01–05、安息01–04 各以本傳總覽一張卡代表；黑街二部曲獨立一張 */
       series.forEach(function (s) {
@@ -1003,7 +1003,7 @@
         return 'short';
       }
       function pickChip(group, val, label) {
-        var on = group === 'rec' ? pickState.rec : pickState[group] === val;
+        var on = group === 'rec' ? pickState.rec : (group === 'r18' ? pickState.r18 : pickState[group] === val);
         return '<button type="button" class="pick-chip' + (on ? ' on' : '') + '" data-pick-group="' + group + '" data-pick-val="' + val + '">' + label + '</button>';
       }
       function renderPicks() {
@@ -1011,6 +1011,7 @@
           if (pickState.zone !== 'all' && pickZone(b) !== pickState.zone) return false;
           if (pickState.orient && b.orients.indexOf(pickState.orient) < 0) return false;
           if (pickState.rec && !b.recommended) return false;
+          if (pickState.r18 && !b.r18) return false;
           return true;
         });
         picksRow.innerHTML =
@@ -1019,7 +1020,7 @@
             pickChip('zone', 'short', '短篇') + pickChip('zone', 'commission', '委託') +
             '<span class="pick-sep" aria-hidden="true"></span>' +
             pickChip('orient', '', '性向不限') + pickChip('orient', 'BG', 'BG') + pickChip('orient', 'BL', 'BL') + pickChip('orient', 'GL', 'GL') +
-            '<span class="pick-sep" aria-hidden="true"></span>' + pickChip('rec', '1', '★ 推薦') +
+            '<span class="pick-sep" aria-hidden="true"></span>' + pickChip('rec', '1', '★ 推薦') + pickChip('r18', '1', '🔞 R18') +
             '<span class="pick-count">' + list.length + ' 冊</span></div>' +
           '<div class="pick-cards">' + (list.length
             ? list.map(function (b) {
@@ -1037,6 +1038,7 @@
         if (!chip) return;
         var g = chip.getAttribute('data-pick-group'), v = chip.getAttribute('data-pick-val');
         if (g === 'rec') pickState.rec = !pickState.rec;
+        else if (g === 'r18') { pickState.r18 = !pickState.r18; if (pickState.r18) pickState.rec = false; }
         else { pickState[g] = v; pickState.rec = false; } /* 點分類自動取消推薦，否則看不到推薦以外 */
         renderPicks();
       });
