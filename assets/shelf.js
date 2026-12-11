@@ -628,7 +628,6 @@
         stageWikiEntryHtml(s, logoSrc, tn) +
         '</div>' +
         showcaseActionsHtml(s) +
-        showcaseBookListHtml(s) +
         '</div>';
 
       if (window.__fillShowcaseAsideDefault) window.__fillShowcaseAsideDefault();
@@ -805,28 +804,105 @@
         }).join('');
       }
 
-      picksRow.innerHTML = [
-        zoneHtml({
-          id: 'long', label: '長篇', title: '長篇・10 萬字以上', accent: '#2c4c70',
-          desc: '各系列本傳正面陳列（藍月、南都、安魂曲），旁邊是可獨立閱讀的長篇外傳；書背色標為感情線性向，紅色「推」印章為作者推薦。',
-          body: longBody()
-        }),
-        zoneHtml({
-          id: 'medium', label: '中篇', title: '中篇・3–10 萬字', accent: '#6b3b4e',
-          desc: '冥王的契約渡鴉本傳與篇幅適中的獨立作；虛線半透明書背為規劃中新作。',
-          body: zoneBody(zoneBooks.medium)
-        }),
-        zoneHtml({
-          id: 'short', label: '短篇', title: '短篇・3 萬字以下', accent: '#2f5d5a',
-          desc: '前傳、外傳、後傳、番外與短篇故事，適合先嚐一口世界觀與角色魅力。',
-          body: zoneBody(zoneBooks.short)
-        }),
-        zoneHtml({
-          id: 'commission', label: '委託', title: '委託作品', accent: '#8a3b36',
-          desc: '長篇委託與歷年委託合輯；點開年度合輯可看該年作品清單。',
-          body: commissionBody()
-        })
-      ].join('');
+      /* 全書牆：一個系列一層（上限 18 冊，超過依分類拆層），本傳／外傳／後傳書擋區隔，永遠一行不換行 */
+      function wallBooksOf(s) {
+        var hasParts = s.books.some(function (b) { return b.kind === '本傳分冊' || b.kind === '本傳階段'; });
+        return s.books.filter(function (b) { return !(hasParts && b.kind === '本傳'); });
+      }
+      function wallSegments(s) {
+        var order = ['本傳', '前傳', '外傳', '後傳', '番外', '特典', '委託合輯'];
+        var groups = {};
+        wallBooksOf(s).forEach(function (b) {
+          var key = (b.kind === '本傳分冊' || b.kind === '本傳階段' || b.kind === '本傳') ? '本傳' : (b.kind || '其他');
+          if (!groups[key]) groups[key] = [];
+          groups[key].push(b);
+          if (order.indexOf(key) < 0) order.push(key);
+        });
+        return order.filter(function (k) { return groups[k] && groups[k].length; })
+          .map(function (k) { return { label: k, books: groups[k] }; });
+      }
+      function wallLayers(s) {
+        var max = window.innerWidth < 700 ? 10 : 18;
+        var layers = [], cur = [], curCount = 0;
+        wallSegments(s).forEach(function (seg) {
+          var rest = seg.books.slice();
+          while (rest.length) {
+            var room = max - curCount;
+            if (room <= 0) { layers.push(cur); cur = []; curCount = 0; room = max; }
+            var take = rest.splice(0, Math.min(room, rest.length));
+            cur.push({ label: seg.label, books: take });
+            curCount += take.length;
+          }
+        });
+        if (cur.length) layers.push(cur);
+        return layers;
+      }
+      function wallHtml() {
+        return '<section class="book-wall" aria-label="全書牆">' +
+          '<div class="book-wall-head"><h3>全書牆</h3><p>每一冊都在架上；點書脊開書頁，×／空白處／ESC 關閉。</p></div>' +
+          series.map(function (s) {
+            var books = wallBooksOf(s);
+            var meta = [String(s.status || '').split('・')[0],
+              s.total >= 100 ? '長篇' : (s.total >= 40 ? '中長篇' : (s.total >= 15 ? '中篇' : '短篇')),
+              s.orients[0] || '', s.commission ? '委託' : ''].filter(Boolean).join(' · ');
+            return '<div class="wall-series" style="--wall-c:' + esc(s.color) + '">' +
+              '<div class="wall-series-head"><span class="wall-series-icon" aria-hidden="true">' + esc(SERIES_SHORT[s.id] || '✦') + '</span>' +
+              '<strong>' + esc(s.title) + '</strong><span class="wall-series-meta">' + esc(meta) + '</span>' +
+              '<span class="wall-series-count">' + books.length + ' 冊</span></div>' +
+              wallLayers(s).map(function (layer) {
+                return '<div class="wall-layer">' + layer.map(function (seg) {
+                  return '<div class="wall-seg" style="flex:' + seg.books.length + ' 1 0">' +
+                    '<span class="wall-seg-label">' + esc(seg.label) + '</span>' +
+                    '<div class="wall-seg-books">' + seg.books.map(function (b) { return spineHtml(b, 'wall-spine', true); }).join('') + '</div></div>';
+                }).join('<div class="wall-bookend" aria-hidden="true"></div>') + '</div><div class="shelf-plank wall-plank"></div>';
+              }).join('') + '</div>';
+          }).join('') + '</section>';
+      }
+      if (!document.querySelector('.book-wall')) picksRow.insertAdjacentHTML('beforebegin', wallHtml());
+
+      /* 分類挑書改篩選列：篇幅＋性向＋推薦，即時篩書脊 */
+      var pickState = { zone: 'all', orient: '', rec: false };
+      var pickBooks = [];
+      series.forEach(function (s) { wallBooksOf(s).forEach(function (b) { pickBooks.push(b); }); });
+      function pickZone(b) {
+        if (b.series.commission) return 'commission';
+        if (b.words >= 10) return 'long';
+        if (b.words >= 3) return 'medium';
+        if (b.words > 0) return 'short';
+        if (b.kind === '後傳' && b.series.id !== 'nandu') return 'medium';
+        return 'short';
+      }
+      function pickChip(group, val, label) {
+        var on = group === 'rec' ? pickState.rec : pickState[group] === val;
+        return '<button type="button" class="pick-chip' + (on ? ' on' : '') + '" data-pick-group="' + group + '" data-pick-val="' + val + '">' + label + '</button>';
+      }
+      function renderPicks() {
+        var list = pickBooks.filter(function (b) {
+          if (pickState.zone !== 'all' && pickZone(b) !== pickState.zone) return false;
+          if (pickState.orient && b.orients.indexOf(pickState.orient) < 0) return false;
+          if (pickState.rec && !b.recommended) return false;
+          return true;
+        });
+        picksRow.innerHTML =
+          '<div class="pick-filters" role="group" aria-label="挑書篩選">' +
+            pickChip('zone', 'all', '全部') + pickChip('zone', 'long', '長篇') + pickChip('zone', 'medium', '中篇') +
+            pickChip('zone', 'short', '短篇') + pickChip('zone', 'commission', '委託') +
+            '<span class="pick-sep" aria-hidden="true"></span>' +
+            pickChip('orient', '', '性向不限') + pickChip('orient', 'BG', 'BG') + pickChip('orient', 'BL', 'BL') + pickChip('orient', 'GL', 'GL') +
+            '<span class="pick-sep" aria-hidden="true"></span>' + pickChip('rec', '1', '★ 推薦') +
+            '<span class="pick-count">' + list.length + ' 冊</span></div>' +
+          '<div class="pick-shelf">' + (list.length
+            ? list.map(function (b) { return spineHtml(b, 'pick-spine', true); }).join('')
+            : '<p class="pick-empty">這個組合沒有書，換個篩選看看。</p>') + '</div><div class="shelf-plank"></div>';
+      }
+      picksRow.addEventListener('click', function (e) {
+        var chip = e.target.closest && e.target.closest('[data-pick-group]');
+        if (!chip) return;
+        var g = chip.getAttribute('data-pick-group'), v = chip.getAttribute('data-pick-val');
+        if (g === 'rec') pickState.rec = !pickState.rec; else pickState[g] = v;
+        renderPicks();
+      });
+      renderPicks();
     }
 
     initHubTabs();

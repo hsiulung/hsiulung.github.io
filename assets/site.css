@@ -1550,3 +1550,30 @@ a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:
 .showcase-popcard .detail-hero{grid-template-columns:88px minmax(0,1fr);gap:.85rem}
 .showcase-popcard .detail-logo-box img{max-height:100px}
 .showcase-popcard h2{font-size:1.2rem}
+
+/* 全書牆：一系列一層、上限拆層、永遠一行 */
+.book-wall{margin:2.2rem 0}
+.book-wall-head{display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.book-wall-head h3{font-family:var(--font-serif);font-size:1.35rem;margin:0}
+.book-wall-head p{margin:0;color:var(--ink-soft);font-size:.86rem}
+.wall-series{margin-bottom:1.6rem}
+.wall-series-head{display:flex;align-items:center;gap:.6rem;margin-bottom:.45rem}
+.wall-series-icon{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--wall-c) 65%,var(--border));background:color-mix(in srgb,var(--wall-c) 14%,var(--surface));color:var(--wall-c);font-size:1.05rem}
+.wall-series-head strong{font-family:var(--font-serif);font-size:1.08rem}
+.wall-series-meta{color:var(--ink-soft);font-size:.82rem}
+.wall-series-count{margin-left:auto;color:var(--ink-soft);font-size:.82rem}
+.wall-layer{display:flex;flex-wrap:nowrap;align-items:flex-end;gap:10px;padding:26px 10px 0;background:linear-gradient(180deg,rgba(0,0,0,.04),rgba(0,0,0,0) 40%)}
+.wall-seg{min-width:0}
+.wall-seg-label{display:block;font-size:.72rem;letter-spacing:.18em;color:var(--ink-soft);margin-bottom:.35rem;padding-left:2px}
+.wall-seg-books{display:flex;flex-wrap:nowrap;align-items:flex-end;gap:4px}
+.wall-bookend{flex:0 0 8px;align-self:stretch;margin-top:22px;border-radius:3px;background:linear-gradient(90deg,#8a6a48,#6e5236);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.wall-spine{flex:1 1 0;min-width:26px;max-width:48px}
+.wall-plank{margin-bottom:.7rem}
+/* 分類挑書篩選列 */
+.pick-filters{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin-bottom:.9rem}
+.pick-chip{padding:.4rem 1rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:inherit;cursor:pointer;font-family:var(--font-serif)}
+.pick-chip.on{background:var(--accent);border-color:var(--accent);color:#fbf6ec;font-weight:700}
+.pick-sep{width:1px;height:20px;background:var(--border);margin:0 .3rem}
+.pick-count{margin-left:auto;color:var(--ink-soft);font-size:.85rem}
+.pick-shelf{display:flex;flex-wrap:wrap;align-items:flex-end;gap:26px 5px;padding:34px 14px 0;min-height:120px}
+.pick-empty{color:var(--ink-soft)}
