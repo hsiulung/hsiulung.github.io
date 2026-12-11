@@ -30,3 +30,7 @@ details>summary{display:flex;justify-content:space-between;align-items:center;pa
 :root[data-theme="dark"] body,:root[data-theme="dark"] .wiki-page{background:#161412;color:#f0e6d6}
 :root[data-theme="dark"] .wiki-nav{background:#161412}
 :root[data-theme="dark"] .wiki-section,:root[data-theme="dark"] details>summary{background:#262019;color:#f0e6d6}
+:root[data-theme="dark"] .wiki-card{border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .2s,box-shadow .2s}
+:root[data-theme="dark"] .wiki-card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(0,0,0,.55);border-color:#c9a86a!important}
+:root[data-theme="dark"] .stage-thumb{border-radius:14px;overflow:hidden}
+:root[data-theme="dark"] .stage-thumb:hover{border-color:#c9a86a!important}

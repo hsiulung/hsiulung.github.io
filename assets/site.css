@@ -1667,3 +1667,5 @@ a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:
 *::-webkit-scrollbar{display:none;width:0;height:0}
 :root[data-theme="dark"] .pn-card{color:#f0e6d6;background:#262019;border-color:#4a3f30}
 :root[data-theme="dark"] .pn-card small{color:#c9b896}
+:root[data-theme="dark"] .series-card,:root[data-theme="dark"] .pick-card{border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .2s}
+:root[data-theme="dark"] .series-card:hover,:root[data-theme="dark"] .pick-card:hover{transform:translateY(-4px)}
