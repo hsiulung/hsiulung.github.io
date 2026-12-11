@@ -802,5 +802,15 @@ document.addEventListener('click',function(e){
  document.body.appendChild(lb);
 });
 </script>
+<script>
+new MutationObserver(function(){
+ document.querySelectorAll('.stage-thumbs').forEach(function(g){
+  if(g.dataset.pick5)return;g.dataset.pick5='1';
+  var items=[].slice.call(g.children);if(items.length<=5)return;
+  var rest=items.slice(1).sort(function(){return Math.random()-.5}).slice(0,4);
+  items.forEach(function(el,i){if(i!==0&&rest.indexOf(el)<0)el.style.display='none'});
+ });
+}).observe(document.body,{childList:true,subtree:true});
+</script>
 </body>
 </html>
