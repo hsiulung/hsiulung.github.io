@@ -606,7 +606,7 @@
 
 ### 南都冒險譚（本傳總覽）
 - id: nandu-main
-- 封面: cover-nandu-main.svg
+- 封面: cover-nandu.svg
 - 角色組: 克洛托 × 希爾達｜冰火組｜曼德爾 × 伊文潔琳
 - 類型: 本傳
 - 字數: 48.0
