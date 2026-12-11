@@ -332,12 +332,14 @@ details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:
 </article>
 <article class="wiki-world-card">
 <h3>黑森林</h3>
-<p>隔開東西大陸的迷霧森林，精靈與界外領域。物語初期僅聞黑森林女巫之名，未見其人。</p>
+<p>隔開東西大陸的迷霧森林，舊藍月帝國的首都王蝶之城所在。黑森林女巫的住所。</p>
 </article>
 <article class="wiki-world-card">
 <h3>魔都滄雨</h3>
-<p>不問出身的魔界大都會，武鬥祭與學術結社。魔界四國的風土與聖都截然不同。</p>
+<p>不問出身的魔界大都會，包含五大國家，服膺魔王，以武鬥祭選出魔王。</p>
 </article>
+<article class="wiki-world-card" data-map="assets/elf-forest.svg"><h3>精靈森林</h3><p>精靈的故鄉。</p></article>
+<article class="wiki-world-card" data-map="assets/angel-garden.svg"><h3>天使園</h3><p>天使的庭園。</p></article>
 </div>
 <figure class="wiki-banner">
 <img src="../../atlas/assets/maps/world/world-bluemoon.jpg" alt="藍月五界全圖" loading="lazy">
@@ -741,5 +743,15 @@ document.querySelectorAll('.wiki-card-grid').forEach(function(g){
  btn.onclick=function(){page=(page+1)%pages;show()};
  g.parentNode.appendChild(btn);show();
 });
+</script><script>
+document.querySelectorAll('.wiki-world-card').forEach(function(c){c.style.cursor='pointer';c.onclick=function(){var img=document.querySelector('.wiki-banner img');if(img&&c.dataset.map)img.src=c.dataset.map;};});
+// all stage images: click/keys = next, not zoom
+document.addEventListener('keydown',function(e){
+ if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+ document.querySelectorAll('.wiki-variant').forEach(function(r){
+  var btn=r.querySelector(e.key==='ArrowRight'?'[data-stage-next]':'[data-stage-prev]');if(btn)btn.click();
+ });
+});
+document.querySelectorAll('.stage-main img').forEach(function(im){im.style.cursor='pointer';im.onclick=function(){var r=im.closest('.wiki-variant');var b=r&&r.querySelector('[data-stage-next]');if(b)b.click();};});
 </script></body>
 </html>

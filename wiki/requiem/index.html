@@ -626,5 +626,15 @@ document.querySelectorAll('.wiki-card-grid').forEach(function(g){
  btn.onclick=function(){page=(page+1)%pages;show()};
  g.parentNode.appendChild(btn);show();
 });
+</script><script>
+document.querySelectorAll('.wiki-world-card').forEach(function(c){c.style.cursor='pointer';c.onclick=function(){var img=document.querySelector('.wiki-banner img');if(img&&c.dataset.map)img.src=c.dataset.map;};});
+// all stage images: click/keys = next, not zoom
+document.addEventListener('keydown',function(e){
+ if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+ document.querySelectorAll('.wiki-variant').forEach(function(r){
+  var btn=r.querySelector(e.key==='ArrowRight'?'[data-stage-next]':'[data-stage-prev]');if(btn)btn.click();
+ });
+});
+document.querySelectorAll('.stage-main img').forEach(function(im){im.style.cursor='pointer';im.onclick=function(){var r=im.closest('.wiki-variant');var b=r&&r.querySelector('[data-stage-next]');if(b)b.click();};});
 </script></body>
 </html>
