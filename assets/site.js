@@ -8,7 +8,7 @@
 
   var GENRES = ['奇幻', '冒險', '職人', '宮廷權謀', '戀愛', 'R18'];
   var ORIENTS = ['BG', 'BL', 'GL'];
-  var ORIENT_LABELS = { BG: 'BG 戀愛', BL: 'BL 耽美', GL: 'GL 百合' };
+  var ORIENT_LABELS = { BG: 'BG', BL: 'BL', GL: 'GL' };
   var BUCKETS = [
     { id: 'xs', label: '3 萬字以下', test: function (w) { return w <= 3; } },
     { id: 's', label: '10 萬字以下', test: function (w) { return w > 3 && w <= 10; } },

@@ -143,7 +143,7 @@
       visibleGenres.map(function (g) { return '<span class="chip genre">' + esc(g) + '</span>'; }).join('') +
       (s.hasR18 ? '<span class="chip r18">🔞 含 R18</span>' : '') +
       (s.reader ? '<span class="chip reader">' + esc(s.reader) + '</span>' : '') +
-      s.orients.map(function (o) {
+      (s.id === 'bluemoon' ? s.orients.filter(function (o) { return o === 'BG'; }) : s.orients).map(function (o) {
         var lbl = (S.ORIENT_LABELS && S.ORIENT_LABELS[o]) || o;
         return '<span class="chip o-' + esc(o) + '">' + esc(lbl) + '</span>';
       }).join('') +
