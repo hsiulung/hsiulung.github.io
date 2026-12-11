@@ -220,11 +220,5 @@
   <script src="../assets/relations.js"></script>
   <script src="../atlas/js/gallery-app.js"></script>
   <script src="../assets/shelf.js?v=20261211g"></script>
-<style>.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s,transform .6s}.reveal.in{opacity:1;transform:none}</style>
-<script>
-(function(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.08});
-document.querySelectorAll('.wiki-section,.series-card,.pick-card').forEach(function(el){el.classList.add('reveal');io.observe(el)});
-setTimeout(function(){document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')})},2500);})();
-</script>
 </body>
 </html>
