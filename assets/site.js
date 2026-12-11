@@ -120,6 +120,12 @@
         curBook.r18 = /18|R18|🔞/i.test(f['分級'] || '');
         curBook.rating = curBook.r18 ? '🔞' : '';
         curBook.penana = safeUrl(f.Penana || f.penana);
+        curBook.penanaToc = String(f['Penana目錄'] || '').split(/\s*\|\s*/).map(function (x) {
+          var i = x.lastIndexOf('=');
+          if (i < 1) return null;
+          var u = safeUrl(x.slice(i + 1));
+          return u ? { title: x.slice(0, i).trim(), url: u } : null;
+        }).filter(Boolean);
         curBook.ebook = safeUrl(f['電子書']);
         curBook.body = sec.body;
         curBook.series = cur;

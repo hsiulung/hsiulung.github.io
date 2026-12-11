@@ -7,7 +7,7 @@
 - 標題下方連續的「- 欄位: 值」是資料欄位，空一行之後才是簡介本文（支援段落、- 清單、**粗體**、[連結](網址)）。
 
 系列欄位：id、英文、封面、LOGO、印象圖、色、題材、讀者向（選填）、委託（選填）、狀態、總字數、一句話
-書本欄位：id、類型（本傳／本傳階段／本傳分冊／前傳／外傳／後傳／番外／特典）、編號（選填，如 藍月01–藍月17、南都01–南都05、00、I–III，顯示於書脊與目錄）、階段（選填，用於書架下方摺疊分組）、印象圖（選填，設定子系列專屬印象視覺圖）、角色組（選填，格式「簡稱｜白話說明」，如 花組｜龍 × 伊芙蕾希雅）、收錄篇章（選填，以 | 分隔收錄篇名）、字數（單位：萬字，只填數字）、性向（BG, BL, GL 可多個或留空）、標籤、推薦（是／否）、狀態（規劃中 或留空）、分級（R18 或留空）、Penana（作品網址，留空＝按鈕停用）、電子書（Readmoo 書籍網址，留空＝按鈕停用）
+書本欄位：id、類型（本傳／本傳階段／本傳分冊／前傳／外傳／後傳／番外／特典）、編號（選填，如 藍月01–藍月17、南都01–南都05、00、I–III，顯示於書脊與目錄）、階段（選填，用於書架下方摺疊分組）、印象圖（選填，設定子系列專屬印象視覺圖）、角色組（選填，格式「簡稱｜白話說明」，如 花組｜龍 × 伊芙蕾希雅）、收錄篇章（選填，以 | 分隔收錄篇名）、字數（單位：萬字，只填數字）、性向（BG, BL, GL 可多個或留空）、標籤、推薦（是／否）、狀態（規劃中 或留空）、分級（R18 或留空）、Penana（作品網址，留空＝按鈕停用）、Penana目錄（選填，格式「篇名=Penana期數網址 | 篇名=網址」，詳情頁摺疊展開逐篇點選）、電子書（Readmoo 書籍網址，留空＝按鈕停用）
 
 題材固定用：奇幻、冒險、職人、宮廷權謀、戀愛、R18（可多選，用逗號分隔）
 字數分級自動計算：3 萬字以下／10 萬字以下／30 萬字以下／50 萬字以上
@@ -36,7 +36,7 @@
 - 標籤: 成長, 完結, BG, BL, GL, 長篇奇幻, 慢熱
 - 推薦: 否
 - 分級:
-- Penana:
+- Penana: https://www.penana.com/story/57914/藍月傳說-遲暮的獅子-長篇-輕小說
 - 電子書:
 
 十五年前，聖女伊芙蕾希雅的長子，帶著象徵魔族原罪的黑髮降生。作為神與魔的禁忌結晶，亞德從小就被幽禁在王宮最深處的高塔中，成為一個連存在都被抹煞的「幽靈王子」。
@@ -352,7 +352,8 @@
 - 標籤: 乙女向, 短篇集, 先婚後愛, 雪與葉, 由希, 完結
 - 推薦: 是
 - 分級:
-- Penana:
+- Penana: https://www.penana.com/story/58457/初雪消融之夏-bg-藍月外傳-由希-完結
+- Penana目錄: おやすみなさい=https://www.penana.com/story/58457/初雪消融之夏-bg-藍月外傳-由希-完結/issue/3 | お誕生日おめでとう=https://www.penana.com/story/58457/初雪消融之夏-bg-藍月外傳-由希-完結/issue/8 | ユキが見たい=https://www.penana.com/story/58457/初雪消融之夏-bg-藍月外傳-由希-完結/issue/12 | 希望に満ちた薔薇色の夢=https://www.penana.com/story/58457/初雪消融之夏-bg-藍月外傳-由希-完結/issue/18 | 青色のルリ姫=https://www.penana.com/story/58457/初雪消融之夏-bg-藍月外傳-由希-完結/issue/31 | 某日的雨與雪=https://www.penana.com/story/58457/初雪消融之夏-bg-藍月外傳-由希-完結/issue/36 | 於君身側=https://www.penana.com/story/58457/初雪消融之夏-bg-藍月外傳-由希-完結/issue/41 | 囚鳥之夢=https://www.penana.com/story/58457/初雪消融之夏-bg-藍月外傳-由希-完結/issue/45 | 再會不會=https://www.penana.com/story/58457/初雪消融之夏-bg-藍月外傳-由希-完結/issue/46 | The Master of Fire=https://www.penana.com/story/58457/初雪消融之夏-bg-藍月外傳-由希-完結/issue/50 | 神代物語（尤爾IF路線）=https://www.penana.com/story/58457/初雪消融之夏-bg-藍月外傳-由希-完結/issue/54
 - 電子書:
 
 這場婚姻對由希而言，是一個天才學習成為普通人的實驗。
@@ -375,7 +376,8 @@
 - 標籤: 罪衍, R18, 親父子, 強強, 完結
 - 推薦: 是
 - 分級: R18
-- Penana:
+- Penana: https://www.penana.com/story/58146/罪詠-bl-父子-藍月前傳-龍-徹-完結
+- Penana目錄: 罪詠（本篇）=https://www.penana.com/story/58146/罪詠-bl-父子-藍月前傳-龍-徹-完結/issue/3 | 番外1・深淵的凝視=https://www.penana.com/story/58146/罪詠-bl-父子-藍月前傳-龍-徹-完結/issue/28 | 闇之華=https://www.penana.com/story/58146/罪詠-bl-父子-藍月前傳-龍-徹-完結/issue/32 | 犬與貓=https://www.penana.com/story/58146/罪詠-bl-父子-藍月前傳-龍-徹-完結/issue/35 | 罪衍・片刻休息=https://www.penana.com/story/58146/罪詠-bl-父子-藍月前傳-龍-徹-完結/issue/36 | 罪衍・引誘=https://www.penana.com/story/58146/罪詠-bl-父子-藍月前傳-龍-徹-完結/issue/43 | 罪衍・帝國之花的餘香=https://www.penana.com/story/58146/罪詠-bl-父子-藍月前傳-龍-徹-完結/issue/47
 - 電子書:
 
 **「既然無法在天堂生存，那就親手打造只屬於我們的地獄」**
@@ -398,7 +400,8 @@
 - 標籤: 花組, 聖女, 魔族王子, 強強, 完結
 - 推薦: 是
 - 分級:
-- Penana:
+- Penana: https://www.penana.com/story/177288/女武神的黑玫瑰-bg-r18-藍月前傳-龍-伊芙-完結
+- Penana目錄: 女武神的黑玫瑰（本篇）=https://www.penana.com/story/177288/女武神的黑玫瑰-bg-r18-藍月前傳-龍-伊芙-完結/issue/2 | 夢魘=https://www.penana.com/story/177288/女武神的黑玫瑰-bg-r18-藍月前傳-龍-伊芙-完結/issue/41 | 年少=https://www.penana.com/story/177288/女武神的黑玫瑰-bg-r18-藍月前傳-龍-伊芙-完結/issue/42 | 在晨曦中等待=https://www.penana.com/story/177288/女武神的黑玫瑰-bg-r18-藍月前傳-龍-伊芙-完結/issue/44
 - 電子書:
 
 東方神族聖女伊芙蕾希雅赴魔都武鬥祭的過往篇，與年輕時的龍並肩同行，另收錄〈花組・在晨曦中等待〉、〈年少〉與〈夢靨〉等花組短篇（接續同角色組之《後傳 03｜花組後傳》）。
@@ -417,7 +420,8 @@
 - 標籤: 龍王組, 精靈, 龍王, 百合, 轉生, 完結
 - 推薦: 是
 - 分級:
-- Penana:
+- Penana: https://www.penana.com/story/93712/藍月後傳-bg-gl-bl短篇集-完結
+- Penana目錄: 異端精靈與無名龍王=https://www.penana.com/story/93712/藍月後傳-bg-gl-bl短篇集-完結/issue/2 | 此愛異端=https://www.penana.com/story/93712/藍月後傳-bg-gl-bl短篇集-完結/issue/10
 - 電子書:
 
 銀髮紫眸的精靈族少女與龍王相遇——背負血荊棘詛咒的精靈少女艾歐娜，遇見在夜色中守候的無名龍王（收錄〈異端的精靈與無名龍王〉與〈此愛異端〉，可完全獨立閱讀的 GL 百合治癒中篇）。
@@ -454,7 +458,8 @@
 - 標籤: 花組, R18, 婚後日常, 完結
 - 推薦: 否
 - 分級:
-- Penana:
+- Penana: https://www.penana.com/story/177288/女武神的黑玫瑰-bg-r18-藍月前傳-龍-伊芙-完結
+- Penana目錄: 魔王陛下的休息日=https://www.penana.com/story/177288/女武神的黑玫瑰-bg-r18-藍月前傳-龍-伊芙-完結/issue/34 | 聖女大人的煩惱=https://www.penana.com/story/177288/女武神的黑玫瑰-bg-r18-藍月前傳-龍-伊芙-完結/issue/39 | 騎士團長的勳章=https://www.penana.com/story/177288/女武神的黑玫瑰-bg-r18-藍月前傳-龍-伊芙-完結/issue/43
 - 電子書:
 
 和平之後龍與伊芙蕾希雅（花組）一家的溫馨日常合輯，收錄魔王被兒子帶出皇宮逃班的〈魔王陛下的休息日〉、〈聖女大人的煩惱〉，以及女騎士羅莎琳視角的〈騎士團長的勳章〉與〈魔王陛下的未婚妻〉（前篇見《外傳 03｜女武神的黑玫瑰》）。
@@ -473,7 +478,8 @@
 - 標籤: 龍組, R18, 婚後日常, 完結
 - 推薦: 是
 - 分級:
-- Penana:
+- Penana: https://www.penana.com/story/93712/藍月後傳-bg-gl-bl短篇集-完結
+- Penana目錄: 常悠的龍妃大人=https://www.penana.com/story/93712/藍月後傳-bg-gl-bl短篇集-完結/issue/18 | 常悠龍妃的睡眠=https://www.penana.com/story/93712/藍月後傳-bg-gl-bl短篇集-完結/issue/23 | 溫柔地捕獲龍的方法=https://www.penana.com/story/57914/藍月傳說-遲暮的獅子-長篇-輕小說/issue/392
 - 電子書:
 
 龍組（亞德 & 珞緹雅），成為龍妃的珞緹雅在常悠快樂築巢、到處亂跑的婚後日常。收錄〈常悠的龍妃大人〉、〈常悠龍妃的睡眠〉與〈溫柔地捕獲龍的方法〉。
@@ -492,7 +498,8 @@
 - 標籤: 非人組, 戀愛, 完結
 - 推薦: 是
 - 分級:
-- Penana:
+- Penana: https://www.penana.com/story/93712/藍月後傳-bg-gl-bl短篇集-完結
+- Penana目錄: 神之子的戀愛學分=https://www.penana.com/story/93712/藍月後傳-bg-gl-bl短篇集-完結/issue/29 | 神之子來自深淵=https://www.penana.com/story/93712/藍月後傳-bg-gl-bl短篇集-完結/issue/32
 - 電子書:
 
 非人（聖 & 翼姬）的戀愛路線，包含翼姬主線以及完結後的後傳日常；收錄〈神之子的戀愛學分〉與〈神之子來自深淵〉等短篇。
@@ -528,7 +535,8 @@
 - 標籤: BL單戀, 藝術家, 罪詠後傳
 - 推薦: 否
 - 分級:
-- Penana:
+- Penana: https://www.penana.com/story/93712/藍月後傳-bg-gl-bl短篇集-完結
+- Penana目錄: 貓的迷途=https://www.penana.com/story/93712/藍月後傳-bg-gl-bl短篇集-完結/issue/36
 - 電子書:
 
 時間在《罪詠》結束後，龍化身為「廷」，在滄雨的酒店遇見了流浪的藝術家弗羅多。（BL 單戀短篇後傳）
@@ -557,7 +565,7 @@
 - 標籤: 冒險, 死對頭, 青梅竹馬, 奇幻職人, 完結, 外傳撰寫中
 - 推薦: 是
 - 分級:
-- Penana:
+- Penana: https://www.penana.com/story/102449/南都冒險譚-精靈-魔女與菜鳥的冒險日常
 - 電子書:
 
 **【曼德爾線】**
@@ -583,7 +591,7 @@
 - 標籤: 冒險, 輕鬆, 守財奴, 女騎士, 完結
 - 推薦: 是
 - 分級:
-- Penana:
+- Penana: https://www.penana.com/story/102449/南都冒險譚-精靈-魔女與菜鳥的冒險日常/issue/3
 - 電子書:
 
 菜鳥冒險者克洛托撿到了個弱小的黏液狀魔物。隨著時間經過，他發現這黏液狀的東西彷彿……可以溝通？會做家事？甚至，能在遭遇盜賊時把敵人釘在牆上？
@@ -601,7 +609,7 @@
 - 標籤: 冰火組, 冒險, 死對頭, 青梅竹馬, 完結
 - 推薦: 否
 - 分級:
-- Penana:
+- Penana: https://www.penana.com/story/102449/南都冒險譚-精靈-魔女與菜鳥的冒險日常/issue/62
 - 電子書:
 
 出身黑街的十歲少年曼德爾，接下刺殺女帝瑟爾芬的任務。行動毫無懸念地失敗了，結局卻出乎意料——「想要死，或者想知道真相再死？」
@@ -992,7 +1000,7 @@
 - 標籤: 長篇委託, 完結, 代嫁新娘, 宮廷
 - 推薦: 是
 - 分級:
-- Penana:
+- Penana: https://www.penana.com/story/185409/委託-費南伊連的新娘-完結
 - 電子書:
 
 故事始於一場詭異的政治聯姻。
@@ -1129,7 +1137,8 @@
 - 標籤: 戀愛, BL, BG, 完結, 離家出走
 - 推薦: 否
 - 分級:
-- Penana:
+- Penana: https://www.penana.com/story/212394/籠中鳥cageling-bl-坎提西諾爾系列-完結
+- Penana目錄: 坎提01・籠中鳥 Cageling=https://www.penana.com/story/212394/籠中鳥cageling-bl-坎提西諾爾系列-完結/issue/2 | 坎提02・雪櫻=https://www.penana.com/story/214473/雪櫻-canary-bg-坎提西諾爾系列-完結/issue/2 | 坎提03・Canary=https://www.penana.com/story/214473/雪櫻-canary-bg-坎提西諾爾系列-完結/issue/40
 - 電子書:
 
 - **坎提 01｜Cageling 籠中鳥**（BL．換攻・約 5–10 萬字）：魔族毒師森遇上神族完美繼承人亞爾弗列德
@@ -1146,7 +1155,8 @@
 - 標籤: BL, 換攻, 神族貴族, 魔族毒師, 完結
 - 推薦: 否
 - 分級:
-- Penana:
+- Penana: https://www.penana.com/story/212394/籠中鳥cageling-bl-坎提西諾爾系列-完結
+- Penana目錄: 籠中鳥（本篇）=https://www.penana.com/story/212394/籠中鳥cageling-bl-坎提西諾爾系列-完結/issue/2 | 番外・カナリア=https://www.penana.com/story/212394/籠中鳥cageling-bl-坎提西諾爾系列-完結/issue/25
 - 電子書:
 
 **BL．換攻．神族貴族 ✕ 魔族毒師．約 5–10 萬字（本篇約 6 萬字＋外傳約 2 萬字）**
@@ -1163,7 +1173,7 @@
 - 標籤: 乙女向
 - 推薦: 否
 - 分級:
-- Penana:
+- Penana: https://www.penana.com/story/214473/雪櫻-canary-bg-坎提西諾爾系列-完結/issue/2
 - 電子書:
 
 她曾是備受兄長保護的私生女，如今卻被迫接下重擔，成為名門西格家族的新任家主。在這冰冷天堂般的貴族社交圈裡，她戴上從容優雅的面具，將自己關入名為責任的鳥籠……
@@ -1180,7 +1190,7 @@
 - 標籤: 乙女向
 - 推薦: 否
 - 分級:
-- Penana:
+- Penana: https://www.penana.com/story/214473/雪櫻-canary-bg-坎提西諾爾系列-完結/issue/40
 - 電子書:
 
 第三部（BG）：成名後的女伯爵重返舊地，在舊日棋局與真心相待之間選擇真正的自由。
@@ -1196,7 +1206,7 @@
 - 標籤: BL, 完結
 - 推薦: 否
 - 分級:
-- Penana:
+- Penana: https://www.penana.com/story/212394/籠中鳥cageling-bl-坎提西諾爾系列-完結/issue/24
 - 電子書:
 
 補齊第一部未明說的獄中獨白與前代騎士側影（約 1–3 萬字）。
@@ -1212,7 +1222,8 @@
 - 標籤: 黑貓, 日常, 輕鬆微甜
 - 推薦: 是
 - 分級:
-- Penana:
+- Penana: https://www.penana.com/story/212394/籠中鳥cageling-bl-坎提西諾爾系列-完結/issue/26
+- Penana目錄: 戀愛中毒=https://www.penana.com/story/212394/籠中鳥cageling-bl-坎提西諾爾系列-完結/issue/26 | 黑貓的憂鬱=https://www.penana.com/story/214473/雪櫻-canary-bg-坎提西諾爾系列-完結/issue/31
 - 電子書:
 
 精靈醋王的內心日誌，配上千年黑貓的毒舌吐槽。輕鬆短篇推薦試讀。

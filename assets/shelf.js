@@ -48,7 +48,9 @@
   var NO_WIKI_MAP = { cantis: true, bride: true };
 
   function mainTagsHtml(s, extraClass) {
-    var tags = SERIES_MAIN_TAGS[s.id] || [];
+    var tags = (SERIES_MAIN_TAGS[s.id] || []).filter(function (t) {
+      return ['BG', 'BL', 'GL', '長篇委託'].indexOf(t) < 0;
+    });
     if (!tags.length) return '';
     return '<span class="main-tags' + (extraClass ? ' ' + extraClass : '') + '" style="--tag-c:' + esc(s.color) + '" aria-label="系列主標籤">' +
       tags.map(function (tag) { return '<span class="main-tag">' + esc(tag) + '</span>'; }).join('') +
@@ -124,6 +126,11 @@
       if (g === '戀愛' && s.orients.indexOf('BG') >= 0) return false;
       return true;
     });
+    var mainTags = (SERIES_MAIN_TAGS[s.id] || []).filter(function (t) {
+      if (['BG', 'BL', 'GL', '長篇委託'].indexOf(t) >= 0 || isRedundantTag(t, seen)) return false;
+      seen[t] = true;
+      return true;
+    });
     var extra = (s.main && Array.isArray(s.main.tags))
       ? s.main.tags.filter(function (t) {
           if (isRedundantTag(t, seen)) return false;
@@ -140,6 +147,7 @@
         var lbl = (S.ORIENT_LABELS && S.ORIENT_LABELS[o]) || o;
         return '<span class="chip o-' + esc(o) + '">' + esc(lbl) + '</span>';
       }).join('') +
+      mainTags.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('') +
       extra.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('')
     );
   }
@@ -353,6 +361,12 @@
         '</div>' +
         (b.isMain && s.hook ? '<p class="detail-text" style="font-family:var(--font-serif);font-size:1.08rem;color:var(--accent)">' + esc(s.hook) + '</p>' : '') +
         '<div class="detail-text">' + S.block(b.body) + '</div>' +
+        (b.penanaToc && b.penanaToc.length
+          ? '<details class="penana-toc"><summary>收錄篇章・Penana 目錄（' + b.penanaToc.length + ' 篇）</summary>' +
+            '<ol>' + b.penanaToc.map(function (t) {
+              return '<li><a href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t.title) + ' <span aria-hidden="true">↗</span></a></li>';
+            }).join('') + '</ol></details>'
+          : '') +
         '<div class="detail-actions">' +
           linkBtn(b.penana, 'Penana 閱讀', 'Penana｜尚未上架', true) +
           linkBtn(b.ebook, 'Readmoo 電子書', '電子書｜尚未上架', false) +
@@ -552,7 +566,6 @@
             '<span class="stage-en">' + esc(s.english) + '</span>' +
             '<div class="stage-title-row">' +
               '<h3 id="stage-title-' + esc(s.id) + '">' + esc(s.title) + '</h3>' +
-              mainTagsHtml(s) +
               '<span class="stage-status">' + esc(s.status) + '・' + esc(S.wordLabel(s.total)) + '</span>' +
             '</div>' +
           '</div>' +
@@ -562,7 +575,6 @@
         '<p class="stage-desc">' + S.inline(s.body.split('\n')[0] || '') + '</p>' +
         '<div class="chips" style="margin-top:.7rem">' +
           seriesAttrChips(s) +
-          '<span class="chip">' + esc(S.wordLabel(s.total)) + '</span>' +
         '</div>' +
         '</div>' +
         stageWikiEntryHtml(s, logoSrc, tn) +
@@ -589,13 +601,17 @@
           'style="--card-c:' + esc(s.color) + '">' +
           '<div class="sv-cover-wrap">' +
             '<img src="' + esc(COVER_DIR + s.cover) + '" alt="' + esc(s.title) + ' 精裝 SVG 書封">' +
-            (s.commission ? '<span class="sv-badge">委託</span>' : '') +
+            '<span class="sv-series-no">SERIES ' + idxNo + '</span>' +
+            '<span class="sv-top-badges">' +
+              '<span class="sv-badge sv-badge-len">' + esc(S.wordLabel(s.total)) + '</span>' +
+              s.orients.map(function (o) { return '<span class="sv-badge sv-badge-o-' + esc(o) + '">' + esc(o) + '</span>'; }).join('') +
+              (s.hasR18 ? '<span class="sv-badge sv-badge-r18">含 R18</span>' : '') +
+              (s.commission ? '<span class="sv-badge">委託</span>' : '') +
+            '</span>' +
+            '<span class="sv-cover-tags">' + mainTagsHtml(s, 'main-tags-card') + '</span>' +
           '</div>' +
           '<div class="sv-meta">' +
-            '<span class="sv-idx">' + idxNo + '</span>' +
             '<span class="sv-title">' + esc(s.title) + '</span>' +
-            mainTagsHtml(s, 'main-tags-card') +
-            '<span class="sv-words">' + esc(S.wordLabel(s.total)) + '</span>' +
           '</div>' +
         '</button>';
       }).join('');
