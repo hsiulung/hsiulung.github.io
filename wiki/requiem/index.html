@@ -142,7 +142,7 @@
 .wiki-char-card.is-lead { border: 2px solid var(--route-c, var(--wiki-accent)); box-shadow: 0 6px 18px color-mix(in srgb, var(--route-c, var(--wiki-accent)) 22%, transparent); }
 .wiki-lead-badge { display: inline-block; margin-left: .45rem; padding: 1px 8px; border-radius: 999px; background: var(--route-c, var(--wiki-accent)); color: #fbf6ec; font-size: .68rem; font-weight: 700; letter-spacing: .08em; vertical-align: middle; }
 .wiki-radar { margin-top: .55rem; display: flex; justify-content: center; }
-.wiki-radar svg { width: 260px; height: auto; max-width: 100%; overflow: visible; }
+.wiki-radar svg { width: 380px; height: auto; max-width: 100%; overflow: visible; }
 .wiki-radar .radar-grid { fill: none; stroke: var(--border-strong); stroke-width: .7; opacity: .65; }
 .wiki-radar .radar-axis { stroke: var(--border); stroke-width: .7; }
 .wiki-radar .radar-shape { fill: color-mix(in srgb, var(--route-c, var(--wiki-accent)) 30%, transparent); stroke: var(--route-c, var(--wiki-accent)); stroke-width: 1.8; stroke-linejoin: round; }
@@ -488,7 +488,7 @@ function esc(t) {
 function radar(c) {
   var g = CHAR_GRADES[c.name]; if (!g) return '';
   var statNames = CHAR_AXES[c.name] || statNames;
-  var stage = (c._stage === undefined) ? (g[2] ? 1 : 0) : c._stage;
+  var stage = (c._stage === undefined) ? 0 : c._stage;
   var vals = (stage === 1 && g[2]) ? g[2] : g[1];
   var cx = 92, cy = 84, R = 54;
   function pt(i, frac) { var a = -Math.PI / 2 + i * Math.PI / 3; return (cx + R * frac * Math.cos(a)).toFixed(1) + ',' + (cy + R * frac * Math.sin(a)).toFixed(1); }
