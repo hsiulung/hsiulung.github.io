@@ -1438,3 +1438,12 @@ a.book-spine.is-planned, button.book-spine.is-planned, .book-spine.is-planned {
 .row-badge.is-rec { background: #a33; color: #fff; border-color: transparent; }
 .showcase-book-subgroup { margin: .35rem 0 .35rem .9rem; }
 .showcase-book-subgroup > summary { cursor: pointer; font-family: var(--font-serif); font-weight: 700; padding: .4rem .2rem; display: flex; justify-content: space-between; }
+/* 2026-12-11 排版修正 */
+.showcase-book-subgroup summary{display:flex;align-items:center;gap:.6rem;padding:.7rem 1rem;cursor:pointer;list-style:none}
+.showcase-book-subgroup summary::-webkit-details-marker{display:none}
+.showcase-book-subgroup summary::before{content:'▸';flex:0 0 auto}
+.showcase-book-subgroup[open] summary::before{content:'▾'}
+.showcase-book-subgroup summary .showcase-book-group-range{margin-left:auto}
+.stage-bookshelf,.shelf-row{display:flex;flex-wrap:wrap;gap:4px;overflow:visible}
+.book-spine{flex:0 1 auto;min-width:30px}
+.book-spine .sp-title{text-overflow:ellipsis}

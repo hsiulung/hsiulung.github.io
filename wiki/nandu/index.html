@@ -212,6 +212,13 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .stage-thumb img { width: 92px; height: 72px; object-fit: cover; border-radius: 8px; display: block; }
 .stage-thumb span { display: block; font-size: .72rem; margin-top: .3rem; color: var(--ink-soft); }
 .stage-thumb.on { border-color: var(--accent); }
+.wiki-nav{position:sticky;top:0;z-index:50;display:flex;gap:.4rem;flex-wrap:wrap;padding:.6rem 0;background:var(--bg,#111);border-bottom:1px solid var(--border)}
+.wiki-nav a{padding:.35rem .8rem;border:1px solid var(--border);border-radius:999px;color:inherit;text-decoration:none;font-size:.9rem}
+.wiki-backtop{position:fixed;right:1rem;bottom:1rem;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface,#222);color:inherit;cursor:pointer}
+.stage-thumbs{display:flex;flex-wrap:wrap;gap:.4rem;overflow:visible!important}
+.stage-thumb img{width:72px!important;height:54px!important;object-fit:cover}
+.wiki-part-imgs{display:flex;flex-wrap:wrap;gap:.4rem;overflow:visible!important}
+.wiki-part-imgs img{max-width:150px;height:auto}
 </style>
 </head>
 <body class="wiki-page">
@@ -285,18 +292,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 </div>
 </section>
 
-<section class="wiki-section" aria-labelledby="wiki-cp"><p class="section-kicker">Couples</p><h2 id="wiki-cp">CP 圖鑑</h2><p class="wiki-note">曼德爾 × 伊文潔琳，死對頭青梅竹馬。長大與小時候各主題精選。</p><div class="wiki-variant" data-stages="[{&quot;name&quot;: &quot;冰火組・長大&quot;, &quot;items&quot;: [[&quot;冰火日常 01&quot;, &quot;assets/cp/adult-冰火日常-1.jpg&quot;], [&quot;冰火日常 02&quot;, &quot;assets/cp/adult-冰火日常-2.jpg&quot;], [&quot;壁爐魔法食物 01&quot;, &quot;assets/cp/adult-壁爐魔法食物-1.jpg&quot;], [&quot;壁爐魔法食物 02&quot;, &quot;assets/cp/adult-壁爐魔法食物-2.jpg&quot;], [&quot;建冰城堡 01&quot;, &quot;assets/cp/adult-建冰城堡-1.jpg&quot;], [&quot;建冰城堡 02&quot;, &quot;assets/cp/adult-建冰城堡-2.jpg&quot;], [&quot;惡作劇靠肩睡 01&quot;, &quot;assets/cp/adult-惡作劇靠肩睡-1.jpg&quot;], [&quot;惡作劇靠肩睡 02&quot;, &quot;assets/cp/adult-惡作劇靠肩睡-2.jpg&quot;], [&quot;早餐 01&quot;, &quot;assets/cp/adult-早餐-1.jpg&quot;], [&quot;早餐 02&quot;, &quot;assets/cp/adult-早餐-2.jpg&quot;], [&quot;沙漠市集 01&quot;, &quot;assets/cp/adult-沙漠市集-1.jpg&quot;], [&quot;沙漠市集 02&quot;, &quot;assets/cp/adult-沙漠市集-2.jpg&quot;], [&quot;烘乾頭髮 01&quot;, &quot;assets/cp/adult-烘乾頭髮-1.jpg&quot;], [&quot;烘乾頭髮 02&quot;, &quot;assets/cp/adult-烘乾頭髮-2.jpg&quot;], [&quot;睡覺 01&quot;, &quot;assets/cp/adult-睡覺-1.jpg&quot;], [&quot;睡覺 02&quot;, &quot;assets/cp/adult-睡覺-2.jpg&quot;], [&quot;聖誕市集共圍巾 01&quot;, &quot;assets/cp/adult-聖誕市集共圍巾-1.jpg&quot;], [&quot;聖誕市集共圍巾 02&quot;, &quot;assets/cp/adult-聖誕市集共圍巾-2.jpg&quot;], [&quot;蓋被子 01&quot;, &quot;assets/cp/adult-蓋被子-1.jpg&quot;], [&quot;蓋被子 02&quot;, &quot;assets/cp/adult-蓋被子-2.jpg&quot;], [&quot;雪地擁抱 01&quot;, &quot;assets/cp/adult-雪地擁抱-1.jpg&quot;], [&quot;雪地擁抱 02&quot;, &quot;assets/cp/adult-雪地擁抱-2.jpg&quot;], [&quot;雪夜披披風 01&quot;, &quot;assets/cp/adult-雪夜披披風-1.jpg&quot;], [&quot;雪夜披披風 02&quot;, &quot;assets/cp/adult-雪夜披披風-2.jpg&quot;]]}, {&quot;name&quot;: &quot;冰火組・小時候&quot;, &quot;items&quot;: [[&quot;卡牌冰火對決 01&quot;, &quot;assets/cp/child-卡牌冰火對決-1.jpg&quot;], [&quot;卡牌冰火對決 02&quot;, &quot;assets/cp/child-卡牌冰火對決-2.jpg&quot;], [&quot;吃魔法食物 01&quot;, &quot;assets/cp/child-吃魔法食物-1.jpg&quot;], [&quot;吃魔法食物 02&quot;, &quot;assets/cp/child-吃魔法食物-2.jpg&quot;], [&quot;堆雪人 01&quot;, &quot;assets/cp/child-堆雪人-1.jpg&quot;], [&quot;堆雪人 02&quot;, &quot;assets/cp/child-堆雪人-2.jpg&quot;], [&quot;學魔法 01&quot;, &quot;assets/cp/child-學魔法-1.jpg&quot;], [&quot;學魔法 02&quot;, &quot;assets/cp/child-學魔法-2.jpg&quot;], [&quot;打王暗黑獨角獸 01&quot;, &quot;assets/cp/child-打王暗黑獨角獸-1.jpg&quot;], [&quot;打王暗黑獨角獸 02&quot;, &quot;assets/cp/child-打王暗黑獨角獸-2.jpg&quot;], [&quot;掃墓 01&quot;, &quot;assets/cp/child-掃墓-1.jpg&quot;], [&quot;掃墓 02&quot;, &quot;assets/cp/child-掃墓-2.jpg&quot;], [&quot;森林狩獵 01&quot;, &quot;assets/cp/child-森林狩獵-1.jpg&quot;], [&quot;森林狩獵 02&quot;, &quot;assets/cp/child-森林狩獵-2.jpg&quot;], [&quot;玩水 01&quot;, &quot;assets/cp/child-玩水-1.jpg&quot;], [&quot;玩水 02&quot;, &quot;assets/cp/child-玩水-2.jpg&quot;], [&quot;看星星夕陽 01&quot;, &quot;assets/cp/child-看星星夕陽-1.jpg&quot;], [&quot;看星星夕陽 02&quot;, &quot;assets/cp/child-看星星夕陽-2.jpg&quot;], [&quot;草地休息 01&quot;, &quot;assets/cp/child-草地休息-1.jpg&quot;], [&quot;草地休息 02&quot;, &quot;assets/cp/child-草地休息-2.jpg&quot;], [&quot;買法杖接任務 01&quot;, &quot;assets/cp/child-買法杖接任務-1.jpg&quot;], [&quot;買法杖接任務 02&quot;, &quot;assets/cp/child-買法杖接任務-2.jpg&quot;], [&quot;賞花 01&quot;, &quot;assets/cp/child-賞花-1.jpg&quot;], [&quot;賞花 02&quot;, &quot;assets/cp/child-賞花-2.jpg&quot;], [&quot;食物誘精靈 01&quot;, &quot;assets/cp/child-食物誘精靈-1.jpg&quot;], [&quot;食物誘精靈 02&quot;, &quot;assets/cp/child-食物誘精靈-2.jpg&quot;]]}]"></div></section>
-<section class="wiki-section" aria-labelledby="wiki-covers">
-<p class="section-kicker">Covers</p>
-<h2 id="wiki-covers">封面意象</h2>
-<div class="wiki-variant" data-stages="[{&quot;name&quot;: &quot;封面意象・主視覺&quot;, &quot;items&quot;: [[&quot;系列印象 LOGO&quot;, &quot;assets/logos/nandu-series.png&quot;], [&quot;主視覺&quot;, &quot;assets/covers/main.jpg&quot;], [&quot;魔女閣下&quot;, &quot;assets/covers/witch.jpg&quot;], [&quot;四精靈&quot;, &quot;assets/covers/spirits.jpg&quot;], [&quot;親愛的魔女小姐・封面01&quot;, &quot;assets/covers/witch01.jpg&quot;], [&quot;親愛的魔女小姐・封面02&quot;, &quot;assets/covers/witch02.jpg&quot;], [&quot;橫幅封面・精靈魔女與菜鳥&quot;, &quot;assets/covers/banner.jpg&quot;], [&quot;Q版橫幅・史萊姆版&quot;, &quot;assets/covers/chibi-slime.jpg&quot;], [&quot;Q版橫幅・立繪版&quot;, &quot;assets/covers/chibi-stand.jpg&quot;]]}]" data-stage-idx="0" data-charname="南都冒險譚">
-<div class="stage-head"><button type="button" class="stage-nav" data-stage-prev aria-label="上一個">‹</button><strong data-stage-name>封面意象・主視覺</strong><button type="button" class="stage-nav" data-stage-next aria-label="下一個">›</button></div>
-<figure class="stage-main"><img data-stage-img src="assets/covers/main.jpg" alt="主視覺" data-full="assets/covers/main.jpg" data-cap="主視覺"><figcaption data-stage-cap>主視覺</figcaption></figure>
-<div class="stage-thumbs" data-stage-thumbs><button type="button" class="stage-thumb on" data-thumb="0"><img src="assets/covers/main.jpg" alt="主視覺" loading="lazy"><span>主視覺</span></button><button type="button" class="stage-thumb" data-thumb="1"><img src="assets/covers/witch.jpg" alt="魔女閣下" loading="lazy"><span>魔女閣下</span></button><button type="button" class="stage-thumb" data-thumb="2"><img src="assets/covers/spirits.jpg" alt="四精靈" loading="lazy"><span>四精靈</span></button><button type="button" class="stage-thumb" data-thumb="3"><img src="assets/covers/witch01.jpg" alt="親愛的魔女小姐・封面01" loading="lazy"><span>親愛的魔女小姐・封面01</span></button><button type="button" class="stage-thumb" data-thumb="4"><img src="assets/covers/witch02.jpg" alt="親愛的魔女小姐・封面02" loading="lazy"><span>親愛的魔女小姐・封面02</span></button><button type="button" class="stage-thumb" data-thumb="5"><img src="assets/covers/banner.jpg" alt="橫幅封面・精靈魔女與菜鳥" loading="lazy"><span>橫幅封面・精靈魔女與菜鳥</span></button><button type="button" class="stage-thumb" data-thumb="6"><img src="assets/covers/chibi-slime.jpg" alt="Q版橫幅・史萊姆版" loading="lazy"><span>Q版橫幅・史萊姆版</span></button><button type="button" class="stage-thumb" data-thumb="7"><img src="assets/covers/chibi-stand.jpg" alt="Q版橫幅・立繪版" loading="lazy"><span>Q版橫幅・立繪版</span></button></div>
-</div>
-</section>
-
-<!-- 故事分部 -->
+<nav class="wiki-nav"><a href="#wiki-parts">故事</a><a href="#wiki-world">世界觀</a><a href="#wiki-characters">人物卡</a><a href="#wiki-cp">CP圖鑑</a><a href="#wiki-covers">封面意象</a><a href="#wiki-more">更多</a></nav>
 <section class="wiki-section" aria-labelledby="wiki-parts">
 <div class="wiki-section-head">
 <span class="wiki-k">Story</span>
@@ -312,8 +308,6 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 <article class="wiki-part-card"><div class="wiki-part-imgs"><img src="assets/covers/chibi-slime.jpg" alt="黑街二部曲印象圖" loading="lazy"></div><div><h3>第二部・黑街二部曲<span>規劃中</span></h3><p>上冊《囚徒十三》、下冊《第一守夜人》：將視角深入地下黑街與夜晚勢力的全新續篇（規劃中）。</p></div></article>
 </div>
 </section>
-
-<!-- 世界觀 -->
 <section class="wiki-section" id="world" aria-labelledby="wiki-world">
 <div class="wiki-section-head">
 <span class="wiki-k">World</span>
@@ -340,7 +334,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 </div>
 </section>
 
-<!-- 人物卡 -->
+<!-- 故事分部 -->
 <section class="wiki-section" id="characters" aria-labelledby="wiki-characters">
 <div class="wiki-section-head">
 <span class="wiki-k">Characters</span>
@@ -349,6 +343,20 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 </div>
 <div class="wiki-char-grid" id="wiki-char-grid"></div>
 <p class="wiki-note">更多人物條目整理中；沒有代表圖的角色暫不建卡。</p>
+</section>
+
+<!-- 世界觀 -->
+<section class="wiki-section" aria-labelledby="wiki-cp"><p class="section-kicker">Couples</p><h2 id="wiki-cp">CP 圖鑑</h2><p class="wiki-note">曼德爾 × 伊文潔琳，死對頭青梅竹馬。長大與小時候各主題精選。</p><div class="wiki-variant" data-stages="[{&quot;name&quot;: &quot;冰火組・長大&quot;, &quot;items&quot;: [[&quot;冰火日常 01&quot;, &quot;assets/cp/adult-冰火日常-1.jpg&quot;], [&quot;冰火日常 02&quot;, &quot;assets/cp/adult-冰火日常-2.jpg&quot;], [&quot;壁爐魔法食物 01&quot;, &quot;assets/cp/adult-壁爐魔法食物-1.jpg&quot;], [&quot;壁爐魔法食物 02&quot;, &quot;assets/cp/adult-壁爐魔法食物-2.jpg&quot;], [&quot;建冰城堡 01&quot;, &quot;assets/cp/adult-建冰城堡-1.jpg&quot;], [&quot;建冰城堡 02&quot;, &quot;assets/cp/adult-建冰城堡-2.jpg&quot;], [&quot;惡作劇靠肩睡 01&quot;, &quot;assets/cp/adult-惡作劇靠肩睡-1.jpg&quot;], [&quot;惡作劇靠肩睡 02&quot;, &quot;assets/cp/adult-惡作劇靠肩睡-2.jpg&quot;], [&quot;早餐 01&quot;, &quot;assets/cp/adult-早餐-1.jpg&quot;], [&quot;早餐 02&quot;, &quot;assets/cp/adult-早餐-2.jpg&quot;], [&quot;沙漠市集 01&quot;, &quot;assets/cp/adult-沙漠市集-1.jpg&quot;], [&quot;沙漠市集 02&quot;, &quot;assets/cp/adult-沙漠市集-2.jpg&quot;], [&quot;烘乾頭髮 01&quot;, &quot;assets/cp/adult-烘乾頭髮-1.jpg&quot;], [&quot;烘乾頭髮 02&quot;, &quot;assets/cp/adult-烘乾頭髮-2.jpg&quot;], [&quot;睡覺 01&quot;, &quot;assets/cp/adult-睡覺-1.jpg&quot;], [&quot;睡覺 02&quot;, &quot;assets/cp/adult-睡覺-2.jpg&quot;], [&quot;聖誕市集共圍巾 01&quot;, &quot;assets/cp/adult-聖誕市集共圍巾-1.jpg&quot;], [&quot;聖誕市集共圍巾 02&quot;, &quot;assets/cp/adult-聖誕市集共圍巾-2.jpg&quot;], [&quot;蓋被子 01&quot;, &quot;assets/cp/adult-蓋被子-1.jpg&quot;], [&quot;蓋被子 02&quot;, &quot;assets/cp/adult-蓋被子-2.jpg&quot;], [&quot;雪地擁抱 01&quot;, &quot;assets/cp/adult-雪地擁抱-1.jpg&quot;], [&quot;雪地擁抱 02&quot;, &quot;assets/cp/adult-雪地擁抱-2.jpg&quot;], [&quot;雪夜披披風 01&quot;, &quot;assets/cp/adult-雪夜披披風-1.jpg&quot;], [&quot;雪夜披披風 02&quot;, &quot;assets/cp/adult-雪夜披披風-2.jpg&quot;]]}, {&quot;name&quot;: &quot;冰火組・小時候&quot;, &quot;items&quot;: [[&quot;卡牌冰火對決 01&quot;, &quot;assets/cp/child-卡牌冰火對決-1.jpg&quot;], [&quot;卡牌冰火對決 02&quot;, &quot;assets/cp/child-卡牌冰火對決-2.jpg&quot;], [&quot;吃魔法食物 01&quot;, &quot;assets/cp/child-吃魔法食物-1.jpg&quot;], [&quot;吃魔法食物 02&quot;, &quot;assets/cp/child-吃魔法食物-2.jpg&quot;], [&quot;堆雪人 01&quot;, &quot;assets/cp/child-堆雪人-1.jpg&quot;], [&quot;堆雪人 02&quot;, &quot;assets/cp/child-堆雪人-2.jpg&quot;], [&quot;學魔法 01&quot;, &quot;assets/cp/child-學魔法-1.jpg&quot;], [&quot;學魔法 02&quot;, &quot;assets/cp/child-學魔法-2.jpg&quot;], [&quot;打王暗黑獨角獸 01&quot;, &quot;assets/cp/child-打王暗黑獨角獸-1.jpg&quot;], [&quot;打王暗黑獨角獸 02&quot;, &quot;assets/cp/child-打王暗黑獨角獸-2.jpg&quot;], [&quot;掃墓 01&quot;, &quot;assets/cp/child-掃墓-1.jpg&quot;], [&quot;掃墓 02&quot;, &quot;assets/cp/child-掃墓-2.jpg&quot;], [&quot;森林狩獵 01&quot;, &quot;assets/cp/child-森林狩獵-1.jpg&quot;], [&quot;森林狩獵 02&quot;, &quot;assets/cp/child-森林狩獵-2.jpg&quot;], [&quot;玩水 01&quot;, &quot;assets/cp/child-玩水-1.jpg&quot;], [&quot;玩水 02&quot;, &quot;assets/cp/child-玩水-2.jpg&quot;], [&quot;看星星夕陽 01&quot;, &quot;assets/cp/child-看星星夕陽-1.jpg&quot;], [&quot;看星星夕陽 02&quot;, &quot;assets/cp/child-看星星夕陽-2.jpg&quot;], [&quot;草地休息 01&quot;, &quot;assets/cp/child-草地休息-1.jpg&quot;], [&quot;草地休息 02&quot;, &quot;assets/cp/child-草地休息-2.jpg&quot;], [&quot;買法杖接任務 01&quot;, &quot;assets/cp/child-買法杖接任務-1.jpg&quot;], [&quot;買法杖接任務 02&quot;, &quot;assets/cp/child-買法杖接任務-2.jpg&quot;], [&quot;賞花 01&quot;, &quot;assets/cp/child-賞花-1.jpg&quot;], [&quot;賞花 02&quot;, &quot;assets/cp/child-賞花-2.jpg&quot;], [&quot;食物誘精靈 01&quot;, &quot;assets/cp/child-食物誘精靈-1.jpg&quot;], [&quot;食物誘精靈 02&quot;, &quot;assets/cp/child-食物誘精靈-2.jpg&quot;]]}]"></div></section>
+
+<!-- 人物卡 -->
+<section class="wiki-section" aria-labelledby="wiki-covers">
+<p class="section-kicker">Covers</p>
+<h2 id="wiki-covers">封面意象</h2>
+<div class="wiki-variant" data-stages="[{&quot;name&quot;: &quot;封面意象・主視覺&quot;, &quot;items&quot;: [[&quot;系列印象 LOGO&quot;, &quot;assets/logos/nandu-series.png&quot;], [&quot;主視覺&quot;, &quot;assets/covers/main.jpg&quot;], [&quot;魔女閣下&quot;, &quot;assets/covers/witch.jpg&quot;], [&quot;四精靈&quot;, &quot;assets/covers/spirits.jpg&quot;], [&quot;親愛的魔女小姐・封面01&quot;, &quot;assets/covers/witch01.jpg&quot;], [&quot;親愛的魔女小姐・封面02&quot;, &quot;assets/covers/witch02.jpg&quot;], [&quot;橫幅封面・精靈魔女與菜鳥&quot;, &quot;assets/covers/banner.jpg&quot;], [&quot;Q版橫幅・史萊姆版&quot;, &quot;assets/covers/chibi-slime.jpg&quot;], [&quot;Q版橫幅・立繪版&quot;, &quot;assets/covers/chibi-stand.jpg&quot;]]}]" data-stage-idx="0" data-charname="南都冒險譚">
+<div class="stage-head"><button type="button" class="stage-nav" data-stage-prev aria-label="上一個">‹</button><strong data-stage-name>封面意象・主視覺</strong><button type="button" class="stage-nav" data-stage-next aria-label="下一個">›</button></div>
+<figure class="stage-main"><img data-stage-img src="assets/covers/main.jpg" alt="主視覺" data-full="assets/covers/main.jpg" data-cap="主視覺"><figcaption data-stage-cap>主視覺</figcaption></figure>
+<div class="stage-thumbs" data-stage-thumbs><button type="button" class="stage-thumb on" data-thumb="0"><img src="assets/covers/main.jpg" alt="主視覺" loading="lazy"><span>主視覺</span></button><button type="button" class="stage-thumb" data-thumb="1"><img src="assets/covers/witch.jpg" alt="魔女閣下" loading="lazy"><span>魔女閣下</span></button><button type="button" class="stage-thumb" data-thumb="2"><img src="assets/covers/spirits.jpg" alt="四精靈" loading="lazy"><span>四精靈</span></button><button type="button" class="stage-thumb" data-thumb="3"><img src="assets/covers/witch01.jpg" alt="親愛的魔女小姐・封面01" loading="lazy"><span>親愛的魔女小姐・封面01</span></button><button type="button" class="stage-thumb" data-thumb="4"><img src="assets/covers/witch02.jpg" alt="親愛的魔女小姐・封面02" loading="lazy"><span>親愛的魔女小姐・封面02</span></button><button type="button" class="stage-thumb" data-thumb="5"><img src="assets/covers/banner.jpg" alt="橫幅封面・精靈魔女與菜鳥" loading="lazy"><span>橫幅封面・精靈魔女與菜鳥</span></button><button type="button" class="stage-thumb" data-thumb="6"><img src="assets/covers/chibi-slime.jpg" alt="Q版橫幅・史萊姆版" loading="lazy"><span>Q版橫幅・史萊姆版</span></button><button type="button" class="stage-thumb" data-thumb="7"><img src="assets/covers/chibi-stand.jpg" alt="Q版橫幅・立繪版" loading="lazy"><span>Q版橫幅・立繪版</span></button></div>
+</div>
 </section>
 
 <!-- 更多 -->
@@ -543,5 +551,24 @@ document.addEventListener('click', function(e){
     root.querySelectorAll('[data-thumb]').forEach(function(b){ b.classList.toggle('on', b === th); }); }
 });
 </script>
-</body>
+<script>
+document.querySelectorAll('.wiki-variant[data-stages]').forEach(function(root){
+ if(root.querySelector('.stage-main'))return;
+ var stages;try{stages=JSON.parse(root.getAttribute('data-stages'))}catch(e){return}
+ root.setAttribute('data-stage-idx','0');
+ function render(){
+  var idx=+root.getAttribute('data-stage-idx'),st=stages[idx];
+  root.innerHTML='<div class="stage-head"><button type="button" class="stage-nav" data-stage-prev>‹</button><strong data-stage-name>'+st.name+'</strong><button type="button" class="stage-nav" data-stage-next>›</button></div>'
+  +'<figure class="stage-main"><img data-stage-img src="'+st.items[0][1]+'" alt="'+st.items[0][0]+'" data-full="'+st.items[0][1]+'" data-cap="'+st.items[0][0]+'"><figcaption data-stage-cap>'+st.items[0][0]+'</figcaption></figure>'
+  +'<div class="stage-thumbs" data-stage-thumbs>'+st.items.map(function(it,i){return '<button type="button" class="stage-thumb'+(i==0?' on':'')+'" data-thumb="'+i+'"><img src="'+it[1]+'" alt="'+it[0]+'" loading="lazy"><span>'+it[0]+'</span></button>'}).join('')+'</div>';
+ }
+ render();
+ root.addEventListener('click',function(e){
+  var idx=+root.getAttribute('data-stage-idx');
+  if(e.target.closest('[data-stage-prev]')){root.setAttribute('data-stage-idx',(idx-1+stages.length)%stages.length);render();}
+  if(e.target.closest('[data-stage-next]')){root.setAttribute('data-stage-idx',(idx+1)%stages.length);render();}
+ });
+});
+var bt=document.createElement('button');bt.className='wiki-backtop';bt.textContent='↑';bt.title='回到上面';bt.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};document.body.appendChild(bt);
+</script></body>
 </html>

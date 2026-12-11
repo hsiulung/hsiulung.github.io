@@ -212,6 +212,13 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .stage-thumb img { width: 92px; height: 72px; object-fit: cover; border-radius: 8px; display: block; }
 .stage-thumb span { display: block; font-size: .72rem; margin-top: .3rem; color: var(--ink-soft); }
 .stage-thumb.on { border-color: var(--accent); }
+.wiki-nav{position:sticky;top:0;z-index:50;display:flex;gap:.4rem;flex-wrap:wrap;padding:.6rem 0;background:var(--bg,#111);border-bottom:1px solid var(--border)}
+.wiki-nav a{padding:.35rem .8rem;border:1px solid var(--border);border-radius:999px;color:inherit;text-decoration:none;font-size:.9rem}
+.wiki-backtop{position:fixed;right:1rem;bottom:1rem;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface,#222);color:inherit;cursor:pointer}
+.stage-thumbs{display:flex;flex-wrap:wrap;gap:.4rem;overflow:visible!important}
+.stage-thumb img{width:72px!important;height:54px!important;object-fit:cover}
+.wiki-part-imgs{display:flex;flex-wrap:wrap;gap:.4rem;overflow:visible!important}
+.wiki-part-imgs img{max-width:150px;height:auto}
 </style>
 </head>
 <body class="wiki-page">
@@ -286,18 +293,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 </div>
 </section>
 
-<section class="wiki-section" aria-labelledby="wiki-cp"><p class="section-kicker">Couples</p><h2 id="wiki-cp">CP 圖鑑</h2><p class="wiki-note">龍組、黑森林、四人組、公主騎士、琉璃尤爾與 Q 版精選。</p><div class="wiki-variant" data-stages="[{&quot;name&quot;: &quot;龍組&quot;, &quot;items&quot;: [[&quot;拼貼約會 01&quot;, &quot;assets/cp/龍組-拼貼約會-1.jpg&quot;], [&quot;拼貼約會 02&quot;, &quot;assets/cp/龍組-拼貼約會-2.jpg&quot;], [&quot;整理儀容 01&quot;, &quot;assets/cp/龍組-整理儀容-1.jpg&quot;], [&quot;整理儀容 02&quot;, &quot;assets/cp/龍組-整理儀容-2.jpg&quot;], [&quot;書房日常 01&quot;, &quot;assets/cp/龍組-書房日常-1.jpg&quot;], [&quot;書房日常 02&quot;, &quot;assets/cp/龍組-書房日常-2.jpg&quot;], [&quot;月夜花園 01&quot;, &quot;assets/cp/龍組-月夜花園-1.jpg&quot;], [&quot;月夜花園 02&quot;, &quot;assets/cp/龍組-月夜花園-2.jpg&quot;], [&quot;王子單人 01&quot;, &quot;assets/cp/龍組-王子單人-1.jpg&quot;], [&quot;王子單人 02&quot;, &quot;assets/cp/龍組-王子單人-2.jpg&quot;], [&quot;玫瑰餵食 01&quot;, &quot;assets/cp/龍組-玫瑰餵食-1.jpg&quot;], [&quot;臥室親密 01&quot;, &quot;assets/cp/龍組-臥室親密-1.jpg&quot;], [&quot;臥室親密 02&quot;, &quot;assets/cp/龍組-臥室親密-2.jpg&quot;], [&quot;花邊框 01&quot;, &quot;assets/cp/龍組-花邊框-1.jpg&quot;], [&quot;花邊框 02&quot;, &quot;assets/cp/龍組-花邊框-2.jpg&quot;], [&quot;龍角少女 01&quot;, &quot;assets/cp/龍組-龍角少女-1.jpg&quot;], [&quot;龍角少女 02&quot;, &quot;assets/cp/龍組-龍角少女-2.jpg&quot;]]}, {&quot;name&quot;: &quot;黑森林&quot;, &quot;items&quot;: [[&quot;約會互動 01&quot;, &quot;assets/cp/黑森林-約會互動-1.jpg&quot;], [&quot;約會互動 02&quot;, &quot;assets/cp/黑森林-約會互動-2.jpg&quot;]]}, {&quot;name&quot;: &quot;四人組&quot;, &quot;items&quot;: [[&quot;下午茶 01&quot;, &quot;assets/cp/四人組-下午茶-1.jpg&quot;], [&quot;下午茶 02&quot;, &quot;assets/cp/四人組-下午茶-2.jpg&quot;]]}, {&quot;name&quot;: &quot;CPCB&quot;, &quot;items&quot;: [[&quot;壁咚 01&quot;, &quot;assets/cp/CPCB-壁咚-1.jpg&quot;], [&quot;壁咚 02&quot;, &quot;assets/cp/CPCB-壁咚-2.jpg&quot;], [&quot;婚禮 01&quot;, &quot;assets/cp/CPCB-婚禮-1.jpg&quot;], [&quot;婚禮 02&quot;, &quot;assets/cp/CPCB-婚禮-2.jpg&quot;], [&quot;年齡操作 01&quot;, &quot;assets/cp/CPCB-年齡操作-1.jpg&quot;], [&quot;年齡操作 02&quot;, &quot;assets/cp/CPCB-年齡操作-2.jpg&quot;], [&quot;換裝 01&quot;, &quot;assets/cp/CPCB-換裝-1.jpg&quot;], [&quot;換裝 02&quot;, &quot;assets/cp/CPCB-換裝-2.jpg&quot;], [&quot;月夜陽台 01&quot;, &quot;assets/cp/CPCB-月夜陽台-1.jpg&quot;], [&quot;照顧生病 01&quot;, &quot;assets/cp/CPCB-照顧生病-1.jpg&quot;], [&quot;照顧生病 02&quot;, &quot;assets/cp/CPCB-照顧生病-2.jpg&quot;], [&quot;膝枕 01&quot;, &quot;assets/cp/CPCB-膝枕-1.jpg&quot;], [&quot;膝枕 02&quot;, &quot;assets/cp/CPCB-膝枕-2.jpg&quot;], [&quot;舞台禮服 01&quot;, &quot;assets/cp/CPCB-舞台禮服-1.jpg&quot;]]}, {&quot;name&quot;: &quot;Q版&quot;, &quot;items&quot;: [[&quot;CP互動 01&quot;, &quot;assets/cp/Q版-CP互動-1.jpg&quot;], [&quot;CP互動 02&quot;, &quot;assets/cp/Q版-CP互動-2.jpg&quot;], [&quot;八人茶會 01&quot;, &quot;assets/cp/Q版-八人茶會-1.jpg&quot;], [&quot;四人組 01&quot;, &quot;assets/cp/Q版-四人組-1.jpg&quot;], [&quot;四人組 02&quot;, &quot;assets/cp/Q版-四人組-2.jpg&quot;]]}, {&quot;name&quot;: &quot;公主騎士&quot;, &quot;items&quot;: [[&quot;約會 01&quot;, &quot;assets/cp/公主騎士-約會-1.jpg&quot;], [&quot;約會 02&quot;, &quot;assets/cp/公主騎士-約會-2.jpg&quot;], [&quot;宴會 01&quot;, &quot;assets/cp/公主騎士-宴會-1.jpg&quot;], [&quot;宴會 02&quot;, &quot;assets/cp/公主騎士-宴會-2.jpg&quot;], [&quot;訂婚 01&quot;, &quot;assets/cp/公主騎士-訂婚-1.jpg&quot;], [&quot;訂婚 02&quot;, &quot;assets/cp/公主騎士-訂婚-2.jpg&quot;], [&quot;共舞 01&quot;, &quot;assets/cp/公主騎士-共舞-1.jpg&quot;]]}, {&quot;name&quot;: &quot;琉璃尤爾&quot;, &quot;items&quot;: [[&quot;溫室 01&quot;, &quot;assets/cp/琉璃尤爾-溫室-1.jpg&quot;], [&quot;溫室 02&quot;, &quot;assets/cp/琉璃尤爾-溫室-2.jpg&quot;], [&quot;市集 01&quot;, &quot;assets/cp/琉璃尤爾-市集-1.jpg&quot;], [&quot;市集 02&quot;, &quot;assets/cp/琉璃尤爾-市集-2.jpg&quot;], [&quot;卡面 01&quot;, &quot;assets/cp/琉璃尤爾-卡面-1.jpg&quot;], [&quot;卡面 02&quot;, &quot;assets/cp/琉璃尤爾-卡面-2.jpg&quot;], [&quot;情感互動 01&quot;, &quot;assets/cp/琉璃尤爾-情感互動-1.jpg&quot;], [&quot;情感互動 02&quot;, &quot;assets/cp/琉璃尤爾-情感互動-2.jpg&quot;]]}]"></div></section>
-<section class="wiki-section" aria-labelledby="wiki-covers">
-<p class="section-kicker">Covers</p>
-<h2 id="wiki-covers">封面意象</h2>
-<div class="wiki-variant" data-stages="[{&quot;name&quot;: &quot;封面意象・主視覺&quot;, &quot;items&quot;: [[&quot;系列印象 LOGO&quot;, &quot;../../atlas/assets/gallery/logos/logo-bluemoon.png&quot;], [&quot;Vol.11《遲暮的獅子》&quot;, &quot;assets/covers/vol11.jpg&quot;], [&quot;Vol.09《掌心裡的暖陽》&quot;, &quot;assets/covers/vol10.jpg&quot;], [&quot;後傳《龍的溫柔捕獵法》&quot;, &quot;assets/covers/after.jpg&quot;], [&quot;後傳印象圖&quot;, &quot;../../atlas/assets/gallery/art/promo-bluemoon-after.jpg&quot;]]}]" data-stage-idx="0" data-charname="藍月傳說">
-<div class="stage-head"><button type="button" class="stage-nav" data-stage-prev aria-label="上一個">‹</button><strong data-stage-name>封面意象・主視覺</strong><button type="button" class="stage-nav" data-stage-next aria-label="下一個">›</button></div>
-<figure class="stage-main"><img data-stage-img src="assets/covers/vol11.jpg" alt="Vol.11《遲暮的獅子》" data-full="assets/covers/vol11.jpg" data-cap="Vol.11《遲暮的獅子》"><figcaption data-stage-cap>Vol.11《遲暮的獅子》</figcaption></figure>
-<div class="stage-thumbs" data-stage-thumbs><button type="button" class="stage-thumb on" data-thumb="0"><img src="assets/covers/vol11.jpg" alt="Vol.11《遲暮的獅子》" loading="lazy"><span>Vol.11《遲暮的獅子》</span></button><button type="button" class="stage-thumb" data-thumb="1"><img src="assets/covers/vol10.jpg" alt="Vol.09《掌心裡的暖陽》" loading="lazy"><span>Vol.09《掌心裡的暖陽》</span></button><button type="button" class="stage-thumb" data-thumb="2"><img src="assets/covers/after.jpg" alt="後傳《龍的溫柔捕獵法》" loading="lazy"><span>後傳《龍的溫柔捕獵法》</span></button><button type="button" class="stage-thumb" data-thumb="3"><img src="../../atlas/assets/gallery/art/promo-bluemoon-after.jpg" alt="後傳印象圖" loading="lazy"><span>後傳印象圖</span></button></div>
-</div>
-</section>
-
-<!-- 故事五部 -->
+<nav class="wiki-nav"><a href="#wiki-parts">故事</a><a href="#wiki-world">世界觀</a><a href="#wiki-characters">人物卡</a><a href="#wiki-cp">CP圖鑑</a><a href="#wiki-covers">封面意象</a><a href="#wiki-more">更多</a></nav>
 <section class="wiki-section" aria-labelledby="wiki-parts">
 <div class="wiki-section-head">
 <span class="wiki-k">Story</span>
@@ -312,8 +308,6 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 <article class="wiki-part-card"><div class="wiki-part-imgs"><img src="../../atlas/assets/gallery/logos/volumes/bluemoon-v15.png" alt="第五部・滄雨分冊印象圖" loading="lazy"><img src="../../atlas/assets/gallery/logos/volumes/bluemoon-v16.png" alt="第五部・滄雨分冊印象圖" loading="lazy"><img src="../../atlas/assets/gallery/logos/volumes/bluemoon-v17.png" alt="第五部・滄雨分冊印象圖" loading="lazy"></div><div><h3>第五部・滄雨<span>Vol.15–17</span></h3><p>前往魔都滄雨，武鬥祭上各方強者齊聚。神代的因果在此收束，五界的命運與少年們的選擇一起走向終焉與新生。</p></div></article>
 </div>
 </section>
-
-<!-- 世界觀 -->
 <section class="wiki-section" id="world" aria-labelledby="wiki-world">
 <div class="wiki-section-head">
 <span class="wiki-k">World</span>
@@ -348,7 +342,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 </div>
 </section>
 
-<!-- 人物卡 -->
+<!-- 故事五部 -->
 <section class="wiki-section" id="characters" aria-labelledby="wiki-characters">
 <div class="wiki-section-head">
 <span class="wiki-k">Characters</span>
@@ -357,6 +351,20 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 </div>
 <div class="wiki-char-grid" id="wiki-char-grid"></div>
 <p class="wiki-note">人物之間的關係與勢力分區，見 <a href="../../shelf/?tab=relations&amp;series=bluemoon">S0 無劇透人物關係圖</a>。更多人物條目整理中。</p>
+</section>
+
+<!-- 世界觀 -->
+<section class="wiki-section" aria-labelledby="wiki-cp"><p class="section-kicker">Couples</p><h2 id="wiki-cp">CP 圖鑑</h2><p class="wiki-note">龍組、黑森林、四人組、公主騎士、琉璃尤爾與 Q 版精選。</p><div class="wiki-variant" data-stages="[{&quot;name&quot;: &quot;龍組&quot;, &quot;items&quot;: [[&quot;拼貼約會 01&quot;, &quot;assets/cp/龍組-拼貼約會-1.jpg&quot;], [&quot;拼貼約會 02&quot;, &quot;assets/cp/龍組-拼貼約會-2.jpg&quot;], [&quot;整理儀容 01&quot;, &quot;assets/cp/龍組-整理儀容-1.jpg&quot;], [&quot;整理儀容 02&quot;, &quot;assets/cp/龍組-整理儀容-2.jpg&quot;], [&quot;書房日常 01&quot;, &quot;assets/cp/龍組-書房日常-1.jpg&quot;], [&quot;書房日常 02&quot;, &quot;assets/cp/龍組-書房日常-2.jpg&quot;], [&quot;月夜花園 01&quot;, &quot;assets/cp/龍組-月夜花園-1.jpg&quot;], [&quot;月夜花園 02&quot;, &quot;assets/cp/龍組-月夜花園-2.jpg&quot;], [&quot;王子單人 01&quot;, &quot;assets/cp/龍組-王子單人-1.jpg&quot;], [&quot;王子單人 02&quot;, &quot;assets/cp/龍組-王子單人-2.jpg&quot;], [&quot;玫瑰餵食 01&quot;, &quot;assets/cp/龍組-玫瑰餵食-1.jpg&quot;], [&quot;臥室親密 01&quot;, &quot;assets/cp/龍組-臥室親密-1.jpg&quot;], [&quot;臥室親密 02&quot;, &quot;assets/cp/龍組-臥室親密-2.jpg&quot;], [&quot;花邊框 01&quot;, &quot;assets/cp/龍組-花邊框-1.jpg&quot;], [&quot;花邊框 02&quot;, &quot;assets/cp/龍組-花邊框-2.jpg&quot;], [&quot;龍角少女 01&quot;, &quot;assets/cp/龍組-龍角少女-1.jpg&quot;], [&quot;龍角少女 02&quot;, &quot;assets/cp/龍組-龍角少女-2.jpg&quot;]]}, {&quot;name&quot;: &quot;黑森林&quot;, &quot;items&quot;: [[&quot;約會互動 01&quot;, &quot;assets/cp/黑森林-約會互動-1.jpg&quot;], [&quot;約會互動 02&quot;, &quot;assets/cp/黑森林-約會互動-2.jpg&quot;]]}, {&quot;name&quot;: &quot;四人組&quot;, &quot;items&quot;: [[&quot;下午茶 01&quot;, &quot;assets/cp/四人組-下午茶-1.jpg&quot;], [&quot;下午茶 02&quot;, &quot;assets/cp/四人組-下午茶-2.jpg&quot;]]}, {&quot;name&quot;: &quot;CPCB&quot;, &quot;items&quot;: [[&quot;壁咚 01&quot;, &quot;assets/cp/CPCB-壁咚-1.jpg&quot;], [&quot;壁咚 02&quot;, &quot;assets/cp/CPCB-壁咚-2.jpg&quot;], [&quot;婚禮 01&quot;, &quot;assets/cp/CPCB-婚禮-1.jpg&quot;], [&quot;婚禮 02&quot;, &quot;assets/cp/CPCB-婚禮-2.jpg&quot;], [&quot;年齡操作 01&quot;, &quot;assets/cp/CPCB-年齡操作-1.jpg&quot;], [&quot;年齡操作 02&quot;, &quot;assets/cp/CPCB-年齡操作-2.jpg&quot;], [&quot;換裝 01&quot;, &quot;assets/cp/CPCB-換裝-1.jpg&quot;], [&quot;換裝 02&quot;, &quot;assets/cp/CPCB-換裝-2.jpg&quot;], [&quot;月夜陽台 01&quot;, &quot;assets/cp/CPCB-月夜陽台-1.jpg&quot;], [&quot;照顧生病 01&quot;, &quot;assets/cp/CPCB-照顧生病-1.jpg&quot;], [&quot;照顧生病 02&quot;, &quot;assets/cp/CPCB-照顧生病-2.jpg&quot;], [&quot;膝枕 01&quot;, &quot;assets/cp/CPCB-膝枕-1.jpg&quot;], [&quot;膝枕 02&quot;, &quot;assets/cp/CPCB-膝枕-2.jpg&quot;], [&quot;舞台禮服 01&quot;, &quot;assets/cp/CPCB-舞台禮服-1.jpg&quot;]]}, {&quot;name&quot;: &quot;Q版&quot;, &quot;items&quot;: [[&quot;CP互動 01&quot;, &quot;assets/cp/Q版-CP互動-1.jpg&quot;], [&quot;CP互動 02&quot;, &quot;assets/cp/Q版-CP互動-2.jpg&quot;], [&quot;八人茶會 01&quot;, &quot;assets/cp/Q版-八人茶會-1.jpg&quot;], [&quot;四人組 01&quot;, &quot;assets/cp/Q版-四人組-1.jpg&quot;], [&quot;四人組 02&quot;, &quot;assets/cp/Q版-四人組-2.jpg&quot;]]}, {&quot;name&quot;: &quot;公主騎士&quot;, &quot;items&quot;: [[&quot;約會 01&quot;, &quot;assets/cp/公主騎士-約會-1.jpg&quot;], [&quot;約會 02&quot;, &quot;assets/cp/公主騎士-約會-2.jpg&quot;], [&quot;宴會 01&quot;, &quot;assets/cp/公主騎士-宴會-1.jpg&quot;], [&quot;宴會 02&quot;, &quot;assets/cp/公主騎士-宴會-2.jpg&quot;], [&quot;訂婚 01&quot;, &quot;assets/cp/公主騎士-訂婚-1.jpg&quot;], [&quot;訂婚 02&quot;, &quot;assets/cp/公主騎士-訂婚-2.jpg&quot;], [&quot;共舞 01&quot;, &quot;assets/cp/公主騎士-共舞-1.jpg&quot;]]}, {&quot;name&quot;: &quot;琉璃尤爾&quot;, &quot;items&quot;: [[&quot;溫室 01&quot;, &quot;assets/cp/琉璃尤爾-溫室-1.jpg&quot;], [&quot;溫室 02&quot;, &quot;assets/cp/琉璃尤爾-溫室-2.jpg&quot;], [&quot;市集 01&quot;, &quot;assets/cp/琉璃尤爾-市集-1.jpg&quot;], [&quot;市集 02&quot;, &quot;assets/cp/琉璃尤爾-市集-2.jpg&quot;], [&quot;卡面 01&quot;, &quot;assets/cp/琉璃尤爾-卡面-1.jpg&quot;], [&quot;卡面 02&quot;, &quot;assets/cp/琉璃尤爾-卡面-2.jpg&quot;], [&quot;情感互動 01&quot;, &quot;assets/cp/琉璃尤爾-情感互動-1.jpg&quot;], [&quot;情感互動 02&quot;, &quot;assets/cp/琉璃尤爾-情感互動-2.jpg&quot;]]}]"></div></section>
+
+<!-- 人物卡 -->
+<section class="wiki-section" aria-labelledby="wiki-covers">
+<p class="section-kicker">Covers</p>
+<h2 id="wiki-covers">封面意象</h2>
+<div class="wiki-variant" data-stages="[{&quot;name&quot;: &quot;封面意象・主視覺&quot;, &quot;items&quot;: [[&quot;系列印象 LOGO&quot;, &quot;../../atlas/assets/gallery/logos/logo-bluemoon.png&quot;], [&quot;Vol.11《遲暮的獅子》&quot;, &quot;assets/covers/vol11.jpg&quot;], [&quot;Vol.09《掌心裡的暖陽》&quot;, &quot;assets/covers/vol10.jpg&quot;], [&quot;後傳《龍的溫柔捕獵法》&quot;, &quot;assets/covers/after.jpg&quot;], [&quot;後傳印象圖&quot;, &quot;../../atlas/assets/gallery/art/promo-bluemoon-after.jpg&quot;]]}]" data-stage-idx="0" data-charname="藍月傳說">
+<div class="stage-head"><button type="button" class="stage-nav" data-stage-prev aria-label="上一個">‹</button><strong data-stage-name>封面意象・主視覺</strong><button type="button" class="stage-nav" data-stage-next aria-label="下一個">›</button></div>
+<figure class="stage-main"><img data-stage-img src="assets/covers/vol11.jpg" alt="Vol.11《遲暮的獅子》" data-full="assets/covers/vol11.jpg" data-cap="Vol.11《遲暮的獅子》"><figcaption data-stage-cap>Vol.11《遲暮的獅子》</figcaption></figure>
+<div class="stage-thumbs" data-stage-thumbs><button type="button" class="stage-thumb on" data-thumb="0"><img src="assets/covers/vol11.jpg" alt="Vol.11《遲暮的獅子》" loading="lazy"><span>Vol.11《遲暮的獅子》</span></button><button type="button" class="stage-thumb" data-thumb="1"><img src="assets/covers/vol10.jpg" alt="Vol.09《掌心裡的暖陽》" loading="lazy"><span>Vol.09《掌心裡的暖陽》</span></button><button type="button" class="stage-thumb" data-thumb="2"><img src="assets/covers/after.jpg" alt="後傳《龍的溫柔捕獵法》" loading="lazy"><span>後傳《龍的溫柔捕獵法》</span></button><button type="button" class="stage-thumb" data-thumb="3"><img src="../../atlas/assets/gallery/art/promo-bluemoon-after.jpg" alt="後傳印象圖" loading="lazy"><span>後傳印象圖</span></button></div>
+</div>
 </section>
 
 <!-- 關係圖與印象音樂 -->
@@ -664,5 +672,24 @@ document.addEventListener('click', function(e){
     root.querySelectorAll('[data-thumb]').forEach(function(b){ b.classList.toggle('on', b === th); }); }
 });
 </script>
-</body>
+<script>
+document.querySelectorAll('.wiki-variant[data-stages]').forEach(function(root){
+ if(root.querySelector('.stage-main'))return;
+ var stages;try{stages=JSON.parse(root.getAttribute('data-stages'))}catch(e){return}
+ root.setAttribute('data-stage-idx','0');
+ function render(){
+  var idx=+root.getAttribute('data-stage-idx'),st=stages[idx];
+  root.innerHTML='<div class="stage-head"><button type="button" class="stage-nav" data-stage-prev>‹</button><strong data-stage-name>'+st.name+'</strong><button type="button" class="stage-nav" data-stage-next>›</button></div>'
+  +'<figure class="stage-main"><img data-stage-img src="'+st.items[0][1]+'" alt="'+st.items[0][0]+'" data-full="'+st.items[0][1]+'" data-cap="'+st.items[0][0]+'"><figcaption data-stage-cap>'+st.items[0][0]+'</figcaption></figure>'
+  +'<div class="stage-thumbs" data-stage-thumbs>'+st.items.map(function(it,i){return '<button type="button" class="stage-thumb'+(i==0?' on':'')+'" data-thumb="'+i+'"><img src="'+it[1]+'" alt="'+it[0]+'" loading="lazy"><span>'+it[0]+'</span></button>'}).join('')+'</div>';
+ }
+ render();
+ root.addEventListener('click',function(e){
+  var idx=+root.getAttribute('data-stage-idx');
+  if(e.target.closest('[data-stage-prev]')){root.setAttribute('data-stage-idx',(idx-1+stages.length)%stages.length);render();}
+  if(e.target.closest('[data-stage-next]')){root.setAttribute('data-stage-idx',(idx+1)%stages.length);render();}
+ });
+});
+var bt=document.createElement('button');bt.className='wiki-backtop';bt.textContent='↑';bt.title='回到上面';bt.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};document.body.appendChild(bt);
+</script></body>
 </html>

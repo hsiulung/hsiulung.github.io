@@ -212,6 +212,13 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .stage-thumb img { width: 92px; height: 72px; object-fit: cover; border-radius: 8px; display: block; }
 .stage-thumb span { display: block; font-size: .72rem; margin-top: .3rem; color: var(--ink-soft); }
 .stage-thumb.on { border-color: var(--accent); }
+.wiki-nav{position:sticky;top:0;z-index:50;display:flex;gap:.4rem;flex-wrap:wrap;padding:.6rem 0;background:var(--bg,#111);border-bottom:1px solid var(--border)}
+.wiki-nav a{padding:.35rem .8rem;border:1px solid var(--border);border-radius:999px;color:inherit;text-decoration:none;font-size:.9rem}
+.wiki-backtop{position:fixed;right:1rem;bottom:1rem;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface,#222);color:inherit;cursor:pointer}
+.stage-thumbs{display:flex;flex-wrap:wrap;gap:.4rem;overflow:visible!important}
+.stage-thumb img{width:72px!important;height:54px!important;object-fit:cover}
+.wiki-part-imgs{display:flex;flex-wrap:wrap;gap:.4rem;overflow:visible!important}
+.wiki-part-imgs img{max-width:150px;height:auto}
 </style>
 </head>
 <body class="wiki-page">
@@ -285,17 +292,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 </div>
 </section>
 
-<section class="wiki-section" aria-labelledby="wiki-covers">
-<p class="section-kicker">Covers</p>
-<h2 id="wiki-covers">封面意象</h2>
-<div class="wiki-variant" data-stages="[{&quot;name&quot;: &quot;封面意象・主視覺&quot;, &quot;items&quot;: [[&quot;系列印象 LOGO&quot;, &quot;../../atlas/assets/gallery/logos/logo-requiem.png&quot;], [&quot;安息01《人偶王子與夏之公主》印象圖&quot;, &quot;../../atlas/assets/gallery/art/promo-requiem-vol01.jpg&quot;], [&quot;安息02《獻給您的鎮魂歌》印象圖&quot;, &quot;../../atlas/assets/gallery/art/promo-requiem-vol02.jpg&quot;]]}]" data-stage-idx="0" data-charname="獻給人偶的安魂曲">
-<div class="stage-head"><button type="button" class="stage-nav" data-stage-prev aria-label="上一個">‹</button><strong data-stage-name>封面意象・主視覺</strong><button type="button" class="stage-nav" data-stage-next aria-label="下一個">›</button></div>
-<figure class="stage-main"><img data-stage-img src="../../atlas/assets/gallery/logos/logo-requiem.png" alt="系列印象 LOGO" data-full="../../atlas/assets/gallery/logos/logo-requiem.png" data-cap="系列印象 LOGO"><figcaption data-stage-cap>系列印象 LOGO</figcaption></figure>
-<div class="stage-thumbs" data-stage-thumbs><button type="button" class="stage-thumb on" data-thumb="0"><img src="../../atlas/assets/gallery/logos/logo-requiem.png" alt="系列印象 LOGO" loading="lazy"><span>系列印象 LOGO</span></button><button type="button" class="stage-thumb" data-thumb="1"><img src="../../atlas/assets/gallery/art/promo-requiem-vol01.jpg" alt="安息01《人偶王子與夏之公主》印象圖" loading="lazy"><span>安息01《人偶王子與夏之公主》印象圖</span></button><button type="button" class="stage-thumb" data-thumb="2"><img src="../../atlas/assets/gallery/art/promo-requiem-vol02.jpg" alt="安息02《獻給您的鎮魂歌》印象圖" loading="lazy"><span>安息02《獻給您的鎮魂歌》印象圖</span></button></div>
-</div>
-</section>
-
-<!-- 故事分冊 -->
+<nav class="wiki-nav"><a href="#wiki-parts">故事</a><a href="#wiki-world">世界觀</a><a href="#wiki-characters">人物卡</a><a href="#wiki-covers">封面意象</a><a href="#wiki-more">更多</a></nav>
 <section class="wiki-section" aria-labelledby="wiki-parts">
 <div class="wiki-section-head">
 <span class="wiki-k">Story</span>
@@ -312,7 +309,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 </div>
 </section>
 
-<!-- 世界觀 -->
+<!-- 故事分冊 -->
 <section class="wiki-section" id="world" aria-labelledby="wiki-world">
 <div class="wiki-section-head">
 <span class="wiki-k">World</span>
@@ -350,7 +347,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 </div>
 </section>
 
-<!-- 人物卡 -->
+<!-- 世界觀 -->
 <section class="wiki-section" id="characters" aria-labelledby="wiki-characters">
 <div class="wiki-section-head">
 <span class="wiki-k">Characters</span>
@@ -359,6 +356,17 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 </div>
 <div class="wiki-char-grid" id="wiki-char-grid"></div>
 <p class="wiki-note">更多人物條目整理中；沒有圖或沒有無劇透介紹的角色暫不建卡。</p>
+</section>
+
+<!-- 人物卡 -->
+<section class="wiki-section" aria-labelledby="wiki-covers">
+<p class="section-kicker">Covers</p>
+<h2 id="wiki-covers">封面意象</h2>
+<div class="wiki-variant" data-stages="[{&quot;name&quot;: &quot;封面意象・主視覺&quot;, &quot;items&quot;: [[&quot;系列印象 LOGO&quot;, &quot;../../atlas/assets/gallery/logos/logo-requiem.png&quot;], [&quot;安息01《人偶王子與夏之公主》印象圖&quot;, &quot;../../atlas/assets/gallery/art/promo-requiem-vol01.jpg&quot;], [&quot;安息02《獻給您的鎮魂歌》印象圖&quot;, &quot;../../atlas/assets/gallery/art/promo-requiem-vol02.jpg&quot;]]}]" data-stage-idx="0" data-charname="獻給人偶的安魂曲">
+<div class="stage-head"><button type="button" class="stage-nav" data-stage-prev aria-label="上一個">‹</button><strong data-stage-name>封面意象・主視覺</strong><button type="button" class="stage-nav" data-stage-next aria-label="下一個">›</button></div>
+<figure class="stage-main"><img data-stage-img src="../../atlas/assets/gallery/logos/logo-requiem.png" alt="系列印象 LOGO" data-full="../../atlas/assets/gallery/logos/logo-requiem.png" data-cap="系列印象 LOGO"><figcaption data-stage-cap>系列印象 LOGO</figcaption></figure>
+<div class="stage-thumbs" data-stage-thumbs><button type="button" class="stage-thumb on" data-thumb="0"><img src="../../atlas/assets/gallery/logos/logo-requiem.png" alt="系列印象 LOGO" loading="lazy"><span>系列印象 LOGO</span></button><button type="button" class="stage-thumb" data-thumb="1"><img src="../../atlas/assets/gallery/art/promo-requiem-vol01.jpg" alt="安息01《人偶王子與夏之公主》印象圖" loading="lazy"><span>安息01《人偶王子與夏之公主》印象圖</span></button><button type="button" class="stage-thumb" data-thumb="2"><img src="../../atlas/assets/gallery/art/promo-requiem-vol02.jpg" alt="安息02《獻給您的鎮魂歌》印象圖" loading="lazy"><span>安息02《獻給您的鎮魂歌》印象圖</span></button></div>
+</div>
 </section>
 
 <!-- 更多入口 -->
@@ -573,5 +581,24 @@ document.addEventListener('click', function(e){
     root.querySelectorAll('[data-thumb]').forEach(function(b){ b.classList.toggle('on', b === th); }); }
 });
 </script>
-</body>
+<script>
+document.querySelectorAll('.wiki-variant[data-stages]').forEach(function(root){
+ if(root.querySelector('.stage-main'))return;
+ var stages;try{stages=JSON.parse(root.getAttribute('data-stages'))}catch(e){return}
+ root.setAttribute('data-stage-idx','0');
+ function render(){
+  var idx=+root.getAttribute('data-stage-idx'),st=stages[idx];
+  root.innerHTML='<div class="stage-head"><button type="button" class="stage-nav" data-stage-prev>‹</button><strong data-stage-name>'+st.name+'</strong><button type="button" class="stage-nav" data-stage-next>›</button></div>'
+  +'<figure class="stage-main"><img data-stage-img src="'+st.items[0][1]+'" alt="'+st.items[0][0]+'" data-full="'+st.items[0][1]+'" data-cap="'+st.items[0][0]+'"><figcaption data-stage-cap>'+st.items[0][0]+'</figcaption></figure>'
+  +'<div class="stage-thumbs" data-stage-thumbs>'+st.items.map(function(it,i){return '<button type="button" class="stage-thumb'+(i==0?' on':'')+'" data-thumb="'+i+'"><img src="'+it[1]+'" alt="'+it[0]+'" loading="lazy"><span>'+it[0]+'</span></button>'}).join('')+'</div>';
+ }
+ render();
+ root.addEventListener('click',function(e){
+  var idx=+root.getAttribute('data-stage-idx');
+  if(e.target.closest('[data-stage-prev]')){root.setAttribute('data-stage-idx',(idx-1+stages.length)%stages.length);render();}
+  if(e.target.closest('[data-stage-next]')){root.setAttribute('data-stage-idx',(idx+1)%stages.length);render();}
+ });
+});
+var bt=document.createElement('button');bt.className='wiki-backtop';bt.textContent='↑';bt.title='回到上面';bt.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};document.body.appendChild(bt);
+</script></body>
 </html>
