@@ -44,3 +44,5 @@ details>summary{display:flex;justify-content:space-between;align-items:center;pa
 .char-pn{top:50%;transform:translateY(-50%)}
 .char-pn .pn-card{flex-direction:column;gap:.3rem;padding:.6rem;border-radius:16px;background:rgba(22,20,18,.72);backdrop-filter:blur(6px);border:1px solid #c9a86a;font-size:.8rem;text-align:center}
 .char-pn .pn-card img{width:52px;height:52px}
+.char-works{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.char-works.open{white-space:normal}
