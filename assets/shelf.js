@@ -397,21 +397,38 @@
           '</div>';
     }
 
-    /* 書架右側書頁欄：點書脊把詳情放進右邊空白處，不開抽屜 */
-    function fillAside(b) {
-      var aside = document.querySelector('.showcase-aside');
-      if (!aside || !b) return false;
-      aside.innerHTML = detailHtml(b);
-      aside.scrollTop = 0;
+    /* 點書脊在書架空白處浮出資訊卡片，不開抽屜、不改版面 */
+    function showPopCard(b, anchor) {
+      var host = document.querySelector('.showcase-booklist');
+      if (!host || !b) return false;
+      var card = host.querySelector('.showcase-popcard');
+      if (!card) {
+        card = document.createElement('div');
+        card.className = 'showcase-popcard';
+        card.setAttribute('role', 'dialog');
+        host.appendChild(card);
+      }
+      card.innerHTML = '<button class="showcase-popcard-close" type="button" aria-label="關閉">×</button>' + detailHtml(b);
+      card.scrollTop = 0;
       document.querySelectorAll('.showcase-spine.is-open').forEach(function (el) { el.classList.remove('is-open'); });
       var spine = document.querySelector('.showcase-spine[data-book="' + b.id + '"]');
       if (spine) spine.classList.add('is-open');
+      var hostRect = host.getBoundingClientRect();
+      var aRect = (anchor || spine || host).getBoundingClientRect();
+      var cardW = Math.min(430, hostRect.width - 16);
+      card.style.width = cardW + 'px';
+      var left = aRect.left - hostRect.left + aRect.width / 2 - cardW / 2;
+      left = Math.max(8, Math.min(left, hostRect.width - cardW - 8));
+      card.style.left = left + 'px';
+      card.style.top = (aRect.bottom - hostRect.top + 12) + 'px';
       return true;
     }
-    window.__fillShowcaseAsideDefault = function () {
-      var aside = document.querySelector('.showcase-aside');
-      if (aside && aside.getAttribute('data-default-book')) fillAside(byId[aside.getAttribute('data-default-book')]);
-    };
+    function hidePopCard() {
+      var card = document.querySelector('.showcase-popcard');
+      if (card) card.remove();
+      document.querySelectorAll('.showcase-spine.is-open').forEach(function (el) { el.classList.remove('is-open'); });
+    }
+    window.__fillShowcaseAsideDefault = hidePopCard;
 
     function closeDetail() {
       detail.classList.remove('open');
@@ -448,6 +465,8 @@
     }
 
     document.addEventListener('click', function (e) {
+      if (e.target.closest && e.target.closest('.showcase-popcard-close')) { hidePopCard(); return; }
+      if (!(e.target.closest && (e.target.closest('.showcase-popcard') || e.target.closest('.showcase-spine')))) hidePopCard();
       var relBtn = e.target.closest && e.target.closest('[data-open-rel]');
       if (relBtn) {
         e.preventDefault();
@@ -470,8 +489,7 @@
         }
         e.preventDefault();
         e.stopPropagation();
-        if ((bk.closest('.showcase-spine-shelf') || bk.closest('.showcase-aside')) && fillAside(byId[bk.getAttribute('data-book')])) {
-          if (window.innerWidth <= 1100) document.querySelector('.showcase-aside').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if ((bk.closest('.showcase-spine-shelf') || bk.closest('.showcase-popcard')) && showPopCard(byId[bk.getAttribute('data-book')], bk.closest('.showcase-popcard') ? document.querySelector('.showcase-spine.is-open') : bk)) {
           return;
         }
         open(bk.getAttribute('data-book'));
@@ -530,7 +548,7 @@
           '<span class="row-main">' + badges.join('') + esc((b.volNo ? b.volNo + '｜' : '') + title) + '</span>' +
           (tags ? '<small>' + esc(tags) + '</small>' : '') + '</button>';
       }
-      return '<div class="showcase-layout"><div class="showcase-booklist" id="showcase-booklist">' +
+      return '<div class="showcase-booklist" id="showcase-booklist">' +
         '<p class="showcase-book-hint">點選分類逐層展開，每一冊都站在書架上；長篇本傳依部別分組。點書脊開啟詳情：</p>' +
         order.filter(function (key) { return groups[key] && groups[key].length; }).map(function (key) {
           var books = groups[key];
@@ -550,8 +568,7 @@
             '<summary><span class="showcase-book-group-title">' + esc(tn + key) + '</span>' +
             '<span class="showcase-book-group-range">' + books.length + ' 冊</span></summary>' + inner + '</details>';
         }).join('') +
-        (NO_WIKI_MAP[s.id] ? '' : '<p class="showcase-book-note">想看世界觀、人物與完整閱讀順序，請前往系列 WIKI。</p>') + '</div>' +
-        '<aside class="showcase-aside" data-default-book="' + esc((s.main || s.books[0] || {}).id || '') + '" aria-label="書頁詳情"><p class="showcase-aside-empty">點左邊書架上的一冊，書頁會在這裡打開。</p></aside></div>';
+        (NO_WIKI_MAP[s.id] ? '' : '<p class="showcase-book-note">想看世界觀、人物與完整閱讀順序，請前往系列 WIKI。</p>') + '</div>';
     }
 
     function showcaseActionsHtml(s) { return ''; }
