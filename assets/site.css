@@ -1460,7 +1460,7 @@ a.book-spine.is-planned, button.book-spine.is-planned, .book-spine.is-planned {
   position: absolute; top: 6px; right: 6px; left: 86px;
   display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end;
 }
-.sv-top-badges .sv-badge { position: static; }
+.sv-top-badges .sv-badge { position: static; white-space: nowrap; }
 .sv-badge-len { background: rgba(247,230,196,.92); }
 .sv-badge-o-BG { background: rgba(243,226,214,.92); color: #8a4a22; border-color: rgba(216,178,150,.9); }
 .sv-badge-o-BL { background: rgba(223,231,243,.92); color: #2f4f7a; border-color: rgba(168,188,216,.9); }
