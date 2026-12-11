@@ -22,14 +22,14 @@
   <script src="./atlas/js/theme.js"></script>
 <style>
 @view-transition{navigation:auto}
-.study-shelf{display:flex;align-items:flex-end;gap:.7rem;flex-wrap:wrap;padding:1.6rem 1rem 0;border-bottom:14px solid #6b4f35;border-radius:4px;margin:1rem 0 2rem}
-.front-book{position:relative;width:150px;aspect-ratio:2/3;overflow:hidden;border-radius:3px 8px 8px 3px;box-shadow:0 10px 24px rgba(0,0,0,.28);display:block}
-.front-book img{width:100%;height:100%;object-fit:cover;display:block}
-.front-book::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.45) 48%,transparent 62%);transform:translateX(-120%);pointer-events:none}
-.front-book:hover::after{transform:translateX(120%);transition:transform .9s ease}
-.spine{writing-mode:vertical-rl;width:46px;height:225px;display:flex;align-items:center;justify-content:center;letter-spacing:.25em;font-family:var(--font-serif);color:#f3e9d2;text-decoration:none;border-radius:4px 4px 0 0;transition:transform .25s ease;box-shadow:inset -6px 0 10px rgba(0,0,0,.25)}
-.spine:hover{transform:translateY(-16px) rotate(-2deg)}
-.spine.grey{background:#8a8a8a;color:#eee}.spine.invest{background:#315c46}.spine.ai{background:#54457a}.spine.diary{background:#8a5a3b}
+.study-shelf{display:flex;align-items:flex-end;gap:.55rem;flex-wrap:wrap;padding:1.8rem 1.2rem 0;margin:1rem 0 .6rem;border-radius:10px 10px 4px 4px;background:linear-gradient(180deg,rgba(107,79,53,.10),rgba(107,79,53,.02) 70%),repeating-linear-gradient(90deg,rgba(107,79,53,.05) 0 2px,transparent 2px 90px);border-bottom:16px solid #6b4f35;box-shadow:0 14px 0 -6px #4c3823,0 22px 28px rgba(36,32,28,.22)}
+.study-shelf .book-spine{position:relative;flex:0 0 auto}
+.study-shelf .book-spine:hover,.study-shelf .book-spine:focus-visible{transform:translateY(-16px) rotate(-2deg)}
+.study-shelf .sp-series{font-size:.95rem;background:transparent;padding:0}
+.study-shelf .sp-title{max-height:52%}
+.shelf-legend{font-size:.82rem;opacity:.75;margin:.2rem 0 2rem}
+@media(max-width:700px){.front-book{width:108px}.study-shelf{gap:.35rem;padding:1.2rem .6rem 0}.study-shelf .book-spine{height:158px!important;width:36px!important}.study-shelf .sp-title{font-size:.68rem}}
+@media(prefers-reduced-motion:reduce){.study-shelf .book-spine,.front-book::after{transition:none}}
 .platform-row{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0 2rem}
 .platform-row a,.platform-row span{border:1.5px dashed #c9b896;border-radius:999px;padding:.45rem 1.1rem;text-decoration:none;color:inherit}
 @media(max-width:700px){.front-book{width:108px}.spine{height:162px;width:38px}}
@@ -77,12 +77,14 @@
 
     <section aria-label="書房書架"><div class="study-shelf reveal">
 <a class="front-book" href="./wiki/bluemoon/" aria-label="藍月傳說"><img src="./atlas/assets/covers/cover-bluemoon.svg" alt="藍月傳說"></a>
-<span class="spine grey" title="規劃未完">規劃未完</span>
+<a class="book-spine has-series has-no no-kind kind-after is-planned" href="./shelf/#b=bluemoon-king" style="--c:#2c4c70;--w:44px;--h:222px" title="《藍月傳說》後傳02 常悠的國王陛下・規劃擴寫中" aria-label="《藍月傳說》後傳02 常悠的國王陛下・規劃擴寫中"><span class="sp-series">☾</span><span class="sp-no">後傳02</span><span class="sp-title">常悠的國王陛下</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark sp-planned">預計</span></span></a>
+<a class="book-spine has-series has-no no-kind kind-after is-planned" href="./shelf/#b=bluemoon-credit" style="--c:#2c4c70;--w:42px;--h:210px" title="《藍月傳說》後傳05 王蝶的人偶公主・規劃續補" aria-label="《藍月傳說》後傳05 王蝶的人偶公主・規劃續補"><span class="sp-series">☾</span><span class="sp-no">後傳05</span><span class="sp-title">王蝶的人偶公主</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark sp-planned">預計</span></span></a>
+<a class="book-spine has-series has-no no-kind kind-after is-planned" href="./shelf/#b=bluemoon-teach" style="--c:#2c4c70;--w:44px;--h:228px" title="《藍月傳說》後傳06 神之子的教學時間・規劃中" aria-label="《藍月傳說》後傳06 神之子的教學時間・規劃中"><span class="sp-series">☾</span><span class="sp-no">後傳06</span><span class="sp-title">神之子的教學時間</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark sp-planned">預計</span></span></a>
 <a class="front-book" href="./wiki/nandu/" aria-label="南都冒險譚"><img src="./atlas/assets/covers/cover-nandu.svg" alt="南都冒險譚"></a>
-<a class="spine invest" href="#notes">投資筆記</a>
-<a class="spine ai" href="#ai-tools">AI研究</a>
-<a class="spine diary" href="#notes">生活日誌</a>
-</div></section>
+<a class="book-spine has-series has-no no-kind " href="#notes" style="--c:#315c46;--w:46px;--h:218px" title="投資筆記・籌備中" aria-label="投資筆記・籌備中"><span class="sp-series">📈</span><span class="sp-no">筆記</span><span class="sp-title">投資筆記</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark ">籌備中</span></span></a>
+<a class="book-spine has-series has-no no-kind " href="#ai-tools" style="--c:#54457a;--w:46px;--h:230px" title="AI研究・單機工具" aria-label="AI研究・單機工具"><span class="sp-series">🤖</span><span class="sp-no">研究</span><span class="sp-title">AI研究</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark ">單機</span></span></a>
+<a class="book-spine has-series has-no no-kind " href="#notes" style="--c:#8a5a3b;--w:46px;--h:212px" title="生活日誌・籌備中" aria-label="生活日誌・籌備中"><span class="sp-series">✒</span><span class="sp-no">日誌</span><span class="sp-title">生活日誌</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark ">籌備中</span></span></a>
+</div><p class="shelf-legend">虛線書脊＝藍月規劃未完短篇（後傳02／05續補／06），點書脊看書櫃詳情。</p></section>
 <section aria-label="最新完成" class="home-news">
       <div class="section-title" style="margin-top:1.4rem;padding-top:1.15rem;">
         <div><h2>最新完成</h2><p>接小說資料庫，年月＋篇名。</p></div>
