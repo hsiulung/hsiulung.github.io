@@ -780,6 +780,11 @@ html body .wiki-variant[data-stages] .stage-thumb img{width:100%!important;max-w
 .wiki-cp-section .stage-thumb img{height:180px!important}
 .wiki-cp-section{min-height:640px}
 </style>
+<style>
+.stage-thumb img{object-fit:contain!important;background:var(--surface)}
+.section-kicker{letter-spacing:.35em;text-transform:uppercase;font-size:.75rem;opacity:.7}
+#wiki-covers,#wiki-cp{font-family:var(--font-serif)}
+</style>
 </body><script>
 document.addEventListener('click',function(e){
  var th=e.target.closest('.stage-thumb');if(!th)return;
