@@ -489,14 +489,14 @@
         }
         e.preventDefault();
         e.stopPropagation();
-        if ((bk.closest('.showcase-spine-shelf') || bk.closest('.showcase-popcard')) && showPopCard(byId[bk.getAttribute('data-book')], bk.closest('.showcase-popcard') ? document.querySelector('.showcase-spine.is-open') : bk)) {
-          return;
-        }
         open(bk.getAttribute('data-book'));
         return;
       }
       if (e.target.closest && e.target.closest('[data-close-back]')) { e.preventDefault(); back(); return; }
       if (e.target.closest && (e.target.closest('[data-close-shelf]') || e.target.closest('[data-close]'))) { e.preventDefault(); closeToShelf(); }
+    });
+    detail.addEventListener('click', function (e) {
+      if (e.target === detail || (e.target.classList && e.target.classList.contains('detail-backdrop'))) closeToShelf();
     });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && detail.classList.contains('open')) closeToShelf(); });
     window.addEventListener('hashchange', route);
