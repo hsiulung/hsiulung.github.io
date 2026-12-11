@@ -335,8 +335,26 @@
           ? '<a class="btn-outline" href="' + esc(root + WIKI_LINKS[s.id].href) + '">進入' + esc(WIKI_LINKS[s.id].name) + ' WIKI →</a>'
           : '<span class="btn-disabled" aria-disabled="true">' + esc(TREE_NAME[s.id] || s.title) + ' WIKI 建置中</span>');
 
-      panelBody.innerHTML =
-        (logoSrc ? '<div class="detail-logo-box"><img src="' + esc(logoSrc) + '" alt="' + esc(s.title + ' ' + s.english) + ' 系列印象 LOGO"></div>' : '') +
+      panelBody.innerHTML = detailHtml(b);
+      document.getElementById('detail-title').textContent = shortTitle(b.title);
+      document.title = shortTitle(b.title) + '｜森千琉｜創作與數位基地';
+      detail.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      detail.querySelector('.detail-panel').scrollTop = 0;
+    }
+
+    function detailHtml(b) {
+      var s = b.series, idx = s.books.indexOf(b);
+      var prev = s.books[idx - 1], next = s.books[idx + 1];
+      var logoSrc = b.volumeLogo ? (GALLERY_DIR + 'logos/volumes/' + b.volumeLogo) : (s.logo ? (GALLERY_DIR + 'logos/' + s.logo) : '');
+      var detailCoverFile = b.cover || (b.isMain ? s.cover : '');
+      var detailCoverTitle = b.cover ? shortTitle(b.title) : s.title;
+      var shown = buildShownSet(b.genres, b.orients, s.reader);
+      var visibleGenres = b.genres.filter(function (g) { if (g === 'R18') return false; if (g === '戀愛' && b.orients.indexOf('BG') >= 0) return false; return true; });
+      var uniqTags = b.tags.filter(function (t) { if (b.groupKey && t === b.groupKey) return false; if (isRedundantTag(t, shown)) return false; shown[t] = true; return true; });
+      var relAction = isHome ? '<a class="btn-outline" href="' + esc(SHELF_URL + '?tab=relations&series=' + s.id) + '">人物關係圖 →</a>' : '<button class="btn-outline" type="button" data-open-rel="' + esc(s.id) + '">人物關係圖 →</button>';
+      var wikiAction = NO_WIKI_MAP[s.id] ? '' : (WIKI_LINKS[s.id] ? '<a class="btn-outline" href="' + esc(root + WIKI_LINKS[s.id].href) + '">進入' + esc(WIKI_LINKS[s.id].name) + ' WIKI →</a>' : '<span class="btn-disabled" aria-disabled="true">' + esc(TREE_NAME[s.id] || s.title) + ' WIKI 建置中</span>');
+      return (logoSrc ? '<div class="detail-logo-box"><img src="' + esc(logoSrc) + '" alt="' + esc(s.title + ' ' + s.english) + ' 系列印象 LOGO"></div>' : '') +
         (s.commission ? '<div class="commission-note" style="margin-bottom:1.1rem"><strong>委託作品</strong>｜' + esc(s.commission) + '</div>' : '') +
         '<div class="detail-hero">' +
           '<div class="cover' + (b.cover ? ' has-subcover' : '') + '">' + (detailCoverFile ? '<img src="' + esc(COVER_DIR + detailCoverFile) + '" alt="' + esc(detailCoverTitle) + ' 精裝書封">' : spineHtml(b, '', true).replace(/<button/, '<div').replace(/<\/button>$/, '</div>')) + '</div>' +
@@ -377,12 +395,23 @@
             (prev ? '<button class="btn-outline" type="button" data-book="' + esc(prev.id) + '">← ' + esc(shortTitle(prev.title)) + '</button>' : '<span></span>') +
             (next ? '<button class="btn-outline" type="button" data-book="' + esc(next.id) + '">' + esc(shortTitle(next.title)) + ' →</button>' : '<span></span>') +
           '</div>';
-      document.getElementById('detail-title').textContent = shortTitle(b.title);
-      document.title = shortTitle(b.title) + '｜森千琉｜創作與數位基地';
-      detail.classList.add('open');
-      document.body.style.overflow = 'hidden';
-      detail.querySelector('.detail-panel').scrollTop = 0;
     }
+
+    /* 書架右側書頁欄：點書脊把詳情放進右邊空白處，不開抽屜 */
+    function fillAside(b) {
+      var aside = document.querySelector('.showcase-aside');
+      if (!aside || !b) return false;
+      aside.innerHTML = detailHtml(b);
+      aside.scrollTop = 0;
+      document.querySelectorAll('.showcase-spine.is-open').forEach(function (el) { el.classList.remove('is-open'); });
+      var spine = document.querySelector('.showcase-spine[data-book="' + b.id + '"]');
+      if (spine) spine.classList.add('is-open');
+      return true;
+    }
+    window.__fillShowcaseAsideDefault = function () {
+      var aside = document.querySelector('.showcase-aside');
+      if (aside && aside.getAttribute('data-default-book')) fillAside(byId[aside.getAttribute('data-default-book')]);
+    };
 
     function closeDetail() {
       detail.classList.remove('open');
@@ -441,6 +470,10 @@
         }
         e.preventDefault();
         e.stopPropagation();
+        if ((bk.closest('.showcase-spine-shelf') || bk.closest('.showcase-aside')) && fillAside(byId[bk.getAttribute('data-book')])) {
+          if (window.innerWidth <= 1100) document.querySelector('.showcase-aside').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          return;
+        }
         open(bk.getAttribute('data-book'));
         return;
       }
@@ -497,7 +530,7 @@
           '<span class="row-main">' + badges.join('') + esc((b.volNo ? b.volNo + '｜' : '') + title) + '</span>' +
           (tags ? '<small>' + esc(tags) + '</small>' : '') + '</button>';
       }
-      return '<div class="showcase-booklist" id="showcase-booklist">' +
+      return '<div class="showcase-layout"><div class="showcase-booklist" id="showcase-booklist">' +
         '<p class="showcase-book-hint">點選分類逐層展開，每一冊都站在書架上；長篇本傳依部別分組。點書脊開啟詳情：</p>' +
         order.filter(function (key) { return groups[key] && groups[key].length; }).map(function (key) {
           var books = groups[key];
@@ -517,7 +550,8 @@
             '<summary><span class="showcase-book-group-title">' + esc(tn + key) + '</span>' +
             '<span class="showcase-book-group-range">' + books.length + ' 冊</span></summary>' + inner + '</details>';
         }).join('') +
-        (NO_WIKI_MAP[s.id] ? '' : '<p class="showcase-book-note">想看世界觀、人物與完整閱讀順序，請前往右側的系列 WIKI。</p>') + '</div>';
+        (NO_WIKI_MAP[s.id] ? '' : '<p class="showcase-book-note">想看世界觀、人物與完整閱讀順序，請前往系列 WIKI。</p>') + '</div>' +
+        '<aside class="showcase-aside" data-default-book="' + esc((s.main || s.books[0] || {}).id || '') + '" aria-label="書頁詳情"><p class="showcase-aside-empty">點左邊書架上的一冊，書頁會在這裡打開。</p></aside></div>';
     }
 
     function showcaseActionsHtml(s) { return ''; }
@@ -580,6 +614,7 @@
         showcaseBookListHtml(s) +
         '</div>';
 
+      if (window.__fillShowcaseAsideDefault) window.__fillShowcaseAsideDefault();
       introStage.classList.remove('stage-in');
       void introStage.offsetWidth;
       introStage.classList.add('stage-in');
@@ -779,6 +814,7 @@
 
     initHubTabs();
     initDetailDrawer(series, false);
+    if (window.__fillShowcaseAsideDefault) window.__fillShowcaseAsideDefault();
   }
 
   function fail(err) {
