@@ -356,7 +356,7 @@
             '<div><small>類型</small><b>' + esc(b.kind) + '</b></div>' +
              '<div><small>篇幅</small><b>' + esc(b.kind === '委託合輯' ? (b.stories.length + ' 篇') : (b.planned && !b.words ? '預計撰寫' : S.wordLabel(b.words))) + '</b></div>' +
              '<div><small>字數分類</small><b>' + esc(b.kind === '委託合輯' ? '年度合輯' : (b.bucket ? b.bucket.label : '規劃中')) + '</b></div>' +
-            '<div><small>系列狀態</small><b style="font-size:.85rem">' + esc(s.status) + '</b></div>' +
+            '<div><small>系列狀態</small><b>' + esc(String(s.status || '').split('・')[0]) + '</b></div>' +
           '</div></div>' +
         '</div>' +
         (b.isMain && s.hook ? '<p class="detail-text" style="font-family:var(--font-serif);font-size:1.08rem;color:var(--accent)">' + esc(s.hook) + '</p>' : '') +
