@@ -573,7 +573,7 @@
     /* 展示櫃只保留一層書目：依類型列出作品，點書名開精簡詳情；
        世界觀、人物、關係圖與閱讀順序細節統一收進各系列 WIKI。 */
     function showcaseBookListHtml(s) {
-      var order = ['本傳', '本傳・後傳', '黑街', '前傳', '外傳', '後傳', '番外', '特典', '委託合輯'];
+      var order = ['本傳', '本傳・後傳', '黑街', '前傳', '外傳', '後傳', '番外', '特典', '委託合集'];
       var groups = {};
       s.books.forEach(function (b) {
         if (b.kind === '本傳' && s.books.some(function (x) { return x.kind === '本傳分冊' || x.kind === '本傳階段'; })) return;
@@ -639,13 +639,13 @@
     /* 點系列卡：該系列書架出現在簡介下方 */
     function seriesShelfHtml(s) {
       var hasParts = s.books.some(function (b) { return b.kind === '本傳分冊' || b.kind === '本傳階段'; });
-      var books = s.books.filter(function (b) { return !(hasParts && b.kind === '本傳'); });
-      var order = ['本傳', '本傳・後傳', '黑街', '前傳', '外傳', '後傳', '番外', '特典', '委託合輯'];
+      var books = s.books.filter(function (b) { return !(hasParts && b.kind === '本傳') && b.kind !== '委託合輯'; });
+      var order = ['本傳', '本傳・後傳', '黑街', '前傳', '外傳', '後傳', '番外', '特典', '委託合集'];
       var groups = {};
       books.forEach(function (b) {
         var key = (s.id === 'bride' && (b.kind === '本傳' || b.kind === '後傳')) ? '本傳・後傳'
           : ((b.stage && b.stage.indexOf('黑街') >= 0) ? '黑街'
-          : ((b.kind === '本傳分冊' || b.kind === '本傳階段' || b.kind === '本傳') ? '本傳' : (b.kind || '其他')));
+          : ((b.kind === '委託合輯') ? '委託合集' : ((b.kind === '本傳分冊' || b.kind === '本傳階段' || b.kind === '本傳') ? '本傳' : (b.kind || '其他'))));
         if (!groups[key]) groups[key] = [];
         groups[key].push(b);
         if (order.indexOf(key) < 0) order.push(key);
@@ -908,12 +908,12 @@
         return s.books.filter(function (b) { return !(hasParts && b.kind === '本傳'); });
       }
       function wallSegments(s) {
-        var order = ['本傳', '本傳・後傳', '黑街', '前傳', '外傳', '後傳', '番外', '特典', '委託合輯'];
+        var order = ['本傳', '本傳・後傳', '黑街', '前傳', '外傳', '後傳', '番外', '特典', '委託合集'];
         var groups = {};
         wallBooksOf(s).forEach(function (b) {
           var key = (s.id === 'bride' && (b.kind === '本傳' || b.kind === '後傳')) ? '本傳・後傳'
             : ((b.stage && b.stage.indexOf('黑街') >= 0) ? '黑街'
-            : ((b.kind === '本傳分冊' || b.kind === '本傳階段' || b.kind === '本傳') ? '本傳' : (b.kind || '其他')));
+            : ((b.kind === '委託合輯') ? '委託合集' : ((b.kind === '本傳分冊' || b.kind === '本傳階段' || b.kind === '本傳') ? '本傳' : (b.kind || '其他'))));
           if (!groups[key]) groups[key] = [];
           groups[key].push(b);
           if (order.indexOf(key) < 0) order.push(key);
