@@ -261,8 +261,15 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent)}
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
 </style>
-<link rel="stylesheet" href="../../assets/wiki-fix.css?v=22">
-</head>
+<link rel="stylesheet" href="../../assets/wiki-fix.css?v=23">
+<style id="concept-card-v1">.wiki-card-grid{display:block!important;columns:4;column-gap:16px}@media(max-width:1000px){.wiki-card-grid{columns:3}}@media(max-width:760px){.wiki-card-grid{columns:2}}
+.wiki-mini-card{position:relative;width:100%;margin-bottom:16px;border-radius:18px!important;overflow:hidden;padding:0!important;min-height:440px;break-inside:avoid}
+.wiki-mini-card img{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:0}
+.wiki-mini-card strong,.wiki-mini-card small{position:relative;z-index:2;color:#fff!important;text-shadow:0 1px 6px #000}
+.wiki-mini-card strong{margin-top:auto;font-size:1.45rem;padding:44px 16px 0}
+.wiki-mini-card small{padding:0 16px 16px;color:#d9def2!important}
+.wiki-mini-card::after{content:'♜ 南都';position:absolute;top:10px;left:10px;z-index:2;color:#e8c476;border:1px solid rgba(232,196,118,.7);background:rgba(6,8,16,.6);border-radius:10px;padding:2px 8px;font-weight:700}
+.wiki-mini-card:hover{box-shadow:0 0 0 2px #c39bff,0 18px 40px rgba(0,0,0,.45)}</style></head>
 <body class="wiki-page">
 <header class="site-nav">
 <div class="site-nav-inner">
@@ -713,6 +720,13 @@ new MutationObserver(function(){
  b.addEventListener('click',function(){first.click()});
  var intro=box.querySelector('p');if(intro)intro.after(b);else box.prepend(b);
 }).observe(document.body,{childList:true,subtree:true});
+</script>
+<script>
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+document.querySelectorAll('.wiki-mini-card').forEach(function(c){
+c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();var px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;c.style.transform='perspective(1200px) rotateY('+((px-.5)*10)+'deg) rotateX('+((.5-py)*8)+'deg)';});
+c.addEventListener('pointerleave',function(){c.style.transform='';});
+});}
 </script>
 </body>
 </html>

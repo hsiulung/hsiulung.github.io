@@ -261,7 +261,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent)}
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
 </style>
-<link rel="stylesheet" href="../../assets/wiki-fix.css?v=22">
+<link rel="stylesheet" href="../../assets/wiki-fix.css?v=23">
 <style>
 /* 安息者翻面設定 */
 .wiki-mini-card{position:relative;overflow:hidden;border-radius:12px!important}
@@ -269,7 +269,10 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .wiki-mini-card:hover::after{transform:none}
 :root[data-theme="dark"] .wiki-mini-card{background:#2e2228!important;color:#f5eaf0;border-color:#6b4a5a!important}
 </style>
-</head>
+<style id="concept-card-v1">.wiki-card-grid{grid-template-columns:repeat(2,1fr)!important}@media(max-width:680px){.wiki-card-grid{grid-template-columns:1fr!important}}
+.wiki-mini-card{flex-direction:row!important;border-radius:18px!important;align-items:stretch!important;text-align:left!important;min-height:260px}
+.wiki-mini-card img{width:42%!important;height:auto!important;border-radius:12px}
+.wiki-mini-card strong{font-size:1.22rem}.wiki-mini-card small{text-align:left!important}</style></head>
 <body class="wiki-page">
 <header class="site-nav">
 <div class="site-nav-inner">
@@ -749,6 +752,13 @@ new MutationObserver(function(){
  b.addEventListener('click',function(){first.click()});
  var intro=box.querySelector('p');if(intro)intro.after(b);else box.prepend(b);
 }).observe(document.body,{childList:true,subtree:true});
+</script>
+<script>
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+document.querySelectorAll('.wiki-mini-card').forEach(function(c){
+c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();var px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;c.style.transform='perspective(1200px) rotateY('+((px-.5)*10)+'deg) rotateX('+((.5-py)*8)+'deg)';});
+c.addEventListener('pointerleave',function(){c.style.transform='';});
+});}
 </script>
 </body>
 </html>

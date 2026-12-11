@@ -66,3 +66,6 @@ details>summary{display:flex;justify-content:space-between;align-items:center;pa
 .stage-thumbs{gap:.7rem}
 .setting-btn{writing-mode:horizontal-tb!important;white-space:nowrap;margin-right:.4rem}
 :root[data-theme="dark"] .setting-btn,:root[data-theme="dark"] button{color:#f0e6d6!important}
+:root[data-theme="dark"] .wiki-mini-card{background:#171c2c!important;color:#eef1fa!important;border-color:#2b3350!important}
+:root[data-theme="dark"] .wiki-mini-card small{color:#a7aec4!important}
+@media(prefers-reduced-motion:reduce){.wiki-mini-card{transition:none!important}}

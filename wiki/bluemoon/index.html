@@ -263,14 +263,17 @@ details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:
 .wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent)}
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
 </style>
-<link rel="stylesheet" href="../../assets/wiki-fix.css?v=22">
+<link rel="stylesheet" href="../../assets/wiki-fix.css?v=23">
 <style>
 /* 藍月資料卡 */
 .wiki-mini-card{border-top:4px solid var(--route-c,#2c4c70)!important;border-radius:10px!important;text-align:left}
 .wiki-mini-card img{border-radius:6px}
 :root[data-theme="dark"] .wiki-mini-card{background:#1e2a3a!important;color:#eef2f8;border-color:#3a5578!important}
 </style>
-</head>
+<style id="concept-card-v1">.wiki-card-grid{grid-template-columns:repeat(4,1fr)!important}@media(max-width:900px){.wiki-card-grid{grid-template-columns:repeat(2,1fr)!important}}
+.wiki-mini-card{border-radius:18px!important;border-top:6px solid #7fb0ff!important;align-items:flex-start!important;text-align:left!important;min-height:420px}
+.wiki-mini-card img{width:100%!important;height:190px!important;border-radius:12px}
+.wiki-mini-card strong{font-size:1.22rem}.wiki-mini-card small{text-align:left!important}</style></head>
 <body class="wiki-page">
 <header class="site-nav">
 <div class="site-nav-inner">
@@ -834,6 +837,13 @@ new MutationObserver(function(){
  var intro=box.querySelector('.wiki-char-intro')||box.querySelector('p');
  if(intro)intro.after(wrap);else box.prepend(wrap);
 }).observe(document.body,{childList:true,subtree:true});
+</script>
+<script>
+if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+document.querySelectorAll('.wiki-mini-card').forEach(function(c){
+c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();var px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;c.style.transform='perspective(1200px) rotateY('+((px-.5)*10)+'deg) rotateX('+((.5-py)*8)+'deg)';});
+c.addEventListener('pointerleave',function(){c.style.transform='';});
+});}
 </script>
 </body>
 </html>
