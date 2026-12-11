@@ -791,5 +791,8 @@ document.addEventListener('keydown',function(e){
  });
 });
 document.querySelectorAll('.stage-main img').forEach(function(im){im.style.cursor='pointer';im.onclick=function(){var r=im.closest('.wiki-variant');var b=r&&r.querySelector('[data-stage-next]');if(b)b.click();};});
-</script></body>
+</script><script>
+document.querySelectorAll('h3,h2').forEach(function(h){if(['子世代','隱藏'].includes(h.textContent.trim())||h.textContent.trim().startsWith('重要配角')){var sec=h.closest('.wiki-route');if(sec&&!sec.dataset.folded){sec.dataset.folded='1';var head=sec.querySelector('.wiki-route-head');var bar=document.createElement('div');bar.setAttribute('role','button');bar.style.cssText='display:flex;justify-content:space-between;cursor:pointer';if(head){bar.appendChild(head.cloneNode(true));head.style.display='none';}var ind=document.createElement('span');ind.textContent='展開 ▸';bar.appendChild(ind);sec.parentNode.insertBefore(bar,sec);sec.style.display='none';bar.addEventListener('click',function(){var open=sec.style.display==='none';sec.style.display=open?'':'none';ind.textContent=open?'收合 ▾':'展開 ▸';});}}});
+</script>
+</body>
 </html>
