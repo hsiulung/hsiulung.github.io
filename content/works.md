@@ -1297,6 +1297,7 @@
 
 ### 盜王（上）黑夜的王者
 - id: archive-daowang-1
+- 封面: cover-archive.svg
 - Penana目錄: 黑夜的王者（1）=https://hackmd.io/@hsiulung/the-robber-01 | 黑夜的王者（2）=https://hackmd.io/@hsiulung/the-robber-02 | 黑夜的王者（3）=https://hackmd.io/@hsiulung/the-robber-03
 - 類型: 本傳
 - 字數: 8.8
@@ -1311,6 +1312,7 @@
 
 ### 盜王（下）危機四伏
 - id: archive-daowang-2
+- 封面: cover-archive.svg
 - Penana目錄: 危機四伏（1）=https://hackmd.io/@hsiulung/the-robber-04 | 危機四伏（2）=https://hackmd.io/@hsiulung/the-robber-05 | 危機四伏（3）=https://hackmd.io/@hsiulung/the-robber-06 | 危機四伏（4）END=https://hackmd.io/@hsiulung/the-robber-07
 - 類型: 本傳
 - 字數: 7.8
@@ -1325,6 +1327,7 @@
 
 ### 短篇集
 - id: archive-shorts
+- 封面: cover-archive.svg
 - 類型: 外傳
 - 收錄篇章: 水色夢幻城（2005） | 銀（2005） | 一百題挑戰-1（2008） | 一百題挑戰-2（2008） | 一百題挑戰-3（2008） | 一百題挑戰-4（2008） | 一百題挑戰-5（2008） | 短篇收集-1（2008–2010） | 愛麗絲雙子（2010） | 繃帶（2010） | 最初，所以最美（2010） | 桃花令（2010） | 驚蟄—桃始華（2010） | 鬼與少女（2010） | 守墓人（2010） | 四月一日（2010） | 多話的男子（2010） | 教皇（2010） | 盛裝舞步（2012） | 第一個追隨者（2021）
 - 字數: 9.6
@@ -1339,6 +1342,7 @@
 
 ### 二創短篇集
 - id: archive-fanfic
+- 封面: cover-archive.svg
 - 類型: 外傳
 - 收錄篇章: 人柱愛利絲（V家・2010） | 鬼與少女（V家・2011） | 那時候的南瓜派很難吃（二創・2016） | 不守約定（符文之子・2022） | 生日禮物（符文之子・2022） | 半睡的朝陽（符文之子・2022）
 - 字數: 1.9
@@ -1353,6 +1357,7 @@
 
 ### 新月的假面舞會（01）
 - id: archive-masquerade
+- 封面: cover-archive.svg
 - 類型: 番外
 - 字數: 0.3
 - 性向: BG
@@ -1366,6 +1371,7 @@
 
 ### 萊桑德的惡夢
 - id: archive-lysander
+- 封面: cover-archive.svg
 - 類型: 番外
 - 字數: 0.6
 - 性向: BL
@@ -1379,6 +1385,7 @@
 
 ### Alias《一》木偶們的奇遇
 - id: archive-alias-1
+- 封面: cover-archive.svg
 - Penana目錄: 木偶們的奇遇（1）=https://hackmd.io/@hsiulung/110-alias01-1 | 木偶們的奇遇（2）=https://hackmd.io/@hsiulung/110-alias01-2 | 木偶們的奇遇（3）=https://hackmd.io/@hsiulung/110-alias01-3
 - 類型: 本傳
 - 字數: 7.9
@@ -1393,6 +1400,7 @@
 
 ### Alias《二》伊卡路斯之翼
 - id: archive-alias-2
+- 封面: cover-archive.svg
 - Penana目錄: 伊卡路斯之翼（1）=https://hackmd.io/@hsiulung/111-alias02-1 | 伊卡路斯之翼（2）=https://hackmd.io/@hsiulung/111-alias02-2 | 伊卡路斯之翼（3）=https://hackmd.io/@hsiulung/111-alias02-3
 - 類型: 本傳
 - 字數: 8.0
@@ -1407,6 +1415,7 @@
 
 ### Alias《三》雙胞胎（坑）
 - id: archive-alias-3
+- 封面: cover-archive.svg
 - Penana目錄: 雙胞胎=https://hackmd.io/@hsiulung/112-alias03-1
 - 類型: 本傳
 - 字數: 3.2
@@ -1421,6 +1430,7 @@ Alias 系列第三部，未完（坑），約 3.2 萬字存稿。
 
 ### 冒險者系列（坑集）
 - id: archive-adventurer
+- 封面: cover-archive.svg
 - Penana目錄: 雙界=https://hackmd.io/@hsiulung/100-twins-world | 黑闇的賢者=https://hackmd.io/@hsiulung/101-dark-sage | 死神骨罌=https://hackmd.io/@hsiulung/115-The-Death | 人類牧場=https://hackmd.io/@hsiulung/114-human-pasture | 天翼・第一部=https://hackmd.io/@hsiulung/102-god-wings | 最後的貴族（1）=https://hackmd.io/@hsiulung/113-TheLastVampire1 | 最後的貴族（2）=https://hackmd.io/@hsiulung/113-TheLastVampire2 | 最後的貴族（3）=https://hackmd.io/@hsiulung/113-TheLastVampire3 | 那米諾斯・戀章=https://hackmd.io/@hsiulung/107-crystal-nmns-love | 那米諾斯・歌章=https://hackmd.io/@hsiulung/108-crystal-nmns-sing
 - 類型: 外傳
 - 收錄篇章: 最後的血族 The Last Vampire（2010・坑） | 那米諾絲（2009・坑） | 雙界（2006・坑） | 人類牧場（2006・坑） | 天翼（2006・坑） | 黑暗的賢者（2006・坑） | 星空之國（2006・坑） | 死神骨罌（坑）
@@ -1436,6 +1446,7 @@ Alias 系列第三部，未完（坑），約 3.2 萬字存稿。
 
 ### 坎提西諾爾・坑與舊版
 - id: archive-cantis-old
+- 封面: cover-archive.svg
 - 類型: 番外
 - 收錄篇章: 坎提西諾爾（舊版・2009） | 坎提西諾爾Ⅱ雪櫻（舊版・2009） | Cageling(SP) 不存在的假面（2011・暫停） | 坎提西諾爾Ⅲ Story Teller（2011・坑）
 - 字數: 21.9
@@ -1450,6 +1461,7 @@ Alias 系列第三部，未完（坑），約 3.2 萬字存稿。
 
 ### 藍月舊版（廢稿）
 - id: archive-bluemoon-old
+- 封面: cover-archive.svg
 - 類型: 番外
 - 收錄篇章: 藍月2003版（藍月之秘／叛逆的聖者／黑暗視界／天人之鏡） | 藍月2009版（混沌之子／闇允／聖者） | 藍月2012版（1–8，含坑） | 藍月2021版（1–16，已出版） | 渾沌魔傳（2004） | 武聖皇（2009） | 風之華（2009）
 - 字數: 10.0
