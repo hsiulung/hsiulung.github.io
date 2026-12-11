@@ -28,7 +28,10 @@
 .study-shelf .book-spine:hover,.study-shelf .book-spine:focus-visible{transform:translateY(-16px) rotate(-2deg)}
 .study-shelf .sp-series{font-size:.95rem;background:transparent;padding:0}
 .study-shelf .sp-title{max-height:52%}
-.shelf-legend{font-size:.82rem;opacity:.75;margin:.2rem 0 2rem}
+.shelf-legend{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;font-size:.78rem;letter-spacing:.06em;opacity:.9;margin:.55rem 0 0;color:inherit}
+.shelf-legend .legend-spine{display:inline-block;width:13px;height:22px;border:1.6px dashed rgba(107,79,53,.75);border-radius:2px;background:repeating-linear-gradient(45deg,rgba(44,76,112,.28) 0 3px,transparent 3px 6px);vertical-align:-6px}
+.shelf-legend .legend-dot{width:4px;height:4px;border-radius:50%;background:#c9a86a}
+.shelf-legend .legend-pill{border:1.4px dashed rgba(201,168,106,.9);border-radius:999px;padding:.14rem .65rem}
 @media(max-width:700px){.front-book{width:108px}.study-shelf{gap:.35rem;padding:1.2rem .6rem 0}.study-shelf .book-spine{height:158px!important;width:36px!important}.study-shelf .sp-title{font-size:.68rem}}
 @media(prefers-reduced-motion:reduce){.study-shelf .book-spine,.front-book::after{transition:none}}
 .platform-row{display:flex;gap:1rem;flex-wrap:wrap;margin:1rem 0 2rem}
@@ -39,14 +42,16 @@
 /* 書房牆面：左書架＋右便利貼牆 */
 .study-wall{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(240px,.85fr);gap:1.4rem;align-items:start;margin:1rem 0 2rem}
 .study-wall .study-shelf{margin:0}
-.study-wall .shelf-legend{margin:.45rem 0 0}
+
 .note-wall{position:relative;padding:1.1rem 1rem 1rem;border-radius:10px;background:linear-gradient(160deg,rgba(107,79,53,.14),rgba(107,79,53,.05)),repeating-linear-gradient(0deg,transparent 0 26px,rgba(107,79,53,.06) 26px 27px);border:1px solid rgba(107,79,53,.25);box-shadow:inset 0 0 0 4px rgba(255,255,255,.12),0 10px 24px rgba(36,32,28,.14)}
 .note-wall h2{font-family:"Noto Serif TC",serif;font-size:1.15rem;margin:.1rem 0 .9rem;letter-spacing:.08em}
-.note-wall h2{padding-right:3.4rem}
-.ok-stamp{position:absolute;top:.6rem;right:.85rem;z-index:6;width:2.6rem;height:2.6rem;display:grid;place-items:center;border:2.5px solid rgba(192,57,43,.9);border-radius:50%;color:#c0392b;font-family:"Iansui","PingFang TC","Microsoft JhengHei",sans-serif;font-size:1rem;font-weight:700;letter-spacing:.04em;transform:rotate(-12deg);opacity:.92;pointer-events:none}
-.ok-stamp::after{content:"";position:absolute;inset:3px;border:1.5px solid rgba(192,57,43,.65);border-radius:50%}
-:root[data-theme="dark"] .ok-stamp{color:#e88a7d;border-color:rgba(232,138,125,.9)}
-:root[data-theme="dark"] .ok-stamp::after{border-color:rgba(232,138,125,.65)}
+/* OK 圓形印章：放大蓋在每張便條「外傳」的傳字後面，老師／會計蓋章感 */
+.ok-anchor{position:relative;white-space:nowrap}
+.ok-mark{position:absolute;left:calc(100% - .35rem);top:50%;z-index:4;width:3.35rem;height:3.35rem;display:grid;place-items:center;border:3px solid rgba(192,57,43,.88);border-radius:50%;color:rgba(192,57,43,.92);font-family:"Iansui","PingFang TC","Microsoft JhengHei",sans-serif;font-size:1.28rem;font-weight:700;letter-spacing:.05em;line-height:1;transform:translateY(-56%) rotate(-13deg);opacity:.9;mix-blend-mode:multiply;pointer-events:none;text-shadow:0 0 1px rgba(192,57,43,.5)}
+.ok-mark::after{content:"";position:absolute;inset:3px;border:1.6px solid rgba(192,57,43,.62);border-radius:50%}
+:root[data-theme="dark"] .ok-mark{mix-blend-mode:normal;color:#d94f3d;border-color:rgba(217,79,61,.9)}
+:root[data-theme="dark"] .ok-mark::after{border-color:rgba(217,79,61,.65)}
+@media(max-width:700px){.ok-mark{width:2.9rem;height:2.9rem;font-size:1.1rem}}
 .note-wall .news-list{list-style:none;margin:.35rem 0 0;padding:.35rem 0 0}
 .note-wall .news-list li{position:relative;width:97%;background:repeating-linear-gradient(0deg,transparent 0 25px,rgba(122,92,46,.20) 25px 26px),linear-gradient(175deg,#fff8dc,#f7e9b8);background-position:0 8px,0 0;color:#3a3122;padding:1.05rem .9rem .95rem;border-radius:2px 2px 12px 2px;box-shadow:0 7px 14px rgba(36,32,28,.22),inset 0 14px 0 rgba(201,162,39,.14);transform:rotate(-1.4deg);font-size:.9rem;line-height:26px;transition:transform .2s ease,box-shadow .2s ease}
 .note-wall .news-list li+li{margin-top:-14px}
@@ -87,28 +92,22 @@
 .shelf-decor{flex:0 0 auto;align-self:flex-end;margin-left:auto;padding-left:.6rem;line-height:0}
 .shelf-decor svg{height:96px;width:auto}
 .shelf-decor.wide svg{height:104px}
-/* 待辦層右側：紙堆＋直接寫在牆上的手寫字（Iansui 芫荽體，子集載入；不用便條貼） */
+/* 待辦層右側：牆上手寫字（Iansui 芫荽體，子集載入）＋ Muse 公仔站在層板上 */
 .todo-paper{position:relative;flex:1 1 300px;min-width:280px;max-width:460px;height:178px;align-self:flex-end;margin-left:auto}
 .todo-hand{position:absolute;z-index:3;font-family:"Iansui","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;line-height:1.15;letter-spacing:.05em;white-space:nowrap;pointer-events:none}
 .todo-hand.wealth{top:12px;left:14px;color:#8a5a12;font-size:1.45rem;transform:rotate(-4deg);text-decoration:underline wavy rgba(201,162,39,.65) 2px;text-underline-offset:7px}
-.todo-hand.vacation{top:50px;left:40%;color:#a83e57;font-size:1.25rem;transform:rotate(2deg)}
-.todo-hand.credit{top:8px;right:10px;color:#35566e;font-size:.85rem;text-align:center;transform:rotate(-2deg)}
+.todo-hand.vacation{top:52px;left:34%;color:#a83e57;font-size:1.25rem;transform:rotate(2deg)}
+.todo-hand.credit{top:6px;right:104px;color:#35566e;font-size:.85rem;text-align:center;transform:rotate(-2deg)}
 .todo-hand.credit b{display:block;font-size:1.15rem;font-weight:400;letter-spacing:.03em}
 :root[data-theme="dark"] .todo-hand.wealth{color:#e8c36a}
 :root[data-theme="dark"] .todo-hand.vacation{color:#f0a3b5}
 :root[data-theme="dark"] .todo-hand.credit{color:#a9cbe0}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .todo-hand.wealth{color:#e8c36a}:root:not([data-theme="light"]) .todo-hand.vacation{color:#f0a3b5}:root:not([data-theme="light"]) .todo-hand.credit{color:#a9cbe0}}
-/* 紙堆：一張張錯開的紙，邊框＋層層紙邊陰影＋橫線＋紅邊線＋折角，一看是紙 */
-.paper-stack{position:absolute;left:3%;right:4%;bottom:0;height:82px}
-.paper-stack i{position:absolute;left:0;right:0;bottom:0;height:62px;display:block;border:1px solid rgba(120,100,70,.35);border-radius:2px;background:#f3ecdc;box-shadow:0 2px 0 #e2d9c4,0 4px 0 #d8cdb2,0 9px 14px rgba(36,32,28,.25)}
-.paper-stack i:nth-child(1){background:#e9e2d2;transform:rotate(-3deg) translate(-6px,3px)}
-.paper-stack i:nth-child(2){background:#f6efe0;transform:rotate(2deg) translate(4px,-3px)}
-.paper-stack i:nth-child(3){background:repeating-linear-gradient(0deg,transparent 0 13px,rgba(90,120,160,.22) 13px 14px),linear-gradient(180deg,#fdfaf2,#f7efdc);background-position:0 10px,0 0;transform:rotate(-1.6deg) translate(12px,-8px)}
-.paper-stack i:nth-child(4){background:repeating-linear-gradient(0deg,transparent 0 13px,rgba(90,120,160,.22) 13px 14px),linear-gradient(180deg,#fffdf6,#fbf4e2);background-position:0 10px,0 0;transform:rotate(1.1deg) translate(20px,-13px)}
-.paper-stack i:nth-child(5){background:linear-gradient(90deg,transparent 0 34px,rgba(192,57,43,.35) 34px 35px,transparent 35px),repeating-linear-gradient(0deg,transparent 0 13px,rgba(90,120,160,.30) 13px 14px),linear-gradient(180deg,#fffef9,#fdf6e3);background-position:0 0,0 10px,0 0;transform:rotate(-.5deg) translate(28px,-18px)}
-.paper-stack i:nth-child(5)::before{content:"";position:absolute;top:0;right:0;width:18px;height:18px;background:linear-gradient(225deg,rgba(36,32,28,.16) 0 49%,#efe4c8 50% 100%);border-left:1px solid rgba(120,100,70,.3);border-bottom:1px solid rgba(120,100,70,.3)}
-.paper-stack i:nth-child(5)::after{content:"☐ 待辦　☐ 待辦　☐ 待辦……";position:absolute;top:9px;left:44px;color:#8a4a3a;font-family:"Iansui","PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;font-size:.72rem;font-weight:600;letter-spacing:.1em;transform:rotate(-1deg);white-space:nowrap}
-@media(max-width:700px){.todo-paper{min-width:250px;height:150px}.todo-hand.wealth{left:4px;font-size:1.2rem}.todo-hand.vacation{left:36%;top:44px;font-size:1.05rem}.todo-hand.credit{right:2px;font-size:.75rem}.todo-hand.credit b{font-size:.98rem}.paper-stack{height:66px}.paper-stack i{height:50px}.paper-stack i:nth-child(5)::after{left:40px;font-size:.64rem}}
+/* Muse 公仔：2.5 頭身站姿 SVG，站在層板上（底座貼齊，不浮空），牌子寫 Muse */
+.muse-figure{position:absolute;right:6px;bottom:0;z-index:2;line-height:0;pointer-events:none}
+.muse-figure svg{height:168px;width:auto;filter:drop-shadow(0 6px 8px rgba(36,32,28,.28))}
+.neon-sign{position:absolute;right:118px;bottom:96px;z-index:1;font-family:"Iansui","PingFang TC","Microsoft JhengHei",sans-serif;font-size:.95rem;letter-spacing:.14em;color:#ff7ab8;transform:rotate(-5deg);text-shadow:0 0 6px rgba(255,90,170,.95),0 0 14px rgba(255,90,170,.65),0 0 26px rgba(255,60,150,.45);pointer-events:none}
+@media(max-width:700px){.todo-paper{min-width:250px;height:150px}.todo-hand.wealth{left:4px;font-size:1.2rem}.todo-hand.vacation{left:30%;top:46px;font-size:1.05rem}.todo-hand.credit{right:2px;font-size:.75rem}.todo-hand.credit b{font-size:.98rem}.muse-figure svg{height:138px}.neon-sign{right:96px;bottom:80px;font-size:.82rem}}
 :root[data-theme="dark"] .shelf-layer-label{color:#f0e6d6}
 @media(max-width:700px){.study-shelf .front-book{width:84px}.study-shelf .book-spine{height:140px!important;width:30px!important}.shelf-decor svg{height:72px}.shelf-decor.wide svg{height:78px}}
 </style>
@@ -169,14 +168,43 @@
 <a class="book-spine has-series has-no no-kind " href="#platform" style="--c:#315c46;--w:34px;--h:168px" title="投資筆記・籌備中" aria-label="投資筆記・籌備中"><span class="sp-series">📈</span><span class="sp-no">筆記</span><span class="sp-title">投資筆記</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark ">籌備中</span></span></a>
 <a class="book-spine has-series has-no no-kind " href="https://hsiulung.github.io/hsiulung417.github.io/" target="_blank" rel="noopener noreferrer" style="--c:#54457a;--w:34px;--h:178px" title="AI研究・單機工具" aria-label="AI研究・單機工具"><span class="sp-series">🤖</span><span class="sp-no">研究</span><span class="sp-title">AI研究</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark ">單機</span></span></a>
 <a class="book-spine has-series has-no no-kind " href="#platform" style="--c:#8a5a3b;--w:34px;--h:162px" title="生活日誌・籌備中" aria-label="生活日誌・籌備中"><span class="sp-series">✒</span><span class="sp-no">日誌</span><span class="sp-title">生活日誌</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark ">籌備中</span></span></a>
-<div class="todo-paper" role="img" aria-label="一堆待辦紙張，牆上寫著財富自由與好想放假">
+<div class="todo-paper" role="img" aria-label="牆上寫著財富自由與好想放假，Muse 公仔站在書架上">
 <span class="todo-hand wealth">財富自由！</span>
 <span class="todo-hand vacation">好想放假～</span>
 <span class="todo-hand credit">製作模型<b>neon × Muse</b></span>
-<span class="paper-stack" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+<span class="neon-sign" aria-hidden="true">neon</span>
+<span class="muse-figure" aria-hidden="true"><svg viewBox="0 0 120 178" role="presentation">
+<ellipse cx="60" cy="170" rx="42" ry="7" fill="rgba(36,32,28,.25)"/>
+<rect x="24" y="156" width="72" height="13" rx="6" fill="#6b4f35"/>
+<rect x="24" y="156" width="72" height="5" rx="2.5" fill="#8a6a48"/>
+<rect x="42" y="158.5" width="36" height="8" rx="4" fill="#f6ecd2"/>
+<text x="60" y="165.5" text-anchor="middle" font-size="7.5" letter-spacing="1.5" fill="#6b4f35" font-family="Georgia,serif" font-weight="bold">Muse</text>
+<path d="M38 156 L44 104 Q60 96 76 104 L82 156 Q60 162 38 156Z" fill="#2c4c70"/>
+<path d="M44 104 Q60 96 76 104 L78 156 Q60 161 42 156Z" fill="#35597f"/>
+<path d="M52 102 L60 122 L68 102 L64 156 L56 156Z" fill="#f6f2ea"/>
+<path d="M60 122 L56 156 M60 122 L64 156" stroke="#c9a86a" stroke-width="2" fill="none"/>
+<circle cx="60" cy="128" r="3.2" fill="#c9a86a"/>
+<path d="M44 108 Q30 118 28 134" stroke="#2c4c70" stroke-width="10" fill="none" stroke-linecap="round"/>
+<path d="M76 108 Q90 100 94 86" stroke="#2c4c70" stroke-width="10" fill="none" stroke-linecap="round"/>
+<circle cx="28" cy="136" r="5.5" fill="#f6d9bd"/>
+<circle cx="95" cy="84" r="5.5" fill="#f6d9bd"/>
+<path d="M95 84 L104 62" stroke="#c9a86a" stroke-width="3.4" stroke-linecap="round"/>
+<path d="M104 62 L108 52 L100 58Z" fill="#e8c36a"/>
+<rect x="12" y="122" width="26" height="32" rx="3" fill="#8a4a5a" transform="rotate(-9 25 138)"/>
+<rect x="15" y="125" width="20" height="26" rx="2" fill="#f6ecd2" transform="rotate(-9 25 138)"/>
+<path d="M20 84 Q14 30 60 24 Q106 30 100 84 Q102 104 92 112 Q96 84 88 66 Q60 50 32 66 Q24 84 28 112 Q18 104 20 84Z" fill="#3a3550"/>
+<circle cx="60" cy="72" r="31" fill="#fbe3c8"/>
+<path d="M29 70 Q30 38 60 36 Q90 38 91 70 Q82 50 66 54 Q72 44 60 42 Q40 44 29 70Z" fill="#4a4470"/>
+<path d="M84 40a9 9 0 1 0 6 15 7 7 0 1 1-6-15z" fill="#e8c36a"/>
+<circle cx="48" cy="74" r="3.4" fill="#2c2c3a"/><circle cx="72" cy="74" r="3.4" fill="#2c2c3a"/>
+<circle cx="49.2" cy="72.8" r="1.1" fill="#fff"/><circle cx="73.2" cy="72.8" r="1.1" fill="#fff"/>
+<ellipse cx="40" cy="83" rx="5" ry="3" fill="#f2a9a0" opacity=".75"/><ellipse cx="80" cy="83" rx="5" ry="3" fill="#f2a9a0" opacity=".75"/>
+<path d="M54 85 Q60 90 66 85" stroke="#a85f4d" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+<path d="M38 62 Q48 57 55 62 M65 62 Q72 57 82 62" stroke="#4a4470" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+</svg></span>
 </div>
 </div></div>
-<p class="shelf-legend">虛線書脊＝規劃未完短篇（藍月後傳02／05續補／06・南都前傳00／黑街二部曲／外傳06），點書脊看書櫃詳情；待辦事項為籌備中的筆記與研究。</p></section><aside class="note-wall" aria-label="最近完成"><h2>最近完成</h2><span class="ok-stamp" aria-hidden="true">OK</span><ul class="news-list" id="news-list">
+<p class="shelf-legend"><span class="legend-spine" aria-hidden="true"></span>虛線書脊＝規劃未完<span class="legend-dot" aria-hidden="true"></span><span class="legend-pill">點書脊看書櫃詳情</span></p></section><aside class="note-wall" aria-label="最近完成"><h2>最近完成</h2><ul class="news-list" id="news-list">
         <li><time datetime="2026-12">2026年12月</time><span>南都外傳短篇05 賽西亞的長夜：裘達斯．賽西亞外傳</span></li>
         <li><time datetime="2026-11">2026年11月</time><span>南都外傳短篇03 消失的那三日[R18]</span></li>
         <li><time datetime="2026-10">2026年10月</time><span>南都外傳短篇04.1 影之精靈王：諾姆．萊茵斯外傳</span></li>
@@ -252,6 +280,17 @@
         });
         return out;
       }
+      function stampify() {
+        document.querySelectorAll('#news-list li > span').forEach(function (el) {
+          if (el.querySelector('.ok-mark')) return;
+          if (el.textContent.indexOf('外傳') >= 0) {
+            el.innerHTML = el.innerHTML.replace('外傳', '<span class="ok-anchor">外傳<span class="ok-mark" aria-hidden="true">OK</span></span>');
+          } else {
+            el.innerHTML += '<span class="ok-anchor"><span class="ok-mark" aria-hidden="true">OK</span></span>';
+          }
+        });
+      }
+      stampify();
       Promise.all(TABS.map(function (tab) {
         return fetch('https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:json&sheet=' + encodeURIComponent(tab))
           .then(function (r) { return r.text(); })
@@ -273,6 +312,7 @@
           var y = x.date.getFullYear(), mo = x.date.getMonth() + 1;
           return '<li><time datetime="' + y + '-' + (mo < 10 ? '0' : '') + mo + '">' + y + '年' + mo + '月</time><span>' + esc(x.title) + '</span></li>';
         }).join('');
+        stampify();
       }).catch(function () {});
     })();
   </script>
