@@ -61,3 +61,6 @@ details>summary{display:flex;justify-content:space-between;align-items:center;pa
 .wiki-detail h2,.wiki-detail p{margin:.4rem 0}
 .setting-btn{display:inline-block}
 .char-pn{left:0;right:0;padding:0}
+.wiki-detail{padding-top:1rem;padding-bottom:1rem}
+.wiki-detail-top{gap:1rem}
+.stage-thumbs{gap:.7rem}
