@@ -252,6 +252,14 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--wiki-accent) 45%,transparent)}
 .wiki-cp-section .stage-thumb.on span{color:var(--wiki-accent);font-weight:700}
 @media(max-width:640px){.wiki-cp-section{padding:1.1rem .9rem 1rem}.wiki-cp-section .stage-thumb{flex-basis:72px}.wiki-cp-section .stage-thumb img{width:72px!important;height:54px!important}}
+
+/* 美術館縮圖牆：點縮圖切大圖 */
+.wiki-cp-section .stage-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:.65rem;justify-content:stretch}
+.wiki-cp-section .stage-thumb{flex:none;width:auto;padding:.4rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;box-shadow:var(--paper-shadow)}
+.wiki-cp-section .stage-thumb img{width:100%!important;height:96px!important;object-fit:cover;border-radius:8px}
+.wiki-cp-section .stage-thumb span{padding:.35rem .1rem .15rem;font-size:.78rem}
+.wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent)}
+@media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
 </style>
 </head>
 <body class="wiki-page">
