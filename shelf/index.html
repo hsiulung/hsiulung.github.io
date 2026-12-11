@@ -220,5 +220,13 @@
   <script src="../assets/relations.js"></script>
   <script src="../atlas/js/gallery-app.js"></script>
   <script src="../assets/shelf.js?v=20261211g"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+if(window.gsap&&window.ScrollTrigger){gsap.registerPlugin(ScrollTrigger);
+gsap.utils.toArray('.wiki-section,.wiki-card,.stage-thumb,.series-card,.pick-card').forEach(function(el){
+ gsap.from(el,{opacity:0,y:24,duration:.6,ease:'power2.out',scrollTrigger:{trigger:el,start:'top 92%'}});
+});}
+</script>
 </body>
 </html>
