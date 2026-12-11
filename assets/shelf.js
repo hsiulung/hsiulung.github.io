@@ -346,7 +346,7 @@
 
     var CAST_AVATARS = {
       bluemoon: { '亞德': 'adel.jpg', '斐斯特蕾雅': 'zijing.jpg', '紫晶': 'zijing.jpg', '聖': 'sheng.jpg', '珞緹雅': 'luotiya.jpg', '由希': 'youxi.jpg', '琉璃': 'liuli.jpg', '尤爾': 'youer.jpg', '伊芙蕾希雅': 'eve.jpg', '龍': 'long.jpg', '徹': 'che.jpg', '翼姬': 'yiji.jpg', '艾歐娜': 'aiona.jpg', '沙': 'sha.jpg', '龍翔': 'longxiang.jpg', '龍霞': 'ryushia.jpg' },
-      nandu: { '曼德爾': 'mandel.jpg', '伊文潔琳': 'evangeline.jpg', '克洛托': 'krato.jpg', '希爾達': 'hilda.jpg', '裘達斯': 'judas.jpg', '瑟爾芬': 'seraphine.jpg' },
+      nandu: { '曼德爾': 'mandel.jpg', '伊文潔琳': 'evangeline.jpg', '克洛托': 'krato.jpg', '希爾達': 'hilda.jpg', '裘達斯': 'judas.jpg', '狄蘭': 'dylan.jpg', '瑟爾芬': 'seraphine.jpg' },
       requiem: { '伊羅': 'iro.jpg', '芙妮塔': 'funita.jpg', '艾昂': 'aion.jpg', '芙蕾雅': 'freya.jpg' }
     };
     var CP_GALLERY = {
@@ -572,7 +572,7 @@
     /* 展示櫃只保留一層書目：依類型列出作品，點書名開精簡詳情；
        世界觀、人物、關係圖與閱讀順序細節統一收進各系列 WIKI。 */
     function showcaseBookListHtml(s) {
-      var order = ['本傳', '黑街', '前傳', '外傳', '後傳', '番外', '特典', '委託合輯'];
+      var order = ['本傳', '本傳・後傳', '黑街', '前傳', '外傳', '後傳', '番外', '特典', '委託合輯'];
       var groups = {};
       s.books.forEach(function (b) {
         if (b.kind === '本傳' && s.books.some(function (x) { return x.kind === '本傳分冊' || x.kind === '本傳階段'; })) return;
@@ -856,11 +856,12 @@
         return s.books.filter(function (b) { return !(hasParts && b.kind === '本傳'); });
       }
       function wallSegments(s) {
-        var order = ['本傳', '黑街', '前傳', '外傳', '後傳', '番外', '特典', '委託合輯'];
+        var order = ['本傳', '本傳・後傳', '黑街', '前傳', '外傳', '後傳', '番外', '特典', '委託合輯'];
         var groups = {};
         wallBooksOf(s).forEach(function (b) {
-          var key = (b.stage && b.stage.indexOf('黑街') >= 0) ? '黑街'
-            : ((b.kind === '本傳分冊' || b.kind === '本傳階段' || b.kind === '本傳') ? '本傳' : (b.kind || '其他'));
+          var key = (s.id === 'bride' && (b.kind === '本傳' || b.kind === '後傳')) ? '本傳・後傳'
+            : ((b.stage && b.stage.indexOf('黑街') >= 0) ? '黑街'
+            : ((b.kind === '本傳分冊' || b.kind === '本傳階段' || b.kind === '本傳') ? '本傳' : (b.kind || '其他')));
           if (!groups[key]) groups[key] = [];
           groups[key].push(b);
           if (order.indexOf(key) < 0) order.push(key);
