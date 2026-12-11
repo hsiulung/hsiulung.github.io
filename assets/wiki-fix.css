@@ -37,3 +37,4 @@ details>summary{display:flex;justify-content:space-between;align-items:center;pa
 .wiki-card{border-top:4px solid var(--route-c,var(--wiki-accent,#2c4c70))!important}
 .wiki-card img{outline:2px solid #c9a86a;outline-offset:-2px}
 .wiki-cp-section .stage-main img{box-shadow:0 0 40px rgba(201,168,106,.35)}
+.wiki-actions{display:none!important}
