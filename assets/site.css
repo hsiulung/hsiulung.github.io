@@ -1523,3 +1523,6 @@ a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:
 .sv-commission-ribbon::after{content:"";position:absolute;right:0;bottom:-5px;border-style:solid;border-width:0 4px 5px 0;border-color:transparent #6e1f18 transparent transparent}
 
 .sv-cover-wrap img{border-radius:3px 6px 6px 3px}
+
+/* 系列簡介書名前小圖示（書脊同款） */
+.stage-title-icon{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;flex:0 0 auto;border:1.5px solid color-mix(in srgb,var(--stage-accent,var(--accent)) 65%,var(--border));border-radius:50%;background:color-mix(in srgb,var(--stage-accent,var(--accent)) 14%,var(--surface));color:var(--stage-accent,var(--accent));font-size:1.55rem;line-height:1}

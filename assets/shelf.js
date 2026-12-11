@@ -561,7 +561,7 @@
           '<div>' +
             '<span class="stage-en">' + esc(s.english) + '</span>' +
             '<div class="stage-title-row">' +
-              (logoSrc ? '<img class="stage-title-logo" src="' + esc(logoSrc) + '" alt="" aria-hidden="true" loading="lazy">' : '') +
+              '<span class="stage-title-icon" aria-hidden="true">' + esc({ bluemoon: '☾', requiem: '♪', nandu: '♜', bride: '🌹', cantis: '🌸', hades: '🪶' }[s.id] || '✦') + '</span>' +
               '<h3 id="stage-title-' + esc(s.id) + '">' + esc(s.title) + '</h3>' +
               '<span class="stage-status">' + esc(s.status) + '・' + esc(S.wordLabel(s.total)) + '</span>' +
             '</div>' +
