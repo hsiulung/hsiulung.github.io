@@ -563,6 +563,7 @@
           '<div>' +
             '<span class="stage-en">' + esc(s.english) + '</span>' +
             '<div class="stage-title-row">' +
+              (logoSrc ? '<img class="stage-title-logo" src="' + esc(logoSrc) + '" alt="" aria-hidden="true" loading="lazy">' : '') +
               '<h3 id="stage-title-' + esc(s.id) + '">' + esc(s.title) + '</h3>' +
               '<span class="stage-status">' + esc(s.status) + '・' + esc(S.wordLabel(s.total)) + '</span>' +
             '</div>' +
@@ -602,7 +603,7 @@
           '</div>' +
           '<div class="sv-meta">' +
             '<span class="sv-meta-top">' +
-              '<span class="sv-series-no">SERIES ' + idxNo + '</span>' +
+              '<span class="sv-series-no">系列 ' + idxNo + '</span>' +
               '<span class="sv-cover-meta">' + esc([s.total >= 100 ? '長篇' : (s.total >= 40 ? '中長篇' : (s.total >= 15 ? '中篇' : '短篇')), s.orients[0] || '', s.commission ? '委託' : ''].filter(Boolean).join(' · ')) + '</span>' +
             '</span>' +
             '<span class="sv-meta-title">' +

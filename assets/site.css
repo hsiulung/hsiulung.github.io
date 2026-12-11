@@ -1511,3 +1511,8 @@ a.book-spine.is-planned, button.book-spine.is-planned, .book-spine.is-planned {
 a.stage-wiki-entry::after{content:"前往 WIKI →";position:absolute;left:50%;bottom:14px;transform:translate(-50%,8px);padding:.45rem 1.1rem;border-radius:999px;background:var(--stage-accent,var(--accent));color:#fbf6ec;font:700 .88rem var(--font-serif);box-shadow:0 6px 18px rgba(20,16,12,.35);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
 a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:1;transform:translate(-50%,0)}
 @media(max-width:820px){.stage-wiki-entry-logo{max-width:260px;max-height:140px}}
+
+/* 系列簡介書名前代表圖 */
+.stage-title-row{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap}
+.stage-title-logo{height:58px;width:auto;max-width:170px;object-fit:contain;background:#f7f1e3;border:1px solid var(--border);border-radius:10px;padding:.3rem .55rem}
+:root[data-theme="dark"] .stage-title-logo{background:transparent;border-color:transparent;filter:invert(1) brightness(1.9) drop-shadow(0 0 10px rgba(232,216,176,.3));mix-blend-mode:screen}
