@@ -650,6 +650,13 @@
         groups[key].push(b);
         if (order.indexOf(key) < 0) order.push(key);
       });
+      if (s.id === 'archive') {
+        var all = books.slice().sort(function (a, b) { return (b.words || 0) - (a.words || 0); });
+        return '<div class="series-shelf"><p class="wall-layer-head">📚 ' + esc(s.title) + '</p>' +
+          '<div class="wall-layer"><div class="wall-seg" style="flex:1 1 0"><span class="wall-seg-label">依字數排序</span>' +
+          '<div class="wall-seg-books">' + all.map(function (b) { return spineHtml(b, 'wall-spine', true); }).join('') + '</div></div></div>' +
+          '<div class="shelf-plank wall-plank"></div></div>';
+      }
       var segs = order.filter(function (k) { return groups[k] && groups[k].length; })
         .map(function (k) { return { label: k, books: groups[k] }; });
       var merged = [];
@@ -911,6 +918,7 @@
           groups[key].push(b);
           if (order.indexOf(key) < 0) order.push(key);
         });
+        if (s.id === 'archive') return [{ label: '舊稿與短篇', books: books.slice().sort(function (a, b) { return (b.words || 0) - (a.words || 0); }) }];
         var segs = order.filter(function (k) { return groups[k] && groups[k].length; })
           .map(function (k) { return { label: k, books: groups[k] }; });
         /* 連續各只有 1 本的分類不切段，合併成一段（如安魂曲外傳＋番外） */
@@ -961,7 +969,7 @@
               seenSeries[seg.series.id].push(seg.label === '黑街' ? '黑街二部曲' : seg.label);
             });
             var head = headParts.map(function (h) {
-              return esc(SERIES_SHORT[h.s.id] || '✦') + ' ' + esc(h.s.title) + '・' + esc(h.labels.join('・'));
+              var lb = h.labels.filter(function (x) { return x !== h.s.title; }); return esc(SERIES_SHORT[h.s.id] || '✦') + ' ' + esc(h.s.title) + (lb.length ? '・' + esc(lb.join('・')) : '');
             }).join('　＋　');
             return '<p class="wall-layer-head">' + head + '</p>' +
               '<div class="wall-layer' + (solo ? ' wall-layer-solo' : '') + '">' + layer.map(function (seg) {
