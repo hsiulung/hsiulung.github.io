@@ -34,3 +34,6 @@ details>summary{display:flex;justify-content:space-between;align-items:center;pa
 :root[data-theme="dark"] .wiki-card:hover{transform:translateY(-4px);box-shadow:0 14px 32px rgba(0,0,0,.55);border-color:#c9a86a!important}
 :root[data-theme="dark"] .stage-thumb{border-radius:14px;overflow:hidden}
 :root[data-theme="dark"] .stage-thumb:hover{border-color:#c9a86a!important}
+.wiki-card{border-top:4px solid var(--route-c,var(--wiki-accent,#2c4c70))!important}
+.wiki-card img{outline:2px solid #c9a86a;outline-offset:-2px}
+.wiki-cp-section .stage-main img{box-shadow:0 0 40px rgba(201,168,106,.35)}
