@@ -733,5 +733,15 @@ new MutationObserver(function(){
  });
 }).observe(document.body,{childList:true,subtree:true});
 </script>
+<script>
+new MutationObserver(function(){
+ var box=document.querySelector('.wiki-detail');if(!box||box.querySelector('.setting-btn'))return;
+ var first=box.querySelector('.stage-thumb img');if(!first)return;
+ var b=document.createElement('button');b.className='setting-btn';b.textContent='設定圖';
+ b.style.cssText='margin:.6rem 0;padding:.4rem 1rem;border:1.5px dashed #c9b896;border-radius:999px;background:transparent;cursor:pointer';
+ b.addEventListener('click',function(){first.click()});
+ var intro=box.querySelector('p');if(intro)intro.after(b);else box.prepend(b);
+}).observe(document.body,{childList:true,subtree:true});
+</script>
 </body>
 </html>
