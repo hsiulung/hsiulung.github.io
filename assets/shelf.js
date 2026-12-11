@@ -526,7 +526,7 @@
     /* 展示櫃只保留一層書目：依類型列出作品，點書名開精簡詳情；
        世界觀、人物、關係圖與閱讀順序細節統一收進各系列 WIKI。 */
     function showcaseBookListHtml(s) {
-      var order = ['本傳', '前傳', '外傳', '後傳', '番外', '特典', '委託合輯'];
+      var order = ['本傳', '黑街', '前傳', '外傳', '後傳', '番外', '特典', '委託合輯'];
       var groups = {};
       s.books.forEach(function (b) {
         if (b.kind === '本傳' && s.books.some(function (x) { return x.kind === '本傳分冊' || x.kind === '本傳階段'; })) return;
@@ -810,10 +810,11 @@
         return s.books.filter(function (b) { return !(hasParts && b.kind === '本傳'); });
       }
       function wallSegments(s) {
-        var order = ['本傳', '前傳', '外傳', '後傳', '番外', '特典', '委託合輯'];
+        var order = ['本傳', '黑街', '前傳', '外傳', '後傳', '番外', '特典', '委託合輯'];
         var groups = {};
         wallBooksOf(s).forEach(function (b) {
-          var key = (b.kind === '本傳分冊' || b.kind === '本傳階段' || b.kind === '本傳') ? '本傳' : (b.kind || '其他');
+          var key = (b.stage && b.stage.indexOf('黑街') >= 0) ? '黑街'
+            : ((b.kind === '本傳分冊' || b.kind === '本傳階段' || b.kind === '本傳') ? '本傳' : (b.kind || '其他'));
           if (!groups[key]) groups[key] = [];
           groups[key].push(b);
           if (order.indexOf(key) < 0) order.push(key);
@@ -821,41 +822,46 @@
         return order.filter(function (k) { return groups[k] && groups[k].length; })
           .map(function (k) { return { label: k, books: groups[k] }; });
       }
-      function wallLayers(s) {
+      /* 同一個書架連續排滿：系列間大書擋、分類間小書擋；黑街單獨一列 */
+      function wallHtml() {
         var max = window.innerWidth < 700 ? 10 : 18;
+        var segments = [];
+        series.forEach(function (s) {
+          wallSegments(s).forEach(function (seg, i) {
+            segments.push({ series: s, label: seg.label, books: seg.books.slice(), seriesStart: i === 0 });
+          });
+        });
         var layers = [], cur = [], curCount = 0;
-        wallSegments(s).forEach(function (seg) {
-          var rest = seg.books.slice();
+        function flush() { if (cur.length) layers.push(cur); cur = []; curCount = 0; }
+        segments.forEach(function (seg) {
+          if (seg.series.id === 'nandu' && seg.label === '黑街') {
+            flush();
+            layers.push([{ series: seg.series, label: '黑街二部曲', books: seg.books, seriesStart: false, solo: true }]);
+            return;
+          }
+          var rest = seg.books.slice(), first = true;
           while (rest.length) {
             var room = max - curCount;
-            if (room <= 0) { layers.push(cur); cur = []; curCount = 0; room = max; }
+            if (room <= 0) { flush(); room = max; }
             var take = rest.splice(0, Math.min(room, rest.length));
-            cur.push({ label: seg.label, books: take });
+            cur.push({ series: seg.series, label: seg.label, books: take, seriesStart: seg.seriesStart && first });
             curCount += take.length;
+            first = false;
           }
         });
-        if (cur.length) layers.push(cur);
-        return layers;
-      }
-      function wallHtml() {
+        flush();
         return '<section class="book-wall" aria-label="全書牆">' +
-          '<div class="book-wall-head"><h3>全書牆</h3><p>每一冊都在架上；點書脊開書頁，×／空白處／ESC 關閉。</p></div>' +
-          series.map(function (s) {
-            var books = wallBooksOf(s);
-            var meta = [String(s.status || '').split('・')[0],
-              s.total >= 100 ? '長篇' : (s.total >= 40 ? '中長篇' : (s.total >= 15 ? '中篇' : '短篇')),
-              s.orients[0] || '', s.commission ? '委託' : ''].filter(Boolean).join(' · ');
-            return '<div class="wall-series" style="--wall-c:' + esc(s.color) + '">' +
-              '<div class="wall-series-head"><span class="wall-series-icon" aria-hidden="true">' + esc(SERIES_SHORT[s.id] || '✦') + '</span>' +
-              '<strong>' + esc(s.title) + '</strong><span class="wall-series-meta">' + esc(meta) + '</span>' +
-              '<span class="wall-series-count">' + books.length + ' 冊</span></div>' +
-              wallLayers(s).map(function (layer) {
-                return '<div class="wall-layer">' + layer.map(function (seg) {
-                  return '<div class="wall-seg" style="flex:' + seg.books.length + ' 1 0">' +
-                    '<span class="wall-seg-label">' + esc(seg.label) + '</span>' +
-                    '<div class="wall-seg-books">' + seg.books.map(function (b) { return spineHtml(b, 'wall-spine', true); }).join('') + '</div></div>';
-                }).join('<div class="wall-bookend" aria-hidden="true"></div>') + '</div><div class="shelf-plank wall-plank"></div>';
-              }).join('') + '</div>';
+          '<div class="book-wall-head"><h3>全書牆</h3><p>所有作品都在同一個書架上；大書擋分系列、小書擋分本傳／外傳／後傳，黑街單獨一列。點書脊開書頁，×／空白處／ESC 關閉。</p></div>' +
+          layers.map(function (layer) {
+            var solo = layer.length === 1 && layer[0].solo;
+            return '<div class="wall-layer' + (solo ? ' wall-layer-solo' : '') + '">' + layer.map(function (seg) {
+              var bookend = seg.seriesStart
+                ? '<div class="wall-series-bookend" style="--wall-c:' + esc(seg.series.color) + '" aria-label="' + esc(seg.series.title) + '"><span class="wall-bookend-icon" aria-hidden="true">' + esc(SERIES_SHORT[seg.series.id] || '✦') + '</span><span class="wall-bookend-name">' + esc(seg.series.title) + '</span></div>'
+                : '';
+              return bookend + '<div class="wall-seg" style="flex:' + seg.books.length + ' 1 0">' +
+                '<span class="wall-seg-label">' + esc(seg.label) + '</span>' +
+                '<div class="wall-seg-books">' + seg.books.map(function (b) { return spineHtml(b, 'wall-spine', true); }).join('') + '</div></div>';
+            }).join('<div class="wall-bookend" aria-hidden="true"></div>') + '</div><div class="shelf-plank wall-plank"></div>';
           }).join('') + '</section>';
       }
       if (!document.querySelector('.book-wall')) picksRow.insertAdjacentHTML('beforebegin', wallHtml());

@@ -1577,3 +1577,11 @@ a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:
 .pick-count{margin-left:auto;color:var(--ink-soft);font-size:.85rem}
 .pick-shelf{display:flex;flex-wrap:wrap;align-items:flex-end;gap:26px 5px;padding:34px 14px 0;min-height:120px}
 .pick-empty{color:var(--ink-soft)}
+
+/* 同一書架：系列大書擋＋黑街單獨一列 */
+.wall-series-bookend{flex:0 0 44px;align-self:stretch;margin-top:18px;display:flex;flex-direction:column;align-items:center;gap:.45rem;padding:.7rem 0;border-radius:5px;background:linear-gradient(180deg,color-mix(in srgb,var(--wall-c) 82%,#000),color-mix(in srgb,var(--wall-c) 58%,#000));color:#fbf6ec;box-shadow:inset 0 0 0 1px rgba(251,246,236,.35),2px 3px 8px rgba(20,16,12,.3)}
+.wall-bookend-icon{font-size:1.15rem;line-height:1}
+.wall-bookend-name{writing-mode:vertical-rl;font-family:var(--font-serif);font-weight:700;letter-spacing:.22em;font-size:.82rem}
+.wall-layer-solo .wall-seg{flex:0 1 auto!important}
+.wall-layer-solo .wall-spine{flex:0 0 52px;max-width:52px}
+.wall-layer-solo{background:linear-gradient(180deg,rgba(24,20,32,.10),rgba(24,20,32,0) 55%)}
