@@ -58,6 +58,20 @@
       
     </section>
 
+    <section aria-label="最新動態" class="home-news">
+      <div class="section-title" style="margin-top:1.4rem;padding-top:1.15rem;">
+        <div><h2>最新動態</h2><p>最近更新了什麼，一眼看完。</p></div>
+      </div>
+      <ul class="news-list">
+        <li><time>2026-12-11</time><span>全書 V2026 版書封上線，78 冊換新裝；舊稿與短篇、委託合集加入書牆</span></li>
+        <li><time>2026-12-11</time><span>小說書牆與分類挑書改版：推薦作品正面陳列，點書脊開書頁</span></li>
+        <li><time>2026-12-11</time><span>Penana 連結補齊，書頁可直接跳轉閱讀與收錄篇章</span></li>
+        <li><time>2026-12-11</time><span>實用工具集改縮圖卡片展示，一眼看懂每個工具做什麼</span></li>
+        <li><time>籌備中</time><span>投資筆記・生活日誌預計於方格子（Vocus）連載</span></li>
+      </ul>
+      <blockquote class="home-quote" id="home-quote"></blockquote>
+    </section>
+
     <section aria-label="個人網站分館導覽">
       <div class="section-title" style="margin-top:1.4rem;padding-top:1.15rem;">
         <div>
@@ -140,7 +154,7 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>© 森千琉 All Rights Reserved · 創作與數位基地 · 最後更新 2026-12-10</span>
+      <span>© 森千琉 All Rights Reserved · 創作與數位基地 · 最後更新 2026-12-11</span>
       <span>
         <a href="./shelf/">小說創作</a> ·
         <a href="https://hsiulung.github.io/hsiulung417.github.io/" target="_blank" rel="noopener noreferrer">實用工具 ↗</a> ·
@@ -154,5 +168,16 @@
 
   <script src="./assets/site.js"></script>
   <script src="./assets/shelf.js"></script>
+  <script>
+    (function () {
+      var quotes = [
+        '隱姓埋名的高塔「幽靈王子」，在十五歲生日那天遇見了與自己容貌如出一轍的「聖王」。——《藍月傳說》',
+        '故事的開頭往往來自一個安靜的畫面：高塔上的黑髮少年、雪夜裡的銀髮刺客、或是只會在午後現身的少女。',
+        '我寫字，是為了陪他們把未竟的旅途走完。'
+      ];
+      var el = document.getElementById('home-quote');
+      if (el) el.textContent = '「' + quotes[Math.floor(Math.random() * quotes.length)] + '」';
+    })();
+  </script>
 </body>
 </html>
