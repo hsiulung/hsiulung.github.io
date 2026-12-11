@@ -761,7 +761,7 @@ document.addEventListener('click', function(e){
 <script>
 function initVariant(root){
  if(root.querySelector('.stage-tabs'))return;
- var stages;try{stages=JSON.parse(root.getAttribute('data-stages'))}catch(e){return}
+ var stages;try{stages=JSON.parse(ds)}catch(e){return}
  root.setAttribute('data-stage-idx','0');
  function render(){
   var idx=+root.getAttribute('data-stage-idx'),st=stages[idx];
@@ -943,8 +943,8 @@ html body .wiki-variant[data-stages] .stage-thumb img{width:100%!important;max-w
 <script>
 (function(){
  function flatten(root){
-  if(root.dataset.flat)return;root.dataset.flat='1';
-  var stages;try{stages=JSON.parse(root.getAttribute('data-stages'))}catch(e){return}
+  if(root.dataset.flat)return;root.dataset.flat='1';var ds=root.getAttribute('data-stages');root.removeAttribute('data-stages');
+  var stages;try{stages=JSON.parse(ds)}catch(e){return}
   var items=[];stages.forEach(function(st){st.items.forEach(function(it){items.push(it)})});
   root.innerHTML='<div class="stage-thumbs">'+items.map(function(it){
     return '<button type="button" class="stage-thumb"><img src="'+it[1]+'" alt="'+it[0]+'" loading="lazy"><span>'+it[0]+'</span></button>';
