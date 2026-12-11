@@ -346,7 +346,7 @@
 
     var CAST_AVATARS = {
       bluemoon: { '亞德': 'adel.jpg', '斐斯特蕾雅': 'zijing.jpg', '紫晶': 'zijing.jpg', '聖': 'sheng.jpg', '珞緹雅': 'luotiya.jpg', '由希': 'youxi.jpg', '琉璃': 'liuli.jpg', '尤爾': 'youer.jpg', '伊芙蕾希雅': 'eve.jpg', '龍': 'long.jpg', '徹': 'che.jpg', '翼姬': 'yiji.jpg', '艾歐娜': 'aiona.jpg', '沙': 'sha.jpg', '龍翔': 'longxiang.jpg', '龍霞': 'ryushia.jpg' },
-      nandu: { '曼德爾': 'mandel.jpg', '伊文潔琳': 'evangeline.jpg', '克洛托': 'krato.jpg', '希爾達': 'hilda.jpg', '裘達斯': 'judas.jpg', '瑟爾芬': 'serfin.jpg' },
+      nandu: { '曼德爾': 'mandel.jpg', '伊文潔琳': 'evangeline.jpg', '克洛托': 'krato.jpg', '希爾達': 'hilda.jpg', '裘達斯': 'judas.jpg', '瑟爾芬': 'seraphine.jpg' },
       requiem: { '伊羅': 'iro.jpg', '芙妮塔': 'funita.jpg', '艾昂': 'aion.jpg', '芙蕾雅': 'freya.jpg' }
     };
     var CP_GALLERY = {
