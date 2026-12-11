@@ -262,7 +262,9 @@ details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:
 .wiki-cp-section .stage-thumb span{padding:.35rem .1rem .15rem;font-size:.78rem}
 .wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent)}
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
-.wiki-route-summary{list-style:none;cursor:pointer;margin-top:1.6rem;position:relative}
+.wiki-route-summary{list-style:none;cursor:pointer;margin-top:1.6rem;position:relative;display:block}
+details:has(>.wiki-route-summary){margin:0;padding:0}
+.wiki-route-summary::marker{content:'';display:none}
 .wiki-route-summary::-webkit-details-marker{display:none}
 .wiki-route-summary .wiki-route-head{padding-right:5.5rem}
 .route-expand{position:absolute;right:1rem;top:50%;transform:translateY(-50%);font-size:.85rem;opacity:.7}
