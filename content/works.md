@@ -592,7 +592,7 @@
 ## 南都冒險譚
 - id: nandu
 - 英文: TALES OF SOUTHHEAVEN
-- 封面: cover-nandu-main.svg
+- 封面: cover-nandu.svg
 - LOGO: logo-nandu.png
 - 印象圖: plate-02-nandu.svg
 - 色: #2f5d5a
