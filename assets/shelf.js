@@ -9,12 +9,12 @@
   var esc = S.esc;
 
   var SERIES_SHORT = {
-    bluemoon: '藍月',
-    nandu: '南都',
-    requiem: '安魂曲',
-    bride: '費南',
-    cantis: '坎提',
-    hades: '渡鴉'
+    bluemoon: '☾',
+    nandu: '♜',
+    requiem: '♪',
+    bride: '🌹',
+    cantis: '🌸',
+    hades: '🪶'
   };
 
   var TREE_NAME = {

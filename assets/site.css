@@ -1447,3 +1447,4 @@ a.book-spine.is-planned, button.book-spine.is-planned, .book-spine.is-planned {
 .stage-bookshelf,.shelf-row{display:flex;flex-wrap:wrap;gap:4px;overflow:visible}
 .book-spine{flex:0 1 auto;min-width:30px}
 .book-spine .sp-title{text-overflow:ellipsis}
+.book-spine .sp-series{font-size:.95rem;background:transparent;padding:0}
