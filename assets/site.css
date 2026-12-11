@@ -1585,3 +1585,19 @@ a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:
 .wall-layer-solo .wall-seg{flex:0 1 auto!important}
 .wall-layer-solo .wall-spine{flex:0 0 52px;max-width:52px}
 .wall-layer-solo{background:linear-gradient(180deg,rgba(24,20,32,.10),rgba(24,20,32,0) 55%)}
+
+/* 書頁詳情 A 版：左封面＋按鈕、右內容，LOGO 底圖裝飾 */
+.detail-layout{position:relative;display:grid;grid-template-columns:210px minmax(0,1fr);gap:1.6rem;align-items:start}
+.detail-layout::before{content:"";position:absolute;inset:-1rem;background:var(--detail-bg) center 12%/min(560px,90%) auto no-repeat;opacity:.08;pointer-events:none}
+:root[data-theme="dark"] .detail-layout::before{filter:invert(1);opacity:.10}
+.detail-side{position:sticky;top:76px}
+.detail-side .cover img{width:100%;border-radius:8px;box-shadow:0 14px 34px rgba(20,16,12,.3)}
+.detail-side-actions{display:flex;flex-direction:column;gap:.55rem;margin-top:1rem}
+.detail-side-actions>*{text-align:center}
+.detail-main{position:relative;min-width:0}
+.detail-main h2{margin:.25rem 0 .7rem}
+.detail-series-icon{color:var(--accent);font-size:1.05em}
+.detail-facts-line{margin:.85rem 0 1rem;padding:.6rem 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);color:var(--ink-muted);font-size:.9rem}
+.detail-main .detail-nav{margin-top:1.6rem}
+.detail-close-x{font-size:1.5rem;line-height:1;padding:.2rem .7rem}
+@media(max-width:700px){.detail-layout{grid-template-columns:1fr}.detail-side{position:static;max-width:220px}}

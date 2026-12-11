@@ -297,6 +297,7 @@
     var panelBody = document.getElementById('detail-body');
     if (!detail || !panelBody) return;
 
+    document.querySelectorAll('[data-close-shelf]').forEach(function (el) { el.textContent = '×'; el.setAttribute('aria-label', '關閉，回書架'); el.classList.add('detail-close-x'); });
     var byId = {};
     series.forEach(function (s) { s.books.forEach(function (b) { byId[b.id] = b; }); });
     var baseTitle = document.title;
@@ -354,11 +355,22 @@
       var uniqTags = b.tags.filter(function (t) { if (b.groupKey && t === b.groupKey) return false; if (isRedundantTag(t, shown)) return false; shown[t] = true; return true; });
       var relAction = isHome ? '<a class="btn-outline" href="' + esc(SHELF_URL + '?tab=relations&series=' + s.id) + '">人物關係圖 →</a>' : '<button class="btn-outline" type="button" data-open-rel="' + esc(s.id) + '">人物關係圖 →</button>';
       var wikiAction = NO_WIKI_MAP[s.id] ? '' : (WIKI_LINKS[s.id] ? '<a class="btn-outline" href="' + esc(root + WIKI_LINKS[s.id].href) + '">進入' + esc(WIKI_LINKS[s.id].name) + ' WIKI →</a>' : '<span class="btn-disabled" aria-disabled="true">' + esc(TREE_NAME[s.id] || s.title) + ' WIKI 建置中</span>');
-      return (logoSrc ? '<div class="detail-logo-box"><img src="' + esc(logoSrc) + '" alt="' + esc(s.title + ' ' + s.english) + ' 系列印象 LOGO"></div>' : '') +
-        (s.commission ? '<div class="commission-note" style="margin-bottom:1.1rem"><strong>委託作品</strong>｜' + esc(s.commission) + '</div>' : '') +
-        '<div class="detail-hero">' +
+      var factsLine = ['類型 ' + b.kind,
+        '篇幅 ' + (b.kind === '委託合輯' ? (b.stories.length + ' 篇') : (b.planned && !b.words ? '預計撰寫' : S.wordLabel(b.words))),
+        '字數分類 ' + (b.kind === '委託合輯' ? '年度合輯' : (b.bucket ? b.bucket.label : '規劃中')),
+        '系列 ' + String(s.status || '').split('・')[0]].join(' · ');
+      return '<div class="detail-layout"' + (logoSrc ? ' style="--detail-bg:url(' + esc(logoSrc) + ')"' : '') + '>' +
+        '<aside class="detail-side">' +
           '<div class="cover' + (b.cover ? ' has-subcover' : '') + '">' + (detailCoverFile ? '<img src="' + esc(COVER_DIR + detailCoverFile) + '" alt="' + esc(detailCoverTitle) + ' 精裝書封">' : spineHtml(b, '', true).replace(/<button/, '<div').replace(/<\/button>$/, '</div>')) + '</div>' +
-          '<div><div class="series-line">' + esc(s.title) + '・' + esc(s.english) + '</div>' +
+          '<div class="detail-actions detail-side-actions">' +
+            linkBtn(b.penana, 'Penana 閱讀', 'Penana｜尚未上架', true) +
+            linkBtn(b.ebook, 'Readmoo 電子書', '電子書｜尚未上架', false) +
+            wikiAction + relAction +
+          '</div>' +
+        '</aside>' +
+        '<div class="detail-main">' +
+          (s.commission ? '<div class="commission-note" style="margin-bottom:1rem"><strong>委託作品</strong>｜' + esc(s.commission) + '</div>' : '') +
+          '<div class="series-line"><span class="detail-series-icon" aria-hidden="true">' + esc(SERIES_SHORT[s.id] || '✦') + '</span> ' + esc(s.title) + '・' + esc(s.english) + '</div>' +
           '<h2>' + esc(b.title) + '</h2>' +
           '<div class="chips">' +
             visibleGenres.map(function (g) { return '<span class="chip genre">' + esc(g) + '</span>'; }).join('') +
@@ -370,31 +382,20 @@
             (b.groupKey ? '<span class="chip group-chip">#' + esc(b.groupKey) + (b.groupLabel ? '（' + esc(b.groupLabel) + '）' : '') + '</span>' : '') +
             uniqTags.map(function (t) { return '<span class="chip">#' + esc(t) + '</span>'; }).join('') +
           '</div>' +
-          '<div class="detail-facts">' +
-            '<div><small>類型</small><b>' + esc(b.kind) + '</b></div>' +
-             '<div><small>篇幅</small><b>' + esc(b.kind === '委託合輯' ? (b.stories.length + ' 篇') : (b.planned && !b.words ? '預計撰寫' : S.wordLabel(b.words))) + '</b></div>' +
-             '<div><small>字數分類</small><b>' + esc(b.kind === '委託合輯' ? '年度合輯' : (b.bucket ? b.bucket.label : '規劃中')) + '</b></div>' +
-            '<div><small>系列狀態</small><b>' + esc(String(s.status || '').split('・')[0]) + '</b></div>' +
-          '</div></div>' +
-        '</div>' +
-        (b.isMain && s.hook ? '<p class="detail-text" style="font-family:var(--font-serif);font-size:1.08rem;color:var(--accent)">' + esc(s.hook) + '</p>' : '') +
-        '<div class="detail-text">' + S.block(b.body) + '</div>' +
-        (b.penanaToc && b.penanaToc.length
-          ? '<details class="penana-toc"><summary>收錄篇章・Penana 目錄（' + b.penanaToc.length + ' 篇）</summary>' +
-            '<ol>' + b.penanaToc.map(function (t) {
-              return '<li><a href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t.title) + ' <span aria-hidden="true">↗</span></a></li>';
-            }).join('') + '</ol></details>'
-          : '') +
-        '<div class="detail-actions">' +
-          linkBtn(b.penana, 'Penana 閱讀', 'Penana｜尚未上架', true) +
-          linkBtn(b.ebook, 'Readmoo 電子書', '電子書｜尚未上架', false) +
-          wikiAction +
-          relAction +
-        '</div>' +
-        '<div class="detail-nav">' +
-            (prev ? '<button class="btn-outline" type="button" data-book="' + esc(prev.id) + '">← ' + esc(shortTitle(prev.title)) + '</button>' : '<span></span>') +
-            (next ? '<button class="btn-outline" type="button" data-book="' + esc(next.id) + '">' + esc(shortTitle(next.title)) + ' →</button>' : '<span></span>') +
-          '</div>';
+          '<p class="detail-facts-line">' + esc(factsLine) + '</p>' +
+          (b.isMain && s.hook ? '<p class="detail-text" style="font-family:var(--font-serif);font-size:1.08rem;color:var(--accent)">' + esc(s.hook) + '</p>' : '') +
+          '<div class="detail-text">' + S.block(b.body) + '</div>' +
+          (b.penanaToc && b.penanaToc.length
+            ? '<details class="penana-toc"><summary>收錄篇章・Penana 目錄（' + b.penanaToc.length + ' 篇）</summary>' +
+              '<ol>' + b.penanaToc.map(function (t) {
+                return '<li><a href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t.title) + ' <span aria-hidden="true">↗</span></a></li>';
+              }).join('') + '</ol></details>'
+            : '') +
+          '<div class="detail-nav">' +
+            (prev ? '<button class="btn-outline" type="button" data-book="' + esc(prev.id) + '">← 上一冊</button>' : '<span></span>') +
+            (next ? '<button class="btn-outline" type="button" data-book="' + esc(next.id) + '">下一冊 →</button>' : '<span></span>') +
+          '</div>' +
+        '</div></div>';
     }
 
     /* 點書脊在書架空白處浮出資訊卡片，不開抽屜、不改版面 */
