@@ -1654,3 +1654,7 @@ a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:
 .pn-text small{opacity:.6}
 .pn-text strong{font-family:var(--font-serif,serif)}
 .cp-world{display:block;opacity:.6;font-size:.8em;margin-top:.15rem}
+/* 全站按鈕一致化 */
+.btn-primary,.btn-outline,.wiki-btn,.stage-tab{font-family:var(--font-serif,serif);border-radius:999px;padding:.55rem 1.15rem;border:1px solid var(--border,#d8cfc0);background:var(--surface,#fffdf8);color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;transition:all .18s}
+.btn-primary,.wiki-btn.is-primary{background:var(--accent,#2c4c70);border-color:var(--accent,#2c4c70);color:#fff}
+.btn-outline:hover,.wiki-btn:hover,.stage-tab:hover{border-color:var(--accent,#2c4c70);transform:translateY(-1px)}

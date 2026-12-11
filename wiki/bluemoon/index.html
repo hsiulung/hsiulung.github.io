@@ -268,6 +268,11 @@ details:has(>.wiki-route-summary){margin:0;padding:0}
 .wiki-route-summary::-webkit-details-marker{display:none}
 .wiki-route-summary .wiki-route-head{padding-right:5.5rem}
 .route-expand{position:absolute;right:1rem;top:50%;transform:translateY(-50%);font-size:.85rem;opacity:.7}
+
+/* 全站按鈕一致化 */
+.btn-primary,.btn-outline,.wiki-btn,.stage-tab,.chip-btn,button.pn-card{font-family:var(--font-serif,serif);border-radius:999px;padding:.55rem 1.15rem;border:1px solid var(--border,#d8cfc0);background:var(--surface,#fffdf8);color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.4rem;transition:all .18s}
+.btn-primary,.wiki-btn.is-primary{background:var(--accent,#2c4c70);border-color:var(--accent,#2c4c70);color:#fff}
+.btn-outline:hover,.wiki-btn:hover,.stage-tab:hover{border-color:var(--accent,#2c4c70);transform:translateY(-1px)}
 </style>
 </head>
 <body class="wiki-page">
@@ -334,7 +339,7 @@ details:has(>.wiki-route-summary){margin:0;padding:0}
 <span class="chip">戀愛</span>
 </div>
 <div class="wiki-actions">
-<a class="wiki-btn is-primary" href="../../shelf/">從 Vol.01 開始讀 →</a>
+
 <a class="wiki-btn" href="#characters">人物卡</a>
 <a class="wiki-btn" href="#world">五界世界觀</a>
 <a class="wiki-btn" href="../../shelf/?tab=relations&amp;series=bluemoon">人物關係圖</a>
