@@ -38,3 +38,6 @@ details>summary{display:flex;justify-content:space-between;align-items:center;pa
 .wiki-cp-section .stage-main img{box-shadow:0 0 40px rgba(201,168,106,.35)}
 .wiki-actions{display:none!important}
 .char-pn{position:sticky;bottom:1rem}
+.wiki-detail{position:relative}
+.char-pn{position:absolute;left:0;right:0;top:45%;display:flex;justify-content:space-between;pointer-events:none;padding:0 .5rem}
+.char-pn .pn-card{pointer-events:auto;background:rgba(0,0,0,.45);color:#fff;border-radius:999px}
