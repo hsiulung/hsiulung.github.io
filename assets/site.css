@@ -1620,3 +1620,13 @@ a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:
 
 .wall-layer-head{font-family:var(--font-serif);font-weight:700;font-size:.98rem;margin:1.1rem 0 .1rem;color:var(--ink)}
 .wall-layer-head:first-of-type{margin-top:.2rem}
+
+/* 挑書正面書封卡 */
+.pick-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1.1rem .9rem;padding:.4rem 0 1rem}
+.pick-card{display:flex;flex-direction:column;gap:.4rem;padding:0;border:0;background:none;cursor:pointer;text-align:left;color:inherit}
+.pick-card-cover{position:relative;display:block;border-radius:8px;overflow:hidden;box-shadow:0 10px 24px rgba(20,16,12,.28);transition:transform .18s ease}
+.pick-card:hover .pick-card-cover{transform:translateY(-4px)}
+.pick-card-cover img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}
+.pick-card-cover .face-rec{position:absolute;top:10px;right:-4px;padding:.2rem .55rem .2rem .7rem;background:linear-gradient(180deg,#c0453a,#9e2f26);color:#fff7ea;font:700 .72rem var(--font-serif);letter-spacing:.2em;border-radius:2px 0 0 2px;box-shadow:0 2px 6px rgba(36,32,28,.38)}
+.pick-card-title{font-family:var(--font-serif);font-weight:700;line-height:1.4}
+.pick-card-meta{font-size:.78rem;color:var(--ink-soft)}

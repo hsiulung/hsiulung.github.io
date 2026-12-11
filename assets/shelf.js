@@ -932,7 +932,7 @@
       if (!document.querySelector('.book-wall')) picksRow.insertAdjacentHTML('beforebegin', wallHtml());
 
       /* 分類挑書改篩選列：篇幅＋性向＋推薦，即時篩書脊 */
-      var pickState = { zone: 'all', orient: '', rec: false };
+      var pickState = { zone: 'all', orient: '', rec: true }; /* 一開始先展現推薦作品 */
       var pickBooks = [];
       series.forEach(function (s) { wallBooksOf(s).forEach(function (b) { pickBooks.push(b); }); });
       function pickZone(b) {
@@ -962,9 +962,16 @@
             pickChip('orient', '', '性向不限') + pickChip('orient', 'BG', 'BG') + pickChip('orient', 'BL', 'BL') + pickChip('orient', 'GL', 'GL') +
             '<span class="pick-sep" aria-hidden="true"></span>' + pickChip('rec', '1', '★ 推薦') +
             '<span class="pick-count">' + list.length + ' 冊</span></div>' +
-          '<div class="pick-shelf">' + (list.length
-            ? list.map(function (b) { return spineHtml(b, 'pick-spine', true); }).join('')
-            : '<p class="pick-empty">這個組合沒有書，換個篩選看看。</p>') + '</div><div class="shelf-plank"></div>';
+          '<div class="pick-cards">' + (list.length
+            ? list.map(function (b) {
+                var zoneLabel = { long: '長篇', medium: '中篇', short: '短篇', commission: '委託' }[pickZone(b)];
+                return '<button type="button" class="pick-card" data-book="' + esc(b.id) + '" aria-label="' + esc(b.title) + '">' +
+                  '<span class="pick-card-cover"><img src="' + esc(COVER_DIR + (b.cover || b.series.cover)) + '" alt="" loading="lazy">' +
+                  (b.recommended ? '<span class="face-rec">推薦</span>' : '') + '</span>' +
+                  '<span class="pick-card-title">' + esc(shortTitle(b.title)) + '</span>' +
+                  '<span class="pick-card-meta">' + esc([b.series.title, (b.orients || []).join('/'), zoneLabel, b.planned ? '規劃中' : S.wordLabel(b.words)].filter(Boolean).join(' · ')) + '</span></button>';
+              }).join('')
+            : '<p class="pick-empty">這個組合沒有書，換個篩選看看。</p>') + '</div>';
       }
       picksRow.addEventListener('click', function (e) {
         var chip = e.target.closest && e.target.closest('[data-pick-group]');
