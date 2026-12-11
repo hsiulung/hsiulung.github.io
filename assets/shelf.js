@@ -910,7 +910,16 @@
           '<div class="book-wall-head"><h3>全書牆</h3><p>所有作品都在同一個書架上；大書擋分系列、小書擋分本傳／外傳／後傳，非本篇放一起。點書脊開書頁，×／空白處／ESC 關閉。</p></div>' +
           layers.map(function (layer) {
             var solo = layer.length === 1 && layer[0].solo;
-            return '<div class="wall-layer' + (solo ? ' wall-layer-solo' : '') + '">' + layer.map(function (seg) {
+            var headParts = [], seenSeries = {};
+            layer.forEach(function (seg) {
+              if (!seenSeries[seg.series.id]) { seenSeries[seg.series.id] = []; headParts.push({ s: seg.series, labels: seenSeries[seg.series.id] }); }
+              seenSeries[seg.series.id].push(seg.label === '黑街' ? '黑街二部曲' : seg.label);
+            });
+            var head = headParts.map(function (h) {
+              return esc(SERIES_SHORT[h.s.id] || '✦') + ' ' + esc(h.s.title) + '・' + esc(h.labels.join('・'));
+            }).join('　＋　');
+            return '<p class="wall-layer-head">' + head + '</p>' +
+              '<div class="wall-layer' + (solo ? ' wall-layer-solo' : '') + '">' + layer.map(function (seg) {
               var bookend = seg.seriesStart
                 ? '<div class="wall-series-bookend" style="--wall-c:' + esc(seg.series.color) + '" aria-label="' + esc(seg.series.title) + '"><span class="wall-bookend-icon" aria-hidden="true">' + esc(SERIES_SHORT[seg.series.id] || '✦') + '</span><span class="wall-bookend-name">' + esc(seg.series.title) + '</span></div>'
                 : '';

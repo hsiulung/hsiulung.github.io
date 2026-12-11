@@ -1617,3 +1617,6 @@ a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:
 
 /* 書牆書脊高度固定 */
 .wall-spine,.pick-spine{height:262px!important}
+
+.wall-layer-head{font-family:var(--font-serif);font-weight:700;font-size:.98rem;margin:1.1rem 0 .1rem;color:var(--ink)}
+.wall-layer-head:first-of-type{margin-top:.2rem}
