@@ -329,7 +329,7 @@
         if (g === '戀愛' && b.orients.indexOf('BG') >= 0) return false;
         return true;
       });
-      var uniqTags = b.tags.filter(function (t) {
+      var uniqTags = b.kind === '委託合輯' ? [] : b.tags.filter(function (t) {
         if (b.groupKey && t === b.groupKey) return false;
         if (isRedundantTag(t, shown)) return false;
         shown[t] = true;
@@ -401,7 +401,7 @@
       var pieces = [];
       String(b.body || '').split('\n').forEach(function (line) {
         var m = line.match(/〈([^〉]+)〉(（R1[58]）)?・約\s*([\d,]+)\s*字/);
-        if (m) pieces.push({ title: m[1], rating: m[2] || '', words: m[3], cat: (b.commissionCat && b.commissionCat[m[1]]) || '劇情' });
+        if (m) pieces.push({ title: m[1], rating: m[2] || '', words: m[3], cat: ((b.commissionCat && b.commissionCat[m[1]]) || '劇情').split('|')[0], world: ((b.commissionCat && b.commissionCat[m[1]]) || '').split('|')[1] || '' });
       });
       var intro = String(b.body || '').split('\n').filter(function (l) { return l.trim() && l.indexOf('〈') < 0; })[0] || '';
       var cats = [['BG', '🌹 BG'], ['BL', '🌸 BL'], ['劇情', '📖 劇情']];
@@ -410,7 +410,7 @@
         if (!list.length) return '';
         return '<h3 class="commission-cat">' + c[1] + '（' + list.length + ' 篇）</h3><div class="commission-grid">' +
           list.map(function (x) {
-            return '<div class="commission-piece"><span class="cp-title">〈' + esc(x.title) + '〉' + esc(x.rating) + '</span><span class="cp-words">約 ' + esc(x.words) + ' 字</span></div>';
+            return '<div class="commission-piece"><span class="cp-title">〈' + esc(x.title) + '〉' + esc(x.rating) + (x.world ? '<small class="cp-world">' + esc(x.world) + '</small>' : '') + '</span><span class="cp-words">約 ' + esc(x.words) + ' 字</span></div>';
           }).join('') + '</div>';
       }).join('') + '</div>';
     }
@@ -422,7 +422,7 @@
       var detailCoverTitle = b.cover ? shortTitle(b.title) : s.title;
       var shown = buildShownSet(b.genres, b.orients, s.reader);
       var visibleGenres = b.genres.filter(function (g) { if (g === 'R18') return false; if (g === '戀愛' && b.orients.indexOf('BG') >= 0) return false; return true; });
-      var uniqTags = b.tags.filter(function (t) { if (b.groupKey && t === b.groupKey) return false; if (isRedundantTag(t, shown)) return false; shown[t] = true; return true; });
+      var uniqTags = b.kind === '委託合輯' ? [] : b.tags.filter(function (t) { if (b.groupKey && t === b.groupKey) return false; if (isRedundantTag(t, shown)) return false; shown[t] = true; return true; });
       var relAction = isHome ? '<a class="btn-outline" href="' + esc(SHELF_URL + '?tab=relations&series=' + s.id) + '">人物關係圖 →</a>' : '<button class="btn-outline" type="button" data-open-rel="' + esc(s.id) + '">人物關係圖 →</button>';
       var wikiAction = NO_WIKI_MAP[s.id] ? '' : (WIKI_LINKS[s.id] ? '<a class="btn-outline" href="' + esc(root + WIKI_LINKS[s.id].href) + '">進入' + esc(WIKI_LINKS[s.id].name) + ' WIKI →</a>' : '<span class="btn-disabled" aria-disabled="true">' + esc(TREE_NAME[s.id] || s.title) + ' WIKI 建置中</span>');
       var factsLine = ['類型 ' + b.kind,

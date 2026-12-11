@@ -1653,3 +1653,4 @@ a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:
 .pn-text{display:flex;flex-direction:column;gap:.15rem}
 .pn-text small{opacity:.6}
 .pn-text strong{font-family:var(--font-serif,serif)}
+.cp-world{display:block;opacity:.6;font-size:.8em;margin-top:.15rem}
