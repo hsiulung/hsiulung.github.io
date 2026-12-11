@@ -18,3 +18,7 @@
 .char-pn{display:flex;justify-content:space-between;gap:1rem;margin-top:1.2rem}
 .pn-card{display:flex;align-items:center;gap:.8rem;padding:.6rem .9rem;border:1px solid var(--border);border-radius:12px;background:transparent;cursor:pointer;color:inherit}
 .pn-card img{width:44px;height:44px;object-fit:cover;object-position:top;border-radius:50%}
+html body .wiki-nav a{border:none!important;background:transparent!important;border-radius:0!important;box-shadow:none!important}
+html body .wiki-nav a.on,html body .wiki-nav a:hover{border-bottom:3px solid var(--wiki-accent,#2c4c70)!important}
+html body .stage-tab,html body .wiki-switch button{border:none!important;background:transparent!important;border-radius:0!important}
+html body .stage-tab.on,html body .wiki-switch button.on{border-bottom:3px solid var(--wiki-accent,#2c4c70)!important;background:transparent!important;color:inherit!important}
