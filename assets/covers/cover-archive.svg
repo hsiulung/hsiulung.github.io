@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+<rect width="600" height="900" fill="#5a4a3a"/>
+<rect x="36" y="36" width="528" height="828" fill="none" stroke="#d9c39a" stroke-width="3"/>
+<rect x="52" y="52" width="496" height="796" fill="none" stroke="#d9c39a" stroke-width="1"/>
+<text x="300" y="300" text-anchor="middle" font-size="120" fill="#d9c39a">📚</text>
+<text x="300" y="470" text-anchor="middle" font-family="serif" font-size="64" font-weight="bold" fill="#f3e9d2">舊稿與短篇</text>
+<text x="300" y="530" text-anchor="middle" font-family="serif" font-size="26" letter-spacing="6" fill="#d9c39a">ARCHIVE · 2005—2024</text>
+<text x="300" y="760" text-anchor="middle" font-family="serif" font-size="28" fill="#f3e9d2">森千琉</text>
+</svg>

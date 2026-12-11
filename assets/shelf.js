@@ -14,7 +14,8 @@
     requiem: '♪',
     bride: '🌹',
     cantis: '🌸',
-    hades: '🪶'
+    hades: '🪶',
+    archive: '📚'
   };
 
   var TREE_NAME = {
@@ -45,7 +46,7 @@
   var ATLAS_MAP_BASE = 'https://hsiulung.github.io/world-atlas/';
   /* 作者裁示：雪櫻（坎提西諾爾）與費南伊連只展示作品，不建 WIKI、不列地圖 */
   var WIKI_LINKS = { bluemoon: { href: 'wiki/bluemoon/', name: '藍月', desc: '五界世界觀、無劇透人物卡與趣味數值、閱讀順序。' }, requiem: { href: 'wiki/requiem/', name: '安魂曲', desc: '諾泰夏世界觀、無劇透人物卡與趣味數值、閱讀順序。' }, nandu: { href: 'wiki/nandu/', name: '南都', desc: '南都與黑街世界觀、無劇透人物卡與趣味數值、閱讀順序。' } };
-  var NO_WIKI_MAP = { cantis: true, bride: true };
+  var NO_WIKI_MAP = { cantis: true, bride: true, archive: true };
 
   function mainTagsHtml(s, extraClass) {
     var tags = (SERIES_MAIN_TAGS[s.id] || []).filter(function (t) {
