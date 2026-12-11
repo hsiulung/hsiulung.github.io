@@ -1632,3 +1632,7 @@ a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:
 .pick-card-meta{font-size:.78rem;color:var(--ink-soft)}
 
 .series-shelf{margin-top:1.4rem;border-top:1px solid var(--border);padding-top:.4rem}
+
+/* 前往 WIKI 提示放 LOGO 底下，不壓圖 */
+a.stage-wiki-entry::after{position:static;transform:none;margin-top:.2rem;opacity:0}
+a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:1;transform:none}
