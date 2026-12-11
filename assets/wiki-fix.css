@@ -1,0 +1,20 @@
+*{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none;width:0;height:0}
+.wiki-nav{display:flex;gap:22px;border-bottom:1px solid var(--border)!important;padding:10px 4px 0}
+.wiki-nav a{border:none!important;background:transparent!important;border-radius:0!important;padding:0 2px 8px;text-decoration:none;color:inherit}
+.wiki-nav a.on,.wiki-nav a:hover{border-bottom:3px solid var(--wiki-accent,#2c4c70)!important;font-weight:700}
+.stage-tabs,.wiki-switch{display:flex;gap:18px;border-bottom:1px solid var(--border)}
+.stage-tab,.wiki-switch button{border:none!important;background:transparent!important;border-radius:0!important;padding:0 2px 7px!important;color:inherit!important;box-shadow:none!important;cursor:pointer;font-family:var(--font-serif)}
+.stage-tab.on,.wiki-switch button.on{border-bottom:3px solid var(--wiki-accent,#2c4c70)!important;font-weight:700}
+.btn-primary,.btn-outline{border:1.5px dashed #c9b896!important;background:transparent!important;color:inherit!important}
+.stage-head{display:none!important}
+.stage-main{display:none!important}
+.stage-thumbs{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important;gap:1rem!important}
+.stage-thumb{width:100%!important}
+.stage-thumb img{width:100%!important;height:240px!important;object-fit:cover!important;object-position:top!important;display:block}
+.wiki-radar svg{height:300px;width:auto}
+.wiki-cp-section{min-height:640px}
+:root[data-theme="dark"] .wiki-card,:root[data-theme="dark"] .stage-thumb{background:#262019!important;border:1px solid #4a3f30!important;color:#f0e6d6}
+.char-works{margin-top:1rem}.char-works a{display:inline-block;margin:.2rem;padding:.35rem .8rem;border:1px dashed #c9b896;border-radius:999px;text-decoration:none;color:inherit}
+.char-pn{display:flex;justify-content:space-between;gap:1rem;margin-top:1.2rem}
+.pn-card{display:flex;align-items:center;gap:.8rem;padding:.6rem .9rem;border:1px solid var(--border);border-radius:12px;background:transparent;cursor:pointer;color:inherit}
+.pn-card img{width:44px;height:44px;object-fit:cover;object-position:top;border-radius:50%}
