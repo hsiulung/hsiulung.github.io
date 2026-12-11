@@ -1290,13 +1290,14 @@
 - 題材: 短篇, 舊稿
 - 讀者向: 全年齡・部分 R18
 - 狀態: 完結・舊稿整理中
-- 總字數: 29.0
+- 總字數: 87.7
 - 一句話: 2005 年以來散落的短篇、舊稿與二次創作，一次收好。
 
 從 2005 年的短篇、盜王舊稿到二次創作，歷年散落的作品整理成冊。短篇集與二創短篇集以收錄篇章目錄逐篇列出年份與字數。
 
 ### 盜王（上）黑夜的王者
 - id: archive-daowang-1
+- Penana目錄: 黑夜的王者（1）=https://hackmd.io/@hsiulung/the-robber-01 | 黑夜的王者（2）=https://hackmd.io/@hsiulung/the-robber-02 | 黑夜的王者（3）=https://hackmd.io/@hsiulung/the-robber-03
 - 類型: 本傳
 - 字數: 8.8
 - 性向: BG
@@ -1310,6 +1311,7 @@
 
 ### 盜王（下）危機四伏
 - id: archive-daowang-2
+- Penana目錄: 危機四伏（1）=https://hackmd.io/@hsiulung/the-robber-04 | 危機四伏（2）=https://hackmd.io/@hsiulung/the-robber-05 | 危機四伏（3）=https://hackmd.io/@hsiulung/the-robber-06 | 危機四伏（4）END=https://hackmd.io/@hsiulung/the-robber-07
 - 類型: 本傳
 - 字數: 7.8
 - 性向: BG
@@ -1374,3 +1376,88 @@
 - 電子書:
 
 獨立 BL R18 短篇，2024 年。
+
+### Alias《一》木偶們的奇遇
+- id: archive-alias-1
+- Penana目錄: 木偶們的奇遇（1）=https://hackmd.io/@hsiulung/110-alias01-1 | 木偶們的奇遇（2）=https://hackmd.io/@hsiulung/110-alias01-2 | 木偶們的奇遇（3）=https://hackmd.io/@hsiulung/110-alias01-3
+- 類型: 本傳
+- 字數: 7.9
+- 性向: BG
+- 標籤: Alias, 藍月衍生, 2008
+- 推薦: 否
+- 分級:
+- Penana: https://hackmd.io/6KME2YoHSKO6_EJZaEpTPg
+- 電子書:
+
+藍月衍生 Alias 系列第一部，2008 年完成。古文目錄備存於 HackMD。
+
+### Alias《二》伊卡路斯之翼
+- id: archive-alias-2
+- Penana目錄: 伊卡路斯之翼（1）=https://hackmd.io/@hsiulung/111-alias02-1 | 伊卡路斯之翼（2）=https://hackmd.io/@hsiulung/111-alias02-2 | 伊卡路斯之翼（3）=https://hackmd.io/@hsiulung/111-alias02-3
+- 類型: 本傳
+- 字數: 8.0
+- 性向: BG
+- 標籤: Alias, 藍月衍生, 2009
+- 推薦: 否
+- 分級:
+- Penana: https://hackmd.io/6KME2YoHSKO6_EJZaEpTPg
+- 電子書:
+
+藍月衍生 Alias 系列第二部，2009 年完成。
+
+### Alias《三》雙胞胎（坑）
+- id: archive-alias-3
+- Penana目錄: 雙胞胎=https://hackmd.io/@hsiulung/112-alias03-1
+- 類型: 本傳
+- 字數: 3.2
+- 性向: BG
+- 標籤: Alias, 藍月衍生, 坑
+- 推薦: 否
+- 分級:
+- Penana: https://hackmd.io/6KME2YoHSKO6_EJZaEpTPg
+- 電子書:
+
+Alias 系列第三部，未完（坑），約 3.2 萬字存稿。
+
+### 冒險者系列（坑集）
+- id: archive-adventurer
+- Penana目錄: 雙界=https://hackmd.io/@hsiulung/100-twins-world | 黑闇的賢者=https://hackmd.io/@hsiulung/101-dark-sage | 死神骨罌=https://hackmd.io/@hsiulung/115-The-Death | 人類牧場=https://hackmd.io/@hsiulung/114-human-pasture | 天翼・第一部=https://hackmd.io/@hsiulung/102-god-wings | 最後的貴族（1）=https://hackmd.io/@hsiulung/113-TheLastVampire1 | 最後的貴族（2）=https://hackmd.io/@hsiulung/113-TheLastVampire2 | 最後的貴族（3）=https://hackmd.io/@hsiulung/113-TheLastVampire3 | 那米諾斯・戀章=https://hackmd.io/@hsiulung/107-crystal-nmns-love | 那米諾斯・歌章=https://hackmd.io/@hsiulung/108-crystal-nmns-sing
+- 類型: 外傳
+- 收錄篇章: 最後的血族 The Last Vampire（2010・坑） | 那米諾絲（2009・坑） | 雙界（2006・坑） | 人類牧場（2006・坑） | 天翼（2006・坑） | 黑暗的賢者（2006・坑） | 星空之國（2006・坑） | 死神骨罌（坑）
+- 字數: 17.4
+- 性向: BG
+- 標籤: 冒險者系列, 坑, 古文
+- 推薦: 否
+- 分級:
+- Penana: https://hackmd.io/6KME2YoHSKO6_EJZaEpTPg
+- 電子書:
+
+2006–2010 年奇幻各種職業系列，基本都是坑。作者自註：純粹備存用，感想不必，建議不要。
+
+### 坎提西諾爾・坑與舊版
+- id: archive-cantis-old
+- 類型: 番外
+- 收錄篇章: 坎提西諾爾（舊版・2009） | 坎提西諾爾Ⅱ雪櫻（舊版・2009） | Cageling(SP) 不存在的假面（2011・暫停） | 坎提西諾爾Ⅲ Story Teller（2011・坑）
+- 字數: 21.9
+- 性向: BL, BG
+- 標籤: 坎提西諾爾, 舊版, 坑
+- 推薦: 否
+- 分級:
+- Penana:
+- 電子書:
+
+坎提西諾爾舊版與未完篇章存稿，約 21.9 萬字。
+
+### 藍月舊版（廢稿）
+- id: archive-bluemoon-old
+- 類型: 番外
+- 收錄篇章: 藍月2003版（藍月之秘／叛逆的聖者／黑暗視界／天人之鏡） | 藍月2009版（混沌之子／闇允／聖者） | 藍月2012版（1–8，含坑） | 藍月2021版（1–16，已出版） | 渾沌魔傳（2004） | 武聖皇（2009） | 風之華（2009）
+- 字數: 10.0
+- 性向: BG
+- 標籤: 藍月傳說, 舊版, 廢稿
+- 推薦: 否
+- 分級:
+- Penana:
+- 電子書:
+
+藍月傳說歷代版本與廢稿存目：2003、2009、2012、2021 版演進紀錄。
