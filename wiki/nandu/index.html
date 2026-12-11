@@ -657,9 +657,9 @@ document.querySelectorAll('.stage-main img').forEach(function(im){im.style.curso
   });
  }).catch(function(){});
  new MutationObserver(function(){
-  var box=document.querySelector('.char-detail,.wiki-char-detail');if(!box||box.hidden||box.querySelector('.char-pn'))return;
-  var h=box.querySelector('h2,h3');if(!h||typeof WIKI_CHARACTERS==='undefined')return;
-  var name=h.textContent.replace(/（.*?）/g,'').trim().split('．')[0];
+  var box=document.querySelector('.wiki-detail');if(!box||box.querySelector('.char-pn'))return;
+  if(typeof WIKI_CHARACTERS==='undefined')return;
+  var name=box.getAttribute('data-detail');
   var i=WIKI_CHARACTERS.findIndex(function(c){return c.name===name});if(i<0)return;
   var prev=WIKI_CHARACTERS[(i-1+WIKI_CHARACTERS.length)%WIKI_CHARACTERS.length];
   var next=WIKI_CHARACTERS[(i+1)%WIKI_CHARACTERS.length];
