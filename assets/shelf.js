@@ -563,7 +563,7 @@
             '<div class="stage-title-row">' +
               '<span class="stage-title-icon" aria-hidden="true">' + esc({ bluemoon: '☾', requiem: '♪', nandu: '♜', bride: '🌹', cantis: '🌸', hades: '🪶' }[s.id] || '✦') + '</span>' +
               '<h3 id="stage-title-' + esc(s.id) + '">' + esc(s.title) + '</h3>' +
-              '<span class="stage-status">' + esc(s.status) + '・' + esc(S.wordLabel(s.total)) + '</span>' +
+              '<span class="stage-status">' + esc(String(s.status || '').split('・')[0]) + '・' + esc(S.wordLabel(s.total)) + '</span>' +
             '</div>' +
           '</div>' +
         '</div>' +
