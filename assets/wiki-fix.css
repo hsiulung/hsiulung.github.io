@@ -7,7 +7,6 @@
 .stage-tab.on,.wiki-switch button.on{border-bottom:3px solid var(--wiki-accent,#2c4c70)!important;font-weight:700}
 .btn-primary,.btn-outline{border:1.5px dashed #c9b896!important;background:transparent!important;color:inherit!important}
 .stage-head{display:none!important}
-.stage-main{display:none!important}
 .stage-thumbs{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important;gap:1rem!important}
 .stage-thumb{width:100%!important}
 .stage-thumb img{width:100%!important;height:240px!important;object-fit:cover!important;object-position:top!important;display:block}
