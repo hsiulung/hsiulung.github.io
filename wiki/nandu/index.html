@@ -686,7 +686,7 @@ document.querySelectorAll('.wiki-route').forEach(function(sec){
 </script>
 <script>
 document.addEventListener('click',function(e){
- var img=e.target.closest('.stage-thumb img,.wiki-cp-section img,.char-detail img,.wiki-char-detail img,.stage-main img');if(!img)return;
+ var img=e.target.closest('.stage-thumb img,.wiki-cp-section img,.char-detail img,.wiki-char-detail img,.stage-main img,.wiki-detail img,.wiki-card img');if(!img)return;
  var lb=document.createElement('div');lb.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:9999;cursor:zoom-out';
  lb.innerHTML='<img src="'+img.src+'" style="max-width:92vw;max-height:92vh;object-fit:contain">';
  lb.addEventListener('click',function(){lb.remove()});
