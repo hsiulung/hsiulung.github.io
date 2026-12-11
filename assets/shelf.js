@@ -7,6 +7,14 @@
   var GALLERY_DIR = ASSET_DIR + 'gallery/';
   var SHELF_URL = root + 'shelf/';
   var esc = S.esc;
+  document.addEventListener('mouseover', function (e) {
+    var img = e.target.closest && e.target.closest('img[data-hover]');
+    if (img && img.dataset.hover && img.src.indexOf(img.dataset.hover) < 0) { img.dataset.orig = img.src; img.src = img.dataset.hover; }
+  });
+  document.addEventListener('mouseout', function (e) {
+    var img = e.target.closest && e.target.closest('img[data-hover]');
+    if (img && img.dataset.orig) img.src = img.dataset.orig;
+  });
 
   var SERIES_SHORT = {
     bluemoon: '☾',
@@ -423,7 +431,7 @@
         '系列 ' + String(s.status || '').split('・')[0]].join(' · ');
       return '<div class="detail-layout"' + (logoSrc ? ' style="--detail-bg:url(' + esc(logoSrc) + ')"' : '') + '>' +
         '<aside class="detail-side">' +
-          '<div class="cover' + (b.cover ? ' has-subcover' : '') + '">' + (detailCoverFile ? '<img src="' + esc(COVER_DIR + detailCoverFile) + '" alt="' + esc(detailCoverTitle) + ' 精裝書封">' : spineHtml(b, '', true).replace(/<button/, '<div').replace(/<\/button>$/, '</div>')) + '</div>' +
+          '<div class="cover' + (b.cover ? ' has-subcover' : '') + '">' + (detailCoverFile ? '<img src="' + esc(COVER_DIR + (s.cover || detailCoverFile)) + '" data-hover="' + esc(COVER_DIR + detailCoverFile) + '" alt="' + esc(detailCoverTitle) + ' 精裝書封">' : spineHtml(b, '', true).replace(/<button/, '<div').replace(/<\/button>$/, '</div>')) + '</div>' +
           '<div class="detail-actions detail-side-actions">' +
             linkBtn(b.penana, b.penana && b.penana.indexOf('hackmd.io') >= 0 ? 'HackMD 古文目錄' : 'Penana 閱讀', 'Penana｜尚未上架', true) +
             linkBtn(b.ebook, 'Readmoo 電子書', '電子書｜尚未上架', false) +
@@ -1052,7 +1060,7 @@
             ? list.map(function (b) {
                 var zoneLabel = { long: '長篇', medium: '中篇', short: '短篇', commission: '委託' }[pickZone(b)];
                 return '<button type="button" class="pick-card" data-book="' + esc(b.id) + '" aria-label="' + esc(b.title) + '">' +
-                  '<span class="pick-card-cover"><img src="' + esc(COVER_DIR + (b.cover || b.series.cover)) + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + COVER_DIR + 'cover-placeholder.svg\'">' +
+                  '<span class="pick-card-cover"><img src="' + esc(COVER_DIR + b.series.cover) + '" data-hover="' + esc(COVER_DIR + (b.cover || b.series.cover)) + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + COVER_DIR + 'cover-placeholder.svg\'">' +
                   (b.recommended ? '<span class="face-rec">推薦</span>' : '') + '</span>' +
                   '<span class="pick-card-title">' + esc(b._pickTitle || shortTitle(b.title)) + '</span>' +
                   '<span class="pick-card-meta">' + esc([b.series.title, (b.orients || []).join('/'), zoneLabel, b.planned ? '規劃中' : S.wordLabel(b.words)].filter(Boolean).join(' · ')) + '</span></button>';
