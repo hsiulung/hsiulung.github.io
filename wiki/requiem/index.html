@@ -226,6 +226,32 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .stage-nav,.wiki-backtop,.wiki-nav a{border:1px solid var(--border);border-radius:999px;background:var(--surface);color:inherit;cursor:pointer}
 .stage-nav{width:36px;height:36px;font-size:1.1rem}
 .stage-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}.stage-tab{padding:.35rem .9rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:inherit;cursor:pointer}.stage-tab.on{font-weight:700;border-color:currentColor}
+
+/* CP 圖鑑專屬設計：相簿框＋系列色 */
+.wiki-cp-section{position:relative;padding:1.4rem 1.4rem 1.2rem;border:1px solid color-mix(in srgb,var(--wiki-accent) 45%,var(--border));border-radius:18px;background:linear-gradient(160deg,color-mix(in srgb,var(--wiki-accent) 14%,var(--surface)),var(--surface) 55%);box-shadow:var(--paper-shadow);overflow:hidden}
+.wiki-cp-section::before{content:"♡";position:absolute;top:-.35em;right:.15em;font-size:7rem;line-height:1;color:color-mix(in srgb,var(--wiki-accent) 16%,transparent);pointer-events:none}
+.wiki-cp-section .section-kicker{letter-spacing:.34em;text-transform:uppercase;color:var(--wiki-accent);font-weight:700;font-size:.72rem;margin:0}
+.wiki-cp-section h2{margin:.15rem 0 .3rem;font-family:var(--font-serif);font-size:1.7rem}
+.wiki-cp-section h2::after{content:"";display:block;width:64px;height:3px;margin-top:.45rem;border-radius:999px;background:var(--wiki-accent)}
+.wiki-cp-section .wiki-note{margin:.55rem 0 1rem;max-width:42em}
+.wiki-cp-section .stage-tabs{gap:.45rem;margin-bottom:.8rem}
+.wiki-cp-section .stage-tab{padding:.42rem 1.05rem;border:1px solid color-mix(in srgb,var(--wiki-accent) 55%,var(--border));background:color-mix(in srgb,var(--surface) 82%,transparent);font-family:var(--font-serif);transition:transform .15s ease,background .15s ease,color .15s ease}
+.wiki-cp-section .stage-tab:hover{transform:translateY(-1px)}
+.wiki-cp-section .stage-tab.on{background:var(--wiki-accent);border-color:var(--wiki-accent);color:#fbf6ec;font-weight:700;box-shadow:0 4px 12px color-mix(in srgb,var(--wiki-accent) 40%,transparent)}
+.wiki-cp-section .stage-head strong{color:var(--wiki-accent);font-size:1.15rem;letter-spacing:.06em}
+.wiki-cp-section .stage-nav{border-color:color-mix(in srgb,var(--wiki-accent) 55%,var(--border));color:var(--wiki-accent)}
+.wiki-cp-section .stage-nav:hover{background:var(--wiki-accent);color:#fbf6ec}
+.wiki-cp-section .stage-main{padding:.7rem .7rem .55rem;background:var(--surface);border:1px solid var(--border);border-radius:14px;box-shadow:0 14px 34px rgba(20,16,12,.22)}
+.wiki-cp-section .stage-main img{max-height:520px;border-radius:9px}
+.wiki-cp-section .stage-main figcaption{margin-top:.6rem;color:var(--wiki-accent);letter-spacing:.05em}
+.wiki-cp-section .stage-main figcaption::before{content:"♡ "}
+.wiki-cp-section .stage-thumbs{justify-content:center;gap:.5rem;padding-top:.85rem}
+.wiki-cp-section .stage-thumb{flex:0 0 84px;border-radius:11px;transition:transform .15s ease}
+.wiki-cp-section .stage-thumb:hover{transform:translateY(-2px)}
+.wiki-cp-section .stage-thumb img{width:84px!important;height:63px!important;border-radius:9px}
+.wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent);box-shadow:0 0 0 2px color-mix(in srgb,var(--wiki-accent) 45%,transparent)}
+.wiki-cp-section .stage-thumb.on span{color:var(--wiki-accent);font-weight:700}
+@media(max-width:640px){.wiki-cp-section{padding:1.1rem .9rem 1rem}.wiki-cp-section .stage-thumb{flex-basis:72px}.wiki-cp-section .stage-thumb img{width:72px!important;height:54px!important}}
 </style>
 </head>
 <body class="wiki-page">
