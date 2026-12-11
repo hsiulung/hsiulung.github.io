@@ -635,6 +635,49 @@
       '</aside>';
     }
 
+    /* 點系列卡：該系列書架出現在簡介下方 */
+    function seriesShelfHtml(s) {
+      var hasParts = s.books.some(function (b) { return b.kind === '本傳分冊' || b.kind === '本傳階段'; });
+      var books = s.books.filter(function (b) { return !(hasParts && b.kind === '本傳'); });
+      var order = ['本傳', '本傳・後傳', '黑街', '前傳', '外傳', '後傳', '番外', '特典', '委託合輯'];
+      var groups = {};
+      books.forEach(function (b) {
+        var key = (s.id === 'bride' && (b.kind === '本傳' || b.kind === '後傳')) ? '本傳・後傳'
+          : ((b.stage && b.stage.indexOf('黑街') >= 0) ? '黑街'
+          : ((b.kind === '本傳分冊' || b.kind === '本傳階段' || b.kind === '本傳') ? '本傳' : (b.kind || '其他')));
+        if (!groups[key]) groups[key] = [];
+        groups[key].push(b);
+        if (order.indexOf(key) < 0) order.push(key);
+      });
+      var segs = order.filter(function (k) { return groups[k] && groups[k].length; })
+        .map(function (k) { return { label: k, books: groups[k] }; });
+      var merged = [];
+      segs.forEach(function (seg) {
+        var prev = merged[merged.length - 1];
+        if (prev && prev.books.length === 1 && seg.books.length === 1) {
+          prev.label += '・' + seg.label;
+          prev.books = prev.books.concat(seg.books);
+        } else merged.push({ label: seg.label, books: seg.books.slice() });
+      });
+      var mainCount = merged.filter(function (x) { return x.label === '本傳'; })
+        .reduce(function (n, x) { return n + x.books.length; }, 0);
+      var layers = mainCount >= 12
+        ? [merged.filter(function (x) { return x.label === '本傳'; }),
+           merged.filter(function (x) { return x.label !== '本傳'; })].filter(function (l) { return l.length; })
+        : [merged];
+      return '<div class="series-shelf">' + layers.map(function (layer) {
+        var head = esc(SERIES_SHORT[s.id] || '✦') + ' ' + esc(s.title) + '・' +
+          esc(layer.map(function (x) { return x.label === '黑街' ? '黑街二部曲' : x.label; }).join('・'));
+        return '<p class="wall-layer-head">' + head + '</p>' +
+          '<div class="wall-layer">' + layer.map(function (seg) {
+            return '<div class="wall-seg" style="flex:' + seg.books.length + ' 1 0">' +
+              '<span class="wall-seg-label">' + esc(seg.label === '黑街' ? '黑街二部曲' : seg.label) + '</span>' +
+              '<div class="wall-seg-books">' + seg.books.map(function (b) { return spineHtml(b, 'wall-spine', true); }).join('') + '</div></div>';
+          }).join('<div class="wall-bookend" aria-hidden="true"></div>') +
+          '</div><div class="shelf-plank wall-plank"></div>';
+      }).join('') + '</div>';
+    }
+
     function selectSeries(sid, opts) {
       var s = seriesById[sid] || series[0];
       if (!s || !svgGrid || !introStage) return;
@@ -674,6 +717,7 @@
         stageWikiEntryHtml(s, logoSrc, tn) +
         '</div>' +
         showcaseActionsHtml(s) +
+        seriesShelfHtml(s) +
         '</div>';
 
       if (window.__fillShowcaseAsideDefault) window.__fillShowcaseAsideDefault();
