@@ -280,6 +280,12 @@ details:has(>.wiki-route-summary){margin:0;padding:0}
 .wiki-route-summary{display:flex!important;align-items:stretch}
 .wiki-route-summary .wiki-route-head{flex:1}
 summary.wiki-route-summary::marker,summary.wiki-route-summary::-webkit-details-marker{display:none!important;content:''!important}
+.char-pn{display:flex;justify-content:space-between;gap:1rem;margin-top:1.2rem}
+.pn-card{display:flex;align-items:center;gap:.8rem;padding:.6rem .9rem;border:1px solid var(--border);border-radius:12px;background:transparent;cursor:pointer;text-align:left;max-width:46%;color:inherit}
+.pn-card:hover{border-color:var(--wiki-accent);transform:translateY(-1px)}
+.pn-card img{width:44px;height:44px;object-fit:cover;object-position:top;border-radius:50%}
+.pn-next{margin-left:auto;text-align:right}
+.pn-text{display:flex;flex-direction:column;gap:.15rem}.pn-text small{opacity:.6}.pn-text strong{font-family:var(--font-serif)}
 </style>
 </head>
 <body class="wiki-page">
@@ -772,10 +778,28 @@ document.addEventListener('click',function(e){
 });
 (function(){
  var obs=new MutationObserver(function(){
-  var box=document.querySelector('.char-detail,.wiki-detail'); if(!box||box.querySelector('.next-char'))return;
-  var btn=document.createElement('button');btn.className='next-char stage-tab';btn.textContent='下一個人物 ›';
-  btn.onclick=function(){var cards=[].slice.call(document.querySelectorAll('[data-char],.wiki-card'));var cur=box.getAttribute('data-name');var i=cards.findIndex(function(c){return (c.getAttribute('data-char')||c.textContent).includes(cur)});var next=cards[(i+1)%cards.length];if(next)next.click();};
-  box.appendChild(btn);
+  var box=document.querySelector('.char-detail,.wiki-detail'); if(!box||box.querySelector('.char-pn'))return;
+  var h=box.querySelector('h2,h3'); if(!h||typeof WIKI_CHARACTERS==='undefined')return;
+  var name=h.textContent.replace(/（.*?）/g,'').trim();
+  var i=WIKI_CHARACTERS.findIndex(function(c){return c.name===name}); if(i<0)return;
+  var prev=WIKI_CHARACTERS[(i-1+WIKI_CHARACTERS.length)%WIKI_CHARACTERS.length];
+  var next=WIKI_CHARACTERS[(i+1)%WIKI_CHARACTERS.length];
+  function card(c,label,cls){
+    return '<button type="button" class="pn-card '+cls+'" data-goto-char="'+c.name+'">'+
+      (cls==='pn-prev'?'<img src="'+c.img+'" alt="">':'')+
+      '<span class="pn-text"><small>'+label+'</small><strong>'+c.name+'</strong></span>'+
+      (cls==='pn-next'?'<img src="'+c.img+'" alt="">':'')+'</button>';
+  }
+  var div=document.createElement('div');div.className='char-pn';
+  div.innerHTML=card(prev,'← 上一位人物','pn-prev')+card(next,'下一位人物 →','pn-next');
+  div.addEventListener('click',function(e){
+    var b=e.target.closest('[data-goto-char]');if(!b)return;
+    var target=b.getAttribute('data-goto-char');
+    var cards=[].slice.call(document.querySelectorAll('[data-char],.wiki-card'));
+    var cardEl=cards.find(function(c){return (c.getAttribute('data-char')||'')===target||c.textContent.includes(target)});
+    if(cardEl)cardEl.click();
+  });
+  box.appendChild(div);
  });obs.observe(document.body,{childList:true,subtree:true});
 })();
 </script><script>
