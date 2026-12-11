@@ -26,3 +26,7 @@ summary::marker,summary::-webkit-details-marker{display:none!important;content:'
 details>summary{list-style:none!important;cursor:pointer}
 html{scroll-padding-top:120px}
 details>summary{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;background:var(--surface);border-left:5px solid var(--wiki-accent,#2c4c70);border-radius:8px;margin:.6rem 0}
+.wiki-card .route-badge,.wiki-card [class*=representative],.wiki-card [class*=badge]{display:none!important}
+:root[data-theme="dark"] body,:root[data-theme="dark"] .wiki-page{background:#161412;color:#f0e6d6}
+:root[data-theme="dark"] .wiki-nav{background:#161412}
+:root[data-theme="dark"] .wiki-section,:root[data-theme="dark"] details>summary{background:#262019;color:#f0e6d6}
