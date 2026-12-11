@@ -55,3 +55,5 @@ details>summary{display:flex;justify-content:space-between;align-items:center;pa
 .char-pn{position:fixed!important;left:1rem;right:1rem;top:50%;transform:translateY(-50%);pointer-events:none;z-index:50}
 .char-pn .pn-card{pointer-events:auto;flex-direction:column;width:80px;text-align:center;background:var(--surface)}
 @media(max-width:760px){.wiki-detail{padding-left:64px;padding-right:64px}.char-pn .pn-card{width:56px}}
+.char-pn .pn-card{box-shadow:none!important;border-radius:8px;flex-direction:row;width:auto;padding:.4rem .7rem}
+.char-pn .pn-card img{width:36px;height:36px}
