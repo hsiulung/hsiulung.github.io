@@ -758,6 +758,20 @@ body .wiki-variant[data-stages] .stage-thumb img{width:100%!important;height:280
 html body .wiki-variant[data-stages] .stage-thumb{flex:none!important;min-width:0!important;width:100%!important}
 html body .wiki-variant[data-stages] .stage-thumb img{width:100%!important;max-width:none!important;height:280px!important;object-fit:cover!important}
 </style>
+<script>
+(function(){
+ function flatten(root){
+  if(root.dataset.flat)return;root.dataset.flat='1';
+  var stages;try{stages=JSON.parse(root.getAttribute('data-stages'))}catch(e){return}
+  var items=[];stages.forEach(function(st){st.items.forEach(function(it){items.push(it)})});
+  root.innerHTML='<div class="stage-thumbs">'+items.map(function(it){
+    return '<button type="button" class="stage-thumb"><img src="'+it[1]+'" alt="'+it[0]+'" loading="lazy"><span>'+it[0]+'</span></button>';
+  }).join('')+'</div>';
+ }
+ function run(){document.querySelectorAll('.wiki-variant[data-stages]').forEach(flatten)}
+ run();new MutationObserver(run).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body><script>
 document.addEventListener('click',function(e){
  var th=e.target.closest('.stage-thumb');if(!th)return;
