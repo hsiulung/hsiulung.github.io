@@ -905,5 +905,12 @@ body .stage-tabs .stage-tab.on,body .wiki-cp-section .stage-tabs .stage-tab.on{b
 .stage-main img{max-height:760px;width:auto;max-width:100%}
 }
 </style>
+<style>
+@media(min-width:900px){
+.wiki-variant[data-stages]{grid-template-columns:minmax(0,auto) 1fr;justify-content:start}
+.wiki-variant[data-stages] .stage-thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:1rem;max-height:none;overflow:visible;align-content:start}
+.wiki-variant[data-stages] .stage-thumb img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:top}
+}
+</style>
 </body>
 </html>
