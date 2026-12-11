@@ -733,7 +733,7 @@
     window.__selectShowcaseSeries = selectSeries;
 
     if (svgGrid && introStage) {
-      svgGrid.innerHTML = series.map(function (s, idx) {
+      svgGrid.innerHTML = series.filter(function (s) { return s.id !== 'archive'; }).map(function (s) { var idx = series.indexOf(s);
         var idxNo = idx < 9 ? '0' + (idx + 1) : String(idx + 1);
         return '<button class="series-svg-card" type="button" role="tab" ' +
           'data-select-series="' + esc(s.id) + '" aria-selected="false" tabindex="-1" ' +
@@ -945,7 +945,7 @@
             if (nonMain.length) layers.push(nonMain);
             return;
           }
-          if (packCount > 0 && (packSeries >= 2 || packCount + total > max)) flushPack();
+          if (packCount > 0 && ((packSeries >= 2 && s.id !== 'archive') || packCount + total > max)) flushPack(); /* 舊稿與短篇可作第三個系列同列 */
           segs.forEach(function (x) { packLayer.push(x); });
           packCount += total;
           packSeries += 1;
