@@ -2462,3 +2462,4 @@ html body .wiki-variant[data-stages] .stage-thumb img{width:100%!important;max-w
 .stage-thumb img{object-fit:contain!important;background:var(--surface)}
 .section-kicker{letter-spacing:.35em;text-transform:uppercase;font-size:.75rem;opacity:.7}
 #wiki-covers,#wiki-cp{font-family:var(--font-serif)}
+.stage-thumb img{object-fit:cover!important;height:240px!important}
