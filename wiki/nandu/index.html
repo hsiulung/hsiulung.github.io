@@ -660,9 +660,9 @@ document.querySelectorAll('.stage-main img').forEach(function(im){im.style.curso
   var box=document.querySelector('.wiki-detail');if(!box||box.querySelector('.char-pn'))return;
   if(typeof WIKI_CHARACTERS==='undefined')return;
   var name=box.getAttribute('data-detail');
-  var i=WIKI_CHARACTERS.findIndex(function(c){return c.name===name});if(i<0)return;
-  var prev=WIKI_CHARACTERS[(i-1+WIKI_CHARACTERS.length)%WIKI_CHARACTERS.length];
-  var next=WIKI_CHARACTERS[(i+1)%WIKI_CHARACTERS.length];
+  var order=[].slice.call(document.querySelectorAll('[data-char]')).map(function(e){return e.getAttribute('data-char')}).filter(function(v,idx,a){return a.indexOf(v)===idx});var i=order.indexOf(name);if(i<0)return;var chars=order.map(function(n){return WIKI_CHARACTERS.find(function(c){return c.name===n})||{name:n,img:''}});
+  var prev=chars[(i-1+chars.length)%chars.length];
+  var next=chars[(i+1)%chars.length];
   var div=document.createElement('div');div.className='char-pn';
   div.innerHTML='<button type="button" class="pn-card" data-goto="'+prev.name+'"><img src="'+prev.img+'" alt=""><span>← 上一位<br><strong>'+prev.name+'</strong></span></button><button type="button" class="pn-card" data-goto="'+next.name+'"><span>下一位 →<br><strong>'+next.name+'</strong></span><img src="'+next.img+'" alt=""></button>';
   div.addEventListener('click',function(e){var b=e.target.closest('[data-goto]');if(!b)return;var t=b.getAttribute('data-goto');var cards=[].slice.call(document.querySelectorAll('[data-char],.wiki-card'));var el=cards.find(function(c){return (c.getAttribute('data-char')||'')===t||c.textContent.includes(t)});if(el)el.click();});
