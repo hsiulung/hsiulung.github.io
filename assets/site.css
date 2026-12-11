@@ -1614,3 +1614,6 @@ a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:
 .detail-cp-row img{width:104px;height:78px;object-fit:cover;border-radius:9px;border:1px solid var(--border);transition:transform .15s ease}
 .detail-cp-row a:hover img{transform:translateY(-2px)}
 .detail-cp-more{font-size:.88rem;color:var(--accent);text-decoration:none;font-weight:700}
+
+/* 書牆書脊高度固定 */
+.wall-spine,.pick-spine{height:262px!important}
