@@ -1662,3 +1662,6 @@ a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:
 .pick-chip{border:1.5px dashed var(--border-strong,#c9b896);background:transparent;padding:.45rem 1.15rem;transition:all .18s}
 .pick-chip:hover{border-color:var(--accent);transform:translateY(-1px)}
 .pick-chip.on{background:color-mix(in srgb,var(--accent) 12%,transparent);border:1.5px dashed var(--accent);color:var(--accent);font-weight:700}
+/* 隱藏捲軸保持美觀 */
+*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
