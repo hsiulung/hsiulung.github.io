@@ -414,7 +414,7 @@
           '</div>' +
         '</aside>' +
         '<div class="detail-main">' +
-          (s.commission ? '<div class="commission-note" style="margin-bottom:1rem"><strong>委託作品</strong>｜' + esc(s.commission) + '</div>' : '') +
+          (b.kind === '委託合輯' ? '<div class="commission-note" style="margin-bottom:1rem"><strong>委託作品</strong>｜原作・大綱設定：委託人／小說撰寫：森千琉</div>' : (s.commission ? '<div class="commission-note" style="margin-bottom:1rem"><strong>委託作品</strong>｜' + esc(s.commission) + '</div>' : '')) +
           '<div class="series-line"><span class="detail-series-icon" aria-hidden="true">' + esc(SERIES_SHORT[s.id] || '✦') + '</span> ' + esc(s.title) + '・' + esc(s.english) + '</div>' +
           '<h2>' + esc(b.title) + '</h2>' +
           '<div class="chips">' +
