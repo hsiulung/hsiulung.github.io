@@ -1,47 +1,14 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900" width="600" height="900" role="img" aria-label="藍月傳說外傳 01《初雪消融之夏》精裝書封">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0.2" y2="1">
-      <stop offset="0%" stop-color="#0d1e32"/><stop offset="56%" stop-color="#1b4365"/><stop offset="100%" stop-color="#2e627e"/>
-    </linearGradient>
-    <radialGradient id="halo" cx="50%" cy="38%" r="38%">
-      <stop offset="0%" stop-color="#c9edff" stop-opacity="0.30"/>
-      <stop offset="52%" stop-color="#c9edff" stop-opacity="0.12"/>
-      <stop offset="100%" stop-color="#1b4365" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#fff0c0"/><stop offset="55%" stop-color="#e3b659"/><stop offset="100%" stop-color="#9e7127"/>
-    </linearGradient>
-  </defs>
-  <rect width="600" height="900" fill="url(#bg)"/>
-  <rect width="600" height="900" fill="url(#halo)"/>
-  <g fill="#f5ead0" opacity=".7"><circle cx="112" cy="196" r="1.4"/><circle cx="164" cy="258" r="1.1"/><circle cx="205" cy="188" r="1.7"/><circle cx="428" cy="196" r="1.4"/><circle cx="486" cy="266" r="1.2"/><circle cx="132" cy="356" r="1.2"/><circle cx="472" cy="374" r="1.5"/><circle cx="194" cy="452" r="1.1"/><circle cx="416" cy="450" r="1.3"/></g>
-  
-   <circle cx="300" cy="330" r="154" fill="none" stroke="#bfe6f7" stroke-width="1" stroke-dasharray="3 7" opacity=".48"/>
-   <circle cx="300" cy="330" r="132" fill="none" stroke="#d8c89e" stroke-width="1.2" opacity=".58"/>
-   <g stroke="#dff4ff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".94"><line x1="300" y1="330" x2="300.0" y2="212.0"/><line x1="300.0" y1="261.6" x2="279.1" y2="234.8" stroke-width="3.4"/><line x1="300.0" y1="261.6" x2="320.9" y2="234.8" stroke-width="3.4"/><line x1="300.0" y1="238.0" x2="285.2" y2="219.0" stroke-width="3.4"/><line x1="300.0" y1="238.0" x2="314.8" y2="219.0" stroke-width="3.4"/><line x1="300" y1="330" x2="402.2" y2="271.0"/><line x1="359.3" y1="295.8" x2="372.0" y2="264.3" stroke-width="3.4"/><line x1="359.3" y1="295.8" x2="392.9" y2="300.5" stroke-width="3.4"/><line x1="379.7" y1="284.0" x2="388.7" y2="261.7" stroke-width="3.4"/><line x1="379.7" y1="284.0" x2="403.5" y2="287.3" stroke-width="3.4"/><line x1="300" y1="330" x2="402.2" y2="389.0"/><line x1="359.3" y1="364.2" x2="392.9" y2="359.5" stroke-width="3.4"/><line x1="359.3" y1="364.2" x2="372.0" y2="395.7" stroke-width="3.4"/><line x1="379.7" y1="376.0" x2="403.5" y2="372.7" stroke-width="3.4"/><line x1="379.7" y1="376.0" x2="388.7" y2="398.3" stroke-width="3.4"/><line x1="300" y1="330" x2="300.0" y2="448.0"/><line x1="300.0" y1="398.4" x2="320.9" y2="425.2" stroke-width="3.4"/><line x1="300.0" y1="398.4" x2="279.1" y2="425.2" stroke-width="3.4"/><line x1="300.0" y1="422.0" x2="314.8" y2="441.0" stroke-width="3.4"/><line x1="300.0" y1="422.0" x2="285.2" y2="441.0" stroke-width="3.4"/><line x1="300" y1="330" x2="197.8" y2="389.0"/><line x1="240.7" y1="364.2" x2="228.0" y2="395.7" stroke-width="3.4"/><line x1="240.7" y1="364.2" x2="207.1" y2="359.5" stroke-width="3.4"/><line x1="220.3" y1="376.0" x2="211.3" y2="398.3" stroke-width="3.4"/><line x1="220.3" y1="376.0" x2="196.5" y2="372.7" stroke-width="3.4"/><line x1="300" y1="330" x2="197.8" y2="271.0"/><line x1="240.7" y1="295.8" x2="207.1" y2="300.5" stroke-width="3.4"/><line x1="240.7" y1="295.8" x2="228.0" y2="264.3" stroke-width="3.4"/><line x1="220.3" y1="284.0" x2="196.5" y2="287.3" stroke-width="3.4"/><line x1="220.3" y1="284.0" x2="211.3" y2="261.7" stroke-width="3.4"/><circle cx="300" cy="330" r="18" fill="none" stroke-width="3"/><circle cx="300" cy="330" r="5" fill="#dff4ff" stroke="none"/></g>
-   <path d="M196 486 C244 452 282 452 300 478 C318 452 356 452 404 486 L404 526 C356 498 322 500 300 522 C278 500 244 498 196 526 Z" fill="#e9dfc9" stroke="#b79a62" stroke-width="2.4"/>
-   <path d="M300 478 L300 522 M222 492 C252 476 276 478 292 492 M378 492 C348 476 324 478 308 492" fill="none" stroke="#8a7450" stroke-width="2"/>
-   <path d="M386 438 C430 410 462 420 478 452 C446 478 410 474 386 438 Z" fill="#65b783" opacity=".92"/>
-   <path d="M390 442 C420 438 448 444 474 450" fill="none" stroke="#dff5df" stroke-width="2.4"/>
-   <path d="M392 470 C392 496 404 510 416 510 C428 510 440 496 440 470 C440 452 416 430 416 430 C416 430 392 452 392 470Z" fill="#a8dcf5" opacity=".88"/>
- 
-  <g id="editorial-frame">
-    <rect x="28" y="28" width="544" height="844" fill="none" stroke="#d8c89e" stroke-width="1.5" opacity="0.78"/>
-    <rect x="40" y="40" width="520" height="820" fill="none" stroke="#d8c89e" stroke-width="0.8" opacity="0.42"/>
-    <g stroke="#d8c89e" stroke-width="1.2" fill="none" opacity="0.68">
-      <path d="M40 72 L72 40 M40 58 L58 40"/><path d="M560 72 L528 40 M560 58 L542 40"/>
-      <path d="M40 828 L72 860 M40 842 L58 860"/><path d="M560 828 L528 860 M560 842 L542 860"/>
-    </g>
-    <text x="300" y="104" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="16" fill="#bfe6f7" letter-spacing="6">藍月傳說 · MOON SAGA</text>
-    <text x="300" y="136" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="15" fill="#d8c89e" letter-spacing="8">外傳 01</text>
-    <line x1="110" y1="156" x2="490" y2="156" stroke="#d8c89e" stroke-width="0.8" opacity="0.48"/>
-    <text x="300" y="612" text-anchor="middle" font-family="'Noto Serif TC','PMingLiU',Georgia,serif" font-size="50" font-weight="700" fill="#f7f1e3" letter-spacing="6">初雪消融之夏</text>
-    <text x="300" y="656" text-anchor="middle" font-family="Georgia,serif" font-size="17" fill="#d9c698" letter-spacing="5">WHEN THE FIRST SNOW MELTS</text>
-    <line x1="186" y1="696" x2="278" y2="696" stroke="#d8c89e" stroke-width="0.9" opacity="0.55"/>
-    <polygon points="300,689 307,696 300,703 293,696" fill="none" stroke="#d8c89e" stroke-width="1.2" opacity="0.78"/>
-    <line x1="322" y1="696" x2="414" y2="696" stroke="#d8c89e" stroke-width="0.9" opacity="0.55"/>
-    <text x="300" y="742" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="16" fill="#bfe6f7" letter-spacing="3">雪與葉・水之都的百年婚姻</text>
-    <text x="300" y="798" text-anchor="middle" font-family="'Noto Serif TC',Georgia,serif" font-size="19" fill="#efe5cf" letter-spacing="5">森千琉 著</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3a5f"/><stop offset="1" stop-color="#101f38"/></linearGradient></defs>
+<rect width="600" height="900" fill="url(#bg)"/>
+<rect x="34" y="34" width="532" height="832" fill="none" stroke="#d9c39a" stroke-width="3"/>
+<rect x="50" y="50" width="500" height="800" fill="none" stroke="#d9c39a" stroke-width="1" opacity=".7"/>
+<text x="300" y="170" text-anchor="middle" font-size="72" fill="#d9c39a">☾</text>
+<text x="300" y="238" text-anchor="middle" font-family="Noto Serif TC, Songti TC, serif" font-size="27" letter-spacing="6" fill="#d9c39a">藍月傳說</text>
+<text x="300" y="272" text-anchor="middle" font-family="Noto Serif TC, Songti TC, serif" font-size="17" letter-spacing="5" fill="#d9c39a" opacity=".85">MOON SAGA · V2026</text>
+<line x1="210" y1="312" x2="390" y2="312" stroke="#d9c39a"/>
+<text x="300" y="470" text-anchor="middle" font-family="Noto Serif TC, Songti TC, serif" font-size="64" font-weight="bold" letter-spacing="4" fill="#f3e9d2">藍月傳說01</text>
+<text x="300" y="668" text-anchor="middle" font-family=Noto Serif TC, Songti TC, serif font-size="34" letter-spacing="3" fill="#f3e9d2">初雪消融之夏</text>
+<text x="300" y="726" text-anchor="middle" font-family="Noto Serif TC, Songti TC, serif" font-size="19" letter-spacing="1" fill="#d9c39a">隱姓埋名的高塔「幽靈王子」，在十五歲生日那天遇見了與</text>
+<text x="300" y="788" text-anchor="middle" font-family="Noto Serif TC, Songti TC, serif" font-size="30" letter-spacing="6" fill="#f3e9d2">森千琉</text>
 </svg>

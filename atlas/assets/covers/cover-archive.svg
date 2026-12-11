@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#6b5744"/><stop offset="1" stop-color="#43352a"/>
+</linearGradient>
+</defs>
+<rect width="600" height="900" fill="url(#bg)"/>
+<rect x="34" y="34" width="532" height="832" fill="none" stroke="#d9c39a" stroke-width="3"/>
+<rect x="50" y="50" width="500" height="800" fill="none" stroke="#d9c39a" stroke-width="1" opacity=".7"/>
+<g stroke="#e8d8b0" stroke-width="5" fill="none" stroke-linecap="round">
+<path d="M180 360 v-90 q0-14 14-14 h34 v104"/>
+<path d="M238 360 v-118 q0-14 14-14 h34 v132"/>
+<path d="M296 360 v-96 q0-14 14-14 h34 v110"/>
+<path d="M354 360 l26-104 q3-13 16-10 l32 8 -26 106"/>
+<path d="M150 360 h300"/>
+</g>
+<g fill="#d9c39a">
+<circle cx="211" cy="286" r="5"/><circle cx="269" cy="258" r="5"/><circle cx="327" cy="280" r="5"/>
+</g>
+<text x="300" y="510" text-anchor="middle" font-family="serif" font-size="66" font-weight="bold" letter-spacing="8" fill="#f3e9d2">舊稿與短篇</text>
+<text x="300" y="572" text-anchor="middle" font-family="serif" font-size="24" letter-spacing="7" fill="#d9c39a">ARCHIVE · SHORT STORIES</text>
+<line x1="210" y1="620" x2="390" y2="620" stroke="#d9c39a" stroke-width="1"/>
+<text x="300" y="668" text-anchor="middle" font-family="serif" font-size="25" letter-spacing="4" fill="#e8d8b0">2005 — 2024 · 古文備存</text>
+<text x="300" y="788" text-anchor="middle" font-family="serif" font-size="30" letter-spacing="6" fill="#f3e9d2">森千琉</text>
+</svg>
