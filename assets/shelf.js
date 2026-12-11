@@ -918,7 +918,7 @@
           groups[key].push(b);
           if (order.indexOf(key) < 0) order.push(key);
         });
-        if (s.id === 'archive') return [{ label: '舊稿與短篇', books: books.slice().sort(function (a, b) { return (b.words || 0) - (a.words || 0); }) }];
+        if (s.id === 'archive') return [{ label: '舊稿與短篇', books: wallBooksOf(s).slice().sort(function (a, b) { return (b.words || 0) - (a.words || 0); }) }];
         var segs = order.filter(function (k) { return groups[k] && groups[k].length; })
           .map(function (k) { return { label: k, books: groups[k] }; });
         /* 連續各只有 1 本的分類不切段，合併成一段（如安魂曲外傳＋番外） */
