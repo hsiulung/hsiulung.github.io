@@ -617,5 +617,14 @@ document.querySelectorAll('.wiki-part-imgs').forEach(function(box){
  btn.onclick=function(){page=(page+1)%pages;show()};
  box.appendChild(btn);show();
 });
+</script><script>
+document.querySelectorAll('.wiki-card-grid').forEach(function(g){
+ var cards=[].slice.call(g.children); if(cards.length<=5)return;
+ var page=0,pages=Math.ceil(cards.length/5);
+ function show(){cards.forEach(function(c,i){c.style.display=(i>=page*5&&i<page*5+5)?'':'none'})}
+ var btn=document.createElement('button');btn.className='stage-tab';btn.textContent='›';
+ btn.onclick=function(){page=(page+1)%pages;show()};
+ g.parentNode.appendChild(btn);show();
+});
 </script></body>
 </html>
