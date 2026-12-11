@@ -261,7 +261,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent)}
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
 </style>
-<link rel="stylesheet" href="../../assets/wiki-fix.css?v=23">
+<link rel="stylesheet" href="../../assets/wiki-fix.css?v=24">
 <style>
 /* 安息者翻面設定 */
 .wiki-mini-card{position:relative;overflow:hidden;border-radius:12px!important}
@@ -344,7 +344,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 </div>
 </section>
 
-<nav class="wiki-nav"><a href="#wiki-parts">故事</a><a href="#wiki-world">世界觀</a><a href="#wiki-characters">人物卡</a><a href="#wiki-covers">封面意象</a><a href="#wiki-more">更多</a></nav>
+<nav class="wiki-nav"><a href="#wiki-parts">故事</a><a href="#wiki-world">世界觀</a><a href="#wiki-characters">人物卡</a><a href="../../gallery/?series=requiem&type=封面">封面意象</a><a href="../../gallery/?series=requiem">美術館</a><a href="#wiki-more">更多</a></nav>
 <section class="wiki-section" aria-labelledby="wiki-parts">
 <div class="wiki-section-head">
 <span class="wiki-k">Story</span>
@@ -411,16 +411,6 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 </section>
 
 <!-- 人物卡 -->
-<section class="wiki-section" aria-labelledby="wiki-covers">
-<p class="section-kicker">Covers</p>
-<h2 id="wiki-covers">封面意象</h2>
-<div class="wiki-variant" data-stages="[{&quot;name&quot;: &quot;封面意象・主視覺&quot;, &quot;items&quot;: [[&quot;系列印象 LOGO&quot;, &quot;../../atlas/assets/gallery/logos/logo-requiem.webp&quot;], [&quot;安息01《人偶王子與夏之公主》印象圖&quot;, &quot;../../atlas/assets/gallery/art/promo-requiem-vol01.jpg&quot;], [&quot;安息02《獻給您的鎮魂歌》印象圖&quot;, &quot;../../atlas/assets/gallery/art/promo-requiem-vol02.jpg&quot;]]}]" data-stage-idx="0" data-charname="獻給人偶的安魂曲">
-<div class="stage-head"><button type="button" class="stage-nav" data-stage-prev aria-label="上一個">‹</button><strong data-stage-name>封面意象・主視覺</strong><button type="button" class="stage-nav" data-stage-next aria-label="下一個">›</button></div>
-<figure class="stage-main"><img data-stage-img src="../../atlas/assets/gallery/logos/logo-requiem.webp" alt="系列印象 LOGO" data-full="../../atlas/assets/gallery/logos/logo-requiem.webp" data-cap="系列印象 LOGO"><figcaption data-stage-cap>系列印象 LOGO</figcaption></figure>
-<div class="stage-thumbs" data-stage-thumbs><button type="button" class="stage-thumb on" data-thumb="0"><img src="../../atlas/assets/gallery/logos/logo-requiem.webp" alt="系列印象 LOGO" loading="lazy"><span>系列印象 LOGO</span></button><button type="button" class="stage-thumb" data-thumb="1"><img src="../../atlas/assets/gallery/art/promo-requiem-vol01.jpg" alt="安息01《人偶王子與夏之公主》印象圖" loading="lazy"><span>安息01《人偶王子與夏之公主》印象圖</span></button><button type="button" class="stage-thumb" data-thumb="2"><img src="../../atlas/assets/gallery/art/promo-requiem-vol02.jpg" alt="安息02《獻給您的鎮魂歌》印象圖" loading="lazy"><span>安息02《獻給您的鎮魂歌》印象圖</span></button></div>
-</div>
-</section>
-
 <!-- 更多入口 -->
 <section class="wiki-section" aria-labelledby="wiki-more">
 <div class="wiki-section-head">
@@ -750,7 +740,8 @@ new MutationObserver(function(){
  var b=document.createElement('button');b.className='setting-btn';var labels=(box.getAttribute('data-detail')==='亞德')?['初始設定','中期設定','後期設定']:['設定圖'];b.textContent=labels[0];labels.slice(1).forEach(function(t){var nb=b.cloneNode();nb.textContent=t;b.after(nb)});
  b.style.cssText='margin:.6rem 0;padding:.4rem 1rem;border:1.5px dashed #c9b896;border-radius:999px;background:transparent;cursor:pointer';
  b.addEventListener('click',function(){first.click()});
- var intro=box.querySelector('p');if(intro)intro.after(b);else box.prepend(b);
+ var wb=document.createElement('a');wb.className='setting-btn wardrobe-btn';wb.textContent='衣櫃・美術館';wb.href='../../gallery/?series=requiem&char='+encodeURIComponent(box.getAttribute('data-detail'));wb.style.cssText='margin:.6rem 0 .6rem .4rem;padding:.4rem 1rem;border:1.5px dashed #c9b896;border-radius:999px;background:transparent;cursor:pointer;text-decoration:none;color:inherit';
+ var intro=box.querySelector('p');if(intro)intro.after(wb),intro.after(b);else box.prepend(b);
 }).observe(document.body,{childList:true,subtree:true});
 </script>
 <script>

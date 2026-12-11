@@ -69,3 +69,5 @@ details>summary{display:flex;justify-content:space-between;align-items:center;pa
 :root[data-theme="dark"] .wiki-mini-card{background:#171c2c!important;color:#eef1fa!important;border-color:#2b3350!important}
 :root[data-theme="dark"] .wiki-mini-card small{color:#a7aec4!important}
 @media(prefers-reduced-motion:reduce){.wiki-mini-card{transition:none!important}}
+
+.wiki-detail .wiki-variant{display:none!important}
