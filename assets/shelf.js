@@ -953,7 +953,7 @@
             if (nonMain.length) layers.push(nonMain);
             return;
           }
-          if (packCount > 0 && ((packSeries >= 2 && s.id !== 'archive') || packCount + total > max)) flushPack(); /* 舊稿與短篇可作第三個系列同列 */
+          if (packCount > 0 && s.id !== 'archive' && (packSeries >= 2 || packCount + total > max)) flushPack(); /* 舊稿與短篇可作第三個系列同列 */
           segs.forEach(function (x) { packLayer.push(x); });
           packCount += total;
           packSeries += 1;
