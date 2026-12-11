@@ -81,6 +81,23 @@
 .shelf-decor{flex:0 0 auto;align-self:flex-end;margin-left:auto;padding-left:.6rem;line-height:0}
 .shelf-decor svg{height:96px;width:auto}
 .shelf-decor.wide svg{height:104px}
+/* 待辦層右側：紙堆＋牆上便條（取代橫疊書／月亮燈／時鐘裝飾） */
+.todo-paper{position:relative;flex:1 1 300px;min-width:280px;max-width:460px;height:178px;align-self:flex-end;margin-left:auto}
+.todo-sticky{position:absolute;z-index:3;width:118px;padding:.55rem .6rem .5rem;color:#3a3122;font-family:"Segoe Print","Bradley Hand","Comic Sans MS",cursive,"Noto Serif TC",serif;font-weight:700;line-height:1.35;text-align:center;border-radius:2px 2px 10px 2px;box-shadow:0 6px 12px rgba(36,32,28,.25)}
+.todo-sticky::before{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,#c0392b 45%,#7b1d12);box-shadow:0 2px 3px rgba(0,0,0,.35)}
+.todo-sticky.wealth{top:2px;left:6%;background:linear-gradient(175deg,#fff3a6,#f7df7a);font-size:1.18rem;letter-spacing:.12em;transform:rotate(-4deg)}
+.todo-sticky.vacation{top:12px;left:42%;background:linear-gradient(175deg,#ffe3ec,#f9c6d8);font-size:1.02rem;letter-spacing:.08em;transform:rotate(3deg)}
+.todo-sticky.vacation::before{background:radial-gradient(circle at 35% 30%,#fff3c4,#c9a227 45%,#7a5c0e)}
+.todo-sticky.credit{top:6px;right:2%;width:132px;background:linear-gradient(175deg,#e8f2fb,#cfe3f5);font-size:.82rem;font-weight:600;transform:rotate(-2deg)}
+.todo-sticky.credit b{display:block;font-size:1rem;letter-spacing:.04em}
+.paper-stack{position:absolute;left:4%;right:2%;bottom:0;height:74px}
+.paper-stack i{position:absolute;left:0;right:0;bottom:0;height:64px;display:block;border-radius:2px;box-shadow:0 5px 10px rgba(36,32,28,.28)}
+.paper-stack i:nth-child(1){background:#e9e2d2;transform:rotate(-2.2deg) translateY(2px)}
+.paper-stack i:nth-child(2){background:#f3ecdc;transform:rotate(1.6deg) translate(8px,-5px)}
+.paper-stack i:nth-child(3){background:#fdfaf2;transform:rotate(-.8deg) translate(16px,-11px)}
+.paper-stack i:nth-child(4){background:repeating-linear-gradient(0deg,transparent 0 13px,rgba(90,120,160,.28) 13px 14px),linear-gradient(180deg,#fffdf6,#fbf4e2);background-position:0 12px,0 0;transform:rotate(.6deg) translate(24px,-17px)}
+.paper-stack i:nth-child(4)::after{content:"待辦待辦待辦……";position:absolute;top:8px;left:16px;color:#8a4a3a;font-family:"Segoe Print","Bradley Hand",cursive,"Noto Serif TC",serif;font-size:.82rem;font-weight:700;letter-spacing:.18em;transform:rotate(-1deg)}
+@media(max-width:700px){.todo-paper{min-width:250px;height:140px}.todo-sticky{width:96px}.todo-sticky.wealth{font-size:1rem}.todo-sticky.vacation{font-size:.9rem}.todo-sticky.credit{width:112px;font-size:.72rem}.paper-stack{height:58px}.paper-stack i{height:50px}}
 :root[data-theme="dark"] .shelf-layer-label{color:#f0e6d6}
 @media(max-width:700px){.study-shelf .front-book{width:84px}.study-shelf .book-spine{height:140px!important;width:30px!important}.shelf-decor svg{height:72px}.shelf-decor.wide svg{height:78px}}
 </style>
@@ -141,7 +158,12 @@
 <a class="book-spine has-series has-no no-kind " href="#platform" style="--c:#315c46;--w:34px;--h:168px" title="投資筆記・籌備中" aria-label="投資筆記・籌備中"><span class="sp-series">📈</span><span class="sp-no">筆記</span><span class="sp-title">投資筆記</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark ">籌備中</span></span></a>
 <a class="book-spine has-series has-no no-kind " href="https://hsiulung.github.io/hsiulung417.github.io/" target="_blank" rel="noopener noreferrer" style="--c:#54457a;--w:34px;--h:178px" title="AI研究・單機工具" aria-label="AI研究・單機工具"><span class="sp-series">🤖</span><span class="sp-no">研究</span><span class="sp-title">AI研究</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark ">單機</span></span></a>
 <a class="book-spine has-series has-no no-kind " href="#platform" style="--c:#8a5a3b;--w:34px;--h:162px" title="生活日誌・籌備中" aria-label="生活日誌・籌備中"><span class="sp-series">✒</span><span class="sp-no">日誌</span><span class="sp-title">生活日誌</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark ">籌備中</span></span></a>
-<span class="shelf-decor wide" aria-hidden="true"><svg viewBox="0 0 210 112" role="presentation"><!-- 橫疊的書 --><g><rect x="8" y="88" width="86" height="15" rx="3" fill="#2c4c70"/><rect x="14" y="73" width="76" height="15" rx="3" fill="#8a4a5a"/><rect x="20" y="58" width="64" height="15" rx="3" fill="#315c46"/><path d="M16 95h70M22 80h60M28 65h48" stroke="#e8d8b0" stroke-width="2" opacity=".65"/></g><!-- 月亮小燈 --><g><path d="M128 103v-38" stroke="#6b4f35" stroke-width="4" stroke-linecap="round"/><path d="M112 103h32" stroke="#6b4f35" stroke-width="5" stroke-linecap="round"/><path d="M146 18a24 24 0 1 0 14 36 19 19 0 1 1-14-36Z" fill="#e9cf7a" stroke="#c9a227" stroke-width="2"/><circle cx="118" cy="22" r="2.4" fill="#c9a86a"/><circle cx="168" cy="14" r="2" fill="#c9a86a"/></g><!-- 小時鐘 --><g><circle cx="188" cy="76" r="24" fill="#f6f2ea" stroke="#6b4f35" stroke-width="4"/><path d="M188 76V60M188 76l10 6" stroke="#3a3122" stroke-width="3" stroke-linecap="round"/><circle cx="188" cy="76" r="3" fill="#c0392b"/><path d="M174 102l-4 8M202 102l4 8" stroke="#6b4f35" stroke-width="4" stroke-linecap="round"/></g></svg></span>
+<div class="todo-paper" role="img" aria-label="一堆待辦紙張，牆上貼著財富自由與好想放假的便條">
+<span class="todo-sticky wealth">財富自由！</span>
+<span class="todo-sticky vacation">好想放假～</span>
+<span class="todo-sticky credit">製作模型<b>neon × Muse</b></span>
+<span class="paper-stack" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+</div>
 </div></div>
 <p class="shelf-legend">虛線書脊＝規劃未完短篇（藍月後傳02／05續補／06・南都前傳00／黑街二部曲／外傳06），點書脊看書櫃詳情；待辦事項為籌備中的筆記與研究。</p></section><aside class="note-wall" aria-label="最近完成"><h2>最近完成 <span style="color:#c0392b;font-family:cursive;transform:rotate(-6deg);display:inline-block">完成!</span></h2><ul class="news-list" id="news-list">
         <li><time datetime="2026-12">2026年12月</time><span>南都外傳短篇05 賽西亞的長夜：裘達斯．賽西亞外傳</span></li>
