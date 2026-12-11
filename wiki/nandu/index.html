@@ -217,8 +217,13 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .wiki-backtop{position:fixed;right:1rem;bottom:1rem;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface,#222);color:inherit;cursor:pointer}
 .stage-thumbs{display:flex;flex-wrap:wrap;gap:.4rem;overflow:visible!important}
 .stage-thumb img{width:72px!important;height:54px!important;object-fit:cover}
-.wiki-part-imgs{display:flex;flex-wrap:wrap;gap:.4rem;overflow:visible!important}
-.wiki-part-imgs img{max-width:150px;height:auto}
+.wiki-part-imgs{display:grid!important;grid-template-columns:repeat(3,1fr);gap:.4rem;overflow:visible!important}
+.wiki-part-imgs img{width:100%;height:auto;object-fit:contain}
+
+.stage-main img{background:transparent!important;width:auto;max-width:100%}
+.stage-nav,.wiki-backtop,.wiki-nav a{border:1px solid var(--border);border-radius:999px;background:var(--surface);color:inherit;cursor:pointer}
+.stage-nav{width:36px;height:36px;font-size:1.1rem}
+.stage-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}.stage-tab{padding:.35rem .9rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:inherit;cursor:pointer}.stage-tab.on{font-weight:700;border-color:currentColor}
 </style>
 </head>
 <body class="wiki-page">
@@ -339,7 +344,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 <div class="wiki-section-head">
 <span class="wiki-k">Characters</span>
 <h2 id="wiki-characters">人物卡</h2>
-<p>無劇透介紹，只寫物語開局與公開設定。依冰火組與南都／黑街分組。數值為作者圖鑑的六維分級（EX～E，各角色軸名不同），不是戰力定論。</p>
+
 </div>
 <div class="wiki-char-grid" id="wiki-char-grid"></div>
 <p class="wiki-note">更多人物條目整理中；沒有代表圖的角色暫不建卡。</p>
@@ -558,7 +563,7 @@ document.querySelectorAll('.wiki-variant[data-stages]').forEach(function(root){
  root.setAttribute('data-stage-idx','0');
  function render(){
   var idx=+root.getAttribute('data-stage-idx'),st=stages[idx];
-  root.innerHTML='<div class="stage-head"><button type="button" class="stage-nav" data-stage-prev>‹</button><strong data-stage-name>'+st.name+'</strong><button type="button" class="stage-nav" data-stage-next>›</button></div>'
+  root.innerHTML='<div class="stage-tabs">'+stages.map(function(x,i){return '<button type="button" class="stage-tab'+(i==idx?' on':'')+'" data-stage-tab="'+i+'">'+x.name+'</button>'}).join('')+'</div><div class="stage-head"><button type="button" class="stage-nav" data-stage-prev>‹</button><strong data-stage-name>'+st.name+'</strong><button type="button" class="stage-nav" data-stage-next>›</button></div>'
   +'<figure class="stage-main"><img data-stage-img src="'+st.items[0][1]+'" alt="'+st.items[0][0]+'" data-full="'+st.items[0][1]+'" data-cap="'+st.items[0][0]+'"><figcaption data-stage-cap>'+st.items[0][0]+'</figcaption></figure>'
   +'<div class="stage-thumbs" data-stage-thumbs>'+st.items.map(function(it,i){return '<button type="button" class="stage-thumb'+(i==0?' on':'')+'" data-thumb="'+i+'"><img src="'+it[1]+'" alt="'+it[0]+'" loading="lazy"><span>'+it[0]+'</span></button>'}).join('')+'</div>';
  }
@@ -566,9 +571,21 @@ document.querySelectorAll('.wiki-variant[data-stages]').forEach(function(root){
  root.addEventListener('click',function(e){
   var idx=+root.getAttribute('data-stage-idx');
   if(e.target.closest('[data-stage-prev]')){root.setAttribute('data-stage-idx',(idx-1+stages.length)%stages.length);render();}
+  var tab=e.target.closest('[data-stage-tab]');if(tab){root.setAttribute('data-stage-idx',tab.getAttribute('data-stage-tab'));render();}
   if(e.target.closest('[data-stage-next]')){root.setAttribute('data-stage-idx',(idx+1)%stages.length);render();}
  });
 });
 var bt=document.createElement('button');bt.className='wiki-backtop';bt.textContent='↑';bt.title='回到上面';bt.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};document.body.appendChild(bt);
+</script><script>
+document.querySelectorAll('.wiki-part-imgs').forEach(function(box){
+ var imgs=[].slice.call(box.querySelectorAll('img')); if(imgs.length<=3)return;
+ var page=0,pages=Math.ceil(imgs.length/3);
+ box.style.position='relative';
+ function show(){imgs.forEach(function(im,i){im.style.display=(i>=page*3&&i<page*3+3)?'':'none'})}
+ var btn=document.createElement('button');btn.textContent='›';btn.title='下一組';
+ btn.style.cssText='position:absolute;right:.2rem;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;cursor:pointer;border:1px solid var(--border);background:var(--surface);color:inherit;font-size:1.1rem';
+ btn.onclick=function(){page=(page+1)%pages;show()};
+ box.appendChild(btn);show();
+});
 </script></body>
 </html>
