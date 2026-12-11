@@ -936,6 +936,10 @@ body .wiki-variant[data-stages] .stage-thumbs{display:grid!important;grid-templa
 body .wiki-variant[data-stages] .stage-thumb{width:100%!important;padding:.4rem!important}
 body .wiki-variant[data-stages] .stage-thumb img{width:100%!important;height:280px!important;object-fit:cover!important;object-position:top!important;display:block}
 </style>
+<style>
+html body .wiki-variant[data-stages] .stage-thumb{flex:none!important;min-width:0!important;width:100%!important}
+html body .wiki-variant[data-stages] .stage-thumb img{width:100%!important;max-width:none!important;height:280px!important;object-fit:cover!important}
+</style>
 </body><script>
 document.addEventListener('click',function(e){
  var th=e.target.closest('.stage-thumb');if(!th)return;
