@@ -1526,3 +1526,8 @@ a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:
 
 /* 系列簡介書名前小圖示（書脊同款） */
 .stage-title-icon{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;flex:0 0 auto;border:1.5px solid color-mix(in srgb,var(--stage-accent,var(--accent)) 65%,var(--border));border-radius:50%;background:color-mix(in srgb,var(--stage-accent,var(--accent)) 14%,var(--surface));color:var(--stage-accent,var(--accent));font-size:1.55rem;line-height:1}
+
+/* 系列簡介下方書脊書架 */
+.showcase-spine-shelf{display:flex;flex-wrap:wrap;align-items:flex-end;gap:30px 5px;padding:38px 14px 0}
+.showcase-plank{margin:0 2px 1rem}
+.showcase-book-group .showcase-spine-shelf,.showcase-book-subgroup .showcase-spine-shelf{padding-left:1rem;padding-right:1rem}

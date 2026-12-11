@@ -498,7 +498,7 @@
           (tags ? '<small>' + esc(tags) + '</small>' : '') + '</button>';
       }
       return '<div class="showcase-booklist" id="showcase-booklist">' +
-        '<p class="showcase-book-hint">點選分類逐層展開；長篇本傳依部別分組，不一次展開全部冊數。點書名開啟詳情：</p>' +
+        '<p class="showcase-book-hint">點選分類逐層展開，每一冊都站在書架上；長篇本傳依部別分組。點書脊開啟詳情：</p>' +
         order.filter(function (key) { return groups[key] && groups[key].length; }).map(function (key) {
           var books = groups[key];
           var inner;
@@ -508,10 +508,10 @@
             inner = stages.map(function (st) {
               return '<details class="showcase-book-subgroup"><summary>' + esc(st) +
                 '<span class="showcase-book-group-range">' + byStage[st].length + ' 冊</span></summary>' +
-                '<div class="showcase-book-rows">' + byStage[st].map(rowHtml).join('') + '</div></details>';
+                '<div class="showcase-spine-shelf">' + byStage[st].map(function (b) { return spineHtml(b, 'showcase-spine', true); }).join('') + '</div><div class="shelf-plank showcase-plank"></div></details>';
             }).join('');
           } else {
-            inner = '<div class="showcase-book-rows">' + books.map(rowHtml).join('') + '</div>';
+            inner = '<div class="showcase-spine-shelf">' + books.map(function (b) { return spineHtml(b, 'showcase-spine', true); }).join('') + '</div><div class="shelf-plank showcase-plank"></div>';
           }
           return '<details class="showcase-book-group">' +
             '<summary><span class="showcase-book-group-title">' + esc(tn + key) + '</span>' +
