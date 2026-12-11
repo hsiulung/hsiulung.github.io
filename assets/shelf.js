@@ -408,7 +408,7 @@
         '<aside class="detail-side">' +
           '<div class="cover' + (b.cover ? ' has-subcover' : '') + '">' + (detailCoverFile ? '<img src="' + esc(COVER_DIR + detailCoverFile) + '" alt="' + esc(detailCoverTitle) + ' 精裝書封">' : spineHtml(b, '', true).replace(/<button/, '<div').replace(/<\/button>$/, '</div>')) + '</div>' +
           '<div class="detail-actions detail-side-actions">' +
-            linkBtn(b.penana, 'Penana 閱讀', 'Penana｜尚未上架', true) +
+            linkBtn(b.penana, b.penana && b.penana.indexOf('hackmd.io') >= 0 ? 'HackMD 古文目錄' : 'Penana 閱讀', 'Penana｜尚未上架', true) +
             linkBtn(b.ebook, 'Readmoo 電子書', '電子書｜尚未上架', false) +
             wikiAction + relAction +
           '</div>' +
