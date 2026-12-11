@@ -226,7 +226,7 @@
     var coverTitle = b.cover ? shortTitle(b.title) : b.series.title;
     return '<' + tag + ' class="book book-face ' + (extraClass || '') + '" ' + (href ? 'href="' + esc(href) + '"' : 'type="button"') +
       ' data-book="' + esc(b.id) + '" aria-label="' + esc(b.series.title + '，' + shortTitle(b.title) + '，' + S.wordLabel(b.words) + (b.recommended ? '，作者推薦' : '')) + '">' +
-      '<img src="' + esc(COVER_DIR + coverFile) + '" alt="' + esc(coverTitle) + ' 書封" loading="lazy">' +
+      '<img src="' + esc(COVER_DIR + coverFile) + '" alt="' + esc(coverTitle) + ' 書封" loading="lazy" onerror="this.onerror=null;this.src=\'' + COVER_DIR + 'cover-placeholder.svg\'">' +
       (b.recommended ? '<span class="face-rec" title="作者推薦">推薦</span>' : '') +
       '<span class="book-tip">' + esc(coverTitle) + '・' + esc(S.wordLabel(b.words)) + '</span>' +
       '</' + tag + '>';
@@ -372,7 +372,7 @@
           names.map(function (n) {
             var img = avatars[n];
             return '<span class="cast-one">' + (img
-              ? '<img src="' + esc(root + 'wiki/' + s.id + '/assets/characters/' + img) + '" alt="' + esc(n) + '" loading="lazy">'
+              ? '<img src="' + esc(root + 'wiki/' + s.id + '/assets/characters/' + img) + '" alt="' + esc(n) + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + COVER_DIR + 'cover-placeholder.svg\'">'
               : '<span class="cast-initial" aria-hidden="true">' + esc(n.slice(0, 1)) + '</span>') +
               '<span class="cast-name">' + esc(n) + '</span></span>';
           }).join('') + '</div></div>'
@@ -573,7 +573,7 @@
     if (miniCovers) {
       miniCovers.innerHTML = series.map(function (s) {
         return '<a class="pavilion-cover" href="' + esc(SHELF_URL + '#s=' + s.id) + '" title="' + esc(s.title + '（' + s.english + '）') + '">' +
-          '<img src="' + esc(COVER_DIR + s.cover) + '" alt="' + esc(s.title) + ' 書封" loading="lazy">' +
+          '<img src="' + esc(COVER_DIR + s.cover) + '" alt="' + esc(s.title) + ' 書封" loading="lazy" onerror="this.onerror=null;this.src=\'' + COVER_DIR + 'cover-placeholder.svg\'">' +
         '</a>';
       }).join('');
     }
@@ -641,7 +641,7 @@
     function stageWikiEntryHtml(s, logoSrc, tn) {
       if (NO_WIKI_MAP[s.id]) return '';
       var logo = logoSrc
-        ? '<img class="stage-wiki-entry-logo" src="' + esc(logoSrc) + '" alt="' + esc(s.title) + '系列印象 LOGO" loading="lazy">'
+        ? '<img class="stage-wiki-entry-logo" src="' + esc(logoSrc) + '" alt="' + esc(s.title) + '系列印象 LOGO" loading="lazy" onerror="this.onerror=null;this.src=\'' + COVER_DIR + 'cover-placeholder.svg\'">'
         : '';
       if (WIKI_LINKS[s.id]) {
         return '<a class="stage-wiki-entry" href="' + esc(root + WIKI_LINKS[s.id].href) + '" aria-label="進入' + esc(WIKI_LINKS[s.id].name) + ' WIKI">' + logo +
@@ -718,7 +718,7 @@
       introStage.style.setProperty('--stage-accent', s.color);
       introStage.setAttribute('aria-labelledby', 'stage-title-' + s.id);
       introStage.innerHTML =
-        (logoSrc ? '<img class="stage-watermark" src="' + esc(logoSrc) + '" alt="" aria-hidden="true" loading="lazy">' : '') +
+        (logoSrc ? '<img class="stage-watermark" src="' + esc(logoSrc) + '" alt="" aria-hidden="true" loading="lazy" onerror="this.onerror=null;this.src=\'' + COVER_DIR + 'cover-placeholder.svg\'">' : '') +
         '<div class="stage-inner">' +
         '<div class="stage-top' + (NO_WIKI_MAP[s.id] ? ' stage-top-single' : '') + '">' +
         '<div class="stage-top-main">' +
@@ -1052,7 +1052,7 @@
             ? list.map(function (b) {
                 var zoneLabel = { long: '長篇', medium: '中篇', short: '短篇', commission: '委託' }[pickZone(b)];
                 return '<button type="button" class="pick-card" data-book="' + esc(b.id) + '" aria-label="' + esc(b.title) + '">' +
-                  '<span class="pick-card-cover"><img src="' + esc(COVER_DIR + (b.cover || b.series.cover)) + '" alt="" loading="lazy">' +
+                  '<span class="pick-card-cover"><img src="' + esc(COVER_DIR + (b.cover || b.series.cover)) + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + COVER_DIR + 'cover-placeholder.svg\'">' +
                   (b.recommended ? '<span class="face-rec">推薦</span>' : '') + '</span>' +
                   '<span class="pick-card-title">' + esc(b._pickTitle || shortTitle(b.title)) + '</span>' +
                   '<span class="pick-card-meta">' + esc([b.series.title, (b.orients || []).join('/'), zoneLabel, b.planned ? '規劃中' : S.wordLabel(b.words)].filter(Boolean).join(' · ')) + '</span></button>';

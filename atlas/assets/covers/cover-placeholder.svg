@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="900" viewBox="0 0 600 900">
+<rect width="600" height="900" fill="#3a3630"/>
+<rect x="34" y="34" width="532" height="832" fill="none" stroke="#c9b896" stroke-width="3"/>
+<text x="300" y="400" text-anchor="middle" font-size="90" fill="#c9b896">☾</text>
+<text x="300" y="510" text-anchor="middle" font-family="Noto Serif TC, Songti TC, serif" font-size="44" letter-spacing="8" fill="#f3e9d2">封面製作中</text>
+<text x="300" y="575" text-anchor="middle" font-family="Noto Serif TC, Songti TC, serif" font-size="22" letter-spacing="5" fill="#c9b896">COVER COMING SOON</text>
+<text x="300" y="788" text-anchor="middle" font-family="Noto Serif TC, Songti TC, serif" font-size="30" letter-spacing="6" fill="#f3e9d2">森千琉</text>
+</svg>
