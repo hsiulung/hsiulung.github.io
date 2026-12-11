@@ -401,7 +401,7 @@
       var pieces = [];
       String(b.body || '').split('\n').forEach(function (line) {
         var m = line.match(/〈([^〉]+)〉(（R1[58]）)?・約\s*([\d,]+)\s*字/);
-        if (m) pieces.push({ title: m[1], rating: m[2] || '', words: m[3], cat: ((b.commissionCat && b.commissionCat[m[1]]) || '劇情').split('|')[0], world: ((b.commissionCat && b.commissionCat[m[1]]) || '').split('|')[1] || '' });
+        if (m) pieces.push({ title: m[1], rating: m[2] || '', words: m[3], cat: ((b.commissionCat && b.commissionCat[m[1]]) || '劇情').split('/')[0], world: ((b.commissionCat && b.commissionCat[m[1]]) || '').split('/')[1] || '' });
       });
       var intro = String(b.body || '').split('\n').filter(function (l) { return l.trim() && l.indexOf('〈') < 0; })[0] || '';
       var cats = [['BG', '🌹 BG'], ['BL', '🌸 BL'], ['劇情', '📖 劇情']];
