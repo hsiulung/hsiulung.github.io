@@ -1489,3 +1489,11 @@ a.book-spine.is-planned, button.book-spine.is-planned, .book-spine.is-planned {
 .penana-toc ol { margin: .55rem 0 .25rem; padding-left: 1.4rem; display: grid; gap: .28rem; }
 .penana-toc a { color: var(--accent); text-decoration: none; }
 .penana-toc a:hover { text-decoration: underline; }
+
+/* 系列卡美化：頂部漸層＋一行資訊，下方標題＋狀態 */
+.sv-cover-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:.5rem;padding:.55rem .7rem 1.1rem;background:linear-gradient(180deg,rgba(12,10,14,.55),rgba(12,10,14,0));pointer-events:none}
+.sv-cover-top .sv-series-no{position:static;padding:0;background:none;backdrop-filter:none;color:rgba(251,246,236,.95);font-size:.66rem;letter-spacing:.22em;text-shadow:0 1px 4px rgba(0,0,0,.6)}
+.sv-cover-meta{padding:2px 9px;border:1px solid rgba(251,246,236,.45);border-radius:999px;background:rgba(20,16,12,.42);color:#fbf6ec;font-size:.72rem;font-weight:700;letter-spacing:.06em;white-space:nowrap;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+.sv-meta{display:flex;align-items:baseline;justify-content:space-between;gap:.6rem;padding:.55rem .15rem .1rem}
+.sv-meta .sv-title{font-family:var(--font-serif);font-weight:700}
+.sv-status{flex:0 0 auto;font-size:.74rem;color:var(--ink-soft);letter-spacing:.08em}

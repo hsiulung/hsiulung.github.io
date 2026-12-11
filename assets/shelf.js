@@ -601,15 +601,14 @@
           'style="--card-c:' + esc(s.color) + '">' +
           '<div class="sv-cover-wrap">' +
             '<img src="' + esc(COVER_DIR + s.cover) + '" alt="' + esc(s.title) + ' 精裝 SVG 書封">' +
-            '<span class="sv-series-no">SERIES ' + idxNo + '</span>' +
-            '<span class="sv-top-badges">' +
-              '<span class="sv-badge sv-badge-len">' + esc(s.total >= 100 ? '長篇' : (s.total >= 40 ? '中長篇' : (s.total >= 15 ? '中篇' : '短篇'))) + '</span>' +
-              (s.orients.length ? '<span class="sv-badge sv-badge-o-' + esc(s.orients[0]) + '">' + esc(s.orients[0]) + '</span>' : '') +
-              (s.commission ? '<span class="sv-badge">委託</span>' : '') +
+            '<span class="sv-cover-top">' +
+              '<span class="sv-series-no">SERIES ' + idxNo + '</span>' +
+              '<span class="sv-cover-meta">' + esc([s.total >= 100 ? '長篇' : (s.total >= 40 ? '中長篇' : (s.total >= 15 ? '中篇' : '短篇')), s.orients[0] || '', s.commission ? '委託' : ''].filter(Boolean).join(' · ')) + '</span>' +
             '</span>' +
           '</div>' +
           '<div class="sv-meta">' +
             '<span class="sv-title">' + esc(s.title) + '</span>' +
+            (s.status ? '<span class="sv-status">' + esc(String(s.status).split('・')[0]) + '</span>' : '') +
           '</div>' +
         '</button>';
       }).join('');
