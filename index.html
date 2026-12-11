@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./atlas/css/editorial.css">
-  <link rel="stylesheet" href="./assets/site.css?v=20261211i">
+  <link rel="stylesheet" href="./assets/site.css?v=20261211j">
   <script src="./atlas/js/theme.js"></script>
 <style>
 @view-transition{navigation:auto}
@@ -51,6 +51,13 @@
 .note-wall .news-list a{color:inherit}
 .desk-svg{display:block;width:168px;max-width:62%;height:auto;margin:.9rem 0 0 auto}
 @media(max-width:860px){.study-wall{grid-template-columns:1fr}.desk-svg{width:140px}}
+.front-book{position:relative;display:block;width:148px;flex:0 0 auto;border-radius:4px 10px 10px 4px;overflow:hidden;box-shadow:0 14px 28px rgba(0,0,0,.35);transition:transform .25s}
+.front-book img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}
+.front-book::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,240,200,.35) 50%,transparent 65%);transform:translateX(-120%);transition:transform .8s;pointer-events:none}
+.front-book:hover{transform:translateY(-8px)}.front-book:hover::after{transform:translateX(120%)}
+:root[data-theme="dark"] .note-wall{background:linear-gradient(160deg,rgba(107,79,53,.28),rgba(30,25,20,.6));border-color:#4a3f30;color:#f0e6d6}
+:root[data-theme="dark"] .study-shelf{border-bottom-color:#4c3823}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .note-wall{color:#f0e6d6}}
 </style>
 </head>
 <body>
@@ -210,7 +217,7 @@
     <div class="footer-inner">
       <span>© 森千琉 All Rights Reserved · 創作與數位基地 · 最後更新 2026-12-11</span>
       <span>
-        <a href="./shelf/">小說創作</a> ·
+        <a href="./shelf/">小說創作</a> · <a href="./gallery/">美術館</a> ·
         <a href="https://hsiulung.github.io/hsiulung417.github.io/" target="_blank" rel="noopener noreferrer">實用工具 ↗</a> ·
         <a href="./shelf/">數位商品</a> ·
         <a href="./about/">關於我</a> ·
@@ -220,8 +227,8 @@
     </div>
   </footer>
 
-  <script src="./assets/site.js?v=20261211i"></script>
-  <script src="./assets/shelf.js?v=20261211i"></script>
+  <script src="./assets/site.js?v=20261211j"></script>
+  <script src="./assets/shelf.js?v=20261211j"></script>
   <script>
     fetch('https://docs.google.com/spreadsheets/d/1NDTAhV6rboodyjhhOTK7ItFosFJtS7Pg8OM2vKfjqt8/gviz/tq?tqx=out:json&sheet=' + encodeURIComponent('最新動態'))
       .then(function (r) { return r.text(); })

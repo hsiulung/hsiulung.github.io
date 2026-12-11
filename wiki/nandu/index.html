@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../atlas/css/editorial.css">
-<link rel="stylesheet" href="../../assets/site.css">
+<link rel="stylesheet" href="../../assets/site.css?v=20261211j">
 <script src="../../atlas/js/theme.js"></script>
 <style>
 /* 南都 WIKI 頁專屬樣式（鏡像系列 WIKI，系列色 #2f5d5a） */
@@ -261,12 +261,12 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent)}
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
 </style>
-<link rel="stylesheet" href="../../assets/wiki-fix.css?v=24">
+<link rel="stylesheet" href="../../assets/wiki-fix.css?v=25">
 <style id="concept-card-v1">.wiki-card-grid{display:block!important;columns:4;column-gap:16px}@media(max-width:1000px){.wiki-card-grid{columns:3}}@media(max-width:760px){.wiki-card-grid{columns:2}}
-.wiki-mini-card{position:relative;width:100%;margin-bottom:16px;border-radius:18px!important;overflow:hidden;padding:0!important;min-height:440px;break-inside:avoid}
+.wiki-mini-card{position:relative;width:100%;margin-bottom:16px;border-radius:18px!important;overflow:hidden;padding:0!important;min-height:340px;break-inside:avoid}
 .wiki-mini-card img{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:0}
 .wiki-mini-card strong,.wiki-mini-card small{position:relative;z-index:2;color:#fff!important;text-shadow:0 1px 6px #000}
-.wiki-mini-card strong{margin-top:auto;font-size:1.45rem;padding:44px 16px 0}
+.wiki-mini-card::before{content:'';position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,rgba(5,8,18,.88));z-index:1}.wiki-mini-card strong{margin-top:auto;font-size:1.35rem;padding:44px 16px 0;text-align:left;align-self:flex-start}
 .wiki-mini-card small{padding:0 16px 16px;color:#d9def2!important}
 .wiki-mini-card::after{content:'♜ 南都';position:absolute;top:10px;left:10px;z-index:2;color:#e8c476;border:1px solid rgba(232,196,118,.7);background:rgba(6,8,16,.6);border-radius:10px;padding:2px 8px;font-weight:700}
 .wiki-mini-card:hover{box-shadow:0 0 0 2px #c39bff,0 18px 40px rgba(0,0,0,.45)}</style></head>

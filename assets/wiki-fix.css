@@ -75,3 +75,11 @@ details>summary{display:flex;justify-content:space-between;align-items:center;pa
 .wardrobe-btn{font-size:.85rem!important;padding:.35rem .9rem!important}
 .wiki-mini-card .name,.wiki-mini-card h3{text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .wiki-mini-card{overflow:hidden}
+/* 2026-12-11 全站檢視 v25 */
+:root[data-theme="dark"] .char-works a,:root[data-theme="dark"] .setting-btn{border-color:#8a734a!important;color:#f0e6d6!important;background:transparent!important}
+:root[data-theme="dark"] .wiki-detail,:root[data-theme="dark"] .wiki-link-card{color:#f0e6d6}
+:root[data-theme="dark"] .wiki-radar text{fill:#d8cdb8}
+:root[data-theme="dark"] input,:root[data-theme="dark"] select{background:#262019;color:#f0e6d6;border-color:#4a3f30}
+.wiki-nav{flex-wrap:wrap}
+:focus-visible{outline:2px solid #c9a86a;outline-offset:2px}
+@media(max-width:700px){.wiki-detail{padding-left:52px;padding-right:52px}.char-pn .pn-card{padding:.3rem .45rem;font-size:.75rem}}
