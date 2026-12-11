@@ -803,6 +803,13 @@ html body .wiki-variant[data-stages] .stage-thumb img{width:100%!important;max-w
 <style>
 :root[data-theme="dark"] .wiki-card,:root[data-theme="dark"] .char-detail,:root[data-theme="dark"] .wiki-char-detail,:root[data-theme="dark"] .stage-thumb{background:#262019!important;border:1px solid #4a3f30!important}
 </style>
+<style>
+.stage-thumbs{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(220px,1fr))!important;gap:1rem!important}
+.stage-thumb{width:100%!important}
+.stage-thumb img{width:100%!important;height:280px!important;object-fit:cover!important;object-position:top!important}
+.wiki-cp-section .stage-thumb img{height:180px!important}
+.wiki-cp-section{min-height:640px}
+</style>
 </body><script>
 document.addEventListener('click',function(e){
  var th=e.target.closest('.stage-thumb');if(!th)return;
