@@ -866,8 +866,18 @@
           groups[key].push(b);
           if (order.indexOf(key) < 0) order.push(key);
         });
-        return order.filter(function (k) { return groups[k] && groups[k].length; })
+        var segs = order.filter(function (k) { return groups[k] && groups[k].length; })
           .map(function (k) { return { label: k, books: groups[k] }; });
+        /* 連續各只有 1 本的分類不切段，合併成一段（如安魂曲外傳＋番外） */
+        var merged = [];
+        segs.forEach(function (seg) {
+          var prev = merged[merged.length - 1];
+          if (prev && prev.books.length === 1 && seg.books.length === 1) {
+            prev.label += '・' + seg.label;
+            prev.books = prev.books.concat(seg.books);
+          } else merged.push({ label: seg.label, books: seg.books.slice() });
+        });
+        return merged;
       }
       /* 同一個書架連續排滿：系列間大書擋、分類間小書擋；黑街單獨一列 */
       function wallHtml() {
