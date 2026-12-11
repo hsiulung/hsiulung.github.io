@@ -287,6 +287,10 @@ summary.wiki-route-summary::marker,summary.wiki-route-summary::-webkit-details-m
 .pn-next{margin-left:auto;text-align:right}
 .pn-text{display:flex;flex-direction:column;gap:.15rem}.pn-text small{opacity:.6}.pn-text strong{font-family:var(--font-serif)}
 *{scrollbar-width:none;-ms-overflow-style:none}*::-webkit-scrollbar{display:none;width:0;height:0}
+/* 線條書籤選單 */
+.wiki-nav{display:flex;gap:22px;border-bottom:1px solid var(--border)!important;background:var(--bg);padding:10px 4px 0}
+.wiki-nav a{border:none!important;background:transparent!important;border-radius:0!important;padding:0 2px 8px;font-family:var(--font-serif);color:inherit;text-decoration:none}
+.wiki-nav a.on,.wiki-nav a:hover{border-bottom:3px solid var(--wiki-accent,#2c4c70)!important;font-weight:700}
 </style>
 </head>
 <body class="wiki-page">
@@ -858,5 +862,6 @@ document.querySelectorAll('.stage-main img').forEach(function(im){im.style.curso
   });
 })();
 </script>
+<script>document.querySelectorAll('.wiki-nav a').forEach(function(a){a.addEventListener('click',function(){document.querySelectorAll('.wiki-nav a').forEach(function(x){x.classList.remove('on')});a.classList.add('on');});});</script>
 </body>
 </html>
