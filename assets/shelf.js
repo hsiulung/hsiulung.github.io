@@ -389,6 +389,23 @@
       return cast + cp;
     }
 
+    function commissionHtml(b) {
+      var pieces = [];
+      String(b.body || '').split('\n').forEach(function (line) {
+        var m = line.match(/〈([^〉]+)〉(（R1[58]）)?・約\s*([\d,]+)\s*字/);
+        if (m) pieces.push({ title: m[1], rating: m[2] || '', words: m[3], cat: (b.commissionCat && b.commissionCat[m[1]]) || '劇情' });
+      });
+      var intro = String(b.body || '').split('\n').filter(function (l) { return l.trim() && l.indexOf('〈') < 0; })[0] || '';
+      var cats = [['BG', '🌹 BG'], ['BL', '🌸 BL'], ['劇情', '📖 劇情']];
+      return '<div class="commission-wrap"><p class="detail-text">' + esc(intro) + '</p>' + cats.map(function (c) {
+        var list = pieces.filter(function (x) { return x.cat === c[0]; });
+        if (!list.length) return '';
+        return '<h3 class="commission-cat">' + c[1] + '（' + list.length + ' 篇）</h3><div class="commission-grid">' +
+          list.map(function (x) {
+            return '<div class="commission-piece"><span class="cp-title">〈' + esc(x.title) + '〉' + esc(x.rating) + '</span><span class="cp-words">約 ' + esc(x.words) + ' 字</span></div>';
+          }).join('') + '</div>';
+      }).join('') + '</div>';
+    }
     function detailHtml(b) {
       var s = b.series, idx = s.books.indexOf(b);
       var prev = s.books[idx - 1], next = s.books[idx + 1];
@@ -429,7 +446,7 @@
           '</div>' +
           '<p class="detail-facts-line">' + esc(factsLine) + '</p>' +
           (b.isMain && s.hook ? '<p class="detail-text" style="font-family:var(--font-serif);font-size:1.08rem;color:var(--accent)">' + esc(s.hook) + '</p>' : '') +
-          '<div class="detail-text">' + S.block(b.body) + '</div>' +
+          (b.kind === '委託合輯' ? commissionHtml(b) : '<div class="detail-text">' + S.block(b.body) + '</div>') +
           (b.penanaToc && b.penanaToc.length
             ? '<details class="penana-toc"><summary>收錄篇章（' + b.penanaToc.length + ' 篇）</summary>' +
               '<ol>' + b.penanaToc.map(function (t) {
