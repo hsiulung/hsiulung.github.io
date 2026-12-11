@@ -48,3 +48,6 @@ details>summary{display:flex;justify-content:space-between;align-items:center;pa
 .char-works.open{white-space:normal}
 .char-pn{height:auto!important;align-items:center}
 .char-pn .pn-card{height:auto!important;max-height:140px}
+.char-pn{position:static!important;transform:none;display:flex;justify-content:space-between;margin-top:1rem}
+.char-pn .pn-card{flex-direction:row;background:transparent;color:inherit;border:1px solid var(--border)}
+.stage-thumbs{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(180px,1fr))!important}
