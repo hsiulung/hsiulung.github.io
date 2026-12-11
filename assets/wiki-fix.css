@@ -46,3 +46,5 @@ details>summary{display:flex;justify-content:space-between;align-items:center;pa
 .char-pn .pn-card img{width:52px;height:52px}
 .char-works{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
 .char-works.open{white-space:normal}
+.char-pn{height:auto!important;align-items:center}
+.char-pn .pn-card{height:auto!important;max-height:140px}
