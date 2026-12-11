@@ -510,7 +510,7 @@ function stageSwitch(c){ var g=CHAR_GRADES[c.name]; if(!g) return ''; if(!g[2]) 
  return '<div class="wiki-switch" data-stage-switch>' + g[0].map(function(lb,i){ return '<button type="button" data-stage="'+i+'" class="'+(i===1?'on':'')+'">'+esc(lb)+'</button>'; }).join('') + '</div>'; }
 function variantBlock(c){ var slug=SLUGS[c.name]; var stages=CHAR_STAGES[slug]; if(!stages){ var vs=CHAR_VARIANTS[slug]; if(!vs||!vs.length) return ''; stages=[{"name":"立繪","items":vs}]; }
   var st=stages[0];
-  return '<div class="wiki-variant" data-stages="'+esc(JSON.stringify(stages))+'" data-stage-idx="0" data-charname="'+esc(c.name)+'"><h4>設定・衣櫃</h4>' +
+  return '<div class="wiki-variant" data-stages="'+esc(JSON.stringify(stages))+'" data-stage-idx="0" data-charname="'+esc(c.name)+'"><h4>衣櫃</h4>' +
   '<div class="stage-head"><button type="button" class="stage-nav" data-stage-prev aria-label="上一個階段">‹</button><strong data-stage-name>'+esc(st.name)+'</strong><button type="button" class="stage-nav" data-stage-next aria-label="下一個階段">›</button></div>' +
   '<figure class="stage-main"><img data-stage-img src="'+esc(st.items[0][1])+'" alt="'+esc(c.name+' '+st.items[0][0])+'" data-full="'+esc(st.items[0][1])+'" data-cap="'+esc(c.name+'・'+st.items[0][0])+'"><figcaption data-stage-cap>'+esc(st.items[0][0])+'</figcaption></figure>' +
   '<div class="stage-thumbs" data-stage-thumbs>' + st.items.map(function(v,i){ return '<button type="button" class="stage-thumb'+(i===0?' on':'')+'" data-thumb="'+i+'"><img src="'+esc(v[1])+'" alt="'+esc(v[0])+'" loading="lazy"><span>'+esc(v[0])+'</span></button>'; }).join('') + '</div></div>'; }
