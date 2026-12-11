@@ -65,3 +65,4 @@ details>summary{display:flex;justify-content:space-between;align-items:center;pa
 .wiki-detail-top{gap:1rem}
 .stage-thumbs{gap:.7rem}
 .setting-btn{writing-mode:horizontal-tb!important;white-space:nowrap;margin-right:.4rem}
+:root[data-theme="dark"] .setting-btn,:root[data-theme="dark"] button{color:#f0e6d6!important}
