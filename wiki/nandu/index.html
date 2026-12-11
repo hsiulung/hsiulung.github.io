@@ -708,7 +708,7 @@ new MutationObserver(function(){
 new MutationObserver(function(){
  var box=document.querySelector('.wiki-detail');if(!box||box.querySelector('.setting-btn'))return;
  var first=box.querySelector('.stage-thumb img');if(!first)return;
- var b=document.createElement('button');b.className='setting-btn';var labels=(box.getAttribute('data-detail')==='亞德')?['設定圖','後期設定','滄雨時期']:['設定圖'];b.textContent=labels[0];labels.slice(1).forEach(function(t){var nb=b.cloneNode();nb.textContent=t;b.after(nb)});
+ var b=document.createElement('button');b.className='setting-btn';var labels=(box.getAttribute('data-detail')==='亞德')?['初始設定','中期設定','後期設定']:['設定圖'];b.textContent=labels[0];labels.slice(1).forEach(function(t){var nb=b.cloneNode();nb.textContent=t;b.after(nb)});
  b.style.cssText='margin:.6rem 0;padding:.4rem 1rem;border:1.5px dashed #c9b896;border-radius:999px;background:transparent;cursor:pointer';
  b.addEventListener('click',function(){first.click()});
  var intro=box.querySelector('p');if(intro)intro.after(b);else box.prepend(b);
