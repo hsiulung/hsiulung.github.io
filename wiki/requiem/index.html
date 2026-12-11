@@ -643,7 +643,7 @@ document.addEventListener('click', function(e){
 </script>
 <script>
 function initVariant(root){
- if(root.querySelector('.stage-main'))return;
+ if(root.querySelector('.stage-tabs'))return;
  var stages;try{stages=JSON.parse(root.getAttribute('data-stages'))}catch(e){return}
  root.setAttribute('data-stage-idx','0');
  function render(){
