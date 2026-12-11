@@ -57,3 +57,6 @@ details>summary{display:flex;justify-content:space-between;align-items:center;pa
 @media(max-width:760px){.wiki-detail{padding-left:64px;padding-right:64px}.char-pn .pn-card{width:56px}}
 .char-pn .pn-card{box-shadow:none!important;border-radius:8px;flex-direction:row;width:auto;padding:.4rem .7rem}
 .char-pn .pn-card img{width:36px;height:36px}
+.wiki-detail-top{align-items:start}
+.wiki-detail h2,.wiki-detail p{margin:.4rem 0}
+.setting-btn{display:inline-block}
