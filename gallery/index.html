@@ -3,6 +3,8 @@
 .tabs,.tags{display:flex;gap:18px;flex-wrap:wrap;margin:1rem 0}.tabs button{border:none;background:transparent;font:inherit;cursor:pointer;padding:0 2px 7px}.tabs button.on{border-bottom:3px solid #2c4c70;font-weight:700}
 .tags button{border:1.5px dashed #c9b896;background:transparent;border-radius:999px;padding:.35rem .9rem;cursor:pointer;font:inherit;color:inherit}.tags button.on{border-color:#2c4c70;background:rgba(44,76,112,.12);font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}figure{margin:0;border:1px solid #d8c9a8;border-radius:14px;overflow:hidden;background:#fff8}figure img{width:100%;height:240px;object-fit:cover;object-position:top;display:block;cursor:zoom-in}figcaption{padding:.6rem}small{opacity:.7}button{border:1.5px dashed #c9b896;background:transparent;border-radius:999px;padding:.4rem 1rem;cursor:pointer;font-family:serif}button.on{border-style:solid;border-color:#2c4c70;font-weight:700}
+@media(prefers-color-scheme:dark){body{background:#161412;color:#f0e6d6}button{color:#f0e6d6}}
+:root[data-theme="dark"] body{background:#161412;color:#f0e6d6}
 </style></head>
 <body><p><a href="../">← 首頁</a></p><h1>美術館</h1><p>三系列統一收藏，系列切換＋TAG 篩選，點圖放大。</p>
 <div class="tabs" id="tabs"></div><button id="ftoggle">篩選 ▸</button><div id="panel" hidden><p>角色</p><div class="tags" id="chars"></div><p>CP</p><div class="tags" id="cps"></div><p>類型</p><div class="tags" id="types"></div></div><p id="count"></p><div class="grid" id="grid"></div>
