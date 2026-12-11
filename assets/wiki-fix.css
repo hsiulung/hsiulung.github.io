@@ -71,3 +71,4 @@ details>summary{display:flex;justify-content:space-between;align-items:center;pa
 @media(prefers-reduced-motion:reduce){.wiki-mini-card{transition:none!important}}
 
 .wiki-detail .wiki-variant{display:none!important}
+.wiki-mini-card{min-height:0!important}
