@@ -598,11 +598,12 @@
           'style="--card-c:' + esc(s.color) + '">' +
           '<div class="sv-cover-wrap">' +
             '<img src="' + esc(COVER_DIR + s.cover) + '" alt="' + esc(s.title) + ' 精裝 SVG 書封">' +
+            (s.commission ? '<span class="sv-commission-ribbon">委託</span>' : '') +
           '</div>' +
           '<div class="sv-meta">' +
             '<span class="sv-meta-top">' +
               '<span class="sv-series-no">系列 ' + idxNo + '</span>' +
-              '<span class="sv-cover-meta">' + esc([s.total >= 100 ? '長篇' : (s.total >= 40 ? '中長篇' : (s.total >= 15 ? '中篇' : '短篇')), s.orients[0] || '', s.commission ? '委託' : ''].filter(Boolean).join(' · ')) + '</span>' +
+              '<span class="sv-cover-meta">' + esc([s.total >= 100 ? '長篇' : (s.total >= 40 ? '中長篇' : (s.total >= 15 ? '中篇' : '短篇')), s.orients[0] || ''].filter(Boolean).join(' · ')) + '</span>' +
             '</span>' +
             '<span class="sv-meta-title">' +
               '<span class="sv-title">' + esc(s.title) + '</span>' +
