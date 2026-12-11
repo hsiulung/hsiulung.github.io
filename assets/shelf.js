@@ -978,7 +978,22 @@
       /* 分類挑書改篩選列：篇幅＋性向＋推薦，即時篩書脊 */
       var pickState = { zone: 'all', orient: '', rec: true }; /* 一開始先展現推薦作品 */
       var pickBooks = [];
-      series.forEach(function (s) { wallBooksOf(s).forEach(function (b) { pickBooks.push(b); }); });
+      /* 篩選時本傳分冊算同一本：藍月01–17、南都01–05、安息01–04 各以本傳總覽一張卡代表；黑街二部曲獨立一張 */
+      series.forEach(function (s) {
+        var hasParts = s.books.some(function (b) { return b.kind === '本傳分冊' || b.kind === '本傳階段'; });
+        var blackStreetAdded = false;
+        s.books.forEach(function (b) {
+          var isPart = b.kind === '本傳分冊' || b.kind === '本傳階段';
+          var isBlackStreet = b.stage && b.stage.indexOf('黑街') >= 0;
+          if (hasParts && isPart && !isBlackStreet) return;
+          if (isBlackStreet) {
+            if (blackStreetAdded) return;
+            blackStreetAdded = true;
+            b = Object.assign({}, b, { _pickTitle: '黑街二部曲' });
+          }
+          pickBooks.push(b);
+        });
+      });
       function pickZone(b) {
         if (b.series.commission) return 'commission';
         if (b.words >= 10) return 'long';
@@ -1012,7 +1027,7 @@
                 return '<button type="button" class="pick-card" data-book="' + esc(b.id) + '" aria-label="' + esc(b.title) + '">' +
                   '<span class="pick-card-cover"><img src="' + esc(COVER_DIR + (b.cover || b.series.cover)) + '" alt="" loading="lazy">' +
                   (b.recommended ? '<span class="face-rec">推薦</span>' : '') + '</span>' +
-                  '<span class="pick-card-title">' + esc(shortTitle(b.title)) + '</span>' +
+                  '<span class="pick-card-title">' + esc(b._pickTitle || shortTitle(b.title)) + '</span>' +
                   '<span class="pick-card-meta">' + esc([b.series.title, (b.orients || []).join('/'), zoneLabel, b.planned ? '規劃中' : S.wordLabel(b.words)].filter(Boolean).join(' · ')) + '</span></button>';
               }).join('')
             : '<p class="pick-empty">這個組合沒有書，換個篩選看看。</p>') + '</div>';
