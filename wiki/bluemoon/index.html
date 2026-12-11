@@ -489,9 +489,9 @@ var routes = [
   { id: 'adel', lead: '亞德', title: '亞德路線', desc: '幽靈王子的成長與西行', color: '#2c4c70', members: ['亞德', '珞緹雅', '聖', '翼姬'] },
   { id: 'long', lead: '龍', title: '龍路線', desc: '魔界王座與花組、罪衍', color: '#7a3b33', members: ['龍', '伊芙蕾希雅', '徹', '艾歐娜'] },
   { id: 'youxi', lead: '由希', title: '由希・紫晶路線', desc: '水之都學府與聖都王室', color: '#2f5d5a', members: ['由希', '琉璃', '尤爾', '斐斯特蕾雅', '沙'] },
-  { id: 'god', lead: '', title: '重要配角・神族', desc: '含水神族', color: '#8a6d3b', members: ['希尼斯', '拉娜', '威尼爾', '亞瑟'] },
-  { id: 'demon', lead: '', title: '重要配角・魔族', desc: '魔界曼德沙家', color: '#7a3b33', members: ['星澄', '露', '優華', '新', '奈', '維亞'] },
-  { id: 'dragon', lead: '', title: '重要配角・龍族與黑森林', desc: '龍族與黑森林', color: '#2c4c70', members: ['龍刑', '龍霞', '龍翔', '溫'] },
+  { id: 'god', lead: '', title: '重要配角・神族勢力', desc: '聖法提加、水神族王室', color: '#8a6d3b', members: ['希尼斯', '拉娜', '威尼爾', '亞瑟', '優華'] },
+  { id: 'demon', lead: '', title: '重要配角・魔族勢力', desc: '魔界曼德沙家', color: '#7a3b33', members: ['星澄', '露', '新', '奈', '維亞'] },
+  { id: 'dragon', lead: '', title: '重要配角・其他未知', desc: '龍族與黑森林等半神等級存在', color: '#2c4c70', members: ['龍刑', '龍霞', '龍翔', '溫'] },
   { id: 'hidden', lead: '', title: '隱藏', desc: '', color: '#555', members: ['月'] },
   { id: 'next', lead: '', title: '子世代', desc: '後傳的新世代', color: '#4a6b8a', members: ['月凝', '瑀', '璇'] }
 ];
@@ -713,7 +713,7 @@ document.querySelectorAll('.wiki-part-imgs').forEach(function(box){
  box.appendChild(btn);show();
 });
 </script><script>
-document.querySelectorAll('h3,h2').forEach(function(h){if(['子世代','隱藏'].includes(h.textContent.trim())){var sec=h.closest('.wiki-route');if(sec&&sec.tagName!=='DETAILS'){var d=document.createElement('details');sec.parentNode.insertBefore(d,sec);var sum=document.createElement('summary');sum.textContent=h.textContent.trim();d.appendChild(sum);d.appendChild(sec);}}});
+document.querySelectorAll('h3,h2').forEach(function(h){if(['子世代','隱藏'].includes(h.textContent.trim())||h.textContent.trim().startsWith('重要配角')){var sec=h.closest('.wiki-route');if(sec&&sec.tagName!=='DETAILS'){var d=document.createElement('details');sec.parentNode.insertBefore(d,sec);var sum=document.createElement('summary');sum.textContent=h.textContent.trim();d.appendChild(sum);d.appendChild(sec);}}});
 </script><script>
 document.addEventListener('click',function(e){
  var modal=document.querySelector('.wiki-modal.open,.modal.open,[class*=modal]');
