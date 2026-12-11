@@ -672,5 +672,17 @@ document.querySelectorAll('.stage-main img').forEach(function(im){im.style.curso
  }).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+<script>
+document.querySelectorAll('.wiki-route').forEach(function(sec){
+ var h=sec.querySelector('h3');if(!h)return;var t=h.textContent.trim();
+ if(t.indexOf('重要配角')===0||t==='隱藏'||t==='子世代'){
+  var head=sec.querySelector('.wiki-route-head');if(!head||sec.dataset.done)return;sec.dataset.done='1';
+  var body=document.createElement('div');while(head.nextSibling)body.appendChild(head.nextSibling);
+  sec.appendChild(body);body.style.display='none';
+  var ind=document.createElement('span');ind.textContent='展開 ▸';ind.style.cssText='float:right;cursor:pointer';head.appendChild(ind);
+  head.style.cursor='pointer';head.addEventListener('click',function(){var o=body.style.display==='none';body.style.display=o?'':'none';ind.textContent=o?'收合 ▾':'展開 ▸';});
+ }
+});
+</script>
 </body>
 </html>
