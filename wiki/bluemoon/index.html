@@ -262,6 +262,10 @@ details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:
 .wiki-cp-section .stage-thumb span{padding:.35rem .1rem .15rem;font-size:.78rem}
 .wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent)}
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
+.wiki-route-summary{list-style:none;cursor:pointer;margin-top:1.6rem;position:relative}
+.wiki-route-summary::-webkit-details-marker{display:none}
+.wiki-route-summary .wiki-route-head{padding-right:5.5rem}
+.route-expand{position:absolute;right:1rem;top:50%;transform:translateY(-50%);font-size:.85rem;opacity:.7}
 </style>
 </head>
 <body class="wiki-page">
@@ -752,7 +756,7 @@ document.querySelectorAll('.wiki-part-imgs').forEach(function(box){
  box.appendChild(btn);show();
 });
 </script><script>
-document.querySelectorAll('h3,h2').forEach(function(h){if(['子世代','隱藏'].includes(h.textContent.trim())||h.textContent.trim().startsWith('重要配角')){var sec=h.closest('.wiki-route');if(sec&&sec.tagName!=='DETAILS'){var d=document.createElement('details');sec.parentNode.insertBefore(d,sec);var sum=document.createElement('summary');sum.textContent=h.textContent.trim();d.appendChild(sum);d.appendChild(sec);}}});
+document.querySelectorAll('h3,h2').forEach(function(h){if(['子世代','隱藏'].includes(h.textContent.trim())||h.textContent.trim().startsWith('重要配角')){var sec=h.closest('.wiki-route');if(sec&&sec.tagName!=='DETAILS'){var d=document.createElement('details');sec.parentNode.insertBefore(d,sec);var sum=document.createElement('summary');sum.className='wiki-route-summary';var head=sec.querySelector('.wiki-route-head');if(head){sum.appendChild(head.cloneNode(true));head.style.display='none';}else{sum.textContent=h.textContent.trim();}var ind=document.createElement('span');ind.className='route-expand';ind.textContent='展開 ▸';sum.appendChild(ind);d.appendChild(sum);d.appendChild(sec);d.addEventListener('toggle',function(){ind.textContent=d.open?'收合 ▾':'展開 ▸';});}}});
 </script><script>
 document.addEventListener('click',function(e){
  var modal=document.querySelector('.wiki-modal.open,.modal.open,[class*=modal]');
