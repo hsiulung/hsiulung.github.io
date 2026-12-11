@@ -46,14 +46,7 @@
 .note-wall{position:relative;padding:1.1rem 1rem 1rem;border-radius:10px;background:linear-gradient(160deg,rgba(107,79,53,.14),rgba(107,79,53,.05)),repeating-linear-gradient(0deg,transparent 0 26px,rgba(107,79,53,.06) 26px 27px);border:1px solid rgba(107,79,53,.25);box-shadow:inset 0 0 0 4px rgba(255,255,255,.12),0 10px 24px rgba(36,32,28,.14)}
 .note-wall h2{font-family:"Noto Serif TC",serif;font-size:1.15rem;margin:.1rem 0 .9rem;letter-spacing:.08em}
 /* OK 圓形印章：蓋在日期下方左側留白，老師／會計蓋章感，不壓篇名 */
-.ok-mark{position:absolute;left:.55rem;top:2.45rem;z-index:4;width:2.65rem;height:2.65rem;display:grid;place-items:center;border:3px solid rgba(192,57,43,.88);border-radius:50%;color:rgba(192,57,43,.92);font-family:"Iansui","PingFang TC","Microsoft JhengHei",sans-serif;font-size:1.05rem;font-weight:700;letter-spacing:.05em;line-height:1;transform:rotate(-13deg);opacity:.92;mix-blend-mode:multiply;pointer-events:none;text-shadow:0 0 1px rgba(192,57,43,.5)}
-.note-wall .news-list li>span{display:block;margin-left:3.15rem}
-.note-wall .news-list time{margin-left:3.15rem}
-.ok-mark::after{content:"";position:absolute;inset:3px;border:1.6px solid rgba(192,57,43,.62);border-radius:50%}
-:root[data-theme="dark"] .ok-mark{mix-blend-mode:normal;color:#d94f3d;border-color:rgba(217,79,61,.9)}
-:root[data-theme="dark"] .ok-mark::after{border-color:rgba(217,79,61,.65)}
-@media(max-width:700px){.ok-mark{width:2.3rem;height:2.3rem;font-size:.92rem;left:.45rem;top:2.5rem}.note-wall .news-list li>span,.note-wall .news-list time{margin-left:2.75rem}}
-.note-wall .news-list{list-style:none;margin:.35rem 0 0;padding:.35rem 0 0}
+:root[data-theme="dark"] :root[data-theme="dark"] .note-wall .news-list{list-style:none;margin:.35rem 0 0;padding:.35rem 0 0}
 .note-wall .news-list li{display:block;box-sizing:border-box;position:relative;width:97%;background:repeating-linear-gradient(0deg,transparent 0 25px,rgba(122,92,46,.20) 25px 26px),linear-gradient(175deg,#fff8dc,#f7e9b8);background-position:0 8px,0 0;color:#3a3122;padding:1.05rem 1.15rem 1.25rem .9rem;border-radius:2px;box-shadow:0 7px 14px rgba(36,32,28,.22),inset 0 14px 0 rgba(201,162,39,.14);transform:rotate(-1.4deg);font-size:.9rem;line-height:26px;transition:transform .2s ease,box-shadow .2s ease}
 .note-wall .news-list li+li{margin-top:-14px}
 .note-wall .news-list li:nth-child(1){z-index:1}
@@ -303,15 +296,6 @@
         });
         return out;
       }
-      function stampify() {
-        document.querySelectorAll('#news-list li').forEach(function (li) {
-          if (li.querySelector('.ok-mark')) return;
-          var m = document.createElement('span');
-          m.className = 'ok-mark'; m.setAttribute('aria-hidden', 'true'); m.textContent = 'OK';
-          li.appendChild(m);
-        });
-      }
-      stampify();
       Promise.all(TABS.map(function (tab) {
         return fetch('https://docs.google.com/spreadsheets/d/' + SHEET_ID + '/gviz/tq?tqx=out:json&sheet=' + encodeURIComponent(tab))
           .then(function (r) { return r.text(); })
@@ -333,7 +317,6 @@
           var y = x.date.getFullYear(), mo = x.date.getMonth() + 1;
           return '<li><time datetime="' + y + '-' + (mo < 10 ? '0' : '') + mo + '">' + y + '年' + mo + '月</time><span>' + esc(x.title) + '</span></li>';
         }).join('');
-        stampify();
       }).catch(function () {});
     })();
   </script>
