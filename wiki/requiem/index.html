@@ -773,5 +773,21 @@ body .stage-tabs .stage-tab.on,body .wiki-cp-section .stage-tabs .stage-tab.on{b
 .wiki-variant[data-stages] .stage-thumb img{width:100%;height:auto;aspect-ratio:auto;object-fit:contain;max-height:780px}
 }
 </style>
+<style>
+.wiki-variant[data-stages]{display:block}
+.wiki-variant[data-stages] .stage-main{display:none!important}
+.wiki-variant[data-stages] .stage-thumbs{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.wiki-variant[data-stages] .stage-thumb img{width:100%;height:280px;object-fit:cover;object-position:top}
+</style>
+</body><script>
+document.addEventListener('click',function(e){
+ var th=e.target.closest('.stage-thumb');if(!th)return;
+ var img=th.querySelector('img');if(!img)return;
+ var box=document.getElementById('img-lightbox');if(!box)return;
+ box.querySelector('img').src=img.src;
+ box.querySelector('figcaption').textContent=th.textContent.trim();
+ box.hidden=false;
+});
+</script>
 </body>
 </html>
