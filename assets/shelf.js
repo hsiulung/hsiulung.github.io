@@ -431,7 +431,7 @@
         '系列 ' + String(s.status || '').split('・')[0]].join(' · ');
       return '<div class="detail-layout"' + (logoSrc ? ' style="--detail-bg:url(' + esc(logoSrc) + ')"' : '') + '>' +
         '<aside class="detail-side">' +
-          '<div class="cover' + (b.cover ? ' has-subcover' : '') + '">' + (detailCoverFile ? '<img src="' + esc(COVER_DIR + (s.cover || detailCoverFile)) + '" data-hover="' + esc(COVER_DIR + detailCoverFile) + '" alt="' + esc(detailCoverTitle) + ' 精裝書封">' : spineHtml(b, '', true).replace(/<button/, '<div').replace(/<\/button>$/, '</div>')) + '</div>' +
+          '<div class="cover' + (b.cover ? ' has-subcover' : '') + '">' + (detailCoverFile ? '<img src="' + esc(COVER_DIR + (s.cover || detailCoverFile)) + '" data-hover="' + esc(COVER_DIR + detailCoverFile) + '" alt="' + esc(detailCoverTitle) + ' 精裝書封" onerror="this.onerror=null;this.src=\'' + COVER_DIR + 'cover-placeholder.svg\'">' : spineHtml(b, '', true).replace(/<button/, '<div').replace(/<\/button>$/, '</div>')) + '</div>' +
           '<div class="detail-actions detail-side-actions">' +
             linkBtn(b.penana, b.penana && b.penana.indexOf('hackmd.io') >= 0 ? 'HackMD 古文目錄' : 'Penana 閱讀', 'Penana｜尚未上架', true) +
             linkBtn(b.ebook, 'Readmoo 電子書', '電子書｜尚未上架', false) +
@@ -463,8 +463,8 @@
             : '') +
           detailCastHtml(b) +
           '<div class="detail-nav">' +
-            (prev ? '<button class="btn-outline" type="button" data-book="' + esc(prev.id) + '">← 上一冊</button>' : '<span></span>') +
-            (next ? '<button class="btn-outline" type="button" data-book="' + esc(next.id) + '">下一冊 →</button>' : '<span></span>') +
+            (prev ? '<button class="pn-card pn-prev" type="button" data-book="' + esc(prev.id) + '"><img src="' + esc(COVER_DIR + (prev.cover || s.cover)) + '" alt="" loading="lazy"><span class="pn-text"><small>← 上一冊</small><strong>' + esc(prev.title) + '</strong></span></button>' : '<span></span>') +
+            (next ? '<button class="pn-card pn-next" type="button" data-book="' + esc(next.id) + '"><span class="pn-text"><small>下一冊 →</small><strong>' + esc(next.title) + '</strong></span><img src="' + esc(COVER_DIR + (next.cover || s.cover)) + '" alt="" loading="lazy"></button>' : '<span></span>') +
           '</div>' +
         '</div></div>';
     }

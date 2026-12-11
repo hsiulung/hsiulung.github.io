@@ -1645,3 +1645,11 @@ a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:
 .news-list li{display:flex;gap:1rem;padding:.55rem 0;border-bottom:1px dashed var(--border,#ddd)}
 .news-list time{font-family:var(--font-serif,serif);opacity:.65;white-space:nowrap}
 .home-quote{font-family:var(--font-serif,serif);font-size:1.05rem;line-height:1.9;margin:1rem 0;padding:.8rem 1.1rem;border-left:3px solid var(--accent,#8a3b36);opacity:.9}
+.detail-side .cover img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block;border-radius:8px}
+.pn-card{display:flex;align-items:center;gap:.8rem;padding:.6rem .9rem;border:1px solid var(--border,#ddd);border-radius:12px;background:transparent;cursor:pointer;text-align:left;max-width:46%}
+.pn-card:hover{border-color:var(--accent,#8a3b36);transform:translateY(-1px)}
+.pn-card img{width:42px;aspect-ratio:2/3;object-fit:cover;border-radius:4px}
+.pn-next{margin-left:auto;text-align:right}
+.pn-text{display:flex;flex-direction:column;gap:.15rem}
+.pn-text small{opacity:.6}
+.pn-text strong{font-family:var(--font-serif,serif)}
