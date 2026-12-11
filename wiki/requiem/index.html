@@ -673,5 +673,33 @@ document.addEventListener('keydown',function(e){
  });
 });
 document.querySelectorAll('.stage-main img').forEach(function(im){im.style.cursor='pointer';im.onclick=function(){var r=im.closest('.wiki-variant');var b=r&&r.querySelector('[data-stage-next]');if(b)b.click();};});
-</script></body>
+</script><script>
+(function(){
+ var works=null;
+ fetch('../../content/works.md').then(function(r){return r.text()}).then(function(md){
+  works=[];var title='',id='';
+  md.split('\n').forEach(function(line){
+   var m=line.match(/^###\s+(.+)$/);if(m){title=m[1].trim();id='';return;}
+   var i=line.match(/^- id: (\S+)/);if(i)id=i[1];
+   var g=line.match(/^- 角色組: (.+)$/);
+   if(g&&title&&id)works.push({title:title,id:id,group:g[1]});
+  });
+ }).catch(function(){});
+ new MutationObserver(function(){
+  var box=document.querySelector('.char-detail,.wiki-char-detail');if(!box||box.querySelector('.char-pn'))return;
+  var h=box.querySelector('h2,h3');if(!h||typeof WIKI_CHARACTERS==='undefined')return;
+  var name=h.textContent.replace(/（.*?）/g,'').trim().split('．')[0];
+  var i=WIKI_CHARACTERS.findIndex(function(c){return c.name===name});if(i<0)return;
+  var prev=WIKI_CHARACTERS[(i-1+WIKI_CHARACTERS.length)%WIKI_CHARACTERS.length];
+  var next=WIKI_CHARACTERS[(i+1)%WIKI_CHARACTERS.length];
+  var div=document.createElement('div');div.className='char-pn';
+  div.innerHTML='<button type="button" class="pn-card" data-goto="'+prev.name+'"><img src="'+prev.img+'" alt=""><span>← 上一位<br><strong>'+prev.name+'</strong></span></button><button type="button" class="pn-card" data-goto="'+next.name+'"><span>下一位 →<br><strong>'+next.name+'</strong></span><img src="'+next.img+'" alt=""></button>';
+  div.addEventListener('click',function(e){var b=e.target.closest('[data-goto]');if(!b)return;var t=b.getAttribute('data-goto');var cards=[].slice.call(document.querySelectorAll('[data-char],.wiki-card'));var el=cards.find(function(c){return (c.getAttribute('data-char')||'')===t||c.textContent.includes(t)});if(el)el.click();});
+  box.appendChild(div);
+  if(works){var list=works.filter(function(w){return w.group.indexOf(name)>=0});
+   if(list.length){var w=document.createElement('div');w.className='char-works';w.innerHTML='<h4>主角作品</h4>'+list.map(function(x){return '<a href="../../shelf/#b='+x.id+'">'+x.title+'</a>'}).join('');box.appendChild(w);}}
+ }).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+</body>
 </html>
