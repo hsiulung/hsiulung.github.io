@@ -38,7 +38,7 @@
 - 推薦: 是
 - 分級:
 - Penana: https://www.penana.com/story/57914/藍月傳說-遲暮的獅子-長篇-輕小說
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 十五年前，聖女伊芙蕾希雅的長子，帶著象徵魔族原罪的黑髮降生。作為神與魔的禁忌結晶，亞德從小就被幽禁在王宮最深處的高塔中，成為一個連存在都被抹煞的「幽靈王子」。
 
@@ -65,7 +65,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/57914/藍月傳說-遲暮的獅子-長篇-輕小說
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 高塔裡隱姓埋名的黑髮少年迎來十五歲成年禮夜，一對耳飾落地、神都風雨欲來，推開五界史詩的序幕。
 
@@ -81,7 +81,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/57914/藍月傳說-遲暮的獅子-長篇-輕小說
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 離開聖法提加後的首次遠行，少年與學者深入北方商都與黑森林邊界；另一端，高塔之外的銀光與赤蝶也在暗影中交會。
 
@@ -97,7 +97,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/57914/藍月傳說-遲暮的獅子-長篇-輕小說
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 北境礦坑異變撼動邊城，塵封數十年的聖女往事初露端倪；一行人跨越空中港與水晶階梯，正式踏入海底之都歐蘭諾。
 
@@ -114,7 +114,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/57914/藍月傳說-遲暮的獅子-長篇-輕小說
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 藍幕籠罩的水底學府開學，神族、魔族與龍族少年首度同堂修業，並結伴走出大圖書館展開冒險者公會實戰。
 
@@ -131,7 +131,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/57914/藍月傳說-遲暮的獅子-長篇-輕小說
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 寒冬舞會與古代術式齊至，少年在璀璨燈火下做出不再受制於人的抉擇，也迎來青春學園最暖心的日常插曲。
 
@@ -148,7 +148,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/57914/藍月傳說-遲暮的獅子-長篇-輕小說
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 冬日遠征遭遇凌駕五界的黑麟存在，水之都同時面對暗影窺伺與結界震盪，藍花綻放之際少年少女各顯鋒芒。
 
@@ -165,7 +165,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/57914/藍月傳說-遲暮的獅子-長篇-輕小說
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 水玫瑰盛開的蘭茵祭夜裡，大圖書館與舞會長廊悄然浮現不速之客，跨越十餘年的陳年往事在華爾滋與星光間交織。
 
@@ -182,7 +182,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/57914/藍月傳說-遲暮的獅子-長篇-輕小說
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 初冬突如其來的古獸災潮席捲黑森林與水之都，昔日在學園並肩的年輕世代首度挺身而出，直面失控的古老威脅。
 
@@ -199,7 +199,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/57914/藍月傳說-遲暮的獅子-長篇-輕小說
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 災厄過後輿論四起，年少代理掌權者在風暴中挺直脊樑，於慶生宴上促成跨界盟約，點燃重整秩序的火種。
 
@@ -216,7 +216,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/57914/藍月傳說-遲暮的獅子-長篇-輕小說
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 改革派與守舊勢力於大聖堂正面交鋒；水之都歲月步入尾聲，眾人整裝集結，準備展開返回故土的遠航。
 
@@ -233,7 +233,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/57914/藍月傳說-遲暮的獅子-長篇-輕小說
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 飛空艇群重返聖法提加，舊世代的漫長歲月緩緩謝幕；新封公爵領地「奧羅拉」於邊境升起旗幟，開啟全新篇章。
 
@@ -250,7 +250,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/57914/藍月傳說-遲暮的獅子-長篇-輕小說
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 整軍經武、商會結盟與海港新城興建齊頭並進，公爵領地在晨光與盛典中逐步展現足以撼動列國的新興氣象。
 
@@ -267,7 +267,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/57914/藍月傳說-遲暮的獅子-長篇-輕小說
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 新都動工觸動深淵海霧反撲，初冬異獸大舉壓境；遠在黑森林深處的古老秘境亦悄然敞開，引出神代遺落的線索。
 
@@ -284,7 +284,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/57914/藍月傳說-遲暮的獅子-長篇-輕小說
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 內政塵埃落定、新世代各自踏上道路，少年在王座廳告別東方故土，乘著西風前往素未謀面的魔族大陸。
 
@@ -301,7 +301,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/57914/藍月傳說-遲暮的獅子-長篇-輕小說
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 橫渡魔界前線踏入迷霧之都滄雨，暗巷情報網暗流湧動，匯聚五界強者的魔族武鬥祭於雷霆與歡呼間全面點燃。
 
@@ -318,7 +318,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/57914/藍月傳說-遲暮的獅子-長篇-輕小說
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 混沌與神聖於極境交鋒，東西兩大陸的百年隔閡迎來歷史性轉折，魔都王座亦在霜雪與靜夜中迎向時代交替。
 
@@ -335,7 +335,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/57914/藍月傳說-遲暮的獅子-長篇-輕小說
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 橫跨五界的最終風暴降臨黑森林深處，所有跨越千年的執念、誓約與祈願匯聚於終章，為藍月紀元寫下圓滿句點。
 
@@ -353,7 +353,7 @@
 - 推薦: 是
 - 分級:
 - Penana:
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 五界初開的神話年代，光與暗在古戰場締結千日之約。可當獨立神話短篇讀。
 
@@ -373,7 +373,7 @@
 - 分級:
 - Penana: https://www.penana.com/story/58457/初雪消融之夏-bg-藍月外傳-由希-完結
 - Penana目錄: おやすみなさい=https://www.penana.com/story/58457/初雪消融之夏-bg-藍月外傳-由希-完結/issue/3 | お誕生日おめでとう=https://www.penana.com/story/58457/初雪消融之夏-bg-藍月外傳-由希-完結/issue/8 | ユキが見たい=https://www.penana.com/story/58457/初雪消融之夏-bg-藍月外傳-由希-完結/issue/12 | 希望に満ちた薔薇色の夢=https://www.penana.com/story/58457/初雪消融之夏-bg-藍月外傳-由希-完結/issue/18 | 青色のルリ姫=https://www.penana.com/story/58457/初雪消融之夏-bg-藍月外傳-由希-完結/issue/31 | 某日的雨與雪=https://www.penana.com/story/58457/初雪消融之夏-bg-藍月外傳-由希-完結/issue/36 | 於君身側=https://www.penana.com/story/58457/初雪消融之夏-bg-藍月外傳-由希-完結/issue/41 | 囚鳥之夢=https://www.penana.com/story/58457/初雪消融之夏-bg-藍月外傳-由希-完結/issue/45 | 再會不會=https://www.penana.com/story/58457/初雪消融之夏-bg-藍月外傳-由希-完結/issue/46 | The Master of Fire=https://www.penana.com/story/58457/初雪消融之夏-bg-藍月外傳-由希-完結/issue/50 | 神代物語（尤爾IF路線）=https://www.penana.com/story/58457/初雪消融之夏-bg-藍月外傳-由希-完結/issue/54
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 這場婚姻對由希而言，是一個天才學習成為普通人的實驗。
 
@@ -397,7 +397,7 @@
 - 分級: R18
 - Penana: https://www.penana.com/story/58146/罪詠-bl-父子-藍月前傳-龍-徹-完結
 - Penana目錄: 罪詠（本篇）=https://www.penana.com/story/58146/罪詠-bl-父子-藍月前傳-龍-徹-完結/issue/3 | 番外1・深淵的凝視=https://www.penana.com/story/58146/罪詠-bl-父子-藍月前傳-龍-徹-完結/issue/28 | 闇之華=https://www.penana.com/story/58146/罪詠-bl-父子-藍月前傳-龍-徹-完結/issue/32 | 犬與貓=https://www.penana.com/story/58146/罪詠-bl-父子-藍月前傳-龍-徹-完結/issue/35 | 罪衍・片刻休息=https://www.penana.com/story/58146/罪詠-bl-父子-藍月前傳-龍-徹-完結/issue/36 | 罪衍・引誘=https://www.penana.com/story/58146/罪詠-bl-父子-藍月前傳-龍-徹-完結/issue/43 | 罪衍・帝國之花的餘香=https://www.penana.com/story/58146/罪詠-bl-父子-藍月前傳-龍-徹-完結/issue/47
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 **「既然無法在天堂生存，那就親手打造只屬於我們的地獄」**
 
@@ -421,7 +421,7 @@
 - 分級:
 - Penana: https://www.penana.com/story/177288/女武神的黑玫瑰-bg-r18-藍月前傳-龍-伊芙-完結
 - Penana目錄: 女武神的黑玫瑰（本篇）=https://www.penana.com/story/177288/女武神的黑玫瑰-bg-r18-藍月前傳-龍-伊芙-完結/issue/2 | 夢魘=https://www.penana.com/story/177288/女武神的黑玫瑰-bg-r18-藍月前傳-龍-伊芙-完結/issue/41 | 年少=https://www.penana.com/story/177288/女武神的黑玫瑰-bg-r18-藍月前傳-龍-伊芙-完結/issue/42 | 在晨曦中等待=https://www.penana.com/story/177288/女武神的黑玫瑰-bg-r18-藍月前傳-龍-伊芙-完結/issue/44
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 東方神族聖女伊芙蕾希雅赴魔都武鬥祭的過往篇，與年輕時的龍並肩同行，另收錄〈花組・在晨曦中等待〉、〈年少〉與〈夢靨〉等花組短篇（接續同角色組之《後傳 03｜花組後傳》）。
 
@@ -441,7 +441,7 @@
 - 分級:
 - Penana: https://www.penana.com/story/93712/藍月後傳-bg-gl-bl短篇集-完結
 - Penana目錄: 異端精靈與無名龍王=https://www.penana.com/story/93712/藍月後傳-bg-gl-bl短篇集-完結/issue/2 | 此愛異端=https://www.penana.com/story/93712/藍月後傳-bg-gl-bl短篇集-完結/issue/10
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 銀髮紫眸的精靈族少女與龍王相遇——背負血荊棘詛咒的精靈少女艾歐娜，遇見在夜色中守候的無名龍王（收錄〈異端的精靈與無名龍王〉與〈此愛異端〉，可完全獨立閱讀的 GL 百合治癒中篇）。
 
@@ -460,7 +460,7 @@
 - 狀態: 規劃中
 - 分級:
 - Penana: https://www.penana.com/story/93712/藍月後傳-bg-gl-bl短篇集-完結
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 規劃中的雲海重聚後傳：多年之後昔日少年們褪去戰袍把酒話家常（預計擴寫定稿）。
 
@@ -479,7 +479,7 @@
 - 分級:
 - Penana: https://www.penana.com/story/177288/女武神的黑玫瑰-bg-r18-藍月前傳-龍-伊芙-完結
 - Penana目錄: 魔王陛下的休息日=https://www.penana.com/story/177288/女武神的黑玫瑰-bg-r18-藍月前傳-龍-伊芙-完結/issue/34 | 聖女大人的煩惱=https://www.penana.com/story/177288/女武神的黑玫瑰-bg-r18-藍月前傳-龍-伊芙-完結/issue/39 | 騎士團長的勳章=https://www.penana.com/story/177288/女武神的黑玫瑰-bg-r18-藍月前傳-龍-伊芙-完結/issue/43
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 和平之後龍與伊芙蕾希雅（花組）一家的溫馨日常合輯，收錄魔王被兒子帶出皇宮逃班的〈魔王陛下的休息日〉、〈聖女大人的煩惱〉，以及女騎士羅莎琳視角的〈騎士團長的勳章〉與〈魔王陛下的未婚妻〉（前篇見《外傳 03｜女武神的黑玫瑰》）。
 
@@ -499,7 +499,7 @@
 - 分級:
 - Penana: https://www.penana.com/story/93712/藍月後傳-bg-gl-bl短篇集-完結
 - Penana目錄: 常悠的龍妃大人=https://www.penana.com/story/93712/藍月後傳-bg-gl-bl短篇集-完結/issue/18 | 常悠龍妃的睡眠=https://www.penana.com/story/93712/藍月後傳-bg-gl-bl短篇集-完結/issue/23 | 溫柔地捕獲龍的方法=https://www.penana.com/story/57914/藍月傳說-遲暮的獅子-長篇-輕小說/issue/392
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 龍組（亞德 & 珞緹雅），成為龍妃的珞緹雅在常悠快樂築巢、到處亂跑的婚後日常。收錄〈常悠的龍妃大人〉、〈常悠龍妃的睡眠〉與〈溫柔地捕獲龍的方法〉。
 
@@ -519,7 +519,7 @@
 - 分級:
 - Penana: https://www.penana.com/story/93712/藍月後傳-bg-gl-bl短篇集-完結
 - Penana目錄: 神之子的戀愛學分=https://www.penana.com/story/93712/藍月後傳-bg-gl-bl短篇集-完結/issue/29 | 神之子來自深淵=https://www.penana.com/story/93712/藍月後傳-bg-gl-bl短篇集-完結/issue/32
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 非人（聖 & 翼姬）的戀愛路線，包含翼姬主線以及完結後的後傳日常；收錄〈神之子的戀愛學分〉與〈神之子來自深淵〉等短篇。
 
@@ -537,7 +537,7 @@
 - 狀態: 規劃中
 - 分級:
 - Penana: https://www.penana.com/story/93712/藍月後傳-bg-gl-bl短篇集-完結
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 非人組後傳企劃（規劃中）：聖王「聖」、翼姬與黑森林女巫一線的後續日常小品。
 
@@ -556,7 +556,7 @@
 - 分級:
 - Penana: https://www.penana.com/story/93712/藍月後傳-bg-gl-bl短篇集-完結
 - Penana目錄: 貓的迷途=https://www.penana.com/story/93712/藍月後傳-bg-gl-bl短篇集-完結/issue/36
-- 電子書:
+- 電子書: https://readmoo.com/installment/16784
 
 時間在《罪詠》結束後，龍化身為「廷」，在滄雨的酒店遇見了流浪的藝術家弗羅多。（BL 單戀短篇後傳）
 
@@ -585,7 +585,7 @@
 - 推薦: 是
 - 分級:
 - Penana: https://www.penana.com/story/102449/南都冒險譚-精靈-魔女與菜鳥的冒險日常
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 **【曼德爾線】**
 出身黑街的十歲少年曼德爾，接下刺殺女帝瑟爾芬的任務。行動毫無懸念地失敗了，結局卻出乎意料——「想要死，或者想知道真相再死？」選擇活命的他，竟被賜姓「梅勒迪斯」成為女帝養子。從認字、學魔法開始，這隻黑街幼鼠在鋼鐵城堡裡步步成長，迎向與舊王族繼承人的副王之爭——
@@ -611,7 +611,7 @@
 - 推薦: 是
 - 分級:
 - Penana: https://www.penana.com/story/102449/南都冒險譚-精靈-魔女與菜鳥的冒險日常/issue/3
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 菜鳥冒險者克洛托撿到了個弱小的黏液狀魔物。隨著時間經過，他發現這黏液狀的東西彷彿……可以溝通？會做家事？甚至，能在遭遇盜賊時把敵人釘在牆上？
 
@@ -629,7 +629,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/102449/南都冒險譚-精靈-魔女與菜鳥的冒險日常/issue/62
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 出身黑街的十歲少年曼德爾，接下刺殺女帝瑟爾芬的任務。行動毫無懸念地失敗了，結局卻出乎意料——「想要死，或者想知道真相再死？」
 
@@ -647,7 +647,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/102449/南都冒險譚-精靈-魔女與菜鳥的冒險日常
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 神兵苑學園同居磨合期，「伊文八他二」在魔藥料理創業路上雞飛狗跳卻漸生默契。
 
@@ -663,7 +663,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/102449/南都冒險譚-精靈-魔女與菜鳥的冒險日常
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 赴南疆面對邊境災禍與古老陰謀，昔日互虧的青梅竹馬成為彼此最可靠的後盾。
 
@@ -679,7 +679,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/102449/南都冒險譚-精靈-魔女與菜鳥的冒險日常
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 歷經成長後的重逢、解開心結與攜手守護南都的本傳第一部完結篇。
 
@@ -696,7 +696,7 @@
 - 狀態: 規劃中
 - 分級:
 - Penana: https://www.penana.com/story/102449/南都冒險譚-精靈-魔女與菜鳥的冒險日常
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 南都・黑街二部曲上冊（規劃中）：將視角深入地下黑街與夜晚勢力的全新續篇。
 
@@ -713,7 +713,7 @@
 - 狀態: 規劃中
 - 分級:
 - Penana: https://www.penana.com/story/102449/南都冒險譚-精靈-魔女與菜鳥的冒險日常
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 南都・黑街二部曲下冊（規劃中）：接續《囚徒十三》的黑街主線完結篇。
 
@@ -728,7 +728,7 @@
 - 推薦: 否
 - 分級: R18
 - Penana: https://www.penana.com/story/102449/南都冒險譚-精靈-魔女與菜鳥的冒險日常
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 寒冬長夜的情感補間篇，只屬於兩人的安眠時光。
 
@@ -743,7 +743,7 @@
 - 推薦: 是
 - 分級:
 - Penana: https://www.penana.com/story/102449/南都冒險譚-精靈-魔女與菜鳥的冒險日常
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 少年曼德爾以實力與信任收服艾妲與可麗、組成冒險小隊。純冒險組隊篇，南都入門首推。
 
@@ -758,7 +758,7 @@
 - 推薦: 否
 - 分級: R18
 - Penana: https://www.penana.com/story/102449/南都冒險譚-精靈-魔女與菜鳥的冒險日常
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 銜接本傳轉折的補篇，兩人徹底敞開心扉的關鍵三天。
 
@@ -773,7 +773,7 @@
 - 推薦: 是
 - 分級:
 - Penana: https://www.penana.com/story/102449/南都冒險譚-精靈-魔女與菜鳥的冒險日常
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 黑街之主諾姆・萊茵斯的往事，地下街秩序如何建立。
 
@@ -788,7 +788,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/102449/南都冒險譚-精靈-魔女與菜鳥的冒險日常
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 騎士團長裘達斯・賽西亞的回憶，補完副王之爭與戰友間的忠義。
 
@@ -804,7 +804,7 @@
 - 狀態: 規劃中
 - 分級:
 - Penana: https://www.penana.com/story/102449/南都冒險譚-精靈-魔女與菜鳥的冒險日常
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 南都 00《前傳》規劃中：追溯五都建立與風之精靈女王年代的起源篇章。
 
@@ -820,7 +820,7 @@
 - 狀態: 規劃中
 - 分級:
 - Penana: https://www.penana.com/story/102449/南都冒險譚-精靈-魔女與菜鳥的冒險日常
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 妮娜外傳（規劃中）：地下黑街暗影裡向陽而生的女孩故事。
 
@@ -836,7 +836,7 @@
 - 狀態: 規劃中
 - 分級: R18
 - Penana: https://www.penana.com/story/102449/南都冒險譚-精靈-魔女與菜鳥的冒險日常
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 南都 07《外傳》規劃中（R18）。
 
@@ -852,7 +852,7 @@
 - 狀態: 規劃中
 - 分級: R18
 - Penana: https://www.penana.com/story/102449/南都冒險譚-精靈-魔女與菜鳥的冒險日常
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 黑街角色外傳（規劃中）：黑主夫人塔塔妮掌權與地下黑街往事（R18）。
 
@@ -868,7 +868,7 @@
 - 狀態: 規劃中
 - 分級: R18
 - Penana: https://www.penana.com/story/102449/南都冒險譚-精靈-魔女與菜鳥的冒險日常
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 南都 R18 後傳合集（規劃中）：婚後與和平歲月的甜膩外傳集。
 
@@ -897,7 +897,7 @@
 - 推薦: 是
 - 分級:
 - Penana:
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 學院實習少女芙妮塔來到新都戴爾城，跟著怪人偶師伊羅處理失控人偶的委託，一步步走進十年前帝都滅亡的謎團。
 
@@ -917,7 +917,7 @@
 - 推薦: 否
 - 分級:
 - Penana:
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 德曼學院實習少女芙妮塔來到新都戴爾城，認識怪人「人偶王子」伊羅與午後才會出現的茉莉。
 
@@ -932,7 +932,7 @@
 - 推薦: 否
 - 分級:
 - Penana:
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 失控人偶委託接連浮現，一行人動身前往十年前封閉的舊帝都尋找線索。
 
@@ -947,7 +947,7 @@
 - 推薦: 否
 - 分級:
 - Penana:
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 第一部事件落幕後的各自遠行，從人偶倫理爭議帶出更深層的帝國過往。
 
@@ -962,7 +962,7 @@
 - 推薦: 否
 - 分級:
 - Penana:
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 舊日案卷與百年謎團逐一解開，見證眾人在漫長冬季中做出的抉擇。
 
@@ -977,7 +977,7 @@
 - 推薦: 是
 - 分級:
 - Penana:
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 冰山旅者與活力少女的東方港都之旅，不同壽命的兩人如何相伴。高甜慢熱，推薦獨立試讀。
 
@@ -993,7 +993,7 @@
 - 推薦: 是
 - 分級:
 - Penana:
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 番外合輯：室友旁觀側寫、夏宴日常〈漂萍〉與多年後的〈歲歲年年〉等八篇。
 
@@ -1164,7 +1164,7 @@
 - 分級:
 - Penana: https://www.penana.com/story/212394/籠中鳥cageling-bl-坎提西諾爾系列-完結
 - Penana目錄: 坎提01・籠中鳥 Cageling=https://www.penana.com/story/212394/籠中鳥cageling-bl-坎提西諾爾系列-完結/issue/2 | 坎提02・雪櫻=https://www.penana.com/story/214473/雪櫻-canary-bg-坎提西諾爾系列-完結/issue/2 | 坎提03・Canary=https://www.penana.com/story/214473/雪櫻-canary-bg-坎提西諾爾系列-完結/issue/40
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 - **坎提 01｜Cageling 籠中鳥**（BL．換攻・約 5–10 萬字）：魔族毒師森遇上神族完美繼承人亞爾弗列德
 - **坎提 02｜雪櫻 Out of Cage**（BG・乙女向・約 5–10 萬字）：名門西格家族新任女家主雅蒂絲
@@ -1182,7 +1182,7 @@
 - 分級:
 - Penana: https://www.penana.com/story/212394/籠中鳥cageling-bl-坎提西諾爾系列-完結
 - Penana目錄: 籠中鳥（本篇）=https://www.penana.com/story/212394/籠中鳥cageling-bl-坎提西諾爾系列-完結/issue/2 | 番外・カナリア=https://www.penana.com/story/212394/籠中鳥cageling-bl-坎提西諾爾系列-完結/issue/25
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 **BL．換攻．神族貴族 ✕ 魔族毒師．約 5–10 萬字（本篇約 6 萬字＋外傳約 2 萬字）**
 
@@ -1199,7 +1199,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/214473/雪櫻-canary-bg-坎提西諾爾系列-完結/issue/2
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 她曾是備受兄長保護的私生女，如今卻被迫接下重擔，成為名門西格家族的新任家主。在這冰冷天堂般的貴族社交圈裡，她戴上從容優雅的面具，將自己關入名為責任的鳥籠……
 
@@ -1216,7 +1216,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/214473/雪櫻-canary-bg-坎提西諾爾系列-完結/issue/40
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 第三部（BG）：成名後的女伯爵重返舊地，在舊日棋局與真心相待之間選擇真正的自由。
 
@@ -1232,7 +1232,7 @@
 - 推薦: 否
 - 分級:
 - Penana: https://www.penana.com/story/212394/籠中鳥cageling-bl-坎提西諾爾系列-完結/issue/24
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 補齊第一部未明說的獄中獨白與前代騎士側影（約 1–3 萬字）。
 
@@ -1249,7 +1249,7 @@
 - 分級:
 - Penana: https://www.penana.com/story/212394/籠中鳥cageling-bl-坎提西諾爾系列-完結/issue/26
 - Penana目錄: 戀愛中毒=https://www.penana.com/story/212394/籠中鳥cageling-bl-坎提西諾爾系列-完結/issue/26 | 黑貓的憂鬱=https://www.penana.com/story/214473/雪櫻-canary-bg-坎提西諾爾系列-完結/issue/31
-- 電子書:
+- 電子書: https://readmoo.com/contributor/46532
 
 精靈醋王的內心日誌，配上千年黑貓的毒舌吐槽。輕鬆短篇推薦試讀。
 
