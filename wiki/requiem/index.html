@@ -262,6 +262,13 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
 </style>
 <link rel="stylesheet" href="../../assets/wiki-fix.css?v=21">
+<style>
+/* 安息者翻面設定 */
+.wiki-mini-card{position:relative;overflow:hidden;border-radius:12px!important}
+.wiki-mini-card::after{content:'翻面看設定 ♪';position:absolute;inset:auto 0 0 0;background:rgba(90,60,70,.88);color:#fff;padding:.4rem;transform:translateY(100%);transition:transform .25s;font-size:.85rem;text-align:center}
+.wiki-mini-card:hover::after{transform:none}
+:root[data-theme="dark"] .wiki-mini-card{background:#2e2228!important;color:#f5eaf0;border-color:#6b4a5a!important}
+</style>
 </head>
 <body class="wiki-page">
 <header class="site-nav">
