@@ -607,7 +607,7 @@ document.addEventListener('click', function(e){
 });
 </script>
 <script>
-document.querySelectorAll('.wiki-variant[data-stages]').forEach(function(root){
+function initVariant(root){
  if(root.querySelector('.stage-main'))return;
  var stages;try{stages=JSON.parse(root.getAttribute('data-stages'))}catch(e){return}
  root.setAttribute('data-stage-idx','0');
@@ -624,7 +624,9 @@ document.querySelectorAll('.wiki-variant[data-stages]').forEach(function(root){
   var tab=e.target.closest('[data-stage-tab]');if(tab){root.setAttribute('data-stage-idx',tab.getAttribute('data-stage-tab'));render();}
   if(e.target.closest('[data-stage-next]')){root.setAttribute('data-stage-idx',(idx+1)%stages.length);render();}
  });
-});
+}
+document.querySelectorAll('.wiki-variant[data-stages]').forEach(initVariant);
+new MutationObserver(function(){document.querySelectorAll('.wiki-variant[data-stages]').forEach(initVariant);}).observe(document.body,{childList:true,subtree:true});
 var bt=document.createElement('button');bt.className='wiki-backtop';bt.textContent='↑';bt.title='回到上面';bt.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};document.body.appendChild(bt);
 </script><script>
 document.querySelectorAll('.wiki-part-imgs').forEach(function(box){
