@@ -24,3 +24,5 @@ html body .stage-tab,html body .wiki-switch button{border:none!important;backgro
 html body .stage-tab.on,html body .wiki-switch button.on{border-bottom:3px solid var(--wiki-accent,#2c4c70)!important;background:transparent!important;color:inherit!important}
 summary::marker,summary::-webkit-details-marker{display:none!important;content:''!important}
 details>summary{list-style:none!important;cursor:pointer}
+html{scroll-padding-top:120px}
+details>summary{display:flex;justify-content:space-between;align-items:center;padding:.8rem 1rem;background:var(--surface);border-left:5px solid var(--wiki-accent,#2c4c70);border-radius:8px;margin:.6rem 0}

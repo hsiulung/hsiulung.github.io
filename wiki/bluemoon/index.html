@@ -263,7 +263,7 @@ details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:
 .wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent)}
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
 </style>
-<link rel="stylesheet" href="../../assets/wiki-fix.css?v=3">
+<link rel="stylesheet" href="../../assets/wiki-fix.css?v=4">
 </head>
 <body class="wiki-page">
 <header class="site-nav">
@@ -753,48 +753,6 @@ document.querySelectorAll('.wiki-part-imgs').forEach(function(box){
  box.appendChild(btn);show();
 });
 </script><script>
-document.querySelectorAll('h3,h2').forEach(function(h){if(['子世代','隱藏'].includes(h.textContent.trim())||h.textContent.trim().startsWith('重要配角')){var sec=h.closest('.wiki-route');if(sec&&sec.tagName!=='DETAILS'){var d=document.createElement('details');sec.parentNode.insertBefore(d,sec);var sum=document.createElement('summary');sum.textContent=h.textContent.trim();d.appendChild(sum);d.appendChild(sec);}}});
-</script><script>
-document.addEventListener('click',function(e){
- var modal=document.querySelector('.wiki-modal.open,.modal.open,[class*=modal]');
-});
-(function(){
- var obs=new MutationObserver(function(){
-  var box=document.querySelector('.char-detail,.wiki-detail'); if(!box||box.querySelector('.next-char'))return;
-  var btn=document.createElement('button');btn.className='next-char stage-tab';btn.textContent='下一個人物 ›';
-  btn.onclick=function(){var cards=[].slice.call(document.querySelectorAll('[data-char],.wiki-card'));var cur=box.getAttribute('data-name');var i=cards.findIndex(function(c){return (c.getAttribute('data-char')||c.textContent).includes(cur)});var next=cards[(i+1)%cards.length];if(next)next.click();};
-  box.appendChild(btn);
- });obs.observe(document.body,{childList:true,subtree:true});
-})();
-</script><script>
-document.addEventListener('click',function(e){
- if(e.target.textContent&&e.target.textContent.includes('艾歐娜')){
-  setTimeout(function(){var d=document.querySelector('.char-detail,.wiki-detail');if(d&&!d.querySelector('.spoiler')){var b=document.createElement('button');b.className='spoiler stage-tab';b.textContent='隱藏設定（點選顯示）';b.onclick=function(){b.textContent='徹的轉世'};d.appendChild(b);}},300);
- }
-});
-// support rows >5 carousel
-document.querySelectorAll('.wiki-card-grid').forEach(function(g){
- var cards=[].slice.call(g.children); if(cards.length<=5)return;
- var page=0,pages=Math.ceil(cards.length/5);
- function show(){cards.forEach(function(c,i){c.style.display=(i>=page*5&&i<page*5+5)?'':'none'})}
- var btn=document.createElement('button');btn.className='stage-tab';btn.textContent='›';
- btn.onclick=function(){page=(page+1)%pages;show()};
- g.parentNode.appendChild(btn);show();
-});
-</script><script>
-document.querySelectorAll('.wiki-world-card').forEach(function(c){c.style.cursor='pointer';c.onclick=function(){var img=document.querySelector('.wiki-banner img');if(img&&c.dataset.map)img.src=c.dataset.map;};});
-// all stage images: click/keys = next, not zoom
-document.addEventListener('keydown',function(e){
- if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
- document.querySelectorAll('.wiki-variant').forEach(function(r){
-  var btn=r.querySelector(e.key==='ArrowRight'?'[data-stage-next]':'[data-stage-prev]');if(btn)btn.click();
- });
-});
-document.querySelectorAll('.stage-main img').forEach(function(im){im.style.cursor='pointer';im.onclick=function(){var r=im.closest('.wiki-variant');var b=r&&r.querySelector('[data-stage-next]');if(b)b.click();};});
-</script><script>
-document.querySelectorAll('h3,h2').forEach(function(h){if(['子世代','隱藏'].includes(h.textContent.trim())||h.textContent.trim().startsWith('重要配角')){var sec=h.closest('.wiki-route');if(sec&&!sec.dataset.folded){sec.dataset.folded='1';var head=sec.querySelector('.wiki-route-head');var bar=document.createElement('div');bar.setAttribute('role','button');bar.style.cssText='display:flex;justify-content:space-between;cursor:pointer';if(head){bar.appendChild(head.cloneNode(true));head.style.display='none';}var ind=document.createElement('span');ind.textContent='展開 ▸';bar.appendChild(ind);sec.parentNode.insertBefore(bar,sec);sec.style.display='none';bar.addEventListener('click',function(){var open=sec.style.display==='none';sec.style.display=open?'':'none';ind.textContent=open?'收合 ▾':'展開 ▸';});}}});
-</script>
-<script>
 (function(){
  var works=null;
  fetch('../../content/works.md').then(function(r){return r.text()}).then(function(md){
