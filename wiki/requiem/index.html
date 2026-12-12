@@ -217,7 +217,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .wiki-backtop{position:fixed;right:1rem;bottom:1rem;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface,#222);color:inherit;cursor:pointer}
 .stage-thumbs{display:flex;flex-wrap:wrap;gap:.4rem;overflow:visible!important}
 .stage-thumb img{width:72px!important;height:54px!important;object-fit:cover}
-.wiki-part-imgs{display:grid!important;grid-template-columns:repeat(3,1fr);gap:.4rem;overflow:visible!important}
+.wiki-part-imgs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;overflow:visible!important}
 .wiki-part-imgs:has(>img:only-child){grid-template-columns:minmax(0,1fr)}
 .wiki-part-imgs:has(>img:only-child) img{max-height:190px;margin:0 auto}
 .wiki-part-imgs img{width:100%;height:auto;object-fit:contain}
@@ -261,7 +261,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent)}
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
 </style>
-<link rel="stylesheet" href="../../assets/wiki-fix.css?v=34">
+<link rel="stylesheet" href="../../assets/wiki-fix.css?v=35">
 <style>
 /* 安息者翻面設定 */
 .wiki-mini-card{position:relative;overflow:hidden;border-radius:12px!important}
@@ -270,7 +270,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 :root[data-theme="dark"] .wiki-mini-card{background:#2e2228!important;color:#f5eaf0;border-color:#6b4a5a!important}
 </style>
 <style id="concept-card-v1">/* QA修 2026-12-12：左圖右文欄填滿、翻面提示常駐 */
-.wiki-card-grid{grid-template-columns:repeat(2,1fr)!important}@media(max-width:680px){.wiki-card-grid{grid-template-columns:1fr!important}}
+.wiki-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}@media(max-width:680px){.wiki-card-grid{grid-template-columns:1fr!important}}
 .wiki-mini-card{display:grid!important;grid-template-columns:42% 1fr;flex-direction:unset!important;border-radius:18px!important;align-items:stretch!important;text-align:left!important;min-height:260px;padding:0!important;overflow:hidden}
 .wiki-mini-card::after{content:none!important}
 .wiki-mini-card img{width:100%!important;height:100%!important;min-height:260px;border-radius:0;object-fit:cover;object-position:50% 10%}
@@ -511,7 +511,7 @@ function card(c, route) {
     : '<span class="wiki-mini-emblem" aria-hidden="true">' + esc(c.emblem) + '</span>';
   var lead = c.name === route.lead;
   return '<button class="wiki-mini-card" type="button" data-char="' + esc(c.name) + '" style="--route-c:' + route.color + '" aria-expanded="false">' +
-    avatar + '<span class="wiki-mini-text"><strong>' + esc((CHAR_INFO[c.name] || {}).full || c.name) + (lead ? '<span class="wiki-lead-badge">路線代表</span>' : '') + '</strong>' +
+    avatar + '<span class="wiki-mini-text"><strong>' + esc((CHAR_INFO[c.name] || {}).full || c.name) + (lead ? '<span class="wiki-lead-badge">★ 重要角色</span>' : '') + '</strong>' +
     ((CHAR_INFO[c.name] || {}).en ? '<span class="wiki-mini-en">' + esc(CHAR_INFO[c.name].en) + '</span>' : '') +
     '<small>' + esc(CHAR_TITLES[c.name] || c.role) + '</small>' +
     (c.faction ? '<span class="wiki-mini-faction">' + esc(c.faction) + '</span>' : '') +
@@ -699,65 +699,6 @@ document.querySelectorAll('.wiki-part-imgs').forEach(function(box){
  box.appendChild(btn);show();
 });
 </script><script>
-document.querySelectorAll('.wiki-card-grid').forEach(function(g){
- var cards=[].slice.call(g.children); if(cards.length<=5)return;
- var page=0,pages=Math.ceil(cards.length/5);
- function show(){cards.forEach(function(c,i){c.style.display=(i>=page*5&&i<page*5+5)?'':'none'})}
- var btn=document.createElement('button');btn.className='stage-tab';btn.textContent='›';
- btn.onclick=function(){page=(page+1)%pages;show()};
- g.parentNode.appendChild(btn);show();
-});
-</script><script>
-document.querySelectorAll('.wiki-world-card').forEach(function(c){c.style.cursor='pointer';c.onclick=function(){var img=document.querySelector('.wiki-banner img');if(img&&c.dataset.map)img.src=c.dataset.map;};});
-// all stage images: click/keys = next, not zoom
-document.addEventListener('keydown',function(e){
- if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
- document.querySelectorAll('.wiki-variant').forEach(function(r){
-  var btn=r.querySelector(e.key==='ArrowRight'?'[data-stage-next]':'[data-stage-prev]');if(btn)btn.click();
- });
-});
-document.querySelectorAll('.stage-main img').forEach(function(im){im.style.cursor='pointer';im.onclick=function(){var r=im.closest('.wiki-variant');var b=r&&r.querySelector('[data-stage-next]');if(b)b.click();};});
-</script><script>
-(function(){
- var works=null;
- fetch('../../content/works.md').then(function(r){return r.text()}).then(function(md){
-  works=[];var title='',id='';
-  md.split('\n').forEach(function(line){
-   var m=line.match(/^###\s+(.+)$/);if(m){title=m[1].trim();id='';return;}
-   var i=line.match(/^- id: (\S+)/);if(i)id=i[1];
-   var g=line.match(/^- 角色組: (.+)$/);
-   if(g&&title&&id)works.push({title:title,id:id,group:g[1]});
-  });
- }).catch(function(){});
- new MutationObserver(function(){
-  var box=document.querySelector('.wiki-detail');if(!box||box.querySelector('.char-pn'))return;
-  if(typeof WIKI_CHARACTERS==='undefined')return;
-  var name=box.getAttribute('data-detail');
-  var order=[].slice.call(document.querySelectorAll('[data-char]')).map(function(e){return e.getAttribute('data-char')}).filter(function(v,idx,a){return a.indexOf(v)===idx});var i=order.indexOf(name);if(i<0)return;var chars=order.map(function(n){return WIKI_CHARACTERS.find(function(c){return c.name===n})||{name:n,img:''}});
-  var prev=chars[(i-1+chars.length)%chars.length];
-  var next=chars[(i+1)%chars.length];
-  var div=document.createElement('div');div.className='char-pn';
-  div.innerHTML='<button type="button" class="pn-card" data-goto="'+prev.name+'"><img src="'+prev.img+'" alt=""><span>← 上一位<br><strong>'+prev.name+'</strong></span></button><button type="button" class="pn-card" data-goto="'+next.name+'"><span>下一位 →<br><strong>'+next.name+'</strong></span><img src="'+next.img+'" alt=""></button>';
-  div.addEventListener('click',function(e){var b=e.target.closest('[data-goto]');if(!b)return;var t=b.getAttribute('data-goto');var cards=[].slice.call(document.querySelectorAll('[data-char],.wiki-card'));var el=cards.find(function(c){return (c.getAttribute('data-char')||'')===t})||cards.find(function(c){return c.textContent.includes(t)});if(el)el.click();});
-  box.appendChild(div);
-  if(works){var list=works.filter(function(w){return w.group.indexOf(name)>=0});
-   if(list.length){var w=document.createElement('div');w.className='char-works';w.innerHTML='<h4>主角作品</h4>'+list.map(function(x){return '<a href="../../shelf/#b='+x.id+'">'+x.title+'</a>'}).join('');box.appendChild(w);}}
- }).observe(document.body,{childList:true,subtree:true});
-})();
-</script>
-<script>
-document.querySelectorAll('.wiki-route').forEach(function(sec){
- var h=sec.querySelector('h3');if(!h)return;var t=h.textContent.trim();
- if(t.indexOf('重要配角')===0||t==='隱藏'||t==='子世代'){
-  var head=sec.querySelector('.wiki-route-head');if(!head||sec.dataset.done)return;sec.dataset.done='1';
-  var body=document.createElement('div');while(head.nextSibling)body.appendChild(head.nextSibling);
-  sec.appendChild(body);body.style.display='none';
-  var ind=document.createElement('span');ind.textContent='展開 ▸';ind.style.cssText='float:right;cursor:pointer';head.appendChild(ind);
-  head.style.cursor='pointer';head.addEventListener('click',function(){var o=body.style.display==='none';body.style.display=o?'':'none';ind.textContent=o?'收合 ▾':'展開 ▸';});
- }
-});
-</script>
-<script>
 document.addEventListener('click',function(e){
  var img=e.target.closest('.stage-thumb img,.wiki-cp-section img,.char-detail img,.wiki-char-detail img,.stage-main img,.wiki-detail img,.wiki-card img');if(!img)return;
  var lb=document.createElement('div');lb.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:9999;cursor:zoom-out';

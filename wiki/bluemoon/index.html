@@ -217,7 +217,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .wiki-backtop{position:fixed;right:1rem;bottom:1rem;z-index:60;width:44px;height:44px;border-radius:50%;border:1px solid var(--border);background:var(--surface,#222);color:inherit;cursor:pointer}
 .stage-thumbs{display:flex;flex-wrap:wrap;gap:.4rem;overflow:visible!important}
 .stage-thumb img{width:72px!important;height:54px!important;object-fit:cover}
-.wiki-part-imgs{display:grid!important;grid-template-columns:repeat(3,1fr);gap:.4rem;overflow:visible!important}
+.wiki-part-imgs{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem;overflow:visible!important}
 .wiki-part-imgs:has(>img:only-child){grid-template-columns:minmax(0,1fr)}
 .wiki-part-imgs:has(>img:only-child) img{max-height:190px;margin:0 auto}
 .wiki-part-imgs img{width:100%;height:auto;object-fit:contain}
@@ -226,7 +226,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .stage-nav,.wiki-backtop,.wiki-nav a{border:1px solid var(--border);border-radius:999px;background:var(--surface);color:inherit;cursor:pointer}
 .stage-nav{width:36px;height:36px;font-size:1.1rem}
 .stage-tabs{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.6rem}.stage-tab{padding:.35rem .9rem;border:1px solid var(--border);border-radius:999px;background:var(--surface);color:inherit;cursor:pointer}.stage-tab.on{font-weight:700;border-color:currentColor}
-.char-grid,.wiki-char-grid,.wiki-card-grid{display:grid!important;grid-template-columns:repeat(5,1fr);gap:.8rem}@media(max-width:700px){.char-grid,.wiki-char-grid,.wiki-card-grid{grid-template-columns:repeat(3,1fr)}}.wiki-route[data-route="god"] .wiki-card img,.wiki-route[data-route="demon"] .wiki-card img,.wiki-route[data-route="dragon"] .wiki-card img,.wiki-route[data-route="forest"] .wiki-card img{height:120px;object-fit:cover}
+.char-grid,.wiki-char-grid,.wiki-card-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:.8rem}@media(max-width:700px){.char-grid,.wiki-char-grid,.wiki-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}.wiki-route[data-route="god"] .wiki-card img,.wiki-route[data-route="demon"] .wiki-card img,.wiki-route[data-route="dragon"] .wiki-card img,.wiki-route[data-route="forest"] .wiki-card img{height:120px;object-fit:cover}
 details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:.95rem}details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}details>summary::before{content:"▸ "}details[open]>summary::before{content:"▾ "}
 
 /* CP 圖鑑專屬設計：相簿框＋系列色 */
@@ -263,7 +263,7 @@ details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:
 .wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent)}
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
 </style>
-<link rel="stylesheet" href="../../assets/wiki-fix.css?v=34">
+<link rel="stylesheet" href="../../assets/wiki-fix.css?v=35">
 <style>
 /* 藍月資料卡 */
 .wiki-mini-card{border-top:4px solid var(--route-c,#2c4c70)!important;border-radius:10px!important;text-align:left}
@@ -272,9 +272,9 @@ details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:
 </style>
 <style id="concept-card-v1">/* 藍月主次卡：主要路線大卡一列、配角小卡一列（收合組展開後） */
 .wiki-card-grid{display:grid!important;align-items:stretch}
-.wiki-route.is-adel .wiki-card-grid,.wiki-route.is-long .wiki-card-grid{grid-template-columns:repeat(5,1fr);gap:.9rem}
-.wiki-route.is-youxi .wiki-card-grid{grid-template-columns:repeat(6,1fr);gap:.9rem}
-.wiki-route.is-support .wiki-card-grid{grid-template-columns:repeat(5,1fr);gap:.7rem}
+.wiki-route.is-adel .wiki-card-grid,.wiki-route.is-long .wiki-card-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:.9rem}
+.wiki-route.is-youxi .wiki-card-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:.9rem}
+.wiki-route.is-support .wiki-card-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem}
 .wiki-mini-card{position:relative;border-radius:18px!important;border-top:6px solid var(--route-c,#7fb0ff)!important;align-items:flex-start!important;text-align:left!important;min-height:0;height:100%}
 .wiki-mini-card img{width:100%!important;border-radius:12px;object-fit:cover;object-position:50% 12%}
 .wiki-route.is-main .wiki-mini-card img{height:238px!important}
@@ -285,8 +285,8 @@ details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:
 .wiki-route.is-support .wiki-mini-card strong{font-size:1rem}
 .wiki-route.is-support .wiki-mini-card .wiki-mini-en{font-size:.68rem}
 .wiki-route.is-support .wiki-mini-card small{font-size:.72rem;text-align:left!important}
-@media(max-width:900px){.wiki-route.is-main .wiki-card-grid{grid-template-columns:repeat(2,1fr)!important}.wiki-route.is-support .wiki-card-grid{grid-template-columns:repeat(3,1fr)!important}.wiki-route.is-main .wiki-mini-card img{height:200px!important}}
-@media(max-width:480px){.wiki-route.is-support .wiki-card-grid{grid-template-columns:repeat(2,1fr)!important}.wiki-route.is-support .wiki-mini-card img{height:150px!important}}
+@media(max-width:900px){.wiki-route.is-main .wiki-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.wiki-route.is-support .wiki-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.wiki-route.is-main .wiki-mini-card img{height:200px!important}}
+@media(max-width:480px){.wiki-route.is-support .wiki-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.wiki-route.is-support .wiki-mini-card img{height:150px!important}}
 /* 主要角色橫卡（亞德/龍/由希）：左圖右文，同安息者排法，跨兩欄留在原路線 */
 .wiki-mini-card.is-hero{grid-column:span 2;display:grid!important;grid-template-columns:42% 1fr;align-items:stretch!important;padding:0!important;overflow:hidden;min-height:260px;text-align:left}
 .wiki-route.is-main .wiki-mini-card.is-hero img{width:100%!important;height:100%!important;min-height:260px;border-radius:0;object-fit:cover;object-position:50% 10%}
@@ -620,7 +620,7 @@ function card(c, route) {
   if (hero) {
     var info = CHAR_INFO[c.name] || {};
     return '<button class="wiki-mini-card is-hero" type="button" data-char="' + esc(c.name) + '" style="--route-c:' + route.color + '" aria-expanded="false">' +
-      avatar + '<span class="wiki-mini-text"><strong>' + esc(info.full || c.name) + (lead ? '<span class="wiki-lead-badge">路線代表</span>' : '') + '</strong>' +
+      avatar + '<span class="wiki-mini-text"><strong>' + esc(info.full || c.name) + (lead ? '<span class="wiki-lead-badge">★ 重要角色</span>' : '') + '</strong>' +
       (info.en ? '<span class="wiki-mini-en">' + esc(info.en) + '</span>' : '') +
       '<small>' + esc(CHAR_TITLES[c.name] || c.role) + '</small>' +
       (c.faction ? '<span class="wiki-mini-faction">' + esc(c.faction) + '</span>' : '') +
@@ -628,9 +628,9 @@ function card(c, route) {
       '<span class="wiki-mini-hint">翻面看設定 ☾</span></span></button>';
   }
   return '<button class="wiki-mini-card" type="button" data-char="' + esc(c.name) + '" style="--route-c:' + route.color + '" aria-expanded="false">' +
-    avatar + '<strong>' + esc((CHAR_INFO[c.name] || {}).full || c.name) + (lead ? '<span class="wiki-lead-badge">路線代表</span>' : '') + '</strong>' +
+    avatar + '<strong>' + esc((CHAR_INFO[c.name] || {}).full || c.name) + (lead ? '<span class="wiki-lead-badge">★ 重要角色</span>' : '') + '</strong>' +
     ((CHAR_INFO[c.name] || {}).en ? '<span class="wiki-mini-en">' + esc(CHAR_INFO[c.name].en) + '</span>' : '') +
-    '<small>' + esc(CHAR_TITLES[c.name] || c.role) + '</small>' + (((CHAR_GRADES[c.name] && CHAR_GRADES[c.name][2]) ? '<span class="char-stage-badge">◐ 前・後期</span>' : (stageImages(c).length > 3 ? '<span class="char-stage-badge">◐ 階段切換</span>' : ''))) + '</button>';
+    '<small>' + esc(CHAR_TITLES[c.name] || c.role) + '</small>' + '</button>';
 }
 function detailHtml(c, route) {
   var slug = SLUGS[c.name], g = CHAR_GRADES[c.name], imgs = stageImages(c);

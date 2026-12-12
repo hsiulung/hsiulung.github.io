@@ -147,7 +147,6 @@ html body .wiki-nav .wiki-world.is-current{background:var(--wc)!important;color:
 
 /* 2026-12-12 人物卡主次＋卡下方階段頭像/能力切換 v30 */
 .wiki-detail-top:has(+.char-stage-block){grid-template-columns:220px minmax(0,1fr)}
-.char-stage-badge{position:absolute;top:8px;right:8px;z-index:3;padding:2px 8px;border:1.5px dashed rgba(201,168,106,.9);border-radius:999px;background:rgba(22,20,18,.66);color:#f3e3bb;font-size:.68rem;font-weight:700;letter-spacing:.04em;white-space:nowrap}
 .char-stage-block{margin-top:1.1rem;padding:1rem 1.1rem 1.1rem;border:1px solid color-mix(in srgb,var(--route-c,var(--wiki-accent,#2c4c70)) 38%,var(--border));border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--route-c,var(--wiki-accent,#2c4c70)) 8%,var(--surface)),var(--surface) 58%)}
 .char-stage-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1.2rem;margin-bottom:.8rem}
 .char-stage-head h4{margin:0;font-family:var(--font-serif);font-size:1.05rem}
@@ -221,3 +220,9 @@ html body .wiki-nav .wiki-world.is-current{background:var(--wc)!important;color:
 :root[data-theme="dark"] .char-detail-a.is-wide .char-a-right .wiki-char-faction,:root[data-theme="dark"] .char-detail-a.is-wide .char-a-right .wiki-stage-note,:root[data-theme="dark"] .char-detail-a.is-wide .char-a-right .wiki-char-en{color:#cfc3ab}
 :root[data-theme="dark"] .char-detail-a.is-wide .char-avatar-nav{background:rgba(34,28,22,.78);color:#f0e6d6}
 @media(max-width:760px){.char-detail-a.is-wide{grid-template-columns:1fr;min-height:0;padding:.8rem}.char-detail-a.is-wide .char-a-left{min-height:190px}.char-detail-a.is-wide [data-avatar-next]{left:auto;right:1.3rem}.char-detail-a.is-wide::after{background:linear-gradient(180deg,transparent 30%,rgba(20,14,10,.3))}}
+
+/* 2026-12-12 移除階段徽章、重要角色標示、人物列不跑版 v35 */
+.wiki-card-grid>*{min-width:0}
+.wiki-mini-card{min-width:0}
+.wiki-mini-card strong{overflow-wrap:anywhere}
+.wiki-lead-badge{white-space:nowrap}
