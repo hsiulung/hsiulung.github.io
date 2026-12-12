@@ -51,32 +51,6 @@
   });
 })();
 
-/* 人物詳情：場景橫圖自動成卡片背景，右文字半透明（樣式在 wiki-fix.css .is-wide）。
-   設定圖/人設圖/三視圖/時期圖即使橫向也不當背景（會被文字面板遮住細節），
-   且門檻提高到寬>高×1.45，只讓真正的場景橫圖（如書房小憩）觸發。 */
-(function () {
-  var SHEET = /設定|人設|指南|三視圖|時期|立繪|頭像|代表圖|卡面|Q版/;
-  function check(img) {
-    if (!img || !img.matches || !img.matches('[data-avatar-img]')) return;
-    var card = img.closest('.char-detail-a'); if (!card) return;
-    var cap = card.querySelector('[data-avatar-cap]');
-    var label = (cap ? cap.textContent : '') + ' ' + (img.alt || '');
-    if (img.naturalWidth && img.naturalHeight) {
-      card.classList.toggle('is-wide', !SHEET.test(label) && img.naturalWidth > img.naturalHeight * 1.45);
-    }
-  }
-  document.addEventListener('load', function (e) { check(e.target); }, true);
-  new MutationObserver(function (ms) {
-    ms.forEach(function (m) {
-      m.addedNodes.forEach(function (n) {
-        if (n.querySelectorAll) n.querySelectorAll('[data-avatar-img]').forEach(check);
-        check(n);
-      });
-      if (m.type === 'attributes') check(m.target);
-    });
-  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
-})();
-
 /* 人物卡鍵盤提示：同頁只秀一次，3 秒淡出（CSS animation）後不再因切換角色重建 .char-pn 而重跳。 */
 (function () {
   var seen = false;
