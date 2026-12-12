@@ -243,3 +243,8 @@ html body .wiki-nav .wiki-world.is-current{background:var(--wc)!important;color:
 :root[data-theme="dark"] .char-detail-a.is-wide .char-a-right{background:rgba(34,28,22,.82)}
 @media(max-width:900px){.char-detail-a.is-wide{grid-template-columns:minmax(0,1.35fr) minmax(280px,.95fr)}.char-detail-a.is-wide [data-avatar-next]{left:calc(57% - 3.4rem)}}
 @media(max-width:760px){.char-detail-a.is-wide{grid-template-columns:1fr}.char-detail-a.is-wide [data-avatar-next]{left:auto;right:1.3rem}.char-detail-a.is-wide::after{background:linear-gradient(180deg,transparent 30%,rgba(20,14,10,.3))}}
+
+/* radar labels inside viewBox, fit narrow panel */
+.char-stage-radar .wiki-radar{max-width:100%}
+.char-stage-radar .wiki-radar svg{width:min(340px,100%);height:auto;overflow:visible}
+.char-a-right{overflow:hidden}

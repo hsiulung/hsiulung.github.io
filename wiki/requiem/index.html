@@ -261,7 +261,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent)}
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
 </style>
-<link rel="stylesheet" href="../../assets/wiki-fix.css?v=37">
+<link rel="stylesheet" href="../../assets/wiki-fix.css?v=38">
 <style>
 /* 安息者翻面設定 */
 .wiki-mini-card{position:relative;overflow:hidden;border-radius:12px!important}
@@ -481,9 +481,9 @@ function radar(c) {
   var statNames = CHAR_AXES[c.name] || statNames;
   var stage = (c._stage === undefined) ? (g[2] ? 1 : 0) : c._stage;
   var vals = (stage === 1 && g[2]) ? g[2] : g[1];
-  var cx = 92, cy = 84, R = 54;
+  var cx = 126, cy = 90, R = 54;
   function pt(i, frac) { var a = -Math.PI / 2 + i * Math.PI / 3; return (cx + R * frac * Math.cos(a)).toFixed(1) + ',' + (cy + R * frac * Math.sin(a)).toFixed(1); }
-  var out = '<div class="wiki-radar" role="img" aria-label="' + esc(c.name) + '六維能力圖"><svg viewBox="0 0 184 168">';
+  var out = '<div class="wiki-radar" role="img" aria-label="' + esc(c.name) + '六維能力圖"><svg viewBox="0 0 252 180">';
   [1, .75, .5, .25].forEach(function (f) { out += '<polygon class="radar-grid" points="' + statNames.map(function (_, i) { return pt(i, f); }).join(' ') + '"/>'; });
   statNames.forEach(function (_, i) { var q = pt(i, 1).split(','); out += '<line class="radar-axis" x1="' + cx + '" y1="' + cy + '" x2="' + q[0] + '" y2="' + q[1] + '"/>'; });
   out += '<polygon class="radar-shape" points="' + vals.map(function (v, i) { return pt(i, (GRADE_VAL[v] || 30) / 100); }).join(' ') + '"/>';
@@ -562,7 +562,7 @@ function stageSwitch(c){ var g=CHAR_GRADES[c.name]; if(!g) return ''; if(!g[2]) 
 
 function stageImages(c){
   var slug=SLUGS[c.name], out=[], seen={};
-  function add(label,src){ if(src&&!seen[src]){seen[src]=1;out.push([label,src]);} }
+  function add(label,src){ var k=src?src.split('/').pop():''; if(src&&!seen[k]){seen[k]=1;out.push([label,src]);} }
   if(slug&&c.img&&c.img.indexOf('no-avatar')<0) add('頭像','assets/characters/avatars/'+slug+'.jpg');
   add('代表圖',c.img);
   (CHAR_STAGES[slug]||[]).forEach(function(st){ (st.items||[]).forEach(function(v){ add(v[0],v[1]); }); });
