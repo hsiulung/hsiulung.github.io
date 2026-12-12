@@ -489,7 +489,7 @@ function card(c, route) {
   var avatar = (c.img && c.img.indexOf('no-avatar') >= 0)
     ? '<img src="' + esc(c.img) + '" alt="' + esc(c.name) + '圖待補" loading="lazy">'
     : slug
-    ? '<img src="assets/characters/avatars/' + slug + '.jpg" alt="' + esc(c.name) + '頭像" loading="lazy">'
+    ? '<img src="assets/characters/avatars/' + slug + '.webp" alt="' + esc(c.name) + '頭像" loading="lazy">'
     : '<span class="wiki-mini-emblem" aria-hidden="true">' + esc(c.emblem) + '</span>';
   var lead = c.name === route.lead;
   return '<button class="wiki-mini-card" type="button" data-char="' + esc(c.name) + '" style="--route-c:' + route.color + '" aria-expanded="false">' +
