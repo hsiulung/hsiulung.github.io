@@ -277,3 +277,8 @@ html.char-hint-done .char-pn::after{display:none!important}
 :root[data-theme="dark"] .char-setting-thumb{background:#262019;border-color:#4a3f30}
 :root[data-theme="dark"] .char-setting-thumb.is-slot{background:transparent;color:#cfc3ab}
 @media(max-width:760px){.char-setting-thumb{width:62px;height:62px}}
+/* v47 衣櫃方形按鈕（取代三視圖縮圖列，點選直接去美術館） */
+.char-setting-thumb.is-wardrobe{display:grid;place-items:center;border:1.5px dashed #c9b896;background:transparent;cursor:pointer;color:inherit;text-decoration:none;box-sizing:border-box}
+.char-setting-thumb.is-wardrobe em{font-style:normal;font-size:.82rem;line-height:1.55;text-align:center;font-weight:600}
+.char-setting-thumb.is-wardrobe:hover{border-style:solid;border-color:var(--wiki-accent,#8a6d3b);transform:translateY(-2px)}
+:root[data-theme="dark"] .char-setting-thumb.is-wardrobe{color:#f0e6d6;border-color:#8a7a63}

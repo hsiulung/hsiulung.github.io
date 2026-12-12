@@ -261,7 +261,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent)}
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
 </style>
-<link rel="stylesheet" href="../../assets/wiki-fix.css?v=46">
+<link rel="stylesheet" href="../../assets/wiki-fix.css?v=47">
 <style id="concept-card-v1">/* 2026-12-12：勢力徽章重分類、主要5人一列較大、配角7人一列較小、同列等高 */
 .wiki-card-grid{display:grid!important;align-items:stretch}
 .wiki-route.is-main .wiki-card-grid{grid-template-columns:repeat(10,minmax(0,1fr));gap:12px}
@@ -497,7 +497,7 @@ var CHAR_GRADES = {"曼德爾": [["全盛"], ["EX", "EX", "SS+", "SSS", "S", "C"
 var CHAR_VARIANTS = {"mandel": [["代表圖", "assets/characters/mandel.jpg"]], "evangeline": [["代表圖", "assets/characters/evangeline.jpg"]], "seraphine": [["代表圖", "assets/characters/seraphine.jpg"]], "gnome": [["代表圖", "assets/characters/gnome.jpg"]]};
 var CHAR_STAGES = {"mandel": [{"name": "少年時代", "items": [["少年時代頭像", "assets/characters/variants/mandel-young.jpg"], ["三視圖・短褲（少年）", "assets/characters/variants/mandel-2.jpg"], ["黑街新星卡面", "assets/characters/variants/mandel-3.jpg"]]}, {"name": "成年", "items": [["成年代表圖", "assets/characters/mandel.jpg"], ["三視圖・長褲", "assets/characters/variants/mandel-1.jpg"], ["火焰半身", "assets/characters/variants/mandel-5.jpg"]]}], "evangeline": [{"name": "少女時代", "items": [["少女時代頭像", "assets/characters/variants/evangeline-young.jpg"], ["三視圖・短髮", "assets/characters/variants/evangeline-5.jpg"]]}, {"name": "成年・導師", "items": [["成年代表圖", "assets/characters/evangeline.jpg"], ["三視圖・長髮", "assets/characters/variants/evangeline-4.jpg"], ["全身立繪", "assets/characters/variants/evangeline-3.jpg"], ["冰雪女王卡面", "assets/characters/variants/evangeline-1.jpg"], ["冰雪女王卡面02", "assets/characters/variants/evangeline-11.jpg"], ["採藥人卡面", "assets/characters/variants/evangeline-2.jpg"], ["戰鬥全景", "assets/characters/variants/evangeline-6.jpg"], ["戰鬥特寫", "assets/characters/variants/evangeline-7.jpg"], ["舉杖", "assets/characters/variants/evangeline-8.jpg"], ["臥讀", "assets/characters/variants/evangeline-9.jpg"], ["雪林施法", "assets/characters/variants/evangeline-10.jpg"], ["廚房調藥", "assets/characters/variants/evangeline-12.jpg"]]}], "seraphine": [{"name": "少女時代", "items": [["少女時代・全身立繪", "assets/characters/variants/seraphine-young.jpg"], ["少女時代・三視圖", "assets/characters/variants/seraphine-6.jpg"]]}, {"name": "女帝・晚年", "items": [["女帝・正面半身", "assets/characters/seraphine.jpg"], ["女帝・全身立繪", "assets/characters/variants/seraphine-2.jpg"], ["女帝・三視圖", "assets/characters/variants/seraphine-5.jpg"], ["傳奇女帝卡面", "assets/characters/variants/seraphine-1.jpg"]]}], "krato": [{"name": "人設圖", "items": [["守財奴卡面", "assets/characters/variants/krato-1.jpg"], ["三視圖設定", "assets/characters/variants/krato-2.jpg"]]}], "judas": [{"name": "青年時代", "items": [["青年・正面半身", "assets/characters/variants/judas-young.jpg"], ["青年・三視圖", "assets/characters/variants/judas-3.jpg"]]}, {"name": "騎士團長", "items": [["正面半身", "assets/characters/judas.jpg"], ["三視圖・束髮", "assets/characters/variants/judas-4.jpg"], ["南都之盾卡面", "assets/characters/variants/judas-1.jpg"]]}], "burt": [{"name": "人設圖", "items": [["三視圖設定", "assets/characters/variants/burt-1.jpg"]]}], "hilda": [{"name": "人設圖", "items": [["怪力千金卡面", "assets/characters/variants/hilda-1.jpg"], ["巨劍立繪", "assets/characters/variants/hilda-2.jpg"], ["劍盾戰鬥", "assets/characters/variants/hilda-3.jpg"], ["三視圖設定", "assets/characters/variants/hilda-4.jpg"]]}], "dylan": [{"name": "人設圖", "items": [["全身立繪", "assets/characters/variants/dylan-4.jpg"]]}], "gnome": [{"name": "代表圖", "items": [["代表圖", "assets/characters/gnome.jpg"]]}], "karim": [{"name": "人設圖", "items": [["正面半身", "assets/characters/karim.jpg"], ["沙蜥蜴小紅・設定圖", "assets/characters/variants/karim-xiaohong.jpg"]]}], "nina": [{"name": "人設圖", "items": [["正面半身", "assets/characters/nina.jpg"]]}], "keli": [{"name": "人設圖", "items": [["正面半身", "assets/characters/keli.jpg"]]}], "aida": [{"name": "人設圖", "items": [["正面半身", "assets/characters/aida.jpg"]]}], "kalan": [{"name": "人設圖", "items": [["正面半身", "assets/characters/kalan.jpg"]]}], "derry": [{"name": "人設圖", "items": [["正面半身", "assets/characters/derry.jpg"]]}], "asta": [{"name": "人設圖", "items": [["正面半身", "assets/characters/asta.jpg"]]}], "tatani": [{"name": "人設圖", "items": [["正面半身", "assets/characters/tatani.jpg"]]}], "bridget": [{"name": "人設圖", "items": [["正面半身", "assets/characters/bridget.jpg"]]}]};
 var CHAR_TITLES = {"曼德爾": "雙色火焰召魔雙修", "伊文潔琳": "冰雪魔女", "瑟爾芬": "風之精靈女王・女帝", "諾姆": "影之精靈王・黑主", "裘達斯": "南都之盾", "克洛托": "守財奴菜鳥", "狄蘭": "遺失的精靈", "希爾達": "怪力公主", "伯特": "首席副官", "布莉姬特": "賢者公主", "塔塔妮": "紅燈街之主", "卡里姆": "黑主心腹", "妮娜": "暴力祭司", "可麗": "交際花魔法師", "愛妲": "治癒牧師", "卡蘭": "小隊前衛騎士", "德里": "小隊弓箭手", "阿斯塔": "萊茵斯長子"};
-var SLUGS = { '曼德爾': 'mandel', '伊文潔琳': 'evangeline', '瑟爾芬': 'seraphine', '諾姆': 'gnome', '希爾達': 'hilda', '克洛托': 'krato', '裘達斯': 'judas', '伯特': 'burt', '狄蘭': 'dylan', '阿斯塔': 'asta', '塔塔妮': 'tatani', '布莉姬特': 'brigitte', '卡里姆': 'karim', '妮娜': 'nina', '可麗': 'keli', '愛妲': 'aida', '卡蘭': 'kalan', '德里': 'derry' };
+var SLUGS = { '曼德爾': 'mandel', '伊文潔琳': 'evangeline', '瑟爾芬': 'seraphine', '諾姆': 'gnome', '希爾達': 'hilda', '克洛托': 'krato', '裘達斯': 'judas', '伯特': 'burt', '狄蘭': 'dylan', '阿斯塔': 'asta', '塔塔妮': 'tatani', '布莉姬特': 'bridget', '卡里姆': 'karim', '妮娜': 'nina', '可麗': 'keli', '愛妲': 'aida', '卡蘭': 'kalan', '德里': 'derry' };
 function card(c, route) {
   var slug = SLUGS[c.name];
   var avatar = (c.img && c.img.indexOf('no-avatar') >= 0)
@@ -588,17 +588,11 @@ function charDetailModel(c, route){
   }
   return {stages:stages, start:start, isMain:['曼德爾','伊文潔琳','裘達斯','瑟爾芬','克洛托','希爾達','狄蘭'].indexOf(c.name)>=0};
 }
-function settingRowHtml(st, isMain, idx, active){
-  var thumbs=st.settings.map(function(v){
-    return '<button type="button" class="char-setting-thumb" title="'+esc(v[0])+'（點選放大）"><img src="'+esc(v[1])+'" alt="'+esc(v[0])+'" loading="lazy"><span>'+esc(v[0])+'</span></button>';
-  }).join('');
+function settingRowHtml(st, isMain, idx, active, wardrobe){
+  /* 三視圖/設定圖改放衣櫃・美術館，詳情下方只留方形衣櫃按鈕（點選直接去）＋主要角色卡面待補槽 */
   var slots='';
-  if(isMain){
-    if(!st.card) slots+='<span class="char-setting-thumb is-slot" title="預留：直式卡面待補"><em>卡面<br>待補</em></span>';
-    if(!st.settings.length) slots+='<span class="char-setting-thumb is-slot" title="預留：三視圖待補"><em>三視圖<br>待補</em></span>';
-  }
-  if(!thumbs&&!slots) return '';
-  return '<div class="char-setting-row" data-setting-row="'+idx+'"'+(active?'':' hidden')+'>'+thumbs+slots+'</div>';
+  if(isMain&&!st.card) slots+='<span class="char-setting-thumb is-slot" title="預留：直式卡面待補"><em>卡面<br>待補</em></span>';
+  return '<div class="char-setting-row" data-setting-row="'+idx+'"'+(active?'':' hidden')+'>'+wardrobe+slots+'</div>';
 }
 function stagePills(model){
   if(model.stages.length<2) return '';
@@ -610,8 +604,8 @@ function stagePills(model){
 function detailHtml(c, route) {
   var model=charDetailModel(c, route), st=model.stages[model.start], first=st.main||['圖待補',''];
   var dots=model.stages.length<2?'':model.stages.map(function(s,i){return '<button type="button" class="char-avatar-dot'+(i===model.start?' on':'')+'" data-avatar-dot="'+i+'" aria-label="切換到'+esc(s.name)+'"></button>';}).join('');
-  var wardrobe = '<a class="setting-btn wardrobe-btn char-a-wardrobe" href="../../gallery/?series=nandu&char=' + encodeURIComponent(c.name) + '">衣櫃・美術館</a>';
-  var rows=model.stages.map(function(s,i){return settingRowHtml(s, model.isMain, i, i===model.start);}).join('');
+  var wardrobe = '<a class="char-setting-thumb is-wardrobe" title="衣櫃・美術館（點選直接前往）" href="../../gallery/?series=nandu&char=' + encodeURIComponent(c.name) + '"><em>衣櫃<br>美術館 →</em></a>';
+  var rows=model.stages.map(function(s,i){return settingRowHtml(s, model.isMain, i, i===model.start, wardrobe);}).join('');
   return '<div class="char-detail-a" data-char-stage data-avatar-idx="'+model.start+'" data-card-mode="0" data-detail-model="' + esc(JSON.stringify(model)) + '">' +
     '<div class="char-a-left"><div class="char-avatar-carousel">' +
     '<button type="button" class="char-avatar-nav" data-avatar-prev aria-label="上一階段半身圖"' + (model.stages.length<2?' disabled':'') + '>‹</button>' +
@@ -625,7 +619,7 @@ function detailHtml(c, route) {
     '<div class="char-a-right"><h3>' + esc((CHAR_INFO[c.name] || {}).full || c.name) + '</h3>' +
     ((CHAR_INFO[c.name] || {}).en ? '<p class="wiki-char-en">' + esc(CHAR_INFO[c.name].en) + '</p>' : '') + stagePills(model) +
     '<div data-pane="intro"><p class="wiki-char-role">' + esc(CHAR_TITLES[c.name] || c.role) + '</p>' +
-    '<p class="wiki-char-faction">' + esc(c.faction) + '</p><p class="wiki-char-intro">' + esc((CHAR_INFO[c.name] || {}).intro || c.intro) + '</p>' + wardrobe + '</div>' +
+    '<p class="wiki-char-faction">' + esc(c.faction) + '</p><p class="wiki-char-intro">' + esc((CHAR_INFO[c.name] || {}).intro || c.intro) + '</p></div>' +
     '</div></div>';
 }
 function detailModelOf(detail){
