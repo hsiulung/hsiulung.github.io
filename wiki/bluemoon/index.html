@@ -263,7 +263,7 @@ details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:
 .wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent)}
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
 </style>
-<link rel="stylesheet" href="../../assets/wiki-fix.css?v=49">
+<link rel="stylesheet" href="../../assets/wiki-fix.css?v=50">
 <style>
 /* 藍月資料卡 */
 .wiki-mini-card{border-top:4px solid var(--route-c,#2c4c70)!important;border-radius:10px!important;text-align:left}
@@ -638,7 +638,7 @@ function stagePills(model){
     var on=i===model.start;
     return '<button type="button" data-stage-jump="'+i+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+esc(st.name)+'</button>';
   });
-  if(w.show!==false) btns.push('<button type="button" data-works-tab hidden aria-pressed="false">'+esc(w.label||'主角作品')+'</button>');
+  if(w.show!==false&&model.stages.length>1) btns.push('<button type="button" data-works-tab hidden aria-pressed="false">'+esc(w.label||'主角作品')+'</button>');
   if(!btns.length) return '';
   return '<div class="wiki-switch char-stage-switch" role="group" aria-label="切換階段">' + btns.join('') + '</div>';
 }
@@ -660,7 +660,7 @@ function detailHtml(c, route) {
     ((CHAR_INFO[c.name] || {}).en ? '<p class="wiki-char-en">' + esc(CHAR_INFO[c.name].en) + '</p>' : '') + stagePills(model) +
     '<div data-pane="intro"><p class="wiki-char-role">' + esc(CHAR_TITLES[c.name] || c.role) + '</p>' +
     '<p class="wiki-char-faction">' + esc(c.faction) + '</p><p class="wiki-char-intro">' + esc((CHAR_INFO[c.name] || {}).intro || c.intro) + '</p>'+'</div>' +
-    '<div data-pane="works" hidden></div>'+rows+'</div></div>';
+    '<div data-pane="works"'+(model.stages.length>1?'':' data-works-inline')+' hidden></div>'+rows+'</div></div>';
 }
 function detailModelOf(detail){
   var block=detail.querySelector('[data-char-stage]'); if(!block) return null;
@@ -686,7 +686,7 @@ function setAvatar(detail,idx){
     var on=i===idx; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
   });
   var wp=detail.querySelector('[data-pane="works"]'), ip=detail.querySelector('[data-pane="intro"]'), wb=detail.querySelector('[data-works-tab]');
-  if(wp&&!wp.hidden){ wp.hidden=true; if(ip)ip.hidden=false; }
+  if(wp&&!wp.hidden&&!wp.hasAttribute('data-works-inline')){ wp.hidden=true; if(ip)ip.hidden=false; }
   if(wb){ wb.classList.remove('on'); wb.setAttribute('aria-pressed','false'); }
 }
 function toggleCard(detail){
@@ -742,7 +742,7 @@ lightbox.innerHTML = '<div class="wiki-lightbox-backdrop" data-close></div><div 
 document.body.appendChild(lightbox);
 function closeLightbox(){ lightbox.hidden = true; document.body.style.overflow=''; }
 lightbox.addEventListener('click', function(ev){ if (ev.target.closest('[data-close]')) closeLightbox(); });
-document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') closeLightbox(); });
+document.addEventListener('keydown', function(ev){ if (ev.key !== 'Escape') return; var ib = document.getElementById('img-lightbox'); if (ib && !ib.hidden) return; closeLightbox(); });
 grid.addEventListener('click', function (ev) {
   var sb = ev.target.closest('[data-tab],[data-stage]'); var vb = ev.target.closest('[data-variant]');
   if (sb) { handleTab(sb.closest('.wiki-detail'), sb);
@@ -783,7 +783,7 @@ lightbox.addEventListener('click', function (ev) {
 })();
 </script>
 <div id="img-lightbox" hidden><figure><img alt=""><figcaption></figcaption></figure><button type="button" aria-label="關閉">×</button></div>
-<script>document.addEventListener('click', function(e){ var img = e.target.closest('img[data-full]'); var box = document.getElementById('img-lightbox'); if (img) { box.querySelector('img').src = img.getAttribute('data-full'); box.querySelector('figcaption').textContent = img.getAttribute('data-cap') || ''; box.hidden = false; return; } if (!box.hidden && (e.target === box || e.target.closest('#img-lightbox button'))) box.hidden = true; });
+<script>document.addEventListener('click', function(e){ var img = e.target.closest('img[data-full]'); var box = document.getElementById('img-lightbox'); if (img) { box.querySelector('img').src = img.getAttribute('data-full'); box.querySelector('figcaption').textContent = img.getAttribute('data-cap') || ''; box.hidden = false; return; } if (!box.hidden && box.contains(e.target)) box.hidden = true; });
 document.addEventListener('keydown', function(e){ if (e.key === 'Escape') document.getElementById('img-lightbox').hidden = true; });
 document.addEventListener('click', function(e){
   var root = e.target.closest('[data-stages]'); if (!root) return;
@@ -867,13 +867,15 @@ document.querySelectorAll('.wiki-route').forEach(function(sec){
 });
 </script>
 <script>
+/* 圖片放大：統一使用 #img-lightbox（單一圖層，點一次或 Esc 即關閉）。
+   有 data-full 的圖由上方 #img-lightbox 腳本處理；切卡面主圖、上一位/下一位、角色卡按鈕不放大。 */
 document.addEventListener('click',function(e){
- var img=e.target.closest('.stage-thumb img,.wiki-cp-section img,.char-detail img,.wiki-char-detail img,.stage-main img,.wiki-detail img,.wiki-card img');if(!img||img.hasAttribute('data-main-toggle'))return;
- var lb=document.createElement('div');lb.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:9999;cursor:zoom-out';
- lb.innerHTML='<img src="'+img.src+'" style="max-width:92vw;max-height:92vh;object-fit:contain">';
- lb.addEventListener('click',function(){lb.remove()});
- document.addEventListener('keydown',function k(ev){if(ev.key==='Escape'){lb.remove();document.removeEventListener('keydown',k)}});
- document.body.appendChild(lb);
+ var img=e.target.closest('.stage-thumb img,.wiki-cp-section img,.char-detail img,.wiki-char-detail img,.stage-main img,.wiki-detail img,.wiki-card img');
+ if(!img||img.hasAttribute('data-main-toggle')||img.hasAttribute('data-full')||img.closest('.pn-card,[data-char],#img-lightbox'))return;
+ var box=document.getElementById('img-lightbox');if(!box)return;
+ box.querySelector('img').src=img.currentSrc||img.src;
+ box.querySelector('figcaption').textContent=img.getAttribute('data-cap')||'';
+ box.hidden=false;
 });
 </script>
 <script>
@@ -970,12 +972,15 @@ document.addEventListener('keydown',function(e){
   var list=listFor(name); if(!list) return;
   box.dataset.worksFor=name;
   var btn=box.querySelector('[data-works-tab]'), pane=box.querySelector('[data-pane="works"]');
-  if(!btn||!pane||!list.length) return;
-  pane.innerHTML='<div class="char-works-list">'+list.map(function(x){
+   if(!pane||!list.length) return;
+   var links='<div class="char-works-list">'+list.map(function(x){
    var href=x.href||('../../shelf/#b='+x.id);
    return '<a href="'+href+'">'+x.title+'</a>';
   }).join('')+'</div>';
-  btn.hidden=false;
+   if(pane.hasAttribute('data-works-inline')){ pane.innerHTML='<h4 class="char-works-head">'+(cfg.label||'主角作品')+'</h4>'+links; pane.hidden=false; return; }
+   if(!btn) return;
+   pane.innerHTML=links;
+   btn.hidden=false;
  }
  fetch('../../content/works.md').then(function(r){return r.text()}).then(function(md){
   works=[]; var cur=null;
@@ -995,7 +1000,7 @@ document.addEventListener('keydown',function(e){
   var btn=e.target.closest('[data-works-tab]'); if(!btn) return;
   var box=btn.closest('.wiki-detail'); if(!box) return;
   var pane=box.querySelector('[data-pane="works"]'), intro=box.querySelector('[data-pane="intro"]');
-  var show=pane.hidden;
+  if(!pane||!pane.hidden) return; var show=true;
   pane.hidden=!show; if(intro)intro.hidden=show;
   btn.classList.toggle('on',show); btn.setAttribute('aria-pressed',show);
   if(show) box.querySelectorAll('[data-stage-jump]').forEach(function(b){b.classList.remove('on');b.setAttribute('aria-pressed','false');});

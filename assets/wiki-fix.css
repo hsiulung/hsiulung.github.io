@@ -307,3 +307,5 @@ html.char-hint-done .char-pn::after{display:none!important}
 .char-works-list{display:flex;flex-wrap:wrap;gap:.45rem;margin:.35rem 0 .2rem}
 .char-works-list a{display:inline-block;padding:.35rem .8rem;border:1px dashed #c9b896;border-radius:999px;text-decoration:none;color:inherit}
 :root[data-theme="dark"] .char-works-list a{border-color:#8a734a;color:#f0e6d6}
+/* 無階段角色：主角作品直接列在介紹下方 */
+.char-works-head{margin:.9rem 0 .2rem;font-size:.92rem;font-weight:700;letter-spacing:.06em;color:var(--route-c,inherit)}
