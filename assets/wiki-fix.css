@@ -83,3 +83,46 @@ details>summary{display:flex;justify-content:space-between;align-items:center;pa
 .wiki-nav{flex-wrap:wrap}
 :focus-visible{outline:2px solid #c9a86a;outline-offset:2px}
 @media(max-width:700px){.wiki-detail{padding-left:52px;padding-right:52px}.char-pn .pn-card{padding:.3rem .45rem;font-size:.75rem}}
+
+/* 2026-12-12 故事展開＋左圖去黑框＋世界觀地圖/地點 v27 */
+/* 故事卡左圖：系列色底板＋金邊，裁掉圖檔本身的黑邊，不再是黑框 */
+.wiki-part-card{border-radius:18px}
+.wiki-part-imgs{background:linear-gradient(160deg,color-mix(in srgb,var(--wiki-accent,#2c4c70) 16%,var(--surface)),var(--surface));border:1px solid color-mix(in srgb,var(--wiki-accent,#2c4c70) 38%,var(--border));border-radius:14px;padding:.55rem;overflow:hidden;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--wiki-gold,#d8c89e) 45%,transparent),var(--paper-shadow)}
+.wiki-part-imgs img{padding:0!important;background:transparent!important;border-radius:10px;display:block}
+.story-crop-nandu .wiki-part-imgs img{clip-path:inset(8.2% 5.2% round 10px);transform:scale(1.2)}
+.story-crop-bluemoon .wiki-part-imgs{gap:.7rem}
+.story-crop-bluemoon .wiki-part-imgs img{clip-path:inset(6.5% 4.8% round 8px);transform:scale(1.15)}
+/* 故事固定顯示＋展開其餘（原生 details，無 JS 也能開） */
+details.story-more{display:grid;gap:1rem}
+details.story-more>summary{justify-self:center;display:inline-flex;align-items:center;gap:.4rem;margin:0;padding:.45rem 1.2rem;background:transparent;border:1.5px dashed #c9b896;border-radius:999px;border-left:1.5px dashed #c9b896;font-family:var(--font-serif);font-size:.92rem;color:inherit;cursor:pointer;list-style:none}
+details.story-more>summary:hover{border-color:var(--wiki-accent,#2c4c70);font-weight:700}
+details.story-more .story-more-open{display:none}
+details.story-more[open] .story-more-open{display:inline}
+details.story-more[open] .story-more-closed{display:none}
+/* 世界觀：左地圖主圖 ‹ › 切換，右地點分組（details 分組，地點變多就往組裡加卡） */
+.wiki-world-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(260px,.85fr);gap:1.1rem;margin-top:1.1rem;align-items:start}
+.wiki-map-stage{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr) 38px;gap:.5rem;align-items:center;padding:.8rem;background:var(--surface);border:1px solid var(--border);border-radius:16px;box-shadow:var(--paper-shadow)}
+.wiki-map-figure{margin:0;min-width:0}
+.wiki-map-figure img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--border)}
+.wiki-map-figure figcaption{margin-top:.55rem;display:flex;justify-content:space-between;gap:1rem;font-size:.84rem;color:var(--ink-soft)}
+.wiki-map-count{font-family:var(--font-mono);white-space:nowrap}
+.wiki-map-nav{width:38px;height:38px;border-radius:50%;border:1.5px dashed #c9b896;background:transparent;color:inherit;font-size:1.25rem;line-height:1;cursor:pointer}
+.wiki-map-nav:hover{border-style:solid;border-color:var(--wiki-accent,#2c4c70);font-weight:700}
+.wiki-map-dots{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center}
+.wiki-map-dot{padding:.32rem .95rem;border:1.5px dashed #c9b896;border-radius:999px;background:transparent;color:inherit;font-family:var(--font-serif);font-size:.86rem;cursor:pointer}
+.wiki-map-dot.on{border-style:solid;border-color:var(--wiki-accent,#2c4c70);background:color-mix(in srgb,var(--wiki-accent,#2c4c70) 12%,transparent);font-weight:700}
+.wiki-place-groups{display:grid;gap:.7rem}
+details.wiki-place-group{border:1px solid var(--border);border-radius:14px;background:var(--surface);overflow:hidden}
+details.wiki-place-group>summary{display:flex;justify-content:space-between;align-items:center;margin:0;padding:.65rem 1rem;background:color-mix(in srgb,var(--wiki-accent,#2c4c70) 10%,var(--surface));border:none;border-left:5px solid var(--wiki-accent,#2c4c70);border-radius:0;font-family:var(--font-serif);font-weight:700;cursor:pointer;list-style:none}
+.wiki-place-count{font-family:var(--font-mono);font-size:.78rem;padding:.05rem .55rem;border:1px dashed #c9b896;border-radius:999px}
+.wiki-place-list{display:grid;gap:.5rem;padding:.65rem}
+.wiki-place-card{display:block;width:100%;text-align:left;padding:.65rem .85rem;background:transparent;border:1.5px dashed color-mix(in srgb,#c9b896 75%,var(--border));border-radius:12px;color:inherit;cursor:pointer;font:inherit}
+.wiki-place-card strong{display:block;font-family:var(--font-serif);font-size:.98rem;margin-bottom:.2rem}
+.wiki-place-card span{display:block;font-size:.86rem;line-height:1.65;color:var(--ink-muted)}
+.wiki-place-card:hover{border-color:var(--wiki-accent,#2c4c70)}
+.wiki-place-card.on{border-style:solid;border-color:var(--wiki-accent,#2c4c70);background:color-mix(in srgb,var(--wiki-accent,#2c4c70) 10%,transparent);box-shadow:inset 3px 0 0 var(--wiki-accent,#2c4c70)}
+:root[data-theme="dark"] .wiki-map-stage,:root[data-theme="dark"] details.wiki-place-group{background:#262019;border-color:#4a3f30;color:#f0e6d6}
+:root[data-theme="dark"] .wiki-place-card span{color:#cfc3ab}
+:root[data-theme="dark"] details.wiki-place-group>summary{background:#2e261c;color:#f0e6d6}
+@media(max-width:860px){.wiki-world-layout{grid-template-columns:1fr}.wiki-map-stage{grid-template-columns:34px minmax(0,1fr) 34px;padding:.6rem}.wiki-map-nav{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){.wiki-part-imgs img{transition:none}}
