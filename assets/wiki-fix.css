@@ -290,3 +290,13 @@ html.char-hint-done .char-pn::after{display:none!important}
 .char-setting-thumb.is-wardrobe svg{width:34px;height:34px;color:inherit}
 .char-setting-thumb.is-wardrobe em{font-style:normal;font-size:.8rem;font-weight:600;line-height:1.2}
 @media(max-width:760px){.char-setting-row{--tile-size:62px!important}}
+
+/* v49 人物詳情：方形格＋主角作品往上收、左右對齊主圖、不超出圖片寬度 */
+.char-a-left .char-avatar-figure figcaption{margin-top:.35rem}
+.char-a-left .char-avatar-dots{margin-top:.3rem}
+.char-a-left .char-card-hint{margin-top:.35rem}
+.char-a-left .char-setting-row{margin-top:.5rem;width:100%;box-sizing:border-box;padding-inline:calc(38px + .55rem);justify-content:space-between}
+.char-a-left .char-works{margin-top:.6rem;width:100%;box-sizing:border-box;padding-inline:calc(38px + .55rem);white-space:normal;overflow:visible;text-overflow:clip;cursor:default}
+.char-a-left .char-works h4{margin:.1rem 0 .35rem;font-family:var(--font-serif)}
+.char-a-left .char-works a{margin:.15rem .3rem .15rem 0}
+@media(max-width:760px){.char-a-left .char-setting-row,.char-a-left .char-works{padding-inline:calc(34px + .55rem)}}
