@@ -144,3 +144,31 @@ html body .wiki-nav .wiki-world.is-current{background:var(--wc)!important;color:
 .wiki-return-book:hover{border-style:solid;border-color:var(--wiki-accent,#2c4c70);background:color-mix(in srgb,var(--wiki-accent,#2c4c70) 14%,var(--surface,#fffdf8));font-weight:700}
 :root[data-theme="dark"] .wiki-return-book{background:#262019;color:#f0e6d6}
 @media(max-width:760px){.wiki-nav{gap:14px}.wiki-nav-sep{margin:0 .1rem 6px}}
+
+/* 2026-12-12 人物卡主次＋卡下方階段頭像/能力切換 v30 */
+.wiki-detail-top:has(+.char-stage-block){grid-template-columns:220px minmax(0,1fr)}
+.char-stage-badge{position:absolute;top:8px;right:8px;z-index:3;padding:2px 8px;border:1.5px dashed rgba(201,168,106,.9);border-radius:999px;background:rgba(22,20,18,.66);color:#f3e3bb;font-size:.68rem;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.char-stage-block{margin-top:1.1rem;padding:1rem 1.1rem 1.1rem;border:1px solid color-mix(in srgb,var(--route-c,var(--wiki-accent,#2c4c70)) 38%,var(--border));border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--route-c,var(--wiki-accent,#2c4c70)) 8%,var(--surface)),var(--surface) 58%)}
+.char-stage-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem 1.2rem;margin-bottom:.8rem}
+.char-stage-head h4{margin:0;font-family:var(--font-serif);font-size:1.05rem}
+.char-stage-head .wiki-stage-note{margin:0;color:var(--ink-soft);font-size:.86rem}
+.char-stage-body{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:1.2rem;align-items:center}
+.char-avatar-carousel{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;gap:.55rem;align-items:center}
+.char-avatar-nav{width:38px;height:38px;border-radius:50%;border:1.5px dashed #c9b896;background:transparent;color:inherit;font-size:1.3rem;line-height:1;cursor:pointer}
+.char-avatar-nav:hover:not(:disabled){border-style:solid;border-color:var(--route-c,var(--wiki-accent,#2c4c70));font-weight:700}
+.char-avatar-nav:disabled{opacity:.3;cursor:default}
+.char-avatar-figure{margin:0;min-width:0;text-align:center}
+.char-avatar-figure img{width:100%;height:320px;object-fit:cover;object-position:50% 12%;border-radius:14px;border:1px solid var(--border);display:block;cursor:zoom-in}
+.char-avatar-empty{display:grid;place-items:center;height:320px;border:1.5px dashed var(--border);border-radius:14px;color:var(--ink-soft)}
+.char-avatar-figure figcaption{margin-top:.55rem;display:flex;justify-content:center;gap:.8rem;font-family:var(--font-serif);font-weight:700}
+.char-avatar-count{font-family:var(--font-mono);font-weight:400;color:var(--ink-soft);font-size:.84rem}
+.char-avatar-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:.35rem;margin-top:.45rem}
+.char-avatar-dot{width:9px;height:9px;padding:0;border-radius:50%;border:1.5px dashed #c9b896;background:transparent;cursor:pointer}
+.char-avatar-dot.on{background:var(--route-c,var(--wiki-accent,#2c4c70));border-style:solid;border-color:var(--route-c,var(--wiki-accent,#2c4c70))}
+.char-stage-radar{display:grid;place-items:center;min-width:0}
+.char-stage-radar .wiki-radar{margin:0}
+.char-stage-radar .wiki-radar svg{width:320px}
+:root[data-theme="dark"] .char-stage-block{background:#262019;border-color:#4a3f30;color:#f0e6d6}
+:root[data-theme="dark"] .char-stage-head .wiki-stage-note,:root[data-theme="dark"] .char-avatar-count{color:#cfc3ab}
+@media(max-width:760px){.wiki-detail-top:has(+.char-stage-block){grid-template-columns:1fr}.char-stage-body{grid-template-columns:1fr}.char-avatar-figure img,.char-avatar-empty{height:280px}.char-avatar-carousel{grid-template-columns:34px minmax(0,1fr) 34px}.char-avatar-nav{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){.char-avatar-dot,.char-avatar-nav{transition:none}}

@@ -261,12 +261,14 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent)}
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
 </style>
-<link rel="stylesheet" href="../../assets/wiki-fix.css?v=29">
+<link rel="stylesheet" href="../../assets/wiki-fix.css?v=30">
 <style id="concept-card-v1">/* 2026-12-12：勢力徽章重分類、主要5人一列較大、配角7人一列較小、同列等高 */
 .wiki-card-grid{display:grid!important;align-items:stretch}
 .wiki-route.is-main .wiki-card-grid{grid-template-columns:repeat(5,1fr);gap:12px}
 .wiki-route.is-support .wiki-card-grid{grid-template-columns:repeat(7,1fr);gap:10px}
-.wiki-mini-card{position:relative;width:100%;height:100%;border-radius:16px!important;overflow:hidden;padding:0!important;aspect-ratio:3/4.25;min-height:0}
+.wiki-mini-card{position:relative;width:100%;height:100%;border-radius:16px!important;overflow:hidden;padding:0!important;min-height:0}
+.wiki-route.is-main .wiki-mini-card{aspect-ratio:3/4.55}
+.wiki-route.is-support .wiki-mini-card{aspect-ratio:3/3.95}
 .wiki-mini-card img{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:0;object-fit:cover;object-position:50% 10%}
 .wiki-mini-card strong,.wiki-mini-card small,.wiki-mini-card .wiki-mini-en{position:relative;z-index:2;color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.9);align-self:flex-start;text-align:left;line-height:1.3}
 .wiki-mini-card::before{content:'';position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(transparent,rgba(5,8,18,.92) 72%);z-index:1}
@@ -492,7 +494,7 @@ function card(c, route) {
   return '<button class="wiki-mini-card" type="button" data-char="' + esc(c.name) + '" data-faction-group="' + fb[0] + '" data-faction="' + esc(fb[1]) + '" style="--route-c:' + route.color + '" aria-expanded="false">' +
     avatar + '<strong>' + esc((CHAR_INFO[c.name] || {}).full || c.name) + (lead ? '<span class="wiki-lead-badge">路線代表</span>' : '') + '</strong>' +
     ((CHAR_INFO[c.name] || {}).en ? '<span class="wiki-mini-en">' + esc(CHAR_INFO[c.name].en) + '</span>' : '') +
-    '<small>' + esc(CHAR_TITLES[c.name] || c.role) + '</small></button>';
+    '<small>' + esc(CHAR_TITLES[c.name] || c.role) + '</small>' + (((CHAR_GRADES[c.name] && CHAR_GRADES[c.name][2]) ? '<span class="char-stage-badge">◐ 前・後期</span>' : (stageImages(c).length > 3 ? '<span class="char-stage-badge">◐ 階段切換</span>' : ''))) + '</button>';
 }
 function detailHtml(c, route) {
   var slug = SLUGS[c.name];
@@ -508,10 +510,56 @@ function detailHtml(c, route) {
     ((CHAR_INFO[c.name] || {}).en ? '<p class="wiki-char-en">' + esc(CHAR_INFO[c.name].en) + '</p>' : '') +
     '<p class="wiki-char-role">' + esc(c.role) + '</p>' +
     '<p class="wiki-char-faction">' + esc(c.faction) + '</p><p class="wiki-char-intro">' + esc((CHAR_INFO[c.name] || {}).intro || c.intro) + '</p></div>' +
-    '<div>' + stageSwitch(c) + '<div data-radar>' + radar(c) + '</div></div></div>' + variantBlock(c);
+    '</div>' + stageBlock(c) + variantBlock(c);
 }
 
 function stageSwitch(c){ var g=CHAR_GRADES[c.name]; if(!g) return ''; if(!g[2]) return '<p class="wiki-stage-note">'+esc(g[0][0])+'・六維分級 EX～C</p>';
+
+function stageImages(c){
+  var slug=SLUGS[c.name], out=[], seen={};
+  function add(label,src){ if(src&&!seen[src]){seen[src]=1;out.push([label,src]);} }
+  if(slug==='adel'){ add('初期・人設圖','assets/characters/variants/adel-1.jpg'); add('中期・大公時期','assets/characters/variants/adel-2.jpg'); add('後期・滄雨時期','assets/characters/variants/adel-3.jpg'); }
+  add('代表圖',c.img);
+  (CHAR_STAGES[slug]||[]).forEach(function(st){ (st.items||[]).forEach(function(v){ add(v[0],v[1]); }); });
+  (CHAR_VARIANTS[slug]||[]).forEach(function(v){ add(v[0],v[1]); });
+  return out.slice(0,12);
+}
+function stageBlock(c){
+  var g=CHAR_GRADES[c.name], imgs=stageImages(c);
+  var tabs=g?(g[2]?'<div class="wiki-switch" data-stage-switch>'+g[0].map(function(lb,i){return '<button type="button" data-stage="'+i+'" class="'+(i===0?'on':'')+'" aria-pressed="'+(i===0)+'">'+esc(lb)+'</button>';}).join('')+'</div>'
+    :'<p class="wiki-stage-note">'+esc(g[0][0])+'・六維分級 EX～C</p>')
+    :'<p class="wiki-stage-note">能力數值整理中</p>';
+  var first=imgs[0]||['圖待補',''];
+  var dots=imgs.map(function(v,i){return '<button type="button" class="char-avatar-dot'+(i===0?' on':'')+'" data-avatar-dot="'+i+'" aria-label="切換到'+esc(v[0])+'"></button>';}).join('');
+  return '<div class="char-stage-block" data-char-stage data-avatar-idx="0" data-avatar-imgs="'+esc(JSON.stringify(imgs))+'">'
+    +'<div class="char-stage-head"><h4>階段頭像・能力</h4>'+tabs+'</div>'
+    +'<div class="char-stage-body">'
+    +'<div class="char-avatar-carousel"><button type="button" class="char-avatar-nav" data-avatar-prev aria-label="上一個階段頭像"'+(imgs.length<2?' disabled':'')+'>‹</button>'
+    +'<figure class="char-avatar-figure">'+(first[1]?'<img data-avatar-img src="'+esc(first[1])+'" alt="'+esc(c.name+' '+first[0])+'" loading="lazy">':'<span class="char-avatar-empty">圖待補</span>')
+    +'<figcaption><span data-avatar-cap>'+esc(first[0])+'</span><span class="char-avatar-count" data-avatar-count>'+(imgs.length?'1 / '+imgs.length:'0 / 0')+'</span></figcaption>'
+    +'<div class="char-avatar-dots">'+dots+'</div></figure>'
+    +'<button type="button" class="char-avatar-nav" data-avatar-next aria-label="下一個階段頭像"'+(imgs.length<2?' disabled':'')+'>›</button></div>'
+    +'<div class="char-stage-radar" data-radar>'+(g?radar({name:c.name,_stage:0}):'<p class="wiki-stage-note">六維圖待補</p>')+'</div>'
+    +'</div></div>';
+}
+function setAvatar(detail,idx){
+  var block=detail.querySelector('[data-char-stage]'); if(!block)return;
+  var imgs=[]; try{imgs=JSON.parse(block.getAttribute('data-avatar-imgs'));}catch(e){}
+  if(!imgs.length)return;
+  idx=((idx%imgs.length)+imgs.length)%imgs.length;
+  block.setAttribute('data-avatar-idx',idx);
+  var img=block.querySelector('[data-avatar-img]');
+  if(img){img.src=imgs[idx][1];img.alt=detail.getAttribute('data-detail')+' '+imgs[idx][0];}
+  var cap=block.querySelector('[data-avatar-cap]'); if(cap)cap.textContent=imgs[idx][0];
+  var cnt=block.querySelector('[data-avatar-count]'); if(cnt)cnt.textContent=(idx+1)+' / '+imgs.length;
+  block.querySelectorAll('[data-avatar-dot]').forEach(function(d,i){d.classList.toggle('on',i===idx);});
+}
+function syncStage(detail,stage){
+  var block=detail.querySelector('[data-char-stage]'); if(!block)return;
+  var imgs=[]; try{imgs=JSON.parse(block.getAttribute('data-avatar-imgs'));}catch(e){}
+  var tabs=detail.querySelectorAll('[data-stage]').length;
+  if(imgs.length&&tabs>1) setAvatar(detail, stage===0?0:imgs.length-1);
+}
  return '<div class="wiki-switch" data-stage-switch>' + g[0].map(function(lb,i){ return '<button type="button" data-stage="'+i+'" class="'+(i===1?'on':'')+'">'+esc(lb)+'</button>'; }).join('') + '</div>'; }
 function variantBlock(c){ var slug=SLUGS[c.name]; var stages=CHAR_STAGES[slug]; if(!stages){ var vs=CHAR_VARIANTS[slug]; if(!vs||!vs.length) return ''; stages=[{"name":"立繪","items":vs}]; }
   var st=stages[0];
@@ -542,6 +590,8 @@ grid.addEventListener('click', function (ev) {
   if (sb) { var detail = sb.closest('.wiki-detail'); var c = byName[detail.getAttribute('data-detail')];
     detail.querySelectorAll('[data-stage]').forEach(function(b){ b.classList.toggle('on', b===sb); });
     detail.querySelector('[data-radar]').innerHTML = radar({ name: c.name, _stage: +sb.getAttribute('data-stage') });
+    detail.querySelectorAll('[data-stage]').forEach(function(b){ b.setAttribute('aria-pressed', b===sb); });
+    syncStage(detail, +sb.getAttribute('data-stage'));
     return;
   }
   if (vb) { var d2 = vb.closest('.wiki-detail'); var c2 = byName[d2.getAttribute('data-detail')];
@@ -561,10 +611,15 @@ grid.addEventListener('click', function (ev) {
   lightbox.querySelector('.wiki-lightbox-panel').scrollTop = 0;
 });
 lightbox.addEventListener('click', function (ev) {
+  var avPrev = ev.target.closest('[data-avatar-prev]'), avNext = ev.target.closest('[data-avatar-next]'), avDot = ev.target.closest('[data-avatar-dot]');
+  if (avPrev || avNext || avDot) { var ad = ev.target.closest('.wiki-detail'); var ab = ad.querySelector('[data-char-stage]'); var cur = +ab.getAttribute('data-avatar-idx');
+    setAvatar(ad, avDot ? +avDot.getAttribute('data-avatar-dot') : cur + (avNext ? 1 : -1)); return; }
   var sb = ev.target.closest('[data-stage]'); var vb = ev.target.closest('[data-variant]');
   if (sb) { var detail = sb.closest('.wiki-detail'); var c = byName[detail.getAttribute('data-detail')];
     detail.querySelectorAll('[data-stage]').forEach(function(b){ b.classList.toggle('on', b===sb); });
     detail.querySelector('[data-radar]').innerHTML = radar({ name: c.name, _stage: +sb.getAttribute('data-stage') });
+    detail.querySelectorAll('[data-stage]').forEach(function(b){ b.setAttribute('aria-pressed', b===sb); });
+    syncStage(detail, +sb.getAttribute('data-stage'));
   }
   if (vb) { var d2 = vb.closest('.wiki-detail'); var c2 = byName[d2.getAttribute('data-detail')];
     var vs = CHAR_VARIANTS[SLUGS[c2.name]]; var v = vs[+vb.getAttribute('data-variant')];
