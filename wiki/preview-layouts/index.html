@@ -29,7 +29,12 @@ h1{font-size:26px;margin:0 0 6px}h2{font-size:20px;margin:36px 0 4px}
 .card{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;overflow:hidden}
 .card.lead{grid-column:span 2}
 .card img.face{width:100%;aspect-ratio:3/3.3;object-fit:cover;object-position:top;border-radius:9px;display:block;background:#eae5dc}
-.card.lead img.face{aspect-ratio:3/2.15}
+/* 主角放大卡：左圖右文，圖片維持直式比例，臉完整不被寬裁切切掉下半 */
+.card.lead{display:grid;grid-template-columns:42% 1fr;column-gap:18px;align-content:start}
+.card.lead>*{grid-column:2;min-width:0}
+.card.lead img.face{grid-column:1;grid-row:1/-1;width:100%;height:auto;align-self:start;aspect-ratio:3/3.6;object-fit:cover;object-position:center 12%}
+.card.lead h3{margin-top:2px}
+@media(max-width:760px){.card.lead{grid-template-columns:38% 1fr;column-gap:14px}.card.lead img.face{aspect-ratio:3/3.6}}
 .card h3{margin:12px 0 2px;font-size:19px}.card.lead h3{font-size:24px}
 .card .en{font-size:12.5px}
 hr{border:0;border-top:1px solid var(--line);margin:10px 0}
