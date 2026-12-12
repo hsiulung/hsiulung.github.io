@@ -226,3 +226,9 @@ html body .wiki-nav .wiki-world.is-current{background:var(--wc)!important;color:
 .wiki-mini-card{min-width:0}
 .wiki-mini-card strong{overflow-wrap:anywhere}
 .wiki-lead-badge{white-space:nowrap}
+
+/* 2026-12-12 鍵盤提示不再重疊 v36：.char-pn 本身 fixed+transform，
+   ::after 的 fixed 會被它當 containing block 而落在畫面中央壓住介紹/衣櫃按鈕；
+   改 absolute 以 50vh 推到視窗底部置中。 */
+.char-pn::after{position:absolute;left:50%;top:calc(50vh - 2.4rem);bottom:auto;transform:translateX(-50%)}
+@media(max-width:700px){.char-pn::after{top:calc(50vh - 2rem)}}
