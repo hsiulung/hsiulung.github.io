@@ -263,7 +263,7 @@ details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:
 .wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent)}
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
 </style>
-<link rel="stylesheet" href="../../assets/wiki-fix.css?v=45">
+<link rel="stylesheet" href="../../assets/wiki-fix.css?v=46">
 <style>
 /* 藍月資料卡 */
 .wiki-mini-card{border-top:4px solid var(--route-c,#2c4c70)!important;border-radius:10px!important;text-align:left}
@@ -569,7 +569,7 @@ function radar(c) {
 }
 var CHAR_INFO = {"亞德": {"full": "亞德．拉斯奇", "en": "Adel Laschi", "intro": "童年長期被囚於聖法提加高塔、需仰賴魔藥將黑髮紫瞳染金偽裝的神族第一王子，人稱「幽靈王子」。性格溫和禮貌背後藏著清醒的警戒心與魔族好戰血脈，是全書成長弧線最具王者魄力的核心主人公。"}, "龍": {"full": "龍．曼德沙", "en": "Ryu Mandershar", "intro": "魔界現任第十七代魔王，流淌曼德沙皇血與純血雪龍神血的絕對強者。平日看似玩世不恭、毒舌又懶散，實則敏銳冷酷，為了在生死邊線搶回心愛之人連神代法則都敢撕裂。 外傳《女武神的黑玫瑰》《罪詠》《貓的迷途》、花組後傳主角。"}, "由希": {"full": "由希．海亞", "en": "Yuki Haia", "intro": "水之都神族貴冑出身的傳奇學者，學識浩瀚如「移動圖書館」。表面上冷漠理性、對人類情慾顯得隔著一層薄霧，毒舌挑剔到曾要求當宰相也不穿制服不住王宮——卻在關鍵時刻會強硬拉住打算赴死的摯友。 外傳《初雪消融之夏》主角；衍生作坎提 I 主要角色。"}, "徹": {"full": "徹．曼德沙", "en": "Tetsu Mandershar", "intro": "曾率領魔族踏平邊境、令人聞風喪膽的第十六代魔王「紅色惡靈」。褪下血色戰甲後卻是個洞悉人心、擅於跟神后拉娜對弈百年的幽默智者，一輩子最柔軟之處唯獨留給了被封印的雪之龍神。 外傳《罪詠》《風之華》主要角色。"}, "聖": {"full": "聖", "en": "Sheng", "intro": "光聖教名震五界的第二代聖王，披著燦金長髮、凜然如神子般端坐於高堂之巔；私底下卻毒舌嫌惡教會腐敗，把祈禱當成幫光明女神「打工」的叛逆天才。 神之子。"}, "珞緹雅": {"full": "珞緹雅（龍珞）", "en": "Lotia / Ryu-Raku", "intro": "自幼被視為「無法化龍」而遭放逐流浪、一頭夕陽晚霞橙髮伴翠綠豎瞳的龍族少女。率真兇悍、嗜肉嗜睡，卻因背負弟弟遺骨「瑛」百年的罪疚而將自己困於流放與死靈禁忌之間。 龍妃系列、常悠國王。"}, "伊芙蕾希雅": {"full": "伊芙蕾希雅．拉斯奇", "en": "Iphigenia Laschi", "intro": "舉止無懈可擊的聖法提加第一公主兼「聖女」。溫婉的笑靨只不過是最完美的禮儀盔甲——掀開白色長裙底下，她其實是熱愛實戰、絕不甘於當權貴花瓶的「女武神」。 外傳《女武神的黑玫瑰》、花組後傳主角。"}, "翼姬": {"full": "翼姬．瑪格琳", "en": "Carmilla Margolin", "intro": "手持紅色長柄巨鐮守望黑森林兩千年的「人偶死神」，對生死與時間幾乎麻木，唯有對自己親手看顧睜眼的金髮少年「聖」才流露真實的占有慾與溫度。 神之子。"}, "琉璃": {"full": "琉璃．葛尼加", "en": "Ruri Geniga", "intro": "生就淺粉長髮、翠綠雙眸與潔白羽翼的花天使族少女。表面怯生生且過度順從，實則擁有獨立堅韌的植物靈感與結界天賦，亦能研發奇蹟的「水玫瑰」。"}, "斐斯特蕾雅": {"full": "斐斯特蕾雅．拉斯奇（紫晶）", "en": "Festrea Laschi", "intro": "集神王祖父萬千寵愛於一身的燦金馬尾小公主，最初活得像不食人間煙火的嬌氣粉紅洋娃娃；卻在高塔孤影與政局突變中展現出遠超同齡人的韌性與帝王器度。"}, "尤爾": {"full": "尤爾．利基特", "en": "Yur Likit", "intro": "帶著四枚耳環與散漫酒氣的灰髮異色瞳大精靈祭司，總擺出不負責任的花花公子模樣，偏偏「從不說謊」的殘酷誠實令高傲學者由希亦甘願與他當百年損友。"}, "艾歐娜": {"full": "艾歐娜．林普德", "en": "Iona Limpid", "intro": "生活在新時代精靈森林、身披闇夜暗紋與惡靈傳聞的「暗夜巡守」成員，卻腰懸曼德沙王室短劍。看似冷冽寡言，其實總用極富耐心的溫柔包圍著某位徘徊夜色裡的「無名龍王」。 《異端精靈與無名龍王》主角。"}, "龍翔": {"full": "龍翔", "en": "Ryu-Kaze", "intro": ""}, "威尼爾": {"full": "威尼爾．雷爾契", "en": "Wenier Lerch", "intro": "伊芙蕾希雅的丈夫，亞德的繼父。雷爾契侯爵家的貴公子，金髮碧眼、舉止優雅，但對妻子有很強掌控慾，斐斯特蕾雅的父親。"}, "維亞": {"full": "維亞．曼特爾", "en": "Via Mantel", "intro": ""}, "拉娜": {"full": "拉娜．拉斯奇", "en": "Lana Laschi", "intro": ""}, "希尼斯": {"full": "希尼斯．拉斯奇", "en": "Hinis Laschi", "intro": ""}, "露": {"full": "露．曼德沙", "en": "Lou Mandershar", "intro": "魔族第一皇女，血魔導師，龍同父異母的姐姐，行事果決俐落。"}, "星澄": {"full": "星澄．曼德沙", "en": "Seira Mandershar", "intro": ""}, "龍霞": {"full": "龍霞", "en": "Ryu-Shia", "intro": "珞緹雅的母親。"}, "溫": {"full": "溫．瑪格琳", "en": "Wen Margolin", "intro": ""}, "亞瑟": {"full": "亞瑟．法傑瑪", "en": "Arthur Fajiema", "intro": "前水之都歐蘭諾之王，由希的父親。"}, "優華": {"full": "優華", "en": "Yuuka", "intro": "前水之都歐蘭諾之后，魔族出身的貴族，由希的母親。"}, "月凝": {"full": "月凝．曼德沙", "en": "Yuening Mandershar", "intro": ""}, "瑀": {"full": "瑀．曼德沙", "en": "Yu Mandershar", "intro": ""}, "璇": {"full": "璇", "en": "Xuan", "intro": ""}, "沙": {"full": "沙．德古加", "en": "Sha Deguga", "intro": "出自古老墮天使刺客一族「德古加」的削瘦短髮青年，曾習慣把自己當成用完即棄的消耗品；直到那位敢反抗命運的紫晶公主親手替他繫上紫羅蘭緞帶。"}};
 var CHAR_GRADES = {"亞德": [["初始・15歲", "巔峰"], ["C+", "SS+", "A+", "B-", "A+", "SS+"], ["SSS", "SSS", "SS+", "SS+", "SS", "SS+"]], "龍": [["少年留學期", "魔王巔峰"], ["A", "EX", "B-", "A", "SS+", "S"], ["SSS", "EX", "SS+", "SSS", "SS+", "S"]], "由希": [["全盛"], ["S+", "SS", "SS+", "SS", "EX", "SS"], null], "珞緹雅": [["魔力透支期", "龍妃完全體"], ["SS-", "SS", "C", "B", "B", "C"], ["SSS", "SS", "A-", "SS+", "EX", "B+"]], "聖": [["初期", "完全體"], ["SS+", "SS+", "A", "S", "S+", "A"], ["SSS", "SS+", "S+", "S", "S+", "A"]], "翼姬": [["初期", "後期"], ["SS+", "SS", "C+", "S", "SS+", "A"], ["SS+", "SS", "B+", "S", "SS+", "A"]], "斐斯特蕾雅": [["12歲初期", "第十九任神王"], ["B", "SS", "A", "SS", "A", "SS"], ["S", "SS", "SS+", "SS", "SS-", "SS"]], "伊芙蕾希雅": [["全盛"], ["SS+", "SSS", "SS", "SS", "SS", "SS+"], null], "徹": [["全盛"], ["SSS", "SS+", "SSS", "SSS", "SS+", "SS+"], null], "艾歐娜": [["全盛"], ["S", "SS-", "A+", "A", "SS", "A"], null], "尤爾": [["全盛"], ["SS+", "S+", "A+", "A", "SS+", "B"], null], "琉璃": [["初期", "成長後"], ["A", "SS-", "A", "B+", "S+", "S+"], ["S+", "SS-", "A", "A+", "S+", "S+"]], "沙": [["初期", "成長後"], ["S+", "S+", "B+", "B", "S+", "S"], ["S+", "S+", "A+", "SS", "S+", "S"]], "露": [["全盛"], ["S", "SS-", "SS", "S+", "SS-", "SS"], null], "星澄": [["全盛"], ["S", "SS-", "SS+", "SS", "SS", "SS+"], null], "龍翔": [["全盛"], ["EX", "SSS", "A", "SSS", "SS+", "S+"], null], "維亞": [["全盛"], ["A", "S+", "S", "SS", "SS-", "S+"], null], "威尼爾": [["全盛"], ["A+", "S", "S", "SS", "A+", "S+"], null], "龍刑": [["全盛"], ["SSS", "SS+", "B+", "SSS", "SS", "S+"], null], "龍霞": [["全盛"], ["SSS+", "SSS", "S", "SSS", "SS+", "SS"], null]};
-var CHAR_VARIANTS = {"hinis": [["全身立繪", "assets/characters/variants/hinis-1.jpg"]], "arthur": [["全身立繪", "assets/characters/variants/arthur-1.jpg"]], "lana": [["全身立繪", "assets/characters/variants/lana-1.jpg"]], "wenier": [["全身立繪", "assets/characters/variants/wenier-1.jpg"]], "seira": [["全身立繪", "assets/characters/variants/seira-1.jpg"]], "via": [["全身立繪", "assets/characters/variants/via-1.jpg"], ["圖書館場景", "assets/characters/variants/via-2.jpg"]], "ryushia": [["全身立繪", "assets/characters/variants/ryushia-1.jpg"]], "yuuka": [["全身立繪 01", "assets/characters/variants/yuuka-1.jpg"], ["全身立繪 02", "assets/characters/variants/yuuka-2.jpg"]], "lou": [["三視圖設定", "assets/characters/variants/lou-1.jpg"], ["酒吧場景", "assets/characters/variants/lou-2.jpg"], ["全身立繪", "assets/characters/variants/lou-3.jpg"]], "sha": [], "adel": [["大公時期", "assets/characters/variants/adel-2.jpg"], ["倉與時期・西裝", "assets/characters/variants/adel-3.jpg"], ["衣櫃・學院制服", "assets/characters/variants/adel-4.jpg"], ["衣櫃・紫領帶西裝", "assets/characters/variants/adel-5.jpg"], ["衣櫃・大公長袍", "assets/characters/variants/adel-6.jpg"], ["衣櫃・懷錶背心", "assets/characters/variants/adel-7.jpg"]], "aiona": [["立繪 01", "assets/characters/variants/aiona-1.jpg"], ["立繪 02", "assets/characters/variants/aiona-2.jpg"]], "che": [["立繪 01", "assets/characters/variants/che-1.jpg"], ["立繪 02", "assets/characters/variants/che-2.jpg"], ["立繪 03", "assets/characters/variants/che-3.jpg"], ["王座場景", "assets/characters/variants/che-4.jpg"], ["三視圖設定", "assets/characters/variants/che-5.jpg"]], "eve": [["立繪 01", "assets/characters/variants/eve-1.jpg"], ["立繪 02", "assets/characters/variants/eve-2.jpg"], ["立繪 03", "assets/characters/variants/eve-3.jpg"]], "liuli": [["全身立繪 01", "assets/characters/variants/liuli-1.jpg"], ["立繪 01", "assets/characters/variants/liuli-2.jpg"], ["立繪 02", "assets/characters/variants/liuli-3.jpg"]], "long": [["三視圖", "assets/characters/variants/long-1.jpg"], ["戰鬥立繪", "assets/characters/variants/long-2.jpg"]], "luotiya": [["全身立繪 01", "assets/characters/variants/luotiya-1.jpg"], ["立繪 01", "assets/characters/variants/luotiya-2.jpg"], ["立繪 02", "assets/characters/variants/luotiya-3.jpg"], ["立繪 03", "assets/characters/variants/luotiya-4.jpg"]], "sheng": [["AI立繪 01", "assets/characters/variants/sheng-1.jpg"], ["AI立繪 02", "assets/characters/variants/sheng-2.jpg"], ["AI立繪 03", "assets/characters/variants/sheng-3.jpg"], ["AI立繪 04", "assets/characters/variants/sheng-4.jpg"]], "yiji": [["全身立繪 01", "assets/characters/variants/yiji-1.jpg"], ["立繪 01", "assets/characters/variants/yiji-2.jpg"]], "youer": [["AI立繪 01", "assets/characters/variants/youer-1.jpg"], ["AI立繪 02", "assets/characters/variants/youer-2.jpg"], ["AI立繪 03", "assets/characters/variants/youer-3.jpg"]], "wen": [["全身立繪", "assets/characters/variants/wen-1.jpg"], ["工房場景", "assets/characters/variants/wen-2.jpg"]], "youxi": [["立繪 01", "assets/characters/variants/youxi-1.jpg"]], "zijing": [["立繪 01", "assets/characters/variants/zijing-1.jpg"]]};
+var CHAR_VARIANTS = {"hinis": [["全身立繪", "assets/characters/variants/hinis-1.jpg"]], "arthur": [["全身立繪", "assets/characters/variants/arthur-1.jpg"]], "lana": [["全身立繪", "assets/characters/variants/lana-1.jpg"]], "wenier": [["全身立繪", "assets/characters/variants/wenier-1.jpg"]], "seira": [["全身立繪", "assets/characters/variants/seira-1.jpg"]], "via": [["全身立繪", "assets/characters/variants/via-1.jpg"], ["圖書館場景", "assets/characters/variants/via-2.jpg"]], "ryushia": [["全身立繪", "assets/characters/variants/ryushia-1.jpg"]], "yuuka": [["全身立繪 01", "assets/characters/variants/yuuka-1.jpg"], ["全身立繪 02", "assets/characters/variants/yuuka-2.jpg"]], "lou": [["三視圖設定", "assets/characters/variants/lou-1.jpg"], ["酒吧場景", "assets/characters/variants/lou-2.jpg"], ["全身立繪", "assets/characters/variants/lou-3.jpg"]], "sha": [], "adel": [["大公時期", "assets/characters/variants/adel-2.jpg"], ["滄雨時期・西裝", "assets/characters/variants/adel-3.jpg"], ["衣櫃・學院制服", "assets/characters/variants/adel-4.jpg"], ["衣櫃・紫領帶西裝", "assets/characters/variants/adel-5.jpg"], ["衣櫃・大公長袍", "assets/characters/variants/adel-6.jpg"], ["衣櫃・懷錶背心", "assets/characters/variants/adel-7.jpg"]], "aiona": [["立繪 01", "assets/characters/variants/aiona-1.jpg"], ["立繪 02", "assets/characters/variants/aiona-2.jpg"]], "che": [["立繪 01", "assets/characters/variants/che-1.jpg"], ["立繪 02", "assets/characters/variants/che-2.jpg"], ["立繪 03", "assets/characters/variants/che-3.jpg"], ["王座場景", "assets/characters/variants/che-4.jpg"], ["三視圖設定", "assets/characters/variants/che-5.jpg"]], "eve": [["立繪 01", "assets/characters/variants/eve-1.jpg"], ["立繪 02", "assets/characters/variants/eve-2.jpg"], ["立繪 03", "assets/characters/variants/eve-3.jpg"]], "liuli": [["全身立繪 01", "assets/characters/variants/liuli-1.jpg"], ["立繪 01", "assets/characters/variants/liuli-2.jpg"], ["立繪 02", "assets/characters/variants/liuli-3.jpg"]], "long": [["三視圖", "assets/characters/variants/long-1.jpg"], ["戰鬥立繪", "assets/characters/variants/long-2.jpg"]], "luotiya": [["全身立繪 01", "assets/characters/variants/luotiya-1.jpg"], ["立繪 01", "assets/characters/variants/luotiya-2.jpg"], ["立繪 02", "assets/characters/variants/luotiya-3.jpg"], ["立繪 03", "assets/characters/variants/luotiya-4.jpg"]], "sheng": [["AI立繪 01", "assets/characters/variants/sheng-1.jpg"], ["AI立繪 02", "assets/characters/variants/sheng-2.jpg"], ["AI立繪 03", "assets/characters/variants/sheng-3.jpg"], ["AI立繪 04", "assets/characters/variants/sheng-4.jpg"]], "yiji": [["全身立繪 01", "assets/characters/variants/yiji-1.jpg"], ["立繪 01", "assets/characters/variants/yiji-2.jpg"]], "youer": [["AI立繪 01", "assets/characters/variants/youer-1.jpg"], ["AI立繪 02", "assets/characters/variants/youer-2.jpg"], ["AI立繪 03", "assets/characters/variants/youer-3.jpg"]], "wen": [["全身立繪", "assets/characters/variants/wen-1.jpg"], ["工房場景", "assets/characters/variants/wen-2.jpg"]], "youxi": [["立繪 01", "assets/characters/variants/youxi-1.jpg"]], "zijing": [["立繪 01", "assets/characters/variants/zijing-1.jpg"]]};
 var CHAR_STAGES = {"adel": [
   {"name": "衣櫃", "items": [["衣櫃・學院制服", "assets/characters/variants/adel-4.jpg"], ["衣櫃・紫領帶西裝", "assets/characters/variants/adel-5.jpg"], ["衣櫃・大公長袍", "assets/characters/variants/adel-6.jpg"], ["衣櫃・懷錶背心", "assets/characters/variants/adel-7.jpg"]]}
 ],
@@ -634,24 +634,144 @@ function card(c, route) {
     ((CHAR_INFO[c.name] || {}).en ? '<span class="wiki-mini-en">' + esc(CHAR_INFO[c.name].en) + '</span>' : '') +
     '<small>' + esc(CHAR_TITLES[c.name] || c.role) + '</small>' + '</button>';
 }
+/* 2026-12-12 人物詳情全系列定案：主圖只留各階段半身（點圖切直式卡面），
+   三視圖/設定圖依階段以方形縮圖顯示在主圖下方；戰鬥/場景/插圖不進詳情，
+   橫版卡面只放美術館（資料保留在 CHAR_STAGES，美術館不受影響）。
+   主要角色缺卡面/三視圖時預留方形待補槽，作者補圖後依標籤自動歸位。 */
+function imgKind(label){
+  var s=label||'';
+  if(/橫版|橫式|橫向/.test(s)) return 'gallery';
+  if(/半身/.test(s)) return 'half';
+  if(/戰鬥/.test(s)) return 'gallery';
+  if(/三視圖|正背面|繪製指南|武器設定|全身設定|設定圖|人設圖|冒險裝設定|洋裝設定/.test(s)) return 'setting';
+  if(/卡面|卡片|人物卡/.test(s)) return 'card';
+  if(/場景|插圖|競技場|龍化|劍盾|拔劍|施法|舉杖|臥讀|廚房|採藥|魔法|形態|衣櫃|Q版|AI立繪|小憩|休憩|夜話|王座|庭院|酒吧|圖書館|工房|教室|星空|廢墟|月夜|祈禱|跪禱|遺跡|走廊|採集|教學|森林|花田|花園|日常|書房/.test(s)) return 'gallery';
+  if(/全身立繪|全身/.test(s)) return 'full';
+  if(/頭像/.test(s)) return 'half';
+  if(/代表圖|正面|立繪|印象圖/.test(s)) return 'main';
+  return 'gallery';
+}
+function buildStage(name, items, c, allowRep){
+  var seen={}, half=null, main=null, full=null, card=null, settings=[];
+  (items||[]).forEach(function(v){
+    var k=v[1].split('/').pop(); if(seen[k])return; seen[k]=1;
+    var kind=imgKind(v[0]);
+    if(kind==='half'){ if(!half||v[1]===c.img||(/代表|正面/.test(v[0])&&!/代表|正面/.test(half[0]))) half=v; }
+    else if(kind==='main'&&!main) main=v;
+    else if(kind==='full'){ if(!full)full=v; settings.push(v); }
+    else if(kind==='card'&&!card) card=v;
+    else if(kind==='setting') settings.push(v);
+  });
+  var chosen=(main&&c.img&&main[1]===c.img)?main:(half||null);
+  if(!chosen&&allowRep&&c.img&&c.img.indexOf('no-avatar')<0) chosen=['代表圖',c.img];
+  if(!chosen) chosen=main||full||(settings.length?settings[0]:null);
+  if(chosen) settings=settings.filter(function(v){return v[1]!==chosen[1];});
+  var seenLab={}; settings=settings.filter(function(v){ if(seenLab[v[0]])return false; seenLab[v[0]]=1; return true; });
+  return {name:name, main:chosen, card:card, settings:settings};
+}
+function charDetailModel(c, route){
+  var slug=SLUGS[c.name], raw=CHAR_STAGES[slug]||[], variants=CHAR_VARIANTS[slug]||[];
+  var stages=[], start=0;
+  if(slug==='adel'){
+    stages=[buildStage('初期',[['初期・人設圖','assets/characters/variants/adel-1.jpg']],c,false),
+            buildStage('中期・大公時期',[['中期・大公時期人設圖','assets/characters/variants/adel-2.jpg']],c,false),
+            buildStage('後期・滄雨時期',[['後期・滄雨時期人設圖','assets/characters/variants/adel-3.jpg']],c,false)];
+    stages.forEach(function(st){ st.settings=[st.main]; });
+    start=2;
+  } else {
+    var age=raw.filter(function(st){return /少年|少女|青年|成年|女帝|晚年|騎士團長/.test(st.name);});
+    if(age.length>=2){
+      stages=age.map(function(st){ return buildStage(st.name, st.items, c, false); });
+      /* 代表圖所在階段為預設（成年/女帝/騎士團長） */
+      stages.forEach(function(st,i){ if(st.main&&c.img&&st.main[1]===c.img) start=i; });
+      if(!stages[start].main) start=stages.length-1;
+    } else if(slug==='long'){
+      var adult=[], young=[];
+      raw.forEach(function(st){ if(/少年/.test(st.name)) young=young.concat(st.items); else adult=adult.concat(st.items); });
+      stages=[buildStage('成年', adult.concat(variants), c, true), buildStage('少年時期', young, c, false)];
+      start=0;
+    } else {
+      var all=[]; raw.forEach(function(st){ all=all.concat(st.items); });
+      stages=[buildStage(raw.length?raw[0].name:'代表圖', all.concat(variants), c, true)];
+      start=0;
+    }
+  }
+  return {stages:stages, start:start, isMain:['adel','long','youxi'].indexOf(route.id)>=0};
+}
+function settingRowHtml(st, isMain, idx, active){
+  var thumbs=st.settings.map(function(v){
+    return '<button type="button" class="char-setting-thumb" title="'+esc(v[0])+'（點選放大）"><img src="'+esc(v[1])+'" alt="'+esc(v[0])+'" loading="lazy"><span>'+esc(v[0])+'</span></button>';
+  }).join('');
+  var slots='';
+  if(isMain){
+    if(!st.card) slots+='<span class="char-setting-thumb is-slot" title="預留：直式卡面待補"><em>卡面<br>待補</em></span>';
+    if(!st.settings.length) slots+='<span class="char-setting-thumb is-slot" title="預留：三視圖待補"><em>三視圖<br>待補</em></span>';
+  }
+  if(!thumbs&&!slots) return '';
+  return '<div class="char-setting-row" data-setting-row="'+idx+'"'+(active?'':' hidden')+'>'+thumbs+slots+'</div>';
+}
+function stagePills(model){
+  if(model.stages.length<2) return '';
+  return '<div class="wiki-switch char-stage-switch" role="group" aria-label="切換階段">' + model.stages.map(function(st,i){
+    var on=i===model.start;
+    return '<button type="button" data-stage-jump="'+i+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+esc(st.name)+'</button>';
+  }).join('') + '</div>';
+}
 function detailHtml(c, route) {
-  var slug = SLUGS[c.name], g = CHAR_GRADES[c.name], imgs = stageImages(c);
-  var first = imgs[0] || ['圖待補', ''];
-  var dots = imgs.map(function(v,i){return '<button type="button" class="char-avatar-dot'+(i===0?' on':'')+'" data-avatar-dot="'+i+'" aria-label="切換到'+esc(v[0])+'"></button>';}).join('');
+  var model=charDetailModel(c, route), st=model.stages[model.start], first=st.main||['圖待補',''];
+  var dots=model.stages.length<2?'':model.stages.map(function(s,i){return '<button type="button" class="char-avatar-dot'+(i===model.start?' on':'')+'" data-avatar-dot="'+i+'" aria-label="切換到'+esc(s.name)+'"></button>';}).join('');
   var wardrobe = '<a class="setting-btn wardrobe-btn char-a-wardrobe" href="../../gallery/?series=bluemoon&char=' + encodeURIComponent(c.name) + '&type=衣櫃">衣櫃・美術館</a>';
-  return '<div class="char-detail-a" data-char-stage data-avatar-idx="0" data-avatar-imgs="' + esc(JSON.stringify(imgs)) + '">' +
+  var rows=model.stages.map(function(s,i){return settingRowHtml(s, model.isMain, i, i===model.start);}).join('');
+  return '<div class="char-detail-a" data-char-stage data-avatar-idx="'+model.start+'" data-card-mode="0" data-detail-model="' + esc(JSON.stringify(model)) + '">' +
     '<div class="char-a-left"><div class="char-avatar-carousel">' +
-    '<button type="button" class="char-avatar-nav" data-avatar-prev aria-label="上一張圖"' + (imgs.length<2?' disabled':'') + '>‹</button>' +
-    '<figure class="char-avatar-figure">' + (first[1] ? '<img data-avatar-img src="'+esc(first[1])+'" alt="'+esc(c.name+' '+first[0])+'" loading="lazy">' : '<span class="char-avatar-empty">圖待補</span>') +
-    '<figcaption><span data-avatar-cap>'+esc(first[0])+'</span><span class="char-avatar-count" data-avatar-count>'+(imgs.length?'1 / '+imgs.length:'0 / 0')+'</span></figcaption>' +
-    '<div class="char-avatar-dots">'+dots+'</div></figure>' +
-    '<button type="button" class="char-avatar-nav" data-avatar-next aria-label="下一張圖"' + (imgs.length<2?' disabled':'') + '>›</button>' +
-    '</div></div>' +
+    '<button type="button" class="char-avatar-nav" data-avatar-prev aria-label="上一階段半身圖"' + (model.stages.length<2?' disabled':'') + '>‹</button>' +
+    '<figure class="char-avatar-figure">' + (first[1] ? '<img data-avatar-img'+(st.card?' data-main-toggle title="點圖切換卡面"':'')+' src="'+esc(first[1])+'" alt="'+esc(c.name+' '+first[0])+'" loading="lazy">' : '<span class="char-avatar-empty">圖待補</span>') +
+    '<figcaption><span data-avatar-cap>'+esc(first[0])+'</span>'+(model.stages.length>1?'<span class="char-avatar-count" data-avatar-count>'+(model.start+1)+' / '+model.stages.length+'</span>':'')+'</figcaption>' +
+    (dots?'<div class="char-avatar-dots">'+dots+'</div>':'') +
+    '<button type="button" class="char-card-hint" data-card-hint'+(st.card?'':' hidden')+'>點圖切換卡面 ⇄</button>' +
+    '</figure>' +
+    '<button type="button" class="char-avatar-nav" data-avatar-next aria-label="下一階段半身圖"' + (model.stages.length<2?' disabled':'') + '>›</button>' +
+    '</div>'+rows+'</div>' +
     '<div class="char-a-right"><h3>' + esc((CHAR_INFO[c.name] || {}).full || c.name) + '</h3>' +
-    ((CHAR_INFO[c.name] || {}).en ? '<p class="wiki-char-en">' + esc(CHAR_INFO[c.name].en) + '</p>' : '') +
+    ((CHAR_INFO[c.name] || {}).en ? '<p class="wiki-char-en">' + esc(CHAR_INFO[c.name].en) + '</p>' : '') + stagePills(model) +
     '<div data-pane="intro"><p class="wiki-char-role">' + esc(CHAR_TITLES[c.name] || c.role) + '</p>' +
     '<p class="wiki-char-faction">' + esc(c.faction) + '</p><p class="wiki-char-intro">' + esc((CHAR_INFO[c.name] || {}).intro || c.intro) + '</p>' + wardrobe + '</div>' +
-    '</div></div>' + variantBlock(c);
+    '</div></div>';
+}
+function detailModelOf(detail){
+  var block=detail.querySelector('[data-char-stage]'); if(!block) return null;
+  try{ return {block:block, model:JSON.parse(block.getAttribute('data-detail-model'))}; }catch(e){ return null; }
+}
+function setAvatar(detail,idx){
+  var dm=detailModelOf(detail); if(!dm) return;
+  var model=dm.model, block=dm.block;
+  idx=((idx%model.stages.length)+model.stages.length)%model.stages.length;
+  var st=model.stages[idx], main=st.main||['圖待補',''];
+  block.setAttribute('data-avatar-idx',idx); block.setAttribute('data-card-mode','0');
+  var img=block.querySelector('[data-avatar-img]');
+  if(img&&main[1]){ img.src=main[1]; img.alt=detail.getAttribute('data-detail')+' '+main[0];
+    if(st.card){ img.setAttribute('data-main-toggle',''); img.title='點圖切換卡面'; }
+    else { img.removeAttribute('data-main-toggle'); img.removeAttribute('title'); } }
+  var cap=block.querySelector('[data-avatar-cap]'); if(cap)cap.textContent=main[0];
+  var cnt=block.querySelector('[data-avatar-count]'); if(cnt)cnt.textContent=(idx+1)+' / '+model.stages.length;
+  block.querySelectorAll('[data-avatar-dot]').forEach(function(d,i){d.classList.toggle('on',i===idx);});
+  block.querySelectorAll('[data-setting-row]').forEach(function(r){ r.hidden=+r.getAttribute('data-setting-row')!==idx; });
+  var hint=block.querySelector('[data-card-hint]');
+  if(hint){ hint.hidden=!st.card; hint.textContent='點圖切換卡面 ⇄'; }
+  detail.querySelectorAll('[data-stage-jump]').forEach(function(b,i){
+    var on=i===idx; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
+  });
+}
+function toggleCard(detail){
+  var dm=detailModelOf(detail); if(!dm) return;
+  var idx=+dm.block.getAttribute('data-avatar-idx'), st=dm.model.stages[idx];
+  if(!st||!st.card||!st.main) return;
+  var toCard=dm.block.getAttribute('data-card-mode')!=='1';
+  dm.block.setAttribute('data-card-mode', toCard?'1':'0');
+  var img=dm.block.querySelector('[data-avatar-img]'), v=toCard?st.card:st.main;
+  if(img){ img.src=v[1]; img.alt=detail.getAttribute('data-detail')+' '+v[0]; img.title=toCard?'點圖切回半身':'點圖切換卡面'; }
+  var cap=dm.block.querySelector('[data-avatar-cap]'); if(cap)cap.textContent=v[0];
+  var hint=dm.block.querySelector('[data-card-hint]'); if(hint)hint.textContent=toCard?'點圖切回半身 ⇄':'點圖切換卡面 ⇄';
 }
 function handleTab(detail, tb) {
   var c = byName[detail.getAttribute('data-detail')];
@@ -671,28 +791,6 @@ function handleTab(detail, tb) {
 function stageSwitch(c){ var g=CHAR_GRADES[c.name]; if(!g) return ''; if(!g[2]) return '<p class="wiki-stage-note">'+esc(g[0][0])+'・六維分級 EX～C</p>';
  return '<div class="wiki-switch" data-stage-switch>' + g[0].map(function(lb,i){ return '<button type="button" data-stage="'+i+'" class="'+(i===0?'on':'')+'" aria-pressed="'+(i===0)+'">'+esc(lb)+'</button>'; }).join('') + '</div>'; }
 
-function stageImages(c){
-  var slug=SLUGS[c.name], out=[], seen={};
-  function add(label,src){ var k=src?src.split('/').pop():''; if(src&&!seen[k]){seen[k]=1;out.push([label,src]);} }
-  if(slug&&c.img&&c.img.indexOf('no-avatar')<0) add('頭像','assets/characters/avatars/'+slug+'.jpg');
-  if(slug==='adel'){ add('初期・人設圖','assets/characters/variants/adel-1.jpg'); add('中期・大公時期','assets/characters/variants/adel-2.jpg'); add('後期・滄雨時期','assets/characters/variants/adel-3.jpg'); }
-  add('代表圖',c.img);
-  (CHAR_STAGES[slug]||[]).forEach(function(st){ (st.items||[]).forEach(function(v){ add(v[0],v[1]); }); });
-  (CHAR_VARIANTS[slug]||[]).forEach(function(v){ add(v[0],v[1]); });
-  return out.slice(0,12);
-}
-function setAvatar(detail,idx){
-  var block=detail.querySelector('[data-char-stage]'); if(!block)return;
-  var imgs=[]; try{imgs=JSON.parse(block.getAttribute('data-avatar-imgs'));}catch(e){}
-  if(!imgs.length)return;
-  idx=((idx%imgs.length)+imgs.length)%imgs.length;
-  block.setAttribute('data-avatar-idx',idx);
-  var img=block.querySelector('[data-avatar-img]');
-  if(img){img.src=imgs[idx][1];img.alt=detail.getAttribute('data-detail')+' '+imgs[idx][0];}
-  var cap=block.querySelector('[data-avatar-cap]'); if(cap)cap.textContent=imgs[idx][0];
-  var cnt=block.querySelector('[data-avatar-count]'); if(cnt)cnt.textContent=(idx+1)+' / '+imgs.length;
-  block.querySelectorAll('[data-avatar-dot]').forEach(function(d,i){d.classList.toggle('on',i===idx);});
-}
 function syncStage(detail,stage){ if(detail.getAttribute('data-detail')==='亞德') setAvatar(detail, stage===0?1:3); }
 function variantBlock(c){ var slug=SLUGS[c.name]; var stages=CHAR_STAGES[slug]; if(slug==='adel'&&stages){stages=JSON.parse(JSON.stringify(stages));stages[0].items.sort(function(){return Math.random()-.5});} if(!stages){ var vs=CHAR_VARIANTS[slug]; if(!vs||!vs.length) return ''; stages=[{"name":"立繪","items":vs}]; }
   var st=stages[0];
@@ -740,6 +838,9 @@ grid.addEventListener('click', function (ev) {
   lightbox.querySelector('.wiki-lightbox-panel').scrollTop = 0;
 });
 lightbox.addEventListener('click', function (ev) {
+  var sj = ev.target.closest('[data-stage-jump]');
+  if (sj) { setAvatar(sj.closest('.wiki-detail'), +sj.getAttribute('data-stage-jump')); return; }
+  if (ev.target.closest('[data-main-toggle],[data-card-hint]')) { toggleCard(ev.target.closest('.wiki-detail')); return; }
   var avPrev = ev.target.closest('[data-avatar-prev]'), avNext = ev.target.closest('[data-avatar-next]'), avDot = ev.target.closest('[data-avatar-dot]');
   if (avPrev || avNext || avDot) { var ad = ev.target.closest('.wiki-detail'); var ab = ad.querySelector('[data-char-stage]'); var cur = +ab.getAttribute('data-avatar-idx');
     setAvatar(ad, avDot ? +avDot.getAttribute('data-avatar-dot') : cur + (avNext ? 1 : -1)); return; }
@@ -852,7 +953,7 @@ document.querySelectorAll('.wiki-route').forEach(function(sec){
 </script>
 <script>
 document.addEventListener('click',function(e){
- var img=e.target.closest('.stage-thumb img,.wiki-cp-section img,.char-detail img,.wiki-char-detail img,.stage-main img,.wiki-detail img,.wiki-card img');if(!img)return;
+ var img=e.target.closest('.stage-thumb img,.wiki-cp-section img,.char-detail img,.wiki-char-detail img,.stage-main img,.wiki-detail img,.wiki-card img');if(!img||img.hasAttribute('data-main-toggle'))return;
  var lb=document.createElement('div');lb.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;z-index:9999;cursor:zoom-out';
  lb.innerHTML='<img src="'+img.src+'" style="max-width:92vw;max-height:92vh;object-fit:contain">';
  lb.addEventListener('click',function(){lb.remove()});
