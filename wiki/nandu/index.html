@@ -262,17 +262,30 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
 </style>
 <link rel="stylesheet" href="../../assets/wiki-fix.css?v=26">
-<style id="concept-card-v1">/* QA修 2026-12-12：grid保DOM順序、卡面比例拉高臉部對齊、不等高 */
-.wiki-card-grid{display:grid!important;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}@media(max-width:1000px){.wiki-card-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:680px){.wiki-card-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
-.wiki-mini-card{position:relative;width:100%;height:100%;border-radius:18px!important;overflow:hidden;padding:0!important;aspect-ratio:3/4.3;min-height:0}
+<style id="concept-card-v1">/* 2026-12-12：勢力徽章重分類、主要5人一列較大、配角7人一列較小、同列等高 */
+.wiki-card-grid{display:grid!important;align-items:stretch}
+.wiki-route.is-main .wiki-card-grid{grid-template-columns:repeat(5,1fr);gap:12px}
+.wiki-route.is-support .wiki-card-grid{grid-template-columns:repeat(7,1fr);gap:10px}
+.wiki-mini-card{position:relative;width:100%;height:100%;border-radius:16px!important;overflow:hidden;padding:0!important;aspect-ratio:3/4.25;min-height:0}
 .wiki-mini-card img{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:0;object-fit:cover;object-position:50% 10%}
-.wiki-mini-card strong,.wiki-mini-card small,.wiki-mini-card .wiki-mini-en{position:relative;z-index:2;color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.9);align-self:flex-start;text-align:left}
+.wiki-mini-card strong,.wiki-mini-card small,.wiki-mini-card .wiki-mini-en{position:relative;z-index:2;color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.9);align-self:flex-start;text-align:left;line-height:1.3}
 .wiki-mini-card::before{content:'';position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(transparent,rgba(5,8,18,.92) 72%);z-index:1}
-.wiki-mini-card strong{margin-top:auto;font-size:1.3rem;padding:40px 16px 0}
-.wiki-mini-card .wiki-mini-en{padding:2px 16px 0;font-size:.78rem;letter-spacing:.04em;color:#d9def2!important}
-.wiki-mini-card small{padding:2px 16px 16px;color:#e6eaf8!important}
-.wiki-mini-card::after{content:'♜ 南都';position:absolute;top:10px;left:10px;z-index:2;color:#e8c476;border:1px solid rgba(232,196,118,.7);background:rgba(6,8,16,.6);border-radius:10px;padding:2px 8px;font-weight:700}
-.wiki-mini-card:hover{box-shadow:0 0 0 2px #c39bff,0 18px 40px rgba(0,0,0,.45)}</style></head>
+.wiki-route.is-main .wiki-mini-card strong{margin-top:auto;font-size:1.12rem;padding:34px 12px 0}
+.wiki-route.is-main .wiki-mini-card .wiki-mini-en{padding:2px 12px 0;font-size:.72rem;letter-spacing:.03em;color:#d9def2!important}
+.wiki-route.is-main .wiki-mini-card small{padding:2px 12px 12px;font-size:.74rem;color:#e6eaf8!important}
+.wiki-route.is-support .wiki-mini-card strong{margin-top:auto;font-size:.92rem;padding:28px 9px 0}
+.wiki-route.is-support .wiki-mini-card .wiki-mini-en{padding:1px 9px 0;font-size:.63rem;letter-spacing:.02em;color:#d9def2!important}
+.wiki-route.is-support .wiki-mini-card small{padding:1px 9px 9px;font-size:.67rem;color:#e6eaf8!important}
+.wiki-mini-card .wiki-lead-badge{font-size:.58rem;padding:1px 6px;margin-left:.3rem;white-space:nowrap}
+.wiki-mini-card::after{content:attr(data-faction);position:absolute;top:8px;left:8px;z-index:2;border:1px solid;border-radius:10px;padding:2px 7px;font-weight:700;font-size:.72rem;line-height:1.35;white-space:nowrap}
+.wiki-route.is-support .wiki-mini-card::after{font-size:.64rem;padding:1px 6px}
+.wiki-mini-card[data-faction-group="nandu"]::after{color:#e8c476;border-color:rgba(232,196,118,.75);background:rgba(18,48,45,.72)}
+.wiki-mini-card[data-faction-group="blackstreet"]::after{color:#d8c9ff;border-color:rgba(180,155,255,.75);background:rgba(24,16,42,.74)}
+.wiki-mini-card[data-faction-group="cecilia"]::after{color:#ffd9c2;border-color:rgba(255,183,140,.8);background:rgba(62,28,24,.72)}
+.wiki-mini-card:hover{box-shadow:0 0 0 2px #c39bff,0 18px 40px rgba(0,0,0,.45)}
+@media(max-width:860px){.wiki-route.is-main .wiki-card-grid{grid-template-columns:repeat(3,1fr);gap:10px}.wiki-route.is-support .wiki-card-grid{grid-template-columns:repeat(4,1fr);gap:8px}}
+@media(max-width:480px){.wiki-route.is-main .wiki-card-grid{grid-template-columns:repeat(2,1fr)}.wiki-route.is-support .wiki-card-grid{grid-template-columns:repeat(3,1fr)}}
+</style></head>
 <body class="wiki-page">
 <header class="site-nav">
 <div class="site-nav-inner">
@@ -438,7 +451,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 
 <script>
 /* 人物卡資料：介紹取自站內公開資料（關係圖 S0 檔案、書目簡介）；數值為趣味評比 */
-var WIKI_CHARACTERS = [{"name": "曼德爾", "img": "assets/characters/mandel.jpg", "role": "黑街少年・女帝養子", "faction": "南都・神兵苑", "intro": "出身黑街的十歲少年，接下刺殺女帝瑟爾芬的任務卻失敗，被賜姓「梅勒迪斯」成為女帝養子。左黑右金異色瞳、一頭不馴銀灰捲髮，雙色火焰匕首與召魔雙修的天才召喚師。"}, {"name": "伊文潔琳", "img": "assets/characters/evangeline.jpg", "role": "冰雪魔女・神兵苑導師", "faction": "南都・神兵苑", "intro": "淺藍色長髮配水藍眼眸的神兵苑導師，生氣或魔力高漲時髮色轉深、周遭結霜。與曼德爾是死對頭青梅竹馬，魔藥料理的創始人。"}, {"name": "瑟爾芬", "img": "assets/characters/seraphine.jpg", "role": "南都初代英雄王・風之精靈女王", "faction": "南都・五都聯邦", "intro": "五位開國英雄王之一，南都的女帝。晚年銀白髮、常帶促狹微笑，收養曼德爾並親手佈局他的成長之路。"}, {"name": "諾姆", "img": "assets/characters/gnome.jpg", "role": "地下黑街之主", "faction": "地下黑街", "intro": "外觀凍齡在三、四十歲的蒼白俊美男子，陰柔而具壓迫感，駕馭五大精靈，統御南都地下的黑街秩序。"}, {"name": "希爾達", "img": "assets/characters/hilda.jpg", "role": "怪力公主・鋼鐵騎士團見習騎士", "faction": "賽西亞家", "intro": "舊王族賽西亞家族的千金，裘達斯的妹妹。烏黑直髮繫紅緞帶，背著等身巨劍與巨盾，天生怪力驚人，也是魔物百科。"}, {"name": "克洛托", "img": "assets/characters/krato.jpg", "role": "菜鳥冒險者・召喚師", "faction": "冒險者", "intro": "伊文潔琳的義弟。紅髮、熱愛金錢，魔法天賦平庸卻以真誠打動精靈狄蘭；後勤與財務管理天賦驚人。"}, {"name": "裘達斯", "img": "assets/characters/judas.jpg", "role": "南都之盾・鋼鐵騎士團總團長", "faction": "賽西亞家", "intro": "賽西亞家族嫡系，嚴肅正直的騎士，背負復興家族的期望與沉重遺憾。"}, {"name": "伯特", "img": "assets/characters/burt.jpg", "role": "首席副官・三星領事", "faction": "鋼鐵城堡", "intro": "金髮淚痣、戴單片眼鏡的王牌副官。原屬中央城，後成為曼德爾的得力助手。"}, {"name": "狄蘭", "img": "assets/characters/dylan.jpg", "role": "遺失的精靈・日落三精靈之首", "faction": "精靈", "intro": "傳說中日落女神的三精靈之首。淺藍微捲短髮與深藍眼眸的幼童，氣質冷酷傲慢、毒舌傲嬌，唯獨對認定的契約者極端護短。"}, {"name": "阿斯塔", "img": "assets/characters/no-avatar.svg", "role": "黑街勢力", "faction": "黑街", "intro": "黑街出身的青年，與曼德爾有著複雜的血緣牽連。（圖待補）"}, {"name": "塔塔妮", "img": "assets/characters/no-avatar.svg", "role": "紅燈街之主", "faction": "黑街", "intro": "古銅肌膚、白金髮的美豔婦人，黑街紅燈街之主。極度愛財卻人間清醒。（圖待補）"}, {"name": "布莉姬特", "img": "assets/characters/no-avatar.svg", "role": "賢者公主・末代公主", "faction": "賽西亞家", "intro": "舊王國末代公主，裘達斯與希爾達的祖母。（圖待補）"}];
+var WIKI_CHARACTERS = [{"name": "曼德爾", "img": "assets/characters/mandel.jpg", "role": "黑街少年・女帝養子", "faction": "南都・神兵苑", "intro": "出身黑街的十歲少年，接下刺殺女帝瑟爾芬的任務卻失敗，被賜姓「梅勒迪斯」成為女帝養子。左黑右金異色瞳、一頭不馴銀灰捲髮，雙色火焰匕首與召魔雙修的天才召喚師。"}, {"name": "伊文潔琳", "img": "assets/characters/evangeline.jpg", "role": "冰雪魔女・神兵苑導師", "faction": "南都・神兵苑", "intro": "淺藍色長髮配水藍眼眸的神兵苑導師，生氣或魔力高漲時髮色轉深、周遭結霜。與曼德爾是死對頭青梅竹馬，魔藥料理的創始人。"}, {"name": "瑟爾芬", "img": "assets/characters/seraphine.jpg", "role": "南都初代英雄王・風之精靈女王", "faction": "南都・五都聯邦", "intro": "五位開國英雄王之一，南都的女帝。晚年銀白髮、常帶促狹微笑，收養曼德爾並親手佈局他的成長之路。"}, {"name": "諾姆", "img": "assets/characters/gnome.jpg", "role": "地下黑街之主", "faction": "地下黑街", "intro": "外觀凍齡在三、四十歲的蒼白俊美男子，陰柔而具壓迫感，駕馭五大精靈，統御南都地下的黑街秩序。"}, {"name": "希爾達", "img": "assets/characters/hilda.jpg", "role": "怪力公主・鋼鐵騎士團見習騎士", "faction": "賽西亞家族", "intro": "舊王族賽西亞家族的千金，裘達斯的妹妹。烏黑直髮繫紅緞帶，背著等身巨劍與巨盾，天生怪力驚人，也是魔物百科。"}, {"name": "克洛托", "img": "assets/characters/krato.jpg", "role": "菜鳥冒險者・召喚師", "faction": "南都・冒險者", "intro": "伊文潔琳的義弟。紅髮、熱愛金錢，魔法天賦平庸卻以真誠打動精靈狄蘭；後勤與財務管理天賦驚人。"}, {"name": "裘達斯", "img": "assets/characters/judas.jpg", "role": "南都之盾・鋼鐵騎士團總團長", "faction": "賽西亞家族", "intro": "賽西亞家族嫡系，嚴肅正直的騎士，背負復興家族的期望與沉重遺憾。"}, {"name": "伯特", "img": "assets/characters/burt.jpg", "role": "首席副官・三星領事", "faction": "南都・鋼鐵城堡", "intro": "金髮淚痣、戴單片眼鏡的王牌副官。原屬中央城，後成為曼德爾的得力助手。"}, {"name": "狄蘭", "img": "assets/characters/dylan.jpg", "role": "遺失的精靈・日落三精靈之首", "faction": "南都・精靈", "intro": "傳說中日落女神的三精靈之首。淺藍微捲短髮與深藍眼眸的幼童，氣質冷酷傲慢、毒舌傲嬌，唯獨對認定的契約者極端護短。"}, {"name": "阿斯塔", "img": "assets/characters/no-avatar.svg", "role": "黑街勢力", "faction": "黑街", "intro": "黑街出身的青年，與曼德爾有著複雜的血緣牽連。（圖待補）"}, {"name": "塔塔妮", "img": "assets/characters/no-avatar.svg", "role": "紅燈街之主", "faction": "黑街", "intro": "古銅肌膚、白金髮的美豔婦人，黑街紅燈街之主。極度愛財卻人間清醒。（圖待補）"}, {"name": "布莉姬特", "img": "assets/characters/no-avatar.svg", "role": "賢者公主・末代公主", "faction": "賽西亞家族", "intro": "舊王國末代公主，裘達斯與希爾達的祖母。（圖待補）"}];
 
 (function () {
 var grid = document.getElementById('wiki-char-grid');
@@ -485,7 +498,9 @@ function card(c, route) {
     ? '<img src="assets/characters/avatars/' + slug + '.jpg" alt="' + esc(c.name) + '頭像" loading="lazy">'
     : '<span class="wiki-mini-emblem" aria-hidden="true">' + esc(c.emblem) + '</span>';
   var lead = c.name === route.lead;
-  return '<button class="wiki-mini-card" type="button" data-char="' + esc(c.name) + '" style="--route-c:' + route.color + '" aria-expanded="false">' +
+  var FACTION_BADGE = { '曼德爾': ['nandu', '♜ 南都'], '伊文潔琳': ['nandu', '♜ 南都'], '瑟爾芬': ['nandu', '♜ 南都'], '克洛托': ['nandu', '♜ 南都'], '伯特': ['nandu', '♜ 南都'], '狄蘭': ['nandu', '♜ 南都'], '諾姆': ['blackstreet', '◆ 黑街'], '阿斯塔': ['blackstreet', '◆ 黑街'], '塔塔妮': ['blackstreet', '◆ 黑街'], '裘達斯': ['cecilia', '♔ 賽西亞家族'], '希爾達': ['cecilia', '♔ 賽西亞家族'], '布莉姬特': ['cecilia', '♔ 賽西亞家族'] };
+  var fb = FACTION_BADGE[c.name] || ['nandu', '♜ 南都'];
+  return '<button class="wiki-mini-card" type="button" data-char="' + esc(c.name) + '" data-faction-group="' + fb[0] + '" data-faction="' + esc(fb[1]) + '" style="--route-c:' + route.color + '" aria-expanded="false">' +
     avatar + '<strong>' + esc((CHAR_INFO[c.name] || {}).full || c.name) + (lead ? '<span class="wiki-lead-badge">路線代表</span>' : '') + '</strong>' +
     ((CHAR_INFO[c.name] || {}).en ? '<span class="wiki-mini-en">' + esc(CHAR_INFO[c.name].en) + '</span>' : '') +
     '<small>' + esc(CHAR_TITLES[c.name] || c.role) + '</small></button>';
@@ -520,7 +535,7 @@ var byName = {};
 WIKI_CHARACTERS.forEach(function (c) { byName[c.name] = c; });
 grid.classList.remove('wiki-char-grid');
 grid.innerHTML = routes.map(function (route) {
-  return '<section class="wiki-route" style="--route-c:' + route.color + '" aria-label="' + esc(route.title) + '">' +
+  return '<section class="wiki-route is-' + route.id + '" style="--route-c:' + route.color + '" aria-label="' + esc(route.title) + '">' +
     '<div class="wiki-route-head"><h3>' + esc(route.title) + '</h3><span>' + esc(route.desc) + '</span></div>' +
     '<div class="wiki-card-grid">' +
     route.members.map(function (name) { return byName[name] ? card(byName[name], route) : ''; }).join('') +
