@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://hsiulung.github.io/atlas/assets/gallery/art/promo-requiem-vol01.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../atlas/css/editorial.css">
 <link rel="stylesheet" href="../../assets/site.css?v=20261212b">
 <script src="../../atlas/js/theme.js"></script>
@@ -282,7 +282,15 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .wiki-mini-intro{font-size:.85rem;line-height:1.55;color:var(--ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .wiki-mini-hint{margin-top:auto;align-self:flex-start;font-size:.78rem;border:1px dashed #b98a9a;border-radius:999px;padding:.22rem .7rem;color:#8a4a5f;background:rgba(185,138,154,.12)}
 :root[data-theme="dark"] .wiki-mini-hint{color:#f0c9d8;border-color:#8a5a6e}
-:root[data-theme="dark"] .wiki-mini-intro{color:#f5eaf0}</style></head>
+:root[data-theme="dark"] .wiki-mini-intro{color:#f5eaf0}</style><style id="requiem-en-font">/* 英文字型：Playfair Display（古典襯線、好讀有設計感，與思源宋體搭配；中文仍走思源） */
+.wiki-page{--font-en:"Playfair Display","Noto Serif TC",serif}
+.wiki-nav-title,.wiki-hero h1,.wiki-section-head h2,.wiki-char-body h3,.wiki-mini-card strong{font-family:var(--font-en)}
+.wiki-hero .wiki-en,.wiki-section-head .wiki-k{font-family:var(--font-en);font-weight:600;letter-spacing:.2em}
+.wiki-mini-en,.wiki-char-en{font-family:var(--font-en);font-style:italic;font-weight:600;letter-spacing:.02em}
+.wiki-mini-text .wiki-mini-en{font-size:.92rem}
+.wiki-char-en{font-size:1rem}
+.wiki-part-card h3 span,.wiki-stat-val,.wiki-radar .radar-val{font-family:var(--font-en);font-weight:600}
+</style></head>
 <body class="wiki-page">
 <header class="site-nav">
 <div class="site-nav-inner">
