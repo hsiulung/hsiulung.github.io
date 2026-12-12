@@ -625,6 +625,7 @@ function detailHtml(c, route) {
 }
 
 function stageSwitch(c){ var g=CHAR_GRADES[c.name]; if(!g) return ''; if(!g[2]) return '<p class="wiki-stage-note">'+esc(g[0][0])+'・六維分級 EX～C</p>';
+ return '<div class="wiki-switch" data-stage-switch>' + g[0].map(function(lb,i){ return '<button type="button" data-stage="'+i+'" class="'+(i===0?'on':'')+'" aria-pressed="'+(i===0)+'">'+esc(lb)+'</button>'; }).join('') + '</div>'; }
 
 function stageImages(c){
   var slug=SLUGS[c.name], out=[], seen={};
@@ -671,7 +672,6 @@ function syncStage(detail,stage){
   var tabs=detail.querySelectorAll('[data-stage]').length;
   if(imgs.length&&tabs>1) setAvatar(detail, stage===0?0:imgs.length-1);
 }
- return '<div class="wiki-switch" data-stage-switch>' + g[0].map(function(lb,i){ return '<button type="button" data-stage="'+i+'" class="'+(i===1?'on':'')+'">'+esc(lb)+'</button>'; }).join('') + '</div>'; }
 function variantBlock(c){ var slug=SLUGS[c.name]; var stages=CHAR_STAGES[slug]; if(slug==='adel'&&stages){stages=JSON.parse(JSON.stringify(stages));stages[0].items.sort(function(){return Math.random()-.5});} if(!stages){ var vs=CHAR_VARIANTS[slug]; if(!vs||!vs.length) return ''; stages=[{"name":"立繪","items":vs}]; }
   var st=stages[0];
   return '<div class="wiki-variant" data-stages="'+esc(JSON.stringify(stages))+'" data-stage-idx="0" data-charname="'+esc(c.name)+'"><h4>衣櫃</h4>' +
