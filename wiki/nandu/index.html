@@ -261,7 +261,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent)}
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
 </style>
-<link rel="stylesheet" href="../../assets/wiki-fix.css?v=31">
+<link rel="stylesheet" href="../../assets/wiki-fix.css?v=32">
 <style id="concept-card-v1">/* 2026-12-12：勢力徽章重分類、主要5人一列較大、配角7人一列較小、同列等高 */
 .wiki-card-grid{display:grid!important;align-items:stretch}
 .wiki-route.is-main .wiki-card-grid{grid-template-columns:repeat(5,1fr);gap:12px}
@@ -497,20 +497,42 @@ function card(c, route) {
     '<small>' + esc(CHAR_TITLES[c.name] || c.role) + '</small>' + (((CHAR_GRADES[c.name] && CHAR_GRADES[c.name][2]) ? '<span class="char-stage-badge">◐ 前・後期</span>' : (stageImages(c).length > 3 ? '<span class="char-stage-badge">◐ 階段切換</span>' : ''))) + '</button>';
 }
 function detailHtml(c, route) {
-  var slug = SLUGS[c.name];
-  var art = c.img
-    ? '<div class="wiki-char-art has-img"><img src="' + esc(c.img) + '" alt="' + esc(c.name) + '人物半身代表圖" loading="lazy"></div>'
-    : '<div class="wiki-char-art" role="img" aria-label="' + esc(c.name) + '人物圖建置中"><span class="wiki-emblem" aria-hidden="true">' + esc(c.emblem) + '</span><span class="wiki-art-note">人物圖建置中</span></div>';
-  var sheet = slug
-    ? '<figure class="wiki-setting-sheet"><a href="assets/characters/settings/' + slug + '.jpg" target="_blank" rel="noopener"><img src="assets/characters/settings/' + slug + '.jpg" alt="' + esc(c.name) + '設定圖：三視圖、衣櫃與配色" loading="lazy"></a><figcaption>' + esc(c.name) + '設定圖（正面／背面／側面三視、衣櫃配件與配色）・點圖放大</figcaption></figure>'
-    : '<p class="wiki-note">設定圖整理中。</p>';
-  var wardrobe = slug ? '<figure class="wiki-setting-sheet"><a href="assets/characters/wardrobe/' + slug + '.jpg" target="_blank" rel="noopener"><img src="assets/characters/wardrobe/' + slug + '.jpg" alt="' + esc(c.name) + '衣櫃與配件細節" loading="lazy"></a><figcaption>' + esc(c.name) + '衣櫃・配件・配色細節（點圖放大）</figcaption></figure>' : '';
-  return '<div class="wiki-detail-top">' + art +
-    '<div><h3>' + esc((CHAR_INFO[c.name] || {}).full || c.name) + '</h3>' +
+  var slug = SLUGS[c.name], g = CHAR_GRADES[c.name], imgs = stageImages(c);
+  var first = imgs[0] || ['圖待補', ''];
+  var dots = imgs.map(function(v,i){return '<button type="button" class="char-avatar-dot'+(i===0?' on':'')+'" data-avatar-dot="'+i+'" aria-label="切換到'+esc(v[0])+'"></button>';}).join('');
+  var tabs = '<button type="button" data-tab="intro" class="on" aria-pressed="true">介紹</button>' +
+    (g ? g[0].map(function(lb,i){return '<button type="button" data-stage="'+i+'" aria-pressed="false">'+esc(lb)+'</button>';}).join('') : '');
+  var wardrobe = '<a class="setting-btn wardrobe-btn char-a-wardrobe" href="../../gallery/?series=nandu&char=' + encodeURIComponent(c.name) + '">衣櫃・美術館</a>';
+  return '<div class="char-detail-a" data-char-stage data-avatar-idx="0" data-avatar-imgs="' + esc(JSON.stringify(imgs)) + '">' +
+    '<div class="char-a-left"><div class="char-avatar-carousel">' +
+    '<button type="button" class="char-avatar-nav" data-avatar-prev aria-label="上一張圖"' + (imgs.length<2?' disabled':'') + '>‹</button>' +
+    '<figure class="char-avatar-figure">' + (first[1] ? '<img data-avatar-img src="'+esc(first[1])+'" alt="'+esc(c.name+' '+first[0])+'" loading="lazy">' : '<span class="char-avatar-empty">圖待補</span>') +
+    '<figcaption><span data-avatar-cap>'+esc(first[0])+'</span><span class="char-avatar-count" data-avatar-count>'+(imgs.length?'1 / '+imgs.length:'0 / 0')+'</span></figcaption>' +
+    '<div class="char-avatar-dots">'+dots+'</div></figure>' +
+    '<button type="button" class="char-avatar-nav" data-avatar-next aria-label="下一張圖"' + (imgs.length<2?' disabled':'') + '>›</button>' +
+    '</div></div>' +
+    '<div class="char-a-right"><h3>' + esc((CHAR_INFO[c.name] || {}).full || c.name) + '</h3>' +
     ((CHAR_INFO[c.name] || {}).en ? '<p class="wiki-char-en">' + esc(CHAR_INFO[c.name].en) + '</p>' : '') +
-    '<p class="wiki-char-role">' + esc(c.role) + '</p>' +
-    '<p class="wiki-char-faction">' + esc(c.faction) + '</p><p class="wiki-char-intro">' + esc((CHAR_INFO[c.name] || {}).intro || c.intro) + '</p></div>' +
-    '</div>' + stageBlock(c) + variantBlock(c);
+    '<div class="wiki-switch char-a-tabs" data-stage-switch>' + tabs + '</div>' +
+    '<div data-pane="intro"><p class="wiki-char-role">' + esc(CHAR_TITLES[c.name] || c.role) + '</p>' +
+    '<p class="wiki-char-faction">' + esc(c.faction) + '</p><p class="wiki-char-intro">' + esc((CHAR_INFO[c.name] || {}).intro || c.intro) + '</p>' + wardrobe + '</div>' +
+    (g ? '<div data-pane="radar" hidden><p class="wiki-stage-note" data-radar-note>' + esc(g[0][0]) + '・六維分級 EX～C</p><div class="char-stage-radar" data-radar>' + radar({name:c.name,_stage:0}) + '</div></div>'
+       : '<div data-pane="radar" hidden><p class="wiki-stage-note">能力數值整理中</p></div>') +
+    '</div></div>' + variantBlock(c);
+}
+function handleTab(detail, tb) {
+  var c = byName[detail.getAttribute('data-detail')];
+  detail.querySelectorAll('[data-tab],[data-stage]').forEach(function(b){ var on = b===tb; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  var intro = tb.hasAttribute('data-tab');
+  var pi = detail.querySelector('[data-pane="intro"]'), pr = detail.querySelector('[data-pane="radar"]');
+  if (pi) pi.hidden = !intro;
+  if (pr) pr.hidden = intro;
+  if (!intro) {
+    var st = +tb.getAttribute('data-stage'), g = CHAR_GRADES[c.name];
+    var rd = detail.querySelector('[data-radar]'); if (rd) rd.innerHTML = radar({name:c.name,_stage:st});
+    var note = detail.querySelector('[data-radar-note]'); if (note && g) note.textContent = g[0][st] + '・六維分級 EX～C';
+    syncStage(detail, st);
+  }
 }
 
 function stageSwitch(c){ var g=CHAR_GRADES[c.name]; if(!g) return ''; if(!g[2]) return '<p class="wiki-stage-note">'+esc(g[0][0])+'・六維分級 EX～C</p>';
@@ -519,29 +541,12 @@ function stageSwitch(c){ var g=CHAR_GRADES[c.name]; if(!g) return ''; if(!g[2]) 
 function stageImages(c){
   var slug=SLUGS[c.name], out=[], seen={};
   function add(label,src){ if(src&&!seen[src]){seen[src]=1;out.push([label,src]);} }
+  if(slug&&c.img&&c.img.indexOf('no-avatar')<0) add('頭像','assets/characters/avatars/'+slug+'.jpg');
   if(slug==='adel'){ add('初期・人設圖','assets/characters/variants/adel-1.jpg'); add('中期・大公時期','assets/characters/variants/adel-2.jpg'); add('後期・滄雨時期','assets/characters/variants/adel-3.jpg'); }
   add('代表圖',c.img);
   (CHAR_STAGES[slug]||[]).forEach(function(st){ (st.items||[]).forEach(function(v){ add(v[0],v[1]); }); });
   (CHAR_VARIANTS[slug]||[]).forEach(function(v){ add(v[0],v[1]); });
   return out.slice(0,12);
-}
-function stageBlock(c){
-  var g=CHAR_GRADES[c.name], imgs=stageImages(c);
-  var tabs=g?(g[2]?'<div class="wiki-switch" data-stage-switch>'+g[0].map(function(lb,i){return '<button type="button" data-stage="'+i+'" class="'+(i===0?'on':'')+'" aria-pressed="'+(i===0)+'">'+esc(lb)+'</button>';}).join('')+'</div>'
-    :'<p class="wiki-stage-note">'+esc(g[0][0])+'・六維分級 EX～C</p>')
-    :'<p class="wiki-stage-note">能力數值整理中</p>';
-  var first=imgs[0]||['圖待補',''];
-  var dots=imgs.map(function(v,i){return '<button type="button" class="char-avatar-dot'+(i===0?' on':'')+'" data-avatar-dot="'+i+'" aria-label="切換到'+esc(v[0])+'"></button>';}).join('');
-  return '<div class="char-stage-block" data-char-stage data-avatar-idx="0" data-avatar-imgs="'+esc(JSON.stringify(imgs))+'">'
-    +'<div class="char-stage-head"><h4>階段頭像・能力</h4>'+tabs+'</div>'
-    +'<div class="char-stage-body">'
-    +'<div class="char-avatar-carousel"><button type="button" class="char-avatar-nav" data-avatar-prev aria-label="上一個階段頭像"'+(imgs.length<2?' disabled':'')+'>‹</button>'
-    +'<figure class="char-avatar-figure">'+(first[1]?'<img data-avatar-img src="'+esc(first[1])+'" alt="'+esc(c.name+' '+first[0])+'" loading="lazy">':'<span class="char-avatar-empty">圖待補</span>')
-    +'<figcaption><span data-avatar-cap>'+esc(first[0])+'</span><span class="char-avatar-count" data-avatar-count>'+(imgs.length?'1 / '+imgs.length:'0 / 0')+'</span></figcaption>'
-    +'<div class="char-avatar-dots">'+dots+'</div></figure>'
-    +'<button type="button" class="char-avatar-nav" data-avatar-next aria-label="下一個階段頭像"'+(imgs.length<2?' disabled':'')+'>›</button></div>'
-    +'<div class="char-stage-radar" data-radar>'+(g?radar({name:c.name,_stage:0}):'<p class="wiki-stage-note">六維圖待補</p>')+'</div>'
-    +'</div></div>';
 }
 function setAvatar(detail,idx){
   var block=detail.querySelector('[data-char-stage]'); if(!block)return;
@@ -555,12 +560,7 @@ function setAvatar(detail,idx){
   var cnt=block.querySelector('[data-avatar-count]'); if(cnt)cnt.textContent=(idx+1)+' / '+imgs.length;
   block.querySelectorAll('[data-avatar-dot]').forEach(function(d,i){d.classList.toggle('on',i===idx);});
 }
-function syncStage(detail,stage){
-  var block=detail.querySelector('[data-char-stage]'); if(!block)return;
-  var imgs=[]; try{imgs=JSON.parse(block.getAttribute('data-avatar-imgs'));}catch(e){}
-  var tabs=detail.querySelectorAll('[data-stage]').length;
-  if(imgs.length&&tabs>1) setAvatar(detail, stage===0?0:imgs.length-1);
-}
+function syncStage(detail,stage){ if(detail.getAttribute('data-detail')==='亞德') setAvatar(detail, stage===0?1:3); }
 function variantBlock(c){ var slug=SLUGS[c.name]; var stages=CHAR_STAGES[slug]; if(!stages){ var vs=CHAR_VARIANTS[slug]; if(!vs||!vs.length) return ''; stages=[{"name":"立繪","items":vs}]; }
   var st=stages[0];
   return '<div class="wiki-variant" data-stages="'+esc(JSON.stringify(stages))+'" data-stage-idx="0" data-charname="'+esc(c.name)+'"><h4>衣櫃</h4>' +
@@ -586,12 +586,8 @@ function closeLightbox(){ lightbox.hidden = true; document.body.style.overflow='
 lightbox.addEventListener('click', function(ev){ if (ev.target.closest('[data-close]')) closeLightbox(); });
 document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') closeLightbox(); });
 grid.addEventListener('click', function (ev) {
-  var sb = ev.target.closest('[data-stage]'); var vb = ev.target.closest('[data-variant]');
-  if (sb) { var detail = sb.closest('.wiki-detail'); var c = byName[detail.getAttribute('data-detail')];
-    detail.querySelectorAll('[data-stage]').forEach(function(b){ b.classList.toggle('on', b===sb); });
-    detail.querySelector('[data-radar]').innerHTML = radar({ name: c.name, _stage: +sb.getAttribute('data-stage') });
-    detail.querySelectorAll('[data-stage]').forEach(function(b){ b.setAttribute('aria-pressed', b===sb); });
-    syncStage(detail, +sb.getAttribute('data-stage'));
+  var sb = ev.target.closest('[data-tab],[data-stage]'); var vb = ev.target.closest('[data-variant]');
+  if (sb) { handleTab(sb.closest('.wiki-detail'), sb);
     return;
   }
   if (vb) { var d2 = vb.closest('.wiki-detail'); var c2 = byName[d2.getAttribute('data-detail')];
@@ -614,12 +610,8 @@ lightbox.addEventListener('click', function (ev) {
   var avPrev = ev.target.closest('[data-avatar-prev]'), avNext = ev.target.closest('[data-avatar-next]'), avDot = ev.target.closest('[data-avatar-dot]');
   if (avPrev || avNext || avDot) { var ad = ev.target.closest('.wiki-detail'); var ab = ad.querySelector('[data-char-stage]'); var cur = +ab.getAttribute('data-avatar-idx');
     setAvatar(ad, avDot ? +avDot.getAttribute('data-avatar-dot') : cur + (avNext ? 1 : -1)); return; }
-  var sb = ev.target.closest('[data-stage]'); var vb = ev.target.closest('[data-variant]');
-  if (sb) { var detail = sb.closest('.wiki-detail'); var c = byName[detail.getAttribute('data-detail')];
-    detail.querySelectorAll('[data-stage]').forEach(function(b){ b.classList.toggle('on', b===sb); });
-    detail.querySelector('[data-radar]').innerHTML = radar({ name: c.name, _stage: +sb.getAttribute('data-stage') });
-    detail.querySelectorAll('[data-stage]').forEach(function(b){ b.setAttribute('aria-pressed', b===sb); });
-    syncStage(detail, +sb.getAttribute('data-stage'));
+  var sb = ev.target.closest('[data-tab],[data-stage]'); var vb = ev.target.closest('[data-variant]');
+  if (sb) { handleTab(sb.closest('.wiki-detail'), sb);
   }
   if (vb) { var d2 = vb.closest('.wiki-detail'); var c2 = byName[d2.getAttribute('data-detail')];
     var vs = CHAR_VARIANTS[SLUGS[c2.name]]; var v = vs[+vb.getAttribute('data-variant')];
@@ -764,17 +756,7 @@ new MutationObserver(function(){
  });
 }).observe(document.body,{childList:true,subtree:true});
 </script>
-<script>
-new MutationObserver(function(){
- var box=document.querySelector('.wiki-detail');if(!box||box.querySelector('.setting-btn'))return;
- var first=box.querySelector('.stage-thumb img');if(!first)return;
- var b=document.createElement('button');b.className='setting-btn';var labels=(box.getAttribute('data-detail')==='亞德')?['初始設定','中期設定','後期設定']:['設定圖'];b.textContent=labels[0];labels.slice(1).forEach(function(t){var nb=b.cloneNode();nb.textContent=t;b.after(nb)});
- b.style.cssText='margin:.6rem 0;padding:.4rem 1rem;border:1.5px dashed #c9b896;border-radius:999px;background:transparent;cursor:pointer';
- b.addEventListener('click',function(){first.click()});
- var wb=document.createElement('a');wb.className='setting-btn wardrobe-btn';wb.textContent='衣櫃・美術館';wb.href='../../gallery/?series=nandu&char='+encodeURIComponent(box.getAttribute('data-detail'));wb.style.cssText='margin:.6rem 0 .6rem .4rem;padding:.4rem 1rem;border:1.5px dashed #c9b896;border-radius:999px;background:transparent;cursor:pointer;text-decoration:none;color:inherit';
- var intro=box.querySelector('p');if(intro)intro.after(wb),intro.after(b);else box.prepend(b);
-}).observe(document.body,{childList:true,subtree:true});
-</script>
+<!-- 設定圖按鈕已併入左圖輪播，衣櫃・美術館按鈕在介紹頁籤內 -->
 <script>
 if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
 document.querySelectorAll('.wiki-mini-card').forEach(function(c){

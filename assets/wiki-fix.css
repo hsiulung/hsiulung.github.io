@@ -178,3 +178,18 @@ html body .wiki-nav .wiki-world.is-current{background:var(--wc)!important;color:
 :root[data-theme="dark"] .wiki-nav-title{color:#e8d9b8}
 @media(max-width:760px){.wiki-nav-title{font-size:.92rem}}
 .char-pn{flex-wrap:wrap}.char-pn::after{content:"鍵盤 ← → 切換角色";flex:1 0 100%;order:3;display:block;text-align:center;margin-top:.45rem;font-size:.78rem;color:var(--ink-soft,#8a7a63);letter-spacing:.08em}
+
+/* 2026-12-12 人物詳情 A：左圖右雷達，介紹/階段頁籤點選才看數值 v32 */
+.char-detail-a{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:1.4rem;align-items:start}
+.char-a-left{min-width:0}
+.char-a-left .char-avatar-figure img,.char-a-left .char-avatar-empty{height:400px}
+.char-a-right{min-width:0}
+.char-a-right h3{margin:.1rem 0 .2rem}
+.char-a-tabs{flex-wrap:wrap;gap:16px;margin:.7rem 0 .9rem}
+.char-a-tabs button{font-size:.98rem;white-space:nowrap}
+.char-a-right [data-pane][hidden]{display:none!important}
+.char-a-right .wiki-stage-note{margin:.2rem 0 .4rem;color:var(--ink-soft);font-size:.88rem;text-align:center}
+.char-a-wardrobe{display:inline-block;margin-top:.8rem;padding:.4rem 1rem;border:1.5px dashed #c9b896;border-radius:999px;text-decoration:none;color:inherit;white-space:nowrap}
+.char-a-wardrobe:hover{border-style:solid}
+:root[data-theme="dark"] .char-a-right .wiki-stage-note{color:#cfc3ab}
+@media(max-width:760px){.char-detail-a{grid-template-columns:1fr}.char-a-left .char-avatar-figure img,.char-a-left .char-avatar-empty{height:300px}}
