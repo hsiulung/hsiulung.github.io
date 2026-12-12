@@ -261,14 +261,14 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent)}
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
 </style>
-<link rel="stylesheet" href="../../assets/wiki-fix.css?v=36">
+<link rel="stylesheet" href="../../assets/wiki-fix.css?v=37">
 <style id="concept-card-v1">/* 2026-12-12：勢力徽章重分類、主要5人一列較大、配角7人一列較小、同列等高 */
 .wiki-card-grid{display:grid!important;align-items:stretch}
-.wiki-route.is-main .wiki-card-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.wiki-route.is-main .wiki-card-grid{grid-template-columns:repeat(10,minmax(0,1fr));gap:12px}
 .wiki-route.is-main .wiki-mini-card:not(.is-hero){grid-column:span 2}
-.wiki-route.is-support .wiki-card-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.wiki-route.is-support .wiki-card-grid{grid-template-columns:repeat(5,minmax(0,150px));justify-content:center;gap:10px}
 .wiki-mini-card{position:relative;width:100%;height:100%;border-radius:16px!important;overflow:hidden;padding:0!important;min-height:0}
-.wiki-route.is-main .wiki-mini-card{aspect-ratio:3/4.55}
+.wiki-route.is-main .wiki-mini-card{aspect-ratio:3/3.7}
 .wiki-route.is-support .wiki-mini-card{aspect-ratio:3/3.95}
 .wiki-mini-card img{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:0;object-fit:cover;object-position:50% 10%}
 .wiki-mini-card strong,.wiki-mini-card small,.wiki-mini-card .wiki-mini-en{position:relative;z-index:2;color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.9);align-self:flex-start;text-align:left;line-height:1.3}
@@ -289,7 +289,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 @media(max-width:860px){.wiki-route.is-main .wiki-card-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.wiki-route.is-support .wiki-card-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}}
 @media(max-width:480px){.wiki-route.is-main .wiki-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.wiki-route.is-support .wiki-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 /* 主要角色橫卡（曼德爾/伊文潔琳）：左圖右文，同安息者排法，各佔半列 */
-.wiki-mini-card.is-hero{grid-column:span 3;display:grid!important;grid-template-columns:42% 1fr;align-items:stretch!important;aspect-ratio:auto!important;min-height:260px;text-align:left;background:var(--surface)}
+.wiki-mini-card.is-hero{grid-column:span 5;display:grid!important;grid-template-columns:42% 1fr;align-items:stretch!important;aspect-ratio:auto!important;min-height:260px;text-align:left;background:var(--surface)}
 .wiki-mini-card.is-hero::before{content:none!important}
 .wiki-route.is-main .wiki-mini-card.is-hero img{position:static;width:100%!important;height:100%!important;min-height:260px;object-fit:cover;object-position:50% 10%}
 .wiki-mini-text{display:flex;flex-direction:column;gap:.3rem;padding:1rem 1.05rem .9rem;min-width:0}
@@ -466,7 +466,7 @@ if (!grid) return;
 var statNames = ['戰鬥力', '外表', '社交', '財富', '智慧', '禮儀'];
 function axesOf(c){ return (CHAR_AXES[c.name]||[]).map(function(a){return a[0];}); }
 var GRADE_VAL = {'EX':100,'SSS+':97,'SSS':94,'SS+':90,'SS':86,'SS-':82,'S+':78,'S':74,'S-':70,'A+':66,'A':62,'A-':58,'B+':52,'B':48,'B-':44,'C+':38,'C':34,'C-':30,'D':24,'E':18};
-var routes = [{"id": "main", "lead": "曼德爾", "title": "主要角色", "desc": "冰火組與南都核心", "color": "#2f5d5a", "members": ["曼德爾", "伊文潔琳", "裘達斯", "瑟爾芬", "克洛托"]}, {"id": "support", "lead": "諾姆", "title": "配角", "desc": "黑街、賽西亞家與冒險者", "color": "#8a6d3b", "members": ["諾姆", "希爾達", "伯特", "狄蘭", "阿斯塔", "塔塔妮", "布莉姬特"]}];
+var routes = [{"id": "main", "lead": "曼德爾", "title": "主要角色", "desc": "冰火組與南都核心", "color": "#2f5d5a", "members": ["曼德爾", "伊文潔琳", "裘達斯", "瑟爾芬", "克洛托", "希爾達", "狄蘭"]}, {"id": "support", "lead": "諾姆", "title": "配角", "desc": "黑街與賽西亞家", "color": "#8a6d3b", "members": ["諾姆", "伯特", "阿斯塔", "塔塔妮", "布莉姬特"]}];
 function esc(t) {
   return String(t).replace(/[&<>"']/g, function (c) {
     return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
@@ -732,7 +732,7 @@ c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();var
 c.addEventListener('pointerleave',function(){c.style.transform='';});
 });}
 </script>
-<script src="../../assets/wiki-world.js?v=3" defer></script>
+<script src="../../assets/wiki-world.js?v=2" defer></script>
 <script>
 /* 主角深連結：#char=名字 開角色卡；?from=book&book=id 顯示回書本詳情 */
 (function(){

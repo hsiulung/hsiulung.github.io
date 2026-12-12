@@ -232,3 +232,14 @@ html body .wiki-nav .wiki-world.is-current{background:var(--wc)!important;color:
    改 absolute 以 50vh 推到視窗底部置中。 */
 .char-pn::after{position:absolute;left:50%;top:calc(50vh - 2.4rem);bottom:auto;transform:translateX(-50%)}
 @media(max-width:700px){.char-pn::after{top:calc(50vh - 2rem)}}
+
+/* 2026-12-12 橫圖背景面板縮窄不遮臉 v37：右面板由約57%縮到約34%，
+   背景圖 object-position 右移取景把主體往左帶，臉落在面板左側露出來。 */
+.char-detail-a.is-wide{grid-template-columns:minmax(0,1.65fr) minmax(300px,.85fr)}
+.char-detail-a.is-wide::after{background:linear-gradient(90deg,transparent 58%,rgba(20,14,10,.28))}
+.char-detail-a.is-wide .char-a-left .char-avatar-figure img{object-position:45% 15%}
+.char-detail-a.is-wide [data-avatar-next]{left:calc(63% - 3.4rem)}
+.char-detail-a.is-wide .char-a-right{padding:1.05rem 1.1rem;background:rgba(255,253,248,.8)}
+:root[data-theme="dark"] .char-detail-a.is-wide .char-a-right{background:rgba(34,28,22,.82)}
+@media(max-width:900px){.char-detail-a.is-wide{grid-template-columns:minmax(0,1.35fr) minmax(280px,.95fr)}.char-detail-a.is-wide [data-avatar-next]{left:calc(57% - 3.4rem)}}
+@media(max-width:760px){.char-detail-a.is-wide{grid-template-columns:1fr}.char-detail-a.is-wide [data-avatar-next]{left:auto;right:1.3rem}.char-detail-a.is-wide::after{background:linear-gradient(180deg,transparent 30%,rgba(20,14,10,.3))}}
