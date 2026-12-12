@@ -1,6 +1,13 @@
 /* bluemoon WIKI 人物設定檔：改這裡即可，不用動 index.html。可自由增刪人物/分組/圖片，記得逗號。 */
-// 衣櫃區塊設定（人物介紹下方）：icon 圖示、title 標題、desc 說明、galleryType 美術館篩選類型（空字串=全部）
-var WIKI_UI = { wardrobe: { icon: '👗', title: '衣櫃・美術館', desc: '點此看此角色的設定圖與服裝', galleryType: '衣櫃' } };
+// 人物詳情下方方形格設定：格子順序 [設定圖1][設定圖2][卡面][衣櫃]，自動往下排，超過 maxRows 列隱藏（設定圖會讓位，卡面/衣櫃一定顯示）
+// detailTiles：columns 每列格數 / maxRows 最多列數 / tileSize 格子大小(px) / showSettings 顯示設定圖 / showCard 顯示卡面 /
+//   cardSlotForMainOnly 只有主要角色缺卡面時顯示「卡面待補」格（false=所有人）/ showWardrobe 顯示衣櫃格 /
+//   settingLabel、cardLabel 格子文字；wardrobe.label 衣櫃格文字、galleryType 美術館篩選類型（空字串=全部）
+var WIKI_UI = { wardrobe: { label: '衣櫃', galleryType: '衣櫃' },
+  detailTiles: { columns: 4, maxRows: 2, tileSize: 76, showSettings: true, showCard: true, cardSlotForMainOnly: true, showWardrobe: true, settingLabel: '設定圖', cardLabel: '卡面' } };
+// 單人自訂格子（有填就用這份取代自動格子，順序即顯示順序，超過 columns×maxRows 格隱藏）：
+// 例： 'adel': [ {label:'設定圖1', img:'assets/characters/variants/adel-1.jpg'}, {label:'卡面', img:'...'}, {label:'衣櫃', type:'wardrobe'} ]
+var CHAR_DETAIL_TILES = {};
 // 人物清單：name 名字 / img 頭像路徑 / role 稱號 / faction 勢力 / intro 介紹（可自由增刪，順序即顯示順序）
 var WIKI_CHARACTERS = [
 { name: '亞德', img: 'assets/characters/avatars/adel.webp', emblem: '☾', role: '高塔上的黑髮少年・幽靈王子', faction: '聖法提加・聖都起點',

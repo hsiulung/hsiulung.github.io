@@ -290,7 +290,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .wiki-mini-text .wiki-mini-en{font-size:.92rem}
 .wiki-char-en{font-size:1rem}
 .wiki-part-card h3 span,.wiki-stat-val,.wiki-radar .radar-val{font-family:var(--font-en);font-weight:600}
-</style><style>.char-wardrobe-link{display:flex;align-items:center;gap:.7rem;margin-top:1rem;padding:.7rem .9rem;border:1.5px dashed var(--route-c,var(--wiki-accent));border-radius:12px;text-decoration:none;color:inherit}.char-wardrobe-link:hover{background:color-mix(in srgb,var(--route-c,#888) 10%,transparent)}.char-wardrobe-icon{font-size:1.6rem;line-height:1}.char-wardrobe-link small{display:block;opacity:.75}</style>
+</style>
 </head>
 <body class="wiki-page">
 <header class="site-nav">
@@ -564,11 +564,46 @@ function charDetailModel(c, route){
   }
   return {stages:stages, start:start, isMain:route.id==='main'};
 }
-function settingRowHtml(st, isMain, idx, active, wardrobe){
-  /* 三視圖/設定圖改放衣櫃・美術館，詳情下方只留方形衣櫃按鈕（點選直接去）＋主要角色卡面待補槽 */
-  var slots='';
-  if(isMain&&!st.card) slots+='<span class="char-setting-thumb is-slot" title="預留：直式卡面待補"><em>卡面<br>待補</em></span>';
-  return '<div class="char-setting-row" data-setting-row="'+idx+'"'+(active?'':' hidden')+'>'+wardrobe+slots+'</div>';
+function wardrobeTileHtml(c, series, label){
+  var _w=(window.WIKI_UI||{}).wardrobe||{};
+  var href='../../gallery/?series='+series+'&char='+encodeURIComponent(c.name)+(_w.galleryType?'&type='+encodeURIComponent(_w.galleryType):'');
+  var svg='<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8 7 15l5 7 4-2v20h16V20l4 2 5-7-10-7a7 7 0 0 1-14 0Z"/></svg>';
+  return '<a class="char-setting-thumb is-wardrobe" href="'+href+'" title="'+esc(label||_w.label||'衣櫃')+'">'+svg+'<em>'+esc(label||_w.label||'衣櫃')+'</em></a>';
+}
+function imgTileHtml(v, label){
+  return '<button type="button" class="char-setting-thumb" title="'+esc(v[0])+'"><img src="'+esc(v[1])+'" alt="'+esc(v[0])+'" loading="lazy" data-full="'+esc(v[1])+'" data-cap="'+esc(v[0])+'"><span>'+esc(label||v[0])+'</span></button>';
+}
+function settingRowHtml(st, isMain, idx, active, c, series){
+  /* 人物詳情下方方形格：[設定圖1][設定圖2][卡面][衣櫃]，自動往下排、超過 maxRows 列隱藏。
+     設定在 characters-config.js：WIKI_UI.detailTiles（全站）／CHAR_DETAIL_TILES[slug]（單人自訂格子，優先）。 */
+  var ui=(window.WIKI_UI||{}), dt=ui.detailTiles||{};
+  var cols=Math.max(1,dt.columns||4), maxRows=Math.max(1,dt.maxRows||2), maxTiles=cols*maxRows;
+  var slug=(typeof SLUGS!=='undefined'&&SLUGS[c.name])||'';
+  var custom=(typeof CHAR_DETAIL_TILES!=='undefined'&&CHAR_DETAIL_TILES[slug])||null;
+  var tiles=[];
+  if(custom&&custom.length){
+    custom.slice(0,maxTiles).forEach(function(t){
+      if(t.type==='wardrobe') tiles.push(wardrobeTileHtml(c,series,t.label));
+      else if(t.img) tiles.push(imgTileHtml([t.label||'',t.img],t.label));
+      else tiles.push('<span class="char-setting-thumb is-slot"><em>'+esc(t.label||'待補')+'</em></span>');
+    });
+  } else {
+    var showCard=dt.showCard!==false&&(st.card||isMain||dt.cardSlotForMainOnly===false);
+    var showWardrobe=dt.showWardrobe!==false;
+    var reserve=(showCard?1:0)+(showWardrobe?1:0);
+    if(dt.showSettings!==false){
+      (st.settings||[]).slice(0,Math.max(0,maxTiles-reserve)).forEach(function(v,i){
+        tiles.push(imgTileHtml(v,(dt.settingLabel||'設定圖')+(i+1)));
+      });
+    }
+    if(showCard){
+      if(st.card) tiles.push(imgTileHtml(st.card,dt.cardLabel||'卡面'));
+      else tiles.push('<span class="char-setting-thumb is-slot" title="預留：直式卡面待補"><em>'+esc(dt.cardLabel||'卡面')+'<br>待補</em></span>');
+    }
+    if(showWardrobe) tiles.push(wardrobeTileHtml(c,series));
+  }
+  var style=' style="--tile-cols:'+cols+';--tile-size:'+(dt.tileSize||76)+'px"';
+  return '<div class="char-setting-row" data-setting-row="'+idx+'"'+style+(active?'':' hidden')+'>'+tiles.join('')+'</div>';
 }
 function stagePills(model){
   if(model.stages.length<2) return '';
@@ -580,8 +615,7 @@ function stagePills(model){
 function detailHtml(c, route) {
   var model=charDetailModel(c, route), st=model.stages[model.start], first=st.main||['圖待補',''];
   var dots=model.stages.length<2?'':model.stages.map(function(s,i){return '<button type="button" class="char-avatar-dot'+(i===model.start?' on':'')+'" data-avatar-dot="'+i+'" aria-label="切換到'+esc(s.name)+'"></button>';}).join('');
-  var _w=(window.WIKI_UI||{}).wardrobe||{}; var wardrobe='<a class="char-wardrobe-link" href="../../gallery/?series=requiem&char='+encodeURIComponent(c.name)+(_w.galleryType?'&type='+encodeURIComponent(_w.galleryType):'')+'"><span class="char-wardrobe-icon" aria-hidden="true">'+esc(_w.icon||'👗')+'</span><span><strong>'+esc(_w.title||'衣櫃・美術館')+'</strong><small>'+esc(_w.desc||'')+'</small></span><span aria-hidden="true">→</span></a>';
-  var rows=model.stages.map(function(s,i){return settingRowHtml(s, model.isMain, i, i===model.start, wardrobe);}).join('');
+  var rows=model.stages.map(function(s,i){return settingRowHtml(s, model.isMain, i, i===model.start, c, 'requiem');}).join('');
   return '<div class="char-detail-a" data-char-stage data-avatar-idx="'+model.start+'" data-card-mode="0" data-detail-model="' + esc(JSON.stringify(model)) + '">' +
     '<div class="char-a-left"><div class="char-avatar-carousel">' +
     '<button type="button" class="char-avatar-nav" data-avatar-prev aria-label="上一階段半身圖"' + (model.stages.length<2?' disabled':'') + '>‹</button>' +
@@ -595,7 +629,7 @@ function detailHtml(c, route) {
     '<div class="char-a-right"><h3>' + esc((CHAR_INFO[c.name] || {}).full || c.name) + '</h3>' +
     ((CHAR_INFO[c.name] || {}).en ? '<p class="wiki-char-en">' + esc(CHAR_INFO[c.name].en) + '</p>' : '') + stagePills(model) +
     '<div data-pane="intro"><p class="wiki-char-role">' + esc(CHAR_TITLES[c.name] || c.role) + '</p>' +
-    '<p class="wiki-char-faction">' + esc(c.faction) + '</p><p class="wiki-char-intro">' + esc((CHAR_INFO[c.name] || {}).intro || c.intro) + '</p>'+wardrobe+'</div>' +
+    '<p class="wiki-char-faction">' + esc(c.faction) + '</p><p class="wiki-char-intro">' + esc((CHAR_INFO[c.name] || {}).intro || c.intro) + '</p>'+'</div>' +
     '</div></div>';
 }
 function detailModelOf(detail){

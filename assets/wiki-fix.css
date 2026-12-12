@@ -282,3 +282,11 @@ html.char-hint-done .char-pn::after{display:none!important}
 .char-setting-thumb.is-wardrobe em{font-style:normal;font-size:.82rem;line-height:1.55;text-align:center;font-weight:600}
 .char-setting-thumb.is-wardrobe:hover{border-style:solid;border-color:var(--wiki-accent,#8a6d3b);transform:translateY(-2px)}
 :root[data-theme="dark"] .char-setting-thumb.is-wardrobe{color:#f0e6d6;border-color:#8a7a63}
+
+/* v48 人物詳情方形格：設定圖/卡面/衣櫃同格，grid 自動往下排（列數上限由 JS 依 config 截斷） */
+.char-setting-row{display:grid;grid-template-columns:repeat(var(--tile-cols,4),var(--tile-size,76px));justify-content:center}
+.char-setting-thumb{width:var(--tile-size,76px);height:var(--tile-size,76px)}
+.char-setting-thumb.is-wardrobe{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.15rem}
+.char-setting-thumb.is-wardrobe svg{width:34px;height:34px;color:inherit}
+.char-setting-thumb.is-wardrobe em{font-style:normal;font-size:.8rem;font-weight:600;line-height:1.2}
+@media(max-width:760px){.char-setting-row{--tile-size:62px!important}}
