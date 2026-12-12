@@ -261,7 +261,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent)}
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
 </style>
-<link rel="stylesheet" href="../../assets/wiki-fix.css?v=43">
+<link rel="stylesheet" href="../../assets/wiki-fix.css?v=44">
 <style id="concept-card-v1">/* 2026-12-12：勢力徽章重分類、主要5人一列較大、配角7人一列較小、同列等高 */
 .wiki-card-grid{display:grid!important;align-items:stretch}
 .wiki-route.is-main .wiki-card-grid{grid-template-columns:repeat(10,minmax(0,1fr));gap:12px}
@@ -377,7 +377,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 </div>
 </section>
 
-<nav class="wiki-nav"><span class="wiki-world-switch" aria-label="快速切換世界"><a class="wiki-world" style="--wc:#2c4c70" href="../bluemoon/" title="藍月 WIKI"><span class="wiki-world-ic" aria-hidden="true">☾</span><span class="wiki-world-name">藍月</span></a><a class="wiki-world is-current" style="--wc:#2f5d5a" href="../nandu/" aria-current="page" title="南都 WIKI"><span class="wiki-world-ic" aria-hidden="true">♜</span><span class="wiki-world-name">南都</span></a><a class="wiki-world" style="--wc:#8a4a5a" href="../requiem/" title="安息者 WIKI"><span class="wiki-world-ic" aria-hidden="true">♪</span><span class="wiki-world-name">安息者</span></a></span><span class="wiki-nav-sep" aria-hidden="true"></span><span class="wiki-nav-title"><span class="wiki-nav-logo-plate"><img class="wiki-nav-logo" src="../../atlas/assets/gallery/logos/logo-nandu.webp" alt="《南都冒險譚》系列 LOGO"></span>南都冒險譚 WIKI</span><span class="wiki-nav-sep" aria-hidden="true"></span><a href="#wiki-parts">故事</a><a href="#wiki-world">世界觀</a><a href="#wiki-characters">人物卡</a><a href="../../gallery/?series=nandu&type=封面">封面意象</a><a href="../../gallery/?series=nandu">美術館</a><a href="#wiki-more">更多</a></nav>
+<nav class="wiki-nav"><span class="wiki-world-switch" aria-label="快速切換世界"><a class="wiki-world" style="--wc:#2c4c70" href="../bluemoon/" title="藍月 WIKI"><span class="wiki-world-ic" aria-hidden="true">☾</span><span class="wiki-world-name">藍月</span></a><a class="wiki-world is-current" style="--wc:#2f5d5a" href="../nandu/" aria-current="page" title="南都 WIKI"><span class="wiki-world-ic" aria-hidden="true">♜</span><span class="wiki-world-name">南都</span></a><a class="wiki-world" style="--wc:#8a4a5a" href="../requiem/" title="安息者 WIKI"><span class="wiki-world-ic" aria-hidden="true">♪</span><span class="wiki-world-name">安息者</span></a></span><span class="wiki-nav-sep" aria-hidden="true"></span><span class="wiki-nav-title"><svg class="wiki-mini-logo" viewBox="0 0 72 40" role="img" aria-label="南都迷你系列 LOGO"><rect x="1" y="1" width="70" height="38" rx="9" fill="#2f5d5a"/><rect x="4" y="4" width="64" height="32" rx="7" fill="none" stroke="#e8c87a" stroke-width="1.2" opacity=".75"/><text x="15" y="28" text-anchor="middle" font-size="21" fill="#e8c87a">♜</text><text x="47" y="27" text-anchor="middle" font-family="'Noto Serif TC',serif" font-size="17" font-weight="700" letter-spacing="2" fill="#fff8ea">南都</text></svg>南都冒險譚 WIKI</span><span class="wiki-nav-sep" aria-hidden="true"></span><a href="#wiki-parts">故事</a><a href="#wiki-world">世界觀</a><a href="#wiki-characters">人物卡</a><a href="../../gallery/?series=nandu&type=封面">封面意象</a><a href="../../gallery/?series=nandu">美術館</a><a href="#wiki-more">更多</a></nav>
 <section class="wiki-section" aria-labelledby="wiki-parts">
 <div class="wiki-section-head">
 <span class="wiki-k">Story</span>
@@ -528,8 +528,6 @@ function detailHtml(c, route) {
   var slug = SLUGS[c.name], g = CHAR_GRADES[c.name], imgs = stageImages(c);
   var first = imgs[0] || ['圖待補', ''];
   var dots = imgs.map(function(v,i){return '<button type="button" class="char-avatar-dot'+(i===0?' on':'')+'" data-avatar-dot="'+i+'" aria-label="切換到'+esc(v[0])+'"></button>';}).join('');
-  var tabs = '<button type="button" data-tab="intro" class="on" aria-pressed="true">介紹</button>' +
-    (g ? g[0].map(function(lb,i){return '<button type="button" data-stage="'+i+'" aria-pressed="false">'+esc(lb)+'</button>';}).join('') : '');
   var wardrobe = '<a class="setting-btn wardrobe-btn char-a-wardrobe" href="../../gallery/?series=nandu&char=' + encodeURIComponent(c.name) + '">衣櫃・美術館</a>';
   return '<div class="char-detail-a" data-char-stage data-avatar-idx="0" data-avatar-imgs="' + esc(JSON.stringify(imgs)) + '">' +
     '<div class="char-a-left"><div class="char-avatar-carousel">' +
@@ -541,11 +539,8 @@ function detailHtml(c, route) {
     '</div></div>' +
     '<div class="char-a-right"><h3>' + esc((CHAR_INFO[c.name] || {}).full || c.name) + '</h3>' +
     ((CHAR_INFO[c.name] || {}).en ? '<p class="wiki-char-en">' + esc(CHAR_INFO[c.name].en) + '</p>' : '') +
-    '<div class="wiki-switch char-a-tabs" data-stage-switch>' + tabs + '</div>' +
     '<div data-pane="intro"><p class="wiki-char-role">' + esc(CHAR_TITLES[c.name] || c.role) + '</p>' +
     '<p class="wiki-char-faction">' + esc(c.faction) + '</p><p class="wiki-char-intro">' + esc((CHAR_INFO[c.name] || {}).intro || c.intro) + '</p>' + wardrobe + '</div>' +
-    (g ? '<div data-pane="radar" hidden><p class="wiki-stage-note" data-radar-note>' + esc(g[0][0]) + '・六維分級 EX～C</p><div class="char-stage-radar" data-radar>' + radar({name:c.name,_stage:0}) + '</div></div>'
-       : '<div data-pane="radar" hidden><p class="wiki-stage-note">能力數值整理中</p></div>') +
     '</div></div>' + variantBlock(c);
 }
 function handleTab(detail, tb) {

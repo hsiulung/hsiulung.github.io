@@ -286,3 +286,7 @@ html.char-hint-done .char-pn::after{display:none!important}
 @media(max-width:760px){.wiki-nav-logo{height:30px;max-width:60px}.wiki-nav-title{gap:.4rem}}
 
 /* 2026-12-12 書封 hover 放大改 1.2 倍 v43 */
+
+/* 迷你系列 LOGO（選單用，小尺寸可讀） */
+.wiki-mini-logo{height:38px;width:auto;display:block;flex:none;filter:drop-shadow(0 2px 6px rgba(36,32,28,.22))}
+@media(max-width:760px){.wiki-mini-logo{height:30px}}
