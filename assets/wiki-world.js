@@ -76,3 +76,15 @@
     });
   }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
 })();
+
+/* 人物卡鍵盤提示：同頁只秀一次，3 秒淡出（CSS animation）後不再因切換角色重建 .char-pn 而重跳。 */
+(function () {
+  var seen = false;
+  function check() {
+    if (seen || !document.querySelector('.char-pn')) return;
+    seen = true;
+    setTimeout(function () { document.documentElement.classList.add('char-hint-done'); }, 3500);
+  }
+  new MutationObserver(check).observe(document.body, { childList: true, subtree: true });
+  check();
+})();

@@ -248,3 +248,9 @@ html body .wiki-nav .wiki-world.is-current{background:var(--wc)!important;color:
 .char-stage-radar .wiki-radar{max-width:100%}
 .char-stage-radar .wiki-radar svg{width:min(340px,100%);height:auto;overflow:visible}
 .char-a-right{overflow:hidden}
+
+/* 2026-12-12 鍵盤提示顯示 3 秒後淡出消失 v39（同頁只秀一次，JS 加 .char-hint-done） */
+.char-pn::after{animation:char-pn-hint-hide .5s ease 3s forwards}
+@keyframes char-pn-hint-hide{to{opacity:0;visibility:hidden}}
+html.char-hint-done .char-pn::after{display:none!important}
+@media(prefers-reduced-motion:reduce){.char-pn::after{animation-duration:.01s}}
