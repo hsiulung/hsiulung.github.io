@@ -300,3 +300,10 @@ html.char-hint-done .char-pn::after{display:none!important}
 .char-a-left .char-works h4{margin:.1rem 0 .35rem;font-family:var(--font-serif)}
 .char-a-left .char-works a{margin:.15rem .3rem .15rem 0}
 @media(max-width:760px){.char-a-left .char-setting-row,.char-a-left .char-works{padding-inline:calc(34px + .55rem)}}
+
+/* v50 方形格移到右欄介紹底下；主角作品併入階段切換列 */
+.char-a-right .char-setting-row{margin-top:.7rem;justify-content:start}
+.char-stage-switch:not(:has(>button:not([hidden]))){display:none}
+.char-works-list{display:flex;flex-wrap:wrap;gap:.45rem;margin:.35rem 0 .2rem}
+.char-works-list a{display:inline-block;padding:.35rem .8rem;border:1px dashed #c9b896;border-radius:999px;text-decoration:none;color:inherit}
+:root[data-theme="dark"] .char-works-list a{border-color:#8a734a;color:#f0e6d6}

@@ -261,7 +261,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent)}
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
 </style>
-<link rel="stylesheet" href="../../assets/wiki-fix.css?v=48">
+<link rel="stylesheet" href="../../assets/wiki-fix.css?v=49">
 <style id="concept-card-v1">/* 2026-12-12：勢力徽章重分類、主要5人一列較大、配角7人一列較小、同列等高 */
 .wiki-card-grid{display:grid!important;align-items:stretch}
 .wiki-route.is-main .wiki-card-grid{grid-template-columns:repeat(10,minmax(0,1fr));gap:12px}
@@ -626,11 +626,14 @@ function settingRowHtml(st, isMain, idx, active, c, series){
   return '<div class="char-setting-row" data-setting-row="'+idx+'"'+style+(active?'':' hidden')+'>'+tiles.join('')+'</div>';
 }
 function stagePills(model){
-  if(model.stages.length<2) return '';
-  return '<div class="wiki-switch char-stage-switch" role="group" aria-label="切換階段">' + model.stages.map(function(st,i){
+  var w=(window.WIKI_UI||{}).works||{};
+  var btns=model.stages.length<2?[]:model.stages.map(function(st,i){
     var on=i===model.start;
     return '<button type="button" data-stage-jump="'+i+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+esc(st.name)+'</button>';
-  }).join('') + '</div>';
+  });
+  if(w.show!==false) btns.push('<button type="button" data-works-tab hidden aria-pressed="false">'+esc(w.label||'主角作品')+'</button>');
+  if(!btns.length) return '';
+  return '<div class="wiki-switch char-stage-switch" role="group" aria-label="切換階段">' + btns.join('') + '</div>';
 }
 function detailHtml(c, route) {
   var model=charDetailModel(c, route), st=model.stages[model.start], first=st.main||['圖待補',''];
@@ -645,12 +648,12 @@ function detailHtml(c, route) {
     '<button type="button" class="char-card-hint" data-card-hint'+(st.card?'':' hidden')+'>點圖切換卡面 ⇄</button>' +
     '</figure>' +
     '<button type="button" class="char-avatar-nav" data-avatar-next aria-label="下一階段半身圖"' + (model.stages.length<2?' disabled':'') + '>›</button>' +
-    '</div>'+rows+'</div>' +
+    '</div></div>' +
     '<div class="char-a-right"><h3>' + esc((CHAR_INFO[c.name] || {}).full || c.name) + '</h3>' +
     ((CHAR_INFO[c.name] || {}).en ? '<p class="wiki-char-en">' + esc(CHAR_INFO[c.name].en) + '</p>' : '') + stagePills(model) +
     '<div data-pane="intro"><p class="wiki-char-role">' + esc(CHAR_TITLES[c.name] || c.role) + '</p>' +
     '<p class="wiki-char-faction">' + esc(c.faction) + '</p><p class="wiki-char-intro">' + esc((CHAR_INFO[c.name] || {}).intro || c.intro) + '</p>'+'</div>' +
-    '</div></div>';
+    '<div data-pane="works" hidden></div>'+rows+'</div></div>';
 }
 function detailModelOf(detail){
   var block=detail.querySelector('[data-char-stage]'); if(!block) return null;
@@ -675,6 +678,9 @@ function setAvatar(detail,idx){
   detail.querySelectorAll('[data-stage-jump]').forEach(function(b,i){
     var on=i===idx; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on);
   });
+  var wp=detail.querySelector('[data-pane="works"]'), ip=detail.querySelector('[data-pane="intro"]'), wb=detail.querySelector('[data-works-tab]');
+  if(wp&&!wp.hidden){ wp.hidden=true; if(ip)ip.hidden=false; }
+  if(wb){ wb.classList.remove('on'); wb.setAttribute('aria-pressed','false'); }
 }
 function toggleCard(detail){
   var dm=detailModelOf(detail); if(!dm) return;
@@ -902,6 +908,64 @@ document.addEventListener('keydown',function(e){
  e.preventDefault();e.stopPropagation();
  btn.click();
 },true);
+</script>
+<script>
+/* 主角作品：併入階段切換列（初期/大公時期/…/主角作品）。設定在 characters-config.js：
+   WIKI_UI.works（show/label/hideTypes）／CHAR_WORKS[名字或slug] 單人自訂 [{title,id|href}]。
+   本傳分冊預設隱藏、本傳只列總覽一筆，後傳/外傳/前傳列篇名。 */
+(function(){
+ var cfg=(window.WIKI_UI||{}).works||{}; if(cfg.show===false) return;
+ var works=null;
+ function listFor(name){
+  var slug=(typeof SLUGS!=='undefined'&&SLUGS[name])||'';
+  var custom=(typeof CHAR_WORKS!=='undefined'&&(CHAR_WORKS[name]||CHAR_WORKS[slug]))||null;
+  if(custom) return custom;
+  if(!works) return null;
+  var hide=cfg.hideTypes||['本傳分冊'], seen={}, out=[];
+  works.forEach(function(w){
+   var names=w.group.split('｜').pop().split('×').map(function(x){return x.trim()});
+   if(names.indexOf(name)<0||hide.indexOf(w.type)>=0||seen[w.id])return;
+   seen[w.id]=1; out.push(w);
+  });
+  return out;
+ }
+ function fill(){
+  var box=document.querySelector('.wiki-detail'); if(!box) return;
+  var name=box.getAttribute('data-detail'); if(!name||box.dataset.worksFor===name) return;
+  var list=listFor(name); if(!list) return;
+  box.dataset.worksFor=name;
+  var btn=box.querySelector('[data-works-tab]'), pane=box.querySelector('[data-pane="works"]');
+  if(!btn||!pane||!list.length) return;
+  pane.innerHTML='<div class="char-works-list">'+list.map(function(x){
+   var href=x.href||('../../shelf/#b='+x.id);
+   return '<a href="'+href+'">'+x.title+'</a>';
+  }).join('')+'</div>';
+  btn.hidden=false;
+ }
+ fetch('../../content/works.md').then(function(r){return r.text()}).then(function(md){
+  works=[]; var cur=null;
+  md.split('\n').forEach(function(line){
+   var m=line.match(/^###\s+(.+)$/);
+   if(m){ if(cur&&cur.id&&cur.group)works.push(cur); cur={title:m[1].trim(),id:'',group:'',type:''}; return; }
+   if(!cur) return;
+   var i=line.match(/^- id: (\S+)/); if(i)cur.id=i[1];
+   var t=line.match(/^- 類型: (.+)$/); if(t)cur.type=t[1].trim();
+   var g=line.match(/^- 角色組: (.+)$/); if(g)cur.group=g[1];
+  });
+  if(cur&&cur.id&&cur.group)works.push(cur);
+  fill();
+ }).catch(function(){});
+ new MutationObserver(fill).observe(document.body,{childList:true,subtree:true});
+ document.addEventListener('click',function(e){
+  var btn=e.target.closest('[data-works-tab]'); if(!btn) return;
+  var box=btn.closest('.wiki-detail'); if(!box) return;
+  var pane=box.querySelector('[data-pane="works"]'), intro=box.querySelector('[data-pane="intro"]');
+  var show=pane.hidden;
+  pane.hidden=!show; if(intro)intro.hidden=show;
+  btn.classList.toggle('on',show); btn.setAttribute('aria-pressed',show);
+  if(show) box.querySelectorAll('[data-stage-jump]').forEach(function(b){b.classList.remove('on');b.setAttribute('aria-pressed','false');});
+ });
+})();
 </script>
 </body>
 </html>

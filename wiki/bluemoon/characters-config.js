@@ -4,10 +4,15 @@
 //   cardSlotForMainOnly 只有主要角色缺卡面時顯示「卡面待補」格（false=所有人）/ showWardrobe 顯示衣櫃格 /
 //   settingLabel、cardLabel 格子文字；wardrobe.label 衣櫃格文字、galleryType 美術館篩選類型（空字串=全部）
 var WIKI_UI = { wardrobe: { label: '衣櫃', galleryType: '衣櫃' },
-  detailTiles: { columns: 4, maxRows: 2, tileSize: 76, showSettings: true, showCard: true, cardSlotForMainOnly: true, showWardrobe: true, settingLabel: '設定圖', cardLabel: '卡面' } };
+  detailTiles: { columns: 4, maxRows: 2, tileSize: 76, showSettings: true, showCard: true, cardSlotForMainOnly: true, showWardrobe: true, settingLabel: '設定圖', cardLabel: '卡面' },
+  // 主角作品切換（併入初期/大公時期…那一列）：show 顯示 / label 按鈕文字 / hideTypes 不列的類型（本傳分冊預設隱藏，本傳只列總覽，後傳/外傳列篇名）
+  works: { show: true, label: '主角作品', hideTypes: ['本傳分冊'] } };
 // 單人自訂格子（有填就用這份取代自動格子，順序即顯示順序，超過 columns×maxRows 格隱藏）：
 // 例： 'adel': [ {label:'設定圖1', img:'assets/characters/variants/adel-1.jpg'}, {label:'卡面', img:'...'}, {label:'衣櫃', type:'wardrobe'} ]
 var CHAR_DETAIL_TILES = {};
+// 單人自訂主角作品（有填就用這份取代自動抓取，key 用名字或 slug）：
+// 例： '亞德': [ {title:'藍月傳說（本傳總覽 Vol.01–17）', id:'bluemoon-main'}, {title:'後傳 02｜常悠的國王陛下', id:'bluemoon-king'} ]（id 是書架 #b= 的 id，也可用 href 自訂連結）
+var CHAR_WORKS = {};
 // 人物清單：name 名字 / img 頭像路徑 / role 稱號 / faction 勢力 / intro 介紹（可自由增刪，順序即顯示順序）
 var WIKI_CHARACTERS = [
 { name: '亞德', img: 'assets/characters/avatars/adel.webp', emblem: '☾', role: '高塔上的黑髮少年・幽靈王子', faction: '聖法提加・聖都起點',
