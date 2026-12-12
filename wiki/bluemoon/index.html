@@ -302,6 +302,20 @@ details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:
 :root[data-theme="dark"] .wiki-mini-hint{color:#cfe0f2}
 @media(max-width:900px){.wiki-route.is-main .wiki-mini-card.is-hero{grid-column:span 2}}
 @media(max-width:480px){.wiki-mini-card.is-hero{grid-template-columns:50% 1fr;min-height:220px}.wiki-mini-text{margin-left:-16%;padding-left:2rem}.wiki-route.is-main .wiki-mini-card.is-hero img{min-height:220px}.wiki-mini-intro{-webkit-line-clamp:3;font-size:.8rem}.wiki-mini-card.is-hero strong{font-size:1.15rem}}
+/* 主角獨占一列 */
+.wiki-route.is-main .wiki-mini-card.is-hero{grid-column:1 / -1;grid-template-columns:260px minmax(0,1fr);min-height:0;height:auto}
+.wiki-route.is-main .wiki-mini-card.is-hero img{width:100%!important;height:auto!important;min-height:0;aspect-ratio:3/4;align-self:start}
+.wiki-route.is-main .wiki-mini-card.is-hero .wiki-mini-text{margin-left:0;padding:1.4rem 1.6rem;background:none}
+.wiki-route .wiki-mini-card strong{text-align:left}
+.wiki-route.is-main .wiki-mini-card.is-hero .wiki-mini-intro{max-width:36em}
+/* 配角欄數：亞德、龍 3 欄，由希 4 欄 */
+.wiki-route.is-adel .wiki-card-grid,.wiki-route.is-long .wiki-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wiki-route.is-youxi .wiki-card-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* 手機：主角圖在上、文字在下 */
+@media(max-width:600px){
+  .wiki-route.is-main .wiki-mini-card.is-hero{grid-template-columns:1fr}
+  .wiki-route.is-main .wiki-mini-card.is-hero img{max-width:280px;justify-self:center}
+}
 </style>
 </head>
 <body class="wiki-page">
@@ -891,7 +905,7 @@ new MutationObserver(function(){
 <!-- 設定圖按鈕已併入左圖輪播，衣櫃・美術館按鈕在介紹頁籤內 -->
 <script>
 if(matchMedia('(hover:hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-document.querySelectorAll('.wiki-mini-card').forEach(function(c){
+document.querySelectorAll('.wiki-mini-card:not(.is-hero)').forEach(function(c){
 c.addEventListener('pointermove',function(e){var r=c.getBoundingClientRect();var px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;c.style.transform='perspective(1200px) rotateY('+((px-.5)*10)+'deg) rotateX('+((.5-py)*8)+'deg)';});
 c.addEventListener('pointerleave',function(){c.style.transform='';});
 });}
