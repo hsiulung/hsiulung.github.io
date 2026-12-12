@@ -272,8 +272,8 @@ details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:
 </style>
 <style id="concept-card-v1">/* 藍月主次卡：主要路線大卡一列、配角小卡一列（收合組展開後） */
 .wiki-card-grid{display:grid!important;align-items:stretch}
-.wiki-route.is-adel .wiki-card-grid,.wiki-route.is-long .wiki-card-grid{grid-template-columns:repeat(4,1fr);gap:.9rem}
-.wiki-route.is-youxi .wiki-card-grid{grid-template-columns:repeat(5,1fr);gap:.9rem}
+.wiki-route.is-adel .wiki-card-grid,.wiki-route.is-long .wiki-card-grid{grid-template-columns:repeat(5,1fr);gap:.9rem}
+.wiki-route.is-youxi .wiki-card-grid{grid-template-columns:repeat(6,1fr);gap:.9rem}
 .wiki-route.is-support .wiki-card-grid{grid-template-columns:repeat(5,1fr);gap:.7rem}
 .wiki-mini-card{position:relative;border-radius:18px!important;border-top:6px solid var(--route-c,#7fb0ff)!important;align-items:flex-start!important;text-align:left!important;min-height:0;height:100%}
 .wiki-mini-card img{width:100%!important;border-radius:12px;object-fit:cover;object-position:50% 12%}
@@ -287,6 +287,20 @@ details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:
 .wiki-route.is-support .wiki-mini-card small{font-size:.72rem;text-align:left!important}
 @media(max-width:900px){.wiki-route.is-main .wiki-card-grid{grid-template-columns:repeat(2,1fr)!important}.wiki-route.is-support .wiki-card-grid{grid-template-columns:repeat(3,1fr)!important}.wiki-route.is-main .wiki-mini-card img{height:200px!important}}
 @media(max-width:480px){.wiki-route.is-support .wiki-card-grid{grid-template-columns:repeat(2,1fr)!important}.wiki-route.is-support .wiki-mini-card img{height:150px!important}}
+/* 主要角色橫卡（亞德/龍/由希）：左圖右文，同安息者排法，跨兩欄留在原路線 */
+.wiki-mini-card.is-hero{grid-column:span 2;display:grid!important;grid-template-columns:42% 1fr;align-items:stretch!important;padding:0!important;overflow:hidden;min-height:260px;text-align:left}
+.wiki-route.is-main .wiki-mini-card.is-hero img{width:100%!important;height:100%!important;min-height:260px;border-radius:0;object-fit:cover;object-position:50% 10%}
+.wiki-mini-text{display:flex;flex-direction:column;gap:.3rem;padding:1rem 1.05rem .9rem;min-width:0}
+.wiki-mini-card.is-hero strong{font-size:1.35rem}
+.wiki-mini-card.is-hero .wiki-mini-en{font-style:italic;font-size:.9rem;color:var(--ink-muted)}
+.wiki-mini-card.is-hero small{font-weight:600;color:var(--route-c,#2c4c70)}
+:root[data-theme="dark"] .wiki-mini-card.is-hero small{color:#a9c6e8}
+.wiki-mini-faction{font-size:.78rem;color:var(--ink-muted)}
+.wiki-mini-intro{font-size:.85rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.wiki-mini-hint{margin-top:auto;align-self:flex-start;font-size:.78rem;border:1px dashed var(--route-c,#2c4c70);border-radius:999px;padding:.22rem .7rem;color:var(--route-c,#2c4c70);background:color-mix(in srgb,var(--route-c,#2c4c70) 10%,transparent)}
+:root[data-theme="dark"] .wiki-mini-hint{color:#cfe0f2}
+@media(max-width:900px){.wiki-mini-card.is-hero{grid-column:span 2}}
+@media(max-width:480px){.wiki-mini-card.is-hero{grid-template-columns:38% 1fr;min-height:220px}.wiki-route.is-main .wiki-mini-card.is-hero img{min-height:220px}.wiki-mini-intro{-webkit-line-clamp:3;font-size:.8rem}.wiki-mini-card.is-hero strong{font-size:1.15rem}}
 </style></head>
 <body class="wiki-page">
 <header class="site-nav">
@@ -602,6 +616,17 @@ function card(c, route) {
     ? '<img src="assets/characters/avatars/' + slug + '.jpg" alt="' + esc(c.name) + '頭像" loading="lazy">'
     : '<span class="wiki-mini-emblem" aria-hidden="true">' + esc(c.emblem) + '</span>';
   var lead = c.name === route.lead;
+  var hero = ['亞德','龍','由希'].indexOf(c.name) >= 0;
+  if (hero) {
+    var info = CHAR_INFO[c.name] || {};
+    return '<button class="wiki-mini-card is-hero" type="button" data-char="' + esc(c.name) + '" style="--route-c:' + route.color + '" aria-expanded="false">' +
+      avatar + '<span class="wiki-mini-text"><strong>' + esc(info.full || c.name) + (lead ? '<span class="wiki-lead-badge">路線代表</span>' : '') + '</strong>' +
+      (info.en ? '<span class="wiki-mini-en">' + esc(info.en) + '</span>' : '') +
+      '<small>' + esc(CHAR_TITLES[c.name] || c.role) + '</small>' +
+      (c.faction ? '<span class="wiki-mini-faction">' + esc(c.faction) + '</span>' : '') +
+      ((info.intro || c.intro) ? '<span class="wiki-mini-intro">' + esc(info.intro || c.intro) + '</span>' : '') +
+      '<span class="wiki-mini-hint">翻面看設定 ☾</span></span></button>';
+  }
   return '<button class="wiki-mini-card" type="button" data-char="' + esc(c.name) + '" style="--route-c:' + route.color + '" aria-expanded="false">' +
     avatar + '<strong>' + esc((CHAR_INFO[c.name] || {}).full || c.name) + (lead ? '<span class="wiki-lead-badge">路線代表</span>' : '') + '</strong>' +
     ((CHAR_INFO[c.name] || {}).en ? '<span class="wiki-mini-en">' + esc(CHAR_INFO[c.name].en) + '</span>' : '') +
