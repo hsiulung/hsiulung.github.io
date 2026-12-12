@@ -615,7 +615,7 @@ var SLUGS = { '亞德': 'adel', '伊芙蕾希雅': 'eve', '尤爾': 'youer', '�
 function card(c, route) {
   var slug = SLUGS[c.name];
   var avatar = slug
-    ? '<img src="assets/characters/avatars/' + slug + '.jpg" alt="' + esc(c.name) + '頭像" loading="lazy">'
+    ? '<img src="assets/characters/avatars/' + slug + '.webp" alt="' + esc(c.name) + '頭像" loading="lazy">'
     : '<span class="wiki-mini-emblem" aria-hidden="true">' + esc(c.emblem) + '</span>';
   var lead = c.name === route.lead;
   var hero = ['亞德','龍','由希'].indexOf(c.name) >= 0;
