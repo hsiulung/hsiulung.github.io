@@ -261,7 +261,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent)}
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
 </style>
-<link rel="stylesheet" href="../../assets/wiki-fix.css?v=32">
+<link rel="stylesheet" href="../../assets/wiki-fix.css?v=33">
 <style>
 /* 安息者翻面設定 */
 .wiki-mini-card{position:relative;overflow:hidden;border-radius:12px!important}
@@ -738,7 +738,7 @@ document.querySelectorAll('.stage-main img').forEach(function(im){im.style.curso
   var next=chars[(i+1)%chars.length];
   var div=document.createElement('div');div.className='char-pn';
   div.innerHTML='<button type="button" class="pn-card" data-goto="'+prev.name+'"><img src="'+prev.img+'" alt=""><span>← 上一位<br><strong>'+prev.name+'</strong></span></button><button type="button" class="pn-card" data-goto="'+next.name+'"><span>下一位 →<br><strong>'+next.name+'</strong></span><img src="'+next.img+'" alt=""></button>';
-  div.addEventListener('click',function(e){var b=e.target.closest('[data-goto]');if(!b)return;var t=b.getAttribute('data-goto');var cards=[].slice.call(document.querySelectorAll('[data-char],.wiki-card'));var el=cards.find(function(c){return (c.getAttribute('data-char')||'')===t||c.textContent.includes(t)});if(el)el.click();});
+  div.addEventListener('click',function(e){var b=e.target.closest('[data-goto]');if(!b)return;var t=b.getAttribute('data-goto');var cards=[].slice.call(document.querySelectorAll('[data-char],.wiki-card'));var el=cards.find(function(c){return (c.getAttribute('data-char')||'')===t})||cards.find(function(c){return c.textContent.includes(t)});if(el)el.click();});
   box.appendChild(div);
   if(works){var list=works.filter(function(w){return w.group.indexOf(name)>=0});
    if(list.length){var w=document.createElement('div');w.className='char-works';w.innerHTML='<h4>主角作品</h4>'+list.map(function(x){return '<a href="../../shelf/#b='+x.id+'">'+x.title+'</a>'}).join('');box.appendChild(w);}}

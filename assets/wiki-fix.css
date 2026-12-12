@@ -193,3 +193,8 @@ html body .wiki-nav .wiki-world.is-current{background:var(--wc)!important;color:
 .char-a-wardrobe:hover{border-style:solid}
 :root[data-theme="dark"] .char-a-right .wiki-stage-note{color:#cfc3ab}
 @media(max-width:760px){.char-detail-a{grid-template-columns:1fr}.char-a-left .char-avatar-figure img,.char-a-left .char-avatar-empty{height:300px}}
+
+/* 2026-12-12 鍵盤提示改底部置中膠囊，不再壓住衣櫃按鈕 v33 */
+.char-pn::after{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);flex:none;order:initial;margin:0;padding:.32rem .95rem;border:1.5px dashed #c9b896;border-radius:999px;background:var(--surface,#fffdf8);white-space:nowrap;pointer-events:none;z-index:51;box-shadow:0 4px 14px rgba(36,32,28,.18)}
+:root[data-theme="dark"] .char-pn::after{background:#262019;color:#cfc3ab}
+@media(max-width:700px){.char-pn::after{bottom:.7rem;font-size:.72rem}}
