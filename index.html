@@ -111,10 +111,10 @@
 .todo-hand.credit:hover{transform:rotate(-.5deg) translateY(-6px) scale(1.03)}
 @media(prefers-reduced-motion:reduce){.todo-hand,.todo-hand::after,.note-wall .news-list li::after{transition:none}}
 /* Muse 公仔：2.5 頭身站姿 SVG，站在層板上（底座貼齊，不浮空），牌子寫 Muse */
-.muse-figure{position:absolute;right:6px;bottom:0;z-index:2;line-height:0;pointer-events:none}
-.muse-figure svg{height:132px;width:auto;filter:drop-shadow(0 6px 8px rgba(36,32,28,.28))}
+.muse-figure{position:absolute;right:6px;bottom:0;z-index:2;line-height:0;cursor:help}.muse-figure::after{content:"Muse Spark";position:absolute;right:0;bottom:calc(100% + 6px);white-space:nowrap;background:#2c2c3a;color:#fff;font-size:.75rem;padding:.3rem .6rem;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .2s}.muse-figure:hover::after{opacity:1}
+.muse-figure img{height:150px;width:auto;filter:drop-shadow(0 6px 8px rgba(36,32,28,.28))}
 .neon-sign{position:absolute;right:118px;bottom:96px;z-index:1;font-family:"Iansui","PingFang TC","Microsoft JhengHei",sans-serif;font-size:.95rem;letter-spacing:.14em;color:#ff7ab8;transform:rotate(-5deg);text-shadow:0 0 6px rgba(255,90,170,.95),0 0 14px rgba(255,90,170,.65),0 0 26px rgba(255,60,150,.45);pointer-events:none}
-@media(max-width:700px){.todo-paper{min-width:250px;height:150px}.todo-hand{padding:.65rem .7rem .55rem}.todo-hand.wealth{left:2px;top:10px;font-size:1rem}.todo-hand.vacation{left:27%;top:58px;font-size:.92rem}.todo-hand.credit{right:72px;top:4px;font-size:.68rem;padding:.55rem .6rem .45rem}.todo-hand.credit b{font-size:.88rem}.muse-figure svg{height:108px}.neon-sign{right:96px;bottom:80px;font-size:.82rem}}
+@media(max-width:700px){.todo-paper{min-width:250px;height:150px}.todo-hand{padding:.65rem .7rem .55rem}.todo-hand.wealth{left:2px;top:10px;font-size:1rem}.todo-hand.vacation{left:27%;top:58px;font-size:.92rem}.todo-hand.credit{right:72px;top:4px;font-size:.68rem;padding:.55rem .6rem .45rem}.todo-hand.credit b{font-size:.88rem}.muse-figure img{height:118px}.neon-sign{right:96px;bottom:80px;font-size:.82rem}}
 :root[data-theme="dark"] .shelf-layer-label{color:#f0e6d6}
 
 
@@ -199,36 +199,7 @@
 <a class="book-spine has-series has-no no-kind " href="#platform" style="--c:#8a5a3b;--w:34px;--h:162px" title="生活日誌・籌備中" aria-label="生活日誌・籌備中"><span class="sp-series">✒</span><span class="sp-no">日誌</span><span class="sp-title">生活日誌</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark ">籌備中</span></span></a>
 <div class="todo-paper" role="img" aria-label="便條紙寫著財富自由，Muse 公仔站在書架上">
 <span class="todo-hand wealth">財富自由！</span>
-<span class="todo-hand credit">製作模型<b>neon × Muse</b></span>
-<span class="muse-figure" aria-hidden="true"><svg viewBox="0 0 120 178" role="presentation">
-<ellipse cx="60" cy="170" rx="42" ry="7" fill="rgba(36,32,28,.25)"/>
-<rect x="24" y="156" width="72" height="13" rx="6" fill="#6b4f35"/>
-<rect x="24" y="156" width="72" height="5" rx="2.5" fill="#8a6a48"/>
-<rect x="42" y="158.5" width="36" height="8" rx="4" fill="#f6ecd2"/>
-<text x="60" y="165.5" text-anchor="middle" font-size="7.5" letter-spacing="1.5" fill="#6b4f35" font-family="Georgia,serif" font-weight="bold">Muse</text>
-<path d="M38 156 L44 104 Q60 96 76 104 L82 156 Q60 162 38 156Z" fill="#2c4c70"/>
-<path d="M44 104 Q60 96 76 104 L78 156 Q60 161 42 156Z" fill="#35597f"/>
-<path d="M52 102 L60 122 L68 102 L64 156 L56 156Z" fill="#f6f2ea"/>
-<path d="M60 122 L56 156 M60 122 L64 156" stroke="#c9a86a" stroke-width="2" fill="none"/>
-<circle cx="60" cy="128" r="3.2" fill="#c9a86a"/>
-<path d="M44 108 Q30 118 28 134" stroke="#2c4c70" stroke-width="10" fill="none" stroke-linecap="round"/>
-<path d="M76 108 Q90 100 94 86" stroke="#2c4c70" stroke-width="10" fill="none" stroke-linecap="round"/>
-<circle cx="28" cy="136" r="5.5" fill="#f6d9bd"/>
-<circle cx="95" cy="84" r="5.5" fill="#f6d9bd"/>
-<path d="M95 84 L104 62" stroke="#c9a86a" stroke-width="3.4" stroke-linecap="round"/>
-<path d="M104 62 L108 52 L100 58Z" fill="#e8c36a"/>
-<rect x="12" y="122" width="26" height="32" rx="3" fill="#8a4a5a" transform="rotate(-9 25 138)"/>
-<rect x="15" y="125" width="20" height="26" rx="2" fill="#f6ecd2" transform="rotate(-9 25 138)"/>
-<path d="M20 84 Q14 30 60 24 Q106 30 100 84 Q102 104 92 112 Q96 84 88 66 Q60 50 32 66 Q24 84 28 112 Q18 104 20 84Z" fill="#3a3550"/>
-<circle cx="60" cy="72" r="31" fill="#fbe3c8"/>
-<path d="M29 70 Q30 38 60 36 Q90 38 91 70 Q82 50 66 54 Q72 44 60 42 Q40 44 29 70Z" fill="#4a4470"/>
-<path d="M84 40a9 9 0 1 0 6 15 7 7 0 1 1-6-15z" fill="#e8c36a"/>
-<circle cx="48" cy="74" r="3.4" fill="#2c2c3a"/><circle cx="72" cy="74" r="3.4" fill="#2c2c3a"/>
-<circle cx="49.2" cy="72.8" r="1.1" fill="#fff"/><circle cx="73.2" cy="72.8" r="1.1" fill="#fff"/>
-<ellipse cx="40" cy="83" rx="5" ry="3" fill="#f2a9a0" opacity=".75"/><ellipse cx="80" cy="83" rx="5" ry="3" fill="#f2a9a0" opacity=".75"/>
-<path d="M54 85 Q60 90 66 85" stroke="#a85f4d" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-<path d="M38 62 Q48 57 55 62 M65 62 Q72 57 82 62" stroke="#4a4470" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-</svg></span>
+<span class="muse-figure" title="Muse Spark"><img src="./assets/muse-avatar.webp" alt="Muse Spark" title="Muse Spark"></span>
 </div>
 </div></div>
 <p class="shelf-legend"><span class="legend-spine" aria-hidden="true"></span>待填坑<span class="legend-dot" aria-hidden="true"></span><span class="legend-pill">點書脊看書櫃詳情</span></p></section><aside class="note-wall" aria-label="最近完成"><h2>最近完成</h2><ul class="news-list" id="news-list">
