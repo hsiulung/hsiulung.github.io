@@ -17,7 +17,7 @@
 - id: bluemoon
 - 英文: MOON SAGA
 - 封面: cover-bluemoon.svg
-- LOGO: logo-bluemoon.png
+- LOGO: logo-bluemoon.webp
 - 印象圖: plate-01-bluemoon.svg
 - 色: #2c4c70
 - 題材: 奇幻, 冒險, 宮廷權謀, 戀愛
@@ -57,7 +57,7 @@
 - id: bluemoon-v01
 - 封面: cover-bluemoon-v01.svg
 - 角色組: 本傳｜亞德 × 由希
-- 分冊LOGO: bluemoon-v01.png
+- 分冊LOGO: bluemoon-v01.webp
 - 類型: 本傳分冊
 - 編號: 藍月01
 - 階段: 第一部・聖法提加（Vol.01–03）
@@ -109,7 +109,7 @@
 - id: bluemoon-v04
 - 封面: cover-bluemoon-v04.svg
 - 角色組: 本傳｜亞德 × 由希
-- 分冊LOGO: bluemoon-v04.png
+- 分冊LOGO: bluemoon-v04.webp
 - 類型: 本傳分冊
 - 編號: 藍月04
 - 階段: 第二部・水之都（Vol.04–07）
@@ -127,7 +127,7 @@
 - id: bluemoon-v05
 - 封面: cover-bluemoon-v05.svg
 - 角色組: 本傳｜亞德 × 由希
-- 分冊LOGO: bluemoon-v05.png
+- 分冊LOGO: bluemoon-v05.webp
 - 類型: 本傳分冊
 - 編號: 藍月05
 - 階段: 第二部・水之都（Vol.04–07）
@@ -145,7 +145,7 @@
 - id: bluemoon-v06
 - 封面: cover-bluemoon-v06.svg
 - 角色組: 本傳｜亞德 × 由希
-- 分冊LOGO: bluemoon-v06.png
+- 分冊LOGO: bluemoon-v06.webp
 - 類型: 本傳分冊
 - 編號: 藍月06
 - 階段: 第二部・水之都（Vol.04–07）
@@ -163,7 +163,7 @@
 - id: bluemoon-v07
 - 封面: cover-bluemoon-v07.svg
 - 角色組: 本傳｜亞德 × 由希
-- 分冊LOGO: bluemoon-v07.png
+- 分冊LOGO: bluemoon-v07.webp
 - 類型: 本傳分冊
 - 編號: 藍月07
 - 階段: 第二部・水之都（Vol.04–07）
@@ -181,7 +181,7 @@
 - id: bluemoon-v08
 - 封面: cover-bluemoon-v08.svg
 - 角色組: 本傳｜亞德 × 龍
-- 分冊LOGO: bluemoon-v08.png
+- 分冊LOGO: bluemoon-v08.webp
 - 類型: 本傳分冊
 - 編號: 藍月08
 - 階段: 第三部・繼承者（Vol.08–11）
@@ -199,7 +199,7 @@
 - id: bluemoon-v09
 - 封面: cover-bluemoon-v09.svg
 - 角色組: 本傳｜亞德 × 龍
-- 分冊LOGO: bluemoon-v09.png
+- 分冊LOGO: bluemoon-v09.webp
 - 類型: 本傳分冊
 - 編號: 藍月09
 - 階段: 第三部・繼承者（Vol.08–11）
@@ -217,7 +217,7 @@
 - id: bluemoon-v10
 - 封面: cover-bluemoon-v10.svg
 - 角色組: 本傳｜亞德 × 龍
-- 分冊LOGO: bluemoon-v10.png
+- 分冊LOGO: bluemoon-v10.webp
 - 類型: 本傳分冊
 - 編號: 藍月10
 - 階段: 第三部・繼承者（Vol.08–11）
@@ -235,7 +235,7 @@
 - id: bluemoon-v11
 - 封面: cover-bluemoon-v11.svg
 - 角色組: 本傳｜亞德 × 龍
-- 分冊LOGO: bluemoon-v11.png
+- 分冊LOGO: bluemoon-v11.webp
 - 類型: 本傳分冊
 - 編號: 藍月11
 - 階段: 第三部・繼承者（Vol.08–11）
@@ -253,7 +253,7 @@
 - id: bluemoon-v12
 - 封面: cover-bluemoon-v12.svg
 - 角色組: 本傳｜亞德 × 龍
-- 分冊LOGO: bluemoon-v12.png
+- 分冊LOGO: bluemoon-v12.webp
 - 類型: 本傳分冊
 - 編號: 藍月12
 - 階段: 第四部・奧羅拉（Vol.12–14）
@@ -271,7 +271,7 @@
 - id: bluemoon-v13
 - 封面: cover-bluemoon-v13.svg
 - 角色組: 本傳｜亞德 × 龍
-- 分冊LOGO: bluemoon-v13.png
+- 分冊LOGO: bluemoon-v13.webp
 - 類型: 本傳分冊
 - 編號: 藍月13
 - 階段: 第四部・奧羅拉（Vol.12–14）
@@ -289,7 +289,7 @@
 - id: bluemoon-v14
 - 封面: cover-bluemoon-v14.svg
 - 角色組: 本傳｜亞德 × 龍
-- 分冊LOGO: bluemoon-v14.png
+- 分冊LOGO: bluemoon-v14.webp
 - 類型: 本傳分冊
 - 編號: 藍月14
 - 階段: 第四部・奧羅拉（Vol.12–14）
@@ -307,7 +307,7 @@
 - id: bluemoon-v15
 - 封面: cover-bluemoon-v15.svg
 - 角色組: 本傳｜亞德 × 龍
-- 分冊LOGO: bluemoon-v15.png
+- 分冊LOGO: bluemoon-v15.webp
 - 類型: 本傳分冊
 - 編號: 藍月15
 - 階段: 第五部・滄雨（Vol.15–17）
@@ -325,7 +325,7 @@
 - id: bluemoon-v16
 - 封面: cover-bluemoon-v16.svg
 - 角色組: 本傳｜亞德 × 龍
-- 分冊LOGO: bluemoon-v16.png
+- 分冊LOGO: bluemoon-v16.webp
 - 類型: 本傳分冊
 - 編號: 藍月16
 - 階段: 第五部・滄雨（Vol.15–17）
@@ -343,7 +343,7 @@
 - id: bluemoon-v17
 - 封面: cover-bluemoon-v17.svg
 - 角色組: 本傳｜亞德 × 龍
-- 分冊LOGO: bluemoon-v17.png
+- 分冊LOGO: bluemoon-v17.webp
 - 類型: 本傳分冊
 - 編號: 藍月17
 - 階段: 第五部・滄雨（Vol.15–17）
@@ -379,7 +379,7 @@
 ### 外傳 01｜初雪消融之夏
 - id: bluemoon-snow
 - 封面: cover-bluemoon-snow.svg
-- 分冊LOGO: bluemoon-snow.png
+- 分冊LOGO: bluemoon-snow.webp
 - 書封: cover-bluemoon-snow.svg
 - 類型: 外傳
 - 編號: 外傳01
@@ -404,7 +404,7 @@
 ### 外傳 02｜罪詠 × 罪衍
 - id: bluemoon-sin
 - 封面: cover-bluemoon-sin.svg
-- 分冊LOGO: bluemoon-sin.png
+- 分冊LOGO: bluemoon-sin.webp
 - 書封: cover-bluemoon-sin.svg
 - 類型: 外傳
 - 編號: 外傳02
@@ -429,7 +429,7 @@
 ### 外傳 03｜女武神的黑玫瑰
 - id: bluemoon-rose
 - 封面: cover-bluemoon-rose.svg
-- 分冊LOGO: bluemoon-rose.png
+- 分冊LOGO: bluemoon-rose.webp
 - 書封: cover-bluemoon-rose.svg
 - 類型: 外傳
 - 編號: 外傳03
@@ -450,7 +450,7 @@
 ### 後傳 01｜異端的精靈與無名龍王
 - id: bluemoon-heresy
 - 封面: cover-bluemoon-heresy.svg
-- 分冊LOGO: bluemoon-heresy.png
+- 分冊LOGO: bluemoon-heresy.webp
 - 書封: cover-bluemoon-heresy.svg
 - 類型: 後傳
 - 編號: 後傳01
@@ -511,7 +511,7 @@
 ### 後傳 04｜常悠的龍妃大人
 - id: bluemoon-dragonbride
 - 封面: cover-bluemoon-dragonbride.svg
-- 分冊LOGO: bluemoon-dragonbride.png
+- 分冊LOGO: bluemoon-dragonbride.webp
 - 書封: cover-bluemoon-dragonbride.svg
 - 類型: 後傳
 - 編號: 後傳04
@@ -532,7 +532,7 @@
 ### 後傳 05｜神之子與魔女
 - id: bluemoon-credit
 - 封面: cover-bluemoon-credit.svg
-- 分冊LOGO: bluemoon-child.png
+- 分冊LOGO: bluemoon-child.webp
 - 書封: cover-bluemoon-child.svg
 - 類型: 後傳
 - 編號: 後傳05
@@ -572,7 +572,7 @@
 ### 後傳 07｜貓的迷途
 - id: bluemoon-cat
 - 封面: cover-bluemoon-cat.svg
-- 分冊LOGO: bluemoon-cat.png
+- 分冊LOGO: bluemoon-cat.webp
 - 書封: cover-bluemoon-cat.svg
 - 類型: 後傳
 - 編號: 後傳07
@@ -593,7 +593,7 @@
 - id: nandu
 - 英文: TALES OF SOUTHHEAVEN
 - 封面: cover-nandu.svg
-- LOGO: logo-nandu.png
+- LOGO: logo-nandu.webp
 - 印象圖: plate-02-nandu.svg
 - 色: #2f5d5a
 - 題材: 奇幻, 冒險, 職人, 戀愛
@@ -923,7 +923,7 @@
 - id: requiem
 - 英文: REQUIEM FOR THE MARIONETTES
 - 封面: cover-requiem.svg
-- LOGO: logo-requiem.png
+- LOGO: logo-requiem.webp
 - 印象圖: plate-03-requiem.svg
 - 色: #6b3b4e
 - 題材: 奇幻, 職人, 戀愛
@@ -1055,7 +1055,7 @@
 - id: bride
 - 英文: BRIDE OF FENAN ILIEN
 - 封面: cover-bride.svg
-- LOGO: logo-bride.png
+- LOGO: logo-bride.webp
 - 印象圖: art/promo-bride.jpg
 - 色: #8a3b36
 - 題材: 宮廷權謀, 戀愛
@@ -1205,7 +1205,7 @@
 - id: cantis
 - 英文: CANTISYNOR
 - 封面: cover-cantis.svg
-- LOGO: logo-cantis.png
+- LOGO: logo-cantis.webp
 - 印象圖: plate-05-cantis.svg
 - 色: #7d4e57
 - 題材: 奇幻, 戀愛
@@ -1326,7 +1326,7 @@
 - id: hades
 - 英文: HADES' CONTRACT RAVEN
 - 封面: cover-hades.svg
-- LOGO: logo-hades.png
+- LOGO: logo-hades.webp
 - 印象圖: plate-06-hades.svg
 - 色: #3d4a57
 - 題材: 奇幻, 職人
