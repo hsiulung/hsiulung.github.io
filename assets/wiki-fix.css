@@ -130,7 +130,11 @@ details.wiki-place-group>summary{display:flex;justify-content:space-between;alig
 /* 2026-12-12 選單快速切換世界＋回書本詳情 v28 */
 .wiki-nav{align-items:center}
 .wiki-world-switch{display:inline-flex;align-items:center;gap:.3rem;padding:.22rem;border:1.5px dashed #c9b896;border-radius:999px;margin-bottom:6px}
-html body .wiki-nav .wiki-world{display:inline-flex;align-items:center;gap:.35rem;padding:.22rem .7rem .22rem .3rem;border-radius:999px!important;border:none!important;text-decoration:none;color:inherit;font-family:var(--font-serif);font-size:.9rem;line-height:1}
+html body .wiki-nav .wiki-world{display:inline-flex;align-items:center;gap:0;padding:.22rem;border-radius:999px!important;border:none!important;text-decoration:none;color:inherit;font-family:var(--font-serif);font-size:.9rem;line-height:1;transition:background .25s ease,padding .25s ease}
+.wiki-world-name{display:inline-block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transform:translateX(-4px);transition:max-width .28s ease,opacity .22s ease,transform .28s ease,margin .28s ease}
+html body .wiki-nav .wiki-world:hover,html body .wiki-nav .wiki-world:focus-visible{padding-right:.7rem}
+html body .wiki-nav .wiki-world:hover .wiki-world-name,html body .wiki-nav .wiki-world:focus-visible .wiki-world-name{max-width:4.5em;opacity:1;transform:none;margin-left:.35rem}
+@media(prefers-reduced-motion:reduce){.wiki-world-name,html body .wiki-nav .wiki-world{transition:none}}
 html body .wiki-nav .wiki-world:hover{border-bottom:none!important;background:color-mix(in srgb,var(--wc) 16%,transparent)!important}
 html body .wiki-nav .wiki-world.is-current{background:var(--wc)!important;color:#fbf6ec;font-weight:700}
 .wiki-world-ic{display:inline-grid;place-items:center;width:1.55rem;height:1.55rem;border-radius:50%;background:color-mix(in srgb,var(--wc) 18%,transparent);color:var(--wc);font-size:.92rem}
@@ -139,4 +143,4 @@ html body .wiki-nav .wiki-world.is-current{background:var(--wc)!important;color:
 .wiki-return-book{position:fixed;left:1rem;bottom:1rem;z-index:80;padding:.5rem 1.05rem;border:1.5px dashed #c9b896;border-radius:999px;background:var(--surface,#fffdf8);color:inherit;text-decoration:none;font-family:var(--font-serif);box-shadow:0 6px 18px rgba(36,32,28,.25)}
 .wiki-return-book:hover{border-style:solid;border-color:var(--wiki-accent,#2c4c70);background:color-mix(in srgb,var(--wiki-accent,#2c4c70) 14%,var(--surface,#fffdf8));font-weight:700}
 :root[data-theme="dark"] .wiki-return-book{background:#262019;color:#f0e6d6}
-@media(max-width:760px){.wiki-world-name{display:none}html body .wiki-nav .wiki-world{padding:.22rem}.wiki-nav{gap:14px}.wiki-nav-sep{margin:0 .1rem 6px}}
+@media(max-width:760px){.wiki-nav{gap:14px}.wiki-nav-sep{margin:0 .1rem 6px}}

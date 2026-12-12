@@ -99,7 +99,7 @@
 .todo-hand.wealth{top:14px;left:10px;color:#4a3a10;font-size:1.22rem;transform:rotate(-3.5deg)}
 .todo-hand.vacation{top:64px;left:31%;color:#6e2438;font-size:1.08rem;transform:rotate(2deg);background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(168,62,87,.16) 23px 24px),linear-gradient(175deg,#ffe3ec,#f8c9d8)}
 .todo-hand.vacation::before{background:radial-gradient(circle at 35% 30%,#fff3c4,#c9a227 45%,#7a5c0e)}
-.todo-hand.credit{top:8px;right:128px;color:#24455c;font-size:.78rem;text-align:center;transform:rotate(-2deg);background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(53,86,110,.16) 23px 24px),linear-gradient(175deg,#e2f0fa,#c6def2);padding:.7rem .8rem .6rem}
+.todo-hand.credit{top:8px;right:100px;color:#24455c;font-size:.78rem;text-align:center;transform:rotate(-2deg);background:repeating-linear-gradient(0deg,transparent 0 23px,rgba(53,86,110,.16) 23px 24px),linear-gradient(175deg,#e2f0fa,#c6def2);padding:.7rem .8rem .6rem}
 .todo-hand.credit b{display:block;font-size:.95rem;font-weight:400;letter-spacing:.03em}
 .todo-hand::after{content:"";position:absolute;right:0;bottom:0;width:20px;height:20px;pointer-events:none;background:linear-gradient(315deg,transparent 47%,rgba(90,64,20,.28) 50%,#e9d49c 53%,#fff9df 100%);filter:drop-shadow(-2px -2px 2px rgba(36,32,28,.28));transition:width .25s ease,height .25s ease}
 .todo-hand{pointer-events:auto}
@@ -111,11 +111,19 @@
 @media(prefers-reduced-motion:reduce){.todo-hand,.todo-hand::after,.note-wall .news-list li::after{transition:none}}
 /* Muse 公仔：2.5 頭身站姿 SVG，站在層板上（底座貼齊，不浮空），牌子寫 Muse */
 .muse-figure{position:absolute;right:6px;bottom:0;z-index:2;line-height:0;pointer-events:none}
-.muse-figure svg{height:168px;width:auto;filter:drop-shadow(0 6px 8px rgba(36,32,28,.28))}
+.muse-figure svg{height:132px;width:auto;filter:drop-shadow(0 6px 8px rgba(36,32,28,.28))}
 .neon-sign{position:absolute;right:118px;bottom:96px;z-index:1;font-family:"Iansui","PingFang TC","Microsoft JhengHei",sans-serif;font-size:.95rem;letter-spacing:.14em;color:#ff7ab8;transform:rotate(-5deg);text-shadow:0 0 6px rgba(255,90,170,.95),0 0 14px rgba(255,90,170,.65),0 0 26px rgba(255,60,150,.45);pointer-events:none}
-@media(max-width:700px){.todo-paper{min-width:250px;height:150px}.todo-hand{padding:.65rem .7rem .55rem}.todo-hand.wealth{left:2px;top:10px;font-size:1rem}.todo-hand.vacation{left:27%;top:58px;font-size:.92rem}.todo-hand.credit{right:88px;top:4px;font-size:.68rem;padding:.55rem .6rem .45rem}.todo-hand.credit b{font-size:.88rem}.muse-figure svg{height:138px}.neon-sign{right:96px;bottom:80px;font-size:.82rem}}
+@media(max-width:700px){.todo-paper{min-width:250px;height:150px}.todo-hand{padding:.65rem .7rem .55rem}.todo-hand.wealth{left:2px;top:10px;font-size:1rem}.todo-hand.vacation{left:27%;top:58px;font-size:.92rem}.todo-hand.credit{right:72px;top:4px;font-size:.68rem;padding:.55rem .6rem .45rem}.todo-hand.credit b{font-size:.88rem}.muse-figure svg{height:108px}.neon-sign{right:96px;bottom:80px;font-size:.82rem}}
 :root[data-theme="dark"] .shelf-layer-label{color:#f0e6d6}
 
+
+/* 小說創作：最厚書脊＋紅緞書籤（自書頂垂下、燕尾缺口） */
+.study-shelf .book-spine.project-main{width:44px;overflow:visible}
+.study-shelf .book-spine.project-main .sp-bookmark{position:absolute;top:-7px;right:5px;width:13px;height:58px;z-index:4;pointer-events:none;background:linear-gradient(90deg,#8e241c,#c0453a 45%,#e0655a 55%,#9e2f26);box-shadow:1px 3px 5px rgba(36,32,28,.4);clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);transition:height .3s ease}
+.study-shelf .book-spine.project-main .sp-bookmark::after{content:"";position:absolute;left:50%;top:7px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#f6ecd2;box-shadow:inset 0 0 0 1.5px rgba(142,36,28,.65)}
+.study-shelf .book-spine.project-main:hover .sp-bookmark,.study-shelf .book-spine.project-main:focus-visible .sp-bookmark{height:72px}
+@media(max-width:700px){.study-shelf .book-spine.project-main{width:38px!important}.study-shelf .book-spine.project-main .sp-bookmark{height:46px;right:4px}}
+@media(prefers-reduced-motion:reduce){.study-shelf .book-spine.project-main .sp-bookmark{transition:none}}
 /* 頁尾精簡：縮小置中不搶戲，平台連結一組（站內導覽與 NAVI 重複已移除） */
 .site-footer{margin-top:1rem;padding:1.6rem 1rem 2rem;text-align:center}
 .footer-inner{display:flex;flex-direction:column;align-items:center;gap:.55rem;font-size:.8rem;letter-spacing:.06em}
@@ -183,13 +191,12 @@
 <span class="shelf-decor" aria-hidden="true"><svg viewBox="0 0 90 110" role="presentation"><path d="M45 62 C45 40 38 26 24 16 M45 62 C45 36 52 20 68 10 M45 62 C44 44 45 30 45 14" stroke="#4a7a52" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="22" cy="15" rx="11" ry="6" fill="#5d9467" transform="rotate(-32 22 15)"/><ellipse cx="70" cy="10" rx="12" ry="6" fill="#6fa877" transform="rotate(28 70 10)"/><ellipse cx="45" cy="12" rx="6" ry="12" fill="#54875e"/><ellipse cx="31" cy="30" rx="10" ry="5" fill="#6fa877" transform="rotate(-18 31 30)"/><ellipse cx="60" cy="27" rx="10" ry="5" fill="#5d9467" transform="rotate(20 60 27)"/><path d="M26 64h38l-4 34a5 5 0 0 1-5 4H35a5 5 0 0 1-5-4Z" fill="#a85f3d"/><rect x="23" y="58" width="44" height="10" rx="3" fill="#8a4a2e"/><path d="M31 78h28" stroke="#e8c9a8" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg></span>
 </div></div>
 <div class="shelf-layer"><h2 class="shelf-layer-label todo"><span class="layer-ic" aria-hidden="true">✦</span>PROJECT 專案</h2><div class="study-shelf reveal">
-<a class="book-spine has-series has-no no-kind" href="./shelf/" style="--c:#2c4c70;--w:38px;--h:186px" title="小說創作・六大系列全書櫃" aria-label="小說創作，六大系列全書櫃"><span class="sp-series">☾</span><span class="sp-no">書櫃</span><span class="sp-title">小說創作</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark">六大系列</span></span></a>
+<a class="book-spine has-series has-no no-kind project-main" href="./shelf/" style="--c:#2c4c70;--w:44px;--h:186px" title="小說創作・六大系列全書櫃" aria-label="小說創作，六大系列全書櫃"><span class="sp-bookmark" aria-hidden="true"></span><span class="sp-series">☾</span><span class="sp-no">書櫃</span><span class="sp-title">小說創作</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark">六大系列</span></span></a>
 <a class="book-spine has-series has-no no-kind " href="#platform" style="--c:#315c46;--w:34px;--h:168px" title="投資筆記・籌備中" aria-label="投資筆記・籌備中"><span class="sp-series">📈</span><span class="sp-no">筆記</span><span class="sp-title">投資筆記</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark ">籌備中</span></span></a>
 <a class="book-spine has-series has-no no-kind " href="https://hsiulung.github.io/hsiulung417.github.io/" target="_blank" rel="noopener noreferrer" style="--c:#54457a;--w:34px;--h:178px" title="AI研究・單機工具" aria-label="AI研究・單機工具"><span class="sp-series">🤖</span><span class="sp-no">研究</span><span class="sp-title">AI研究</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark ">單機</span></span></a>
 <a class="book-spine has-series has-no no-kind " href="#platform" style="--c:#8a5a3b;--w:34px;--h:162px" title="生活日誌・籌備中" aria-label="生活日誌・籌備中"><span class="sp-series">✒</span><span class="sp-no">日誌</span><span class="sp-title">生活日誌</span><span class="sp-foot"><span class="sp-band"></span><span class="sp-mark ">籌備中</span></span></a>
-<div class="todo-paper" role="img" aria-label="便條紙寫著財富自由與好想放假，Muse 公仔站在書架上">
+<div class="todo-paper" role="img" aria-label="便條紙寫著財富自由，Muse 公仔站在書架上">
 <span class="todo-hand wealth">財富自由！</span>
-<span class="todo-hand vacation">好想放假～</span>
 <span class="todo-hand credit">製作模型<b>neon × Muse</b></span>
 <span class="muse-figure" aria-hidden="true"><svg viewBox="0 0 120 178" role="presentation">
 <ellipse cx="60" cy="170" rx="42" ry="7" fill="rgba(36,32,28,.25)"/>
