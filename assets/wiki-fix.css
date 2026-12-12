@@ -198,3 +198,26 @@ html body .wiki-nav .wiki-world.is-current{background:var(--wc)!important;color:
 .char-pn::after{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);flex:none;order:initial;margin:0;padding:.32rem .95rem;border:1.5px dashed #c9b896;border-radius:999px;background:var(--surface,#fffdf8);white-space:nowrap;pointer-events:none;z-index:51;box-shadow:0 4px 14px rgba(36,32,28,.18)}
 :root[data-theme="dark"] .char-pn::after{background:#262019;color:#cfc3ab}
 @media(max-width:700px){.char-pn::after{bottom:.7rem;font-size:.72rem}}
+
+/* 2026-12-12 橫圖成卡片背景、右文字半透明 v34 */
+.char-detail-a.is-wide{position:relative;isolation:isolate;overflow:hidden;border-radius:18px;padding:1.1rem;min-height:460px;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:1.1rem;align-items:stretch;background:#241c16;box-shadow:0 12px 32px rgba(36,32,28,.22)}
+.char-detail-a.is-wide::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,transparent 42%,rgba(20,14,10,.28));pointer-events:none}
+.char-detail-a.is-wide .char-a-left{z-index:1;min-height:380px}
+.char-detail-a.is-wide .char-avatar-carousel{position:static;display:block;height:100%}
+.char-detail-a.is-wide .char-avatar-figure{position:static}
+.char-detail-a.is-wide .char-a-left .char-avatar-figure img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:28% 18%;border:0;border-radius:0;z-index:-1}
+.char-detail-a.is-wide .char-avatar-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;background:rgba(255,253,248,.78);backdrop-filter:blur(6px);color:#3a2f24}
+.char-detail-a.is-wide [data-avatar-prev]{left:1.3rem}
+.char-detail-a.is-wide [data-avatar-next]{left:calc(42% - 3.4rem);right:auto}
+.char-detail-a.is-wide .char-avatar-figure figcaption{position:absolute;left:1.5rem;bottom:2.6rem;z-index:3;margin:0;padding:.28rem .8rem;border-radius:999px;background:rgba(22,16,12,.62);color:#fbf6ec;backdrop-filter:blur(6px)}
+.char-detail-a.is-wide .char-avatar-count{color:#e8d9b8}
+.char-detail-a.is-wide .char-avatar-dots{position:absolute;left:1.8rem;bottom:1.4rem;z-index:3;margin:0;justify-content:flex-start}
+.char-detail-a.is-wide .char-avatar-dot{background:rgba(255,253,248,.55)}
+.char-detail-a.is-wide .char-a-right{position:relative;z-index:2;align-self:stretch;padding:1.15rem 1.25rem;border-radius:16px;background:rgba(255,253,248,.84);backdrop-filter:blur(12px) saturate(1.15);-webkit-backdrop-filter:blur(12px) saturate(1.15);color:#2e2620;box-shadow:0 8px 28px rgba(20,14,10,.25);border:1px solid rgba(255,255,255,.55)}
+.char-detail-a.is-wide .char-a-right .wiki-char-faction,.char-detail-a.is-wide .char-a-right .wiki-stage-note,.char-detail-a.is-wide .char-a-right .wiki-char-en{color:#6b5a48}
+.char-detail-a.is-wide .char-a-right button{color:inherit}
+:root[data-theme="dark"] .char-detail-a.is-wide{background:#171310;box-shadow:0 12px 32px rgba(0,0,0,.5)}
+:root[data-theme="dark"] .char-detail-a.is-wide .char-a-right{background:rgba(34,28,22,.86);color:#f0e6d6;border-color:rgba(201,168,106,.35)}
+:root[data-theme="dark"] .char-detail-a.is-wide .char-a-right .wiki-char-faction,:root[data-theme="dark"] .char-detail-a.is-wide .char-a-right .wiki-stage-note,:root[data-theme="dark"] .char-detail-a.is-wide .char-a-right .wiki-char-en{color:#cfc3ab}
+:root[data-theme="dark"] .char-detail-a.is-wide .char-avatar-nav{background:rgba(34,28,22,.78);color:#f0e6d6}
+@media(max-width:760px){.char-detail-a.is-wide{grid-template-columns:1fr;min-height:0;padding:.8rem}.char-detail-a.is-wide .char-a-left{min-height:190px}.char-detail-a.is-wide [data-avatar-next]{left:auto;right:1.3rem}.char-detail-a.is-wide::after{background:linear-gradient(180deg,transparent 30%,rgba(20,14,10,.3))}}

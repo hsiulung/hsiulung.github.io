@@ -50,3 +50,24 @@
     go(0, places[0] || null);
   });
 })();
+
+/* 人物詳情：橫圖（寬>高×1.15）自動成卡片背景，右文字半透明（樣式在 wiki-fix.css .is-wide） */
+(function () {
+  function check(img) {
+    if (!img || !img.matches || !img.matches('[data-avatar-img]')) return;
+    var card = img.closest('.char-detail-a'); if (!card) return;
+    if (img.naturalWidth && img.naturalHeight) {
+      card.classList.toggle('is-wide', img.naturalWidth > img.naturalHeight * 1.15);
+    }
+  }
+  document.addEventListener('load', function (e) { check(e.target); }, true);
+  new MutationObserver(function (ms) {
+    ms.forEach(function (m) {
+      m.addedNodes.forEach(function (n) {
+        if (n.querySelectorAll) n.querySelectorAll('[data-avatar-img]').forEach(check);
+        check(n);
+      });
+      if (m.type === 'attributes') check(m.target);
+    });
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+})();
