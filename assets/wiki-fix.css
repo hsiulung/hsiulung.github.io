@@ -172,3 +172,9 @@ html body .wiki-nav .wiki-world.is-current{background:var(--wc)!important;color:
 :root[data-theme="dark"] .char-stage-head .wiki-stage-note,:root[data-theme="dark"] .char-avatar-count{color:#cfc3ab}
 @media(max-width:760px){.wiki-detail-top:has(+.char-stage-block){grid-template-columns:1fr}.char-stage-body{grid-template-columns:1fr}.char-avatar-figure img,.char-avatar-empty{height:280px}.char-avatar-carousel{grid-template-columns:34px minmax(0,1fr) 34px}.char-avatar-nav{width:34px;height:34px}}
 @media(prefers-reduced-motion:reduce){.char-avatar-dot,.char-avatar-nav{transition:none}}
+
+/* 2026-12-12 選單：世界圖示 | 系列 WIKI | 章節＋人物卡鍵盤提示 v31 */
+.wiki-nav-title{font-family:var(--font-serif);font-weight:700;font-size:1rem;letter-spacing:.06em;white-space:nowrap;margin-bottom:6px;color:var(--wiki-accent,#2c4c70)}
+:root[data-theme="dark"] .wiki-nav-title{color:#e8d9b8}
+@media(max-width:760px){.wiki-nav-title{font-size:.92rem}}
+.char-pn{flex-wrap:wrap}.char-pn::after{content:"鍵盤 ← → 切換角色";flex:1 0 100%;order:3;display:block;text-align:center;margin-top:.45rem;font-size:.78rem;color:var(--ink-soft,#8a7a63);letter-spacing:.08em}

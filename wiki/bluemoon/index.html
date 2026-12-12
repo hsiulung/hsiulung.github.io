@@ -263,7 +263,7 @@ details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:
 .wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent)}
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
 </style>
-<link rel="stylesheet" href="../../assets/wiki-fix.css?v=30">
+<link rel="stylesheet" href="../../assets/wiki-fix.css?v=31">
 <style>
 /* 藍月資料卡 */
 .wiki-mini-card{border-top:4px solid var(--route-c,#2c4c70)!important;border-radius:10px!important;text-align:left}
@@ -360,7 +360,7 @@ details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:
 </div>
 </section>
 
-<nav class="wiki-nav"><span class="wiki-world-switch" aria-label="快速切換世界"><a class="wiki-world is-current" style="--wc:#2c4c70" href="../bluemoon/" aria-current="page" title="藍月 WIKI"><span class="wiki-world-ic" aria-hidden="true">☾</span><span class="wiki-world-name">藍月</span></a><a class="wiki-world" style="--wc:#2f5d5a" href="../nandu/" title="南都 WIKI"><span class="wiki-world-ic" aria-hidden="true">♜</span><span class="wiki-world-name">南都</span></a><a class="wiki-world" style="--wc:#8a4a5a" href="../requiem/" title="安息者 WIKI"><span class="wiki-world-ic" aria-hidden="true">♪</span><span class="wiki-world-name">安息者</span></a></span><span class="wiki-nav-sep" aria-hidden="true"></span><a href="#wiki-parts">故事</a><a href="#wiki-world">世界觀</a><a href="#wiki-characters">人物卡</a><a href="../../gallery/?series=bluemoon&type=封面">封面意象</a><a href="../../gallery/?series=bluemoon">美術館</a><a href="#wiki-more">更多</a></nav>
+<nav class="wiki-nav"><span class="wiki-world-switch" aria-label="快速切換世界"><a class="wiki-world is-current" style="--wc:#2c4c70" href="../bluemoon/" aria-current="page" title="藍月 WIKI"><span class="wiki-world-ic" aria-hidden="true">☾</span><span class="wiki-world-name">藍月</span></a><a class="wiki-world" style="--wc:#2f5d5a" href="../nandu/" title="南都 WIKI"><span class="wiki-world-ic" aria-hidden="true">♜</span><span class="wiki-world-name">南都</span></a><a class="wiki-world" style="--wc:#8a4a5a" href="../requiem/" title="安息者 WIKI"><span class="wiki-world-ic" aria-hidden="true">♪</span><span class="wiki-world-name">安息者</span></a></span><span class="wiki-nav-sep" aria-hidden="true"></span><span class="wiki-nav-title">藍月傳說 WIKI</span><span class="wiki-nav-sep" aria-hidden="true"></span><a href="#wiki-parts">故事</a><a href="#wiki-world">世界觀</a><a href="#wiki-characters">人物卡</a><a href="../../gallery/?series=bluemoon&type=封面">封面意象</a><a href="../../gallery/?series=bluemoon">美術館</a><a href="#wiki-more">更多</a></nav>
 <section class="wiki-section" aria-labelledby="wiki-parts">
 <div class="wiki-section-head">
 <span class="wiki-k">Story</span>
@@ -905,6 +905,31 @@ c.addEventListener('pointerleave',function(){c.style.transform='';});
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(open,60)});
  else setTimeout(open,60);
 })();
+</script>
+<script>
+/* 人物卡開啟時：鍵盤 ← → 切換上一位／下一位角色（優先於階段圖／地圖的左右鍵） */
+document.addEventListener('keydown',function(e){
+ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ var t=e.target;
+ if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'||t.tagName==='SELECT'||t.isContentEditable))return;
+ var imgLb=document.getElementById('img-lightbox');
+ if(imgLb&&!imgLb.hidden)return;
+ if(document.querySelector('body>div[style*="z-index: 9999"],body>div[style*="z-index:9999"]'))return;
+ var detail=document.querySelector('.wiki-lightbox:not([hidden]) .wiki-detail[data-detail]');
+ if(!detail)return;
+ var cards=detail.querySelectorAll('.char-pn .pn-card[data-goto]');
+ var btn=cards.length?cards[e.key==='ArrowLeft'?0:cards.length-1]:null;
+ if(!btn){
+  var order=[].slice.call(document.querySelectorAll('[data-char]')).map(function(el){return el.getAttribute('data-char')}).filter(function(v,i,a){return a.indexOf(v)===i});
+  var i=order.indexOf(detail.getAttribute('data-detail'));if(i<0||order.length<2)return;
+  var name=order[(i+(e.key==='ArrowRight'?1:-1)+order.length)%order.length];
+  btn=document.querySelector('[data-char="'+name.replace(/"/g,'\\"')+'"]');
+ }
+ if(!btn)return;
+ e.preventDefault();e.stopPropagation();
+ btn.click();
+},true);
 </script>
 </body>
 </html>
