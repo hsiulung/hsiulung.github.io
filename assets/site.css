@@ -1692,3 +1692,9 @@ a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:
 .cast-link:hover img,.cast-link:hover .cast-initial{border-color:var(--accent,#2c4c70);box-shadow:0 6px 14px rgba(36,32,28,.25)}
 .cast-link:hover .cast-name{text-decoration:underline;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){.cast-link{transition:none}.cast-link:hover{transform:none}}
+
+/* 2026-12-12 WIKI 按鈕常駐（作者裁示：不要 hover 才出現） */
+a.stage-wiki-entry::after{display:none!important;content:none!important}
+.stage-wiki-entry-btn{opacity:1!important;visibility:visible!important;transform:none!important}
+a.stage-wiki-entry:hover .stage-wiki-entry-btn,a.stage-wiki-entry:focus-visible .stage-wiki-entry-btn{background:color-mix(in srgb,var(--stage-accent,var(--accent)) 76%,#000)}
+.chip.o-mixed{font-weight:700}

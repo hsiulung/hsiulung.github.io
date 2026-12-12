@@ -19,7 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
   <link href="https://fonts.googleapis.com/css2?family=Iansui&text=%E8%B2%A1%E5%AF%8C%E8%87%AA%E7%94%B1%EF%BC%81%E5%A5%BD%E6%83%B3%E6%94%BE%E5%81%87%EF%BD%9E%E8%A3%BD%E4%BD%9C%E6%A8%A1%E5%9E%8B%E5%BE%85%E8%BE%A6neon%C3%97MuseOK%E2%98%90%E2%80%A6&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./atlas/css/editorial.css">
-  <link rel="stylesheet" href="./assets/site.css?v=20261212b">
+  <link rel="stylesheet" href="./assets/site.css?v=20261212c">
   <script src="./atlas/js/theme.js"></script>
 <style>
 @view-transition{navigation:auto}
@@ -40,7 +40,7 @@
 @media(prefers-reduced-motion:reduce){.spine,.front-book::after{transition:none}}
 
 /* 書房牆面：左書架＋右便利貼牆 */
-.study-wall{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,.95fr);gap:1.4rem;align-items:start;margin:1rem 0 2rem}
+.study-wall{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr); /* 最近完成:書架=3:7，書架在右（設定見 assets/site-config.js home） */gap:1.4rem;align-items:start;margin:1rem 0 2rem}
 .study-wall .study-shelf{margin:0}
 
 .note-wall{position:relative;padding:1.1rem 1rem 1rem;border-radius:10px;background:linear-gradient(160deg,rgba(107,79,53,.14),rgba(107,79,53,.05)),repeating-linear-gradient(0deg,transparent 0 26px,rgba(107,79,53,.06) 26px 27px);border:1px solid rgba(107,79,53,.25);box-shadow:inset 0 0 0 4px rgba(255,255,255,.12),0 10px 24px rgba(36,32,28,.14)}
@@ -67,7 +67,8 @@
 .note-wall .news-list li>span{overflow-wrap:anywhere}
 .note-wall .news-list time{display:block;font-size:.72rem;letter-spacing:.14em;color:#8a6d2f;font-weight:700;line-height:26px}
 .note-wall .news-list a{color:inherit}
-@media(max-width:980px){.study-wall{grid-template-columns:1fr}.note-wall{max-width:560px}}
+@media(max-width:980px){.study-wall{grid-template-columns:1fr}.study-wall>section{order:1}.note-wall{order:2;max-width:560px}}
+.study-wall>section{order:2;min-width:0}.note-wall{order:1;min-width:0}
 @media(prefers-reduced-motion:reduce){.note-wall .news-list li{transition:none}}
 .front-book{position:relative;display:block;width:148px;flex:0 0 auto;border-radius:4px 10px 10px 4px;overflow:hidden;box-shadow:0 14px 28px rgba(0,0,0,.35);transition:transform .25s}
 .front-book img{width:100%;aspect-ratio:2/3;object-fit:cover;display:block}
@@ -252,12 +253,14 @@
     </div>
   </footer>
 
+  <script src="./assets/site-config.js?v=20261212c"></script>
   <script src="./assets/site.js?v=20261211j"></script>
   <script>
     // 最近完成：自動抓小說資料庫三個作品分頁，取狀態「完成」最新 5 篇，顯示年月＋篇名
     (function () {
-      var SHEET_ID = '1NDTAhV6rboodyjhhOTK7ItFosFJtS7Pg8OM2vKfjqt8';
-      var TABS = ['藍月系列', '藍月衍生', '其他系列'];
+      var NEWS_CFG = (window.SITE_CONFIG && window.SITE_CONFIG.news) || {};
+      var SHEET_ID = NEWS_CFG.sheetId || '1NDTAhV6rboodyjhhOTK7ItFosFJtS7Pg8OM2vKfjqt8';
+      var TABS = NEWS_CFG.tabs || ['藍月系列', '藍月衍生', '其他系列'];
       var esc = function (x) { return String(x).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
       function cellText(c) { return c ? String(c.f != null ? c.f : (c.v != null ? c.v : '')) : ''; }
       function parseDate(c) {
@@ -318,11 +321,14 @@
           if (!seen[key]) { seen[key] = 1; all.push(x); }
         }); });
         all.sort(function (a, b) { return b.date - a.date; });
-        var top = all.slice(0, 5);
+        var top = all.slice(0, NEWS_CFG.limit || 5);
         if (!top.length) return; // 抓不到就保留靜態清單
         document.getElementById('news-list').innerHTML = top.map(function (x) {
           var y = x.date.getFullYear(), mo = x.date.getMonth() + 1;
-          return '<li><time datetime="' + y + '-' + (mo < 10 ? '0' : '') + mo + '">' + y + '年' + mo + '月</time><span>' + esc(x.title) + '</span></li>';
+          var link = ''; var links = NEWS_CFG.links || {};
+          Object.keys(links).forEach(function (k) { if (!link && x.title.indexOf(k) >= 0) link = links[k]; });
+          var body = link ? '<a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" title="開啟閱讀">' + esc(x.title) + '</a>' : '<span>' + esc(x.title) + '</span>';
+          return '<li><time datetime="' + y + '-' + (mo < 10 ? '0' : '') + mo + '">' + y + '年' + mo + '月</time>' + body + '</li>';
         }).join('');
       }).catch(function () {});
     })();

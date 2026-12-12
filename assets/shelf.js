@@ -7,6 +7,7 @@
   var GALLERY_DIR = ASSET_DIR + 'gallery/';
   var SHELF_URL = root + 'shelf/';
   var esc = S.esc;
+  var CFG = window.SITE_CONFIG || {};
   document.addEventListener('mouseover', function (e) {
     var img = e.target.closest && e.target.closest('img[data-hover]');
     if (img && img.dataset.hover && img.src.indexOf(img.dataset.hover) < 0) { img.dataset.orig = img.src; img.src = img.dataset.hover; }
@@ -16,34 +17,12 @@
     if (img && img.dataset.orig) img.src = img.dataset.orig;
   });
 
-  var SERIES_SHORT = {
-    bluemoon: '☾',
-    nandu: '♜',
-    requiem: '♪',
-    bride: '🌹',
-    cantis: '🌸',
-    hades: '🪶',
-    archive: '📚'
-  };
+  var SERIES_SHORT = CFG.seriesIcons || { bluemoon: '☾', nandu: '♜', requiem: '♪', bride: '🌹', cantis: '🌸', hades: '🪶', archive: '📚' };
 
-  var TREE_NAME = {
-    bluemoon: '藍月',
-    nandu: '南都',
-    requiem: '安魂曲',
-    bride: '費南伊連',
-    cantis: '坎提西諾爾',
-    hades: '冥王的契約渡鴉'
-  };
+  var TREE_NAME = CFG.seriesShortNames || { bluemoon: '藍月', nandu: '南都', requiem: '安魂曲', bride: '費南伊連', cantis: '坎提西諾爾', hades: '冥王的契約渡鴉' };
 
   /* Phase 4：系列主 TAG（書籤貼紙）與世界地圖站對應頁 */
-  var SERIES_MAIN_TAGS = {
-    bluemoon: ['成長', '長篇奇幻', '慢熱', '完結'],
-    nandu: ['冒險', '死對頭', '青梅竹馬', '奇幻職人'],
-    requiem: ['乙女向', '職人', '人偶師', '歌魔法'],
-    bride: ['長篇委託', '代嫁新娘', '宮廷'],
-    cantis: ['戀愛', 'BL', 'BG', '離家出走'],
-    hades: ['凱爾特神話', '微BL', '料理美食']
-  };
+  var SERIES_MAIN_TAGS = CFG.seriesMainTags || { bluemoon: ['成長','長篇奇幻','慢熱','完結'], nandu: ['冒險','死對頭','青梅竹馬','奇幻職人'], requiem: ['乙女向','職人','人偶師','歌魔法'], bride: ['長篇委託','代嫁新娘','宮廷'], cantis: ['戀愛','BL→BG','離家出走'], hades: ['凱爾特神話','微BL','料理美食'] };
   var ATLAS_MAP_PAGES = {
     bluemoon: 'bluemoon.html',
     nandu: 'nandu.html',
@@ -53,8 +32,11 @@
   };
   var ATLAS_MAP_BASE = 'https://hsiulung.github.io/world-atlas/';
   /* 作者裁示：雪櫻（坎提西諾爾）與費南伊連只展示作品，不建 WIKI、不列地圖 */
-  var WIKI_LINKS = { bluemoon: { href: 'wiki/bluemoon/', name: '藍月', desc: '五界世界觀、無劇透人物卡與趣味數值、閱讀順序。' }, requiem: { href: 'wiki/requiem/', name: '安魂曲', desc: '諾泰夏世界觀、無劇透人物卡與趣味數值、閱讀順序。' }, nandu: { href: 'wiki/nandu/', name: '南都', desc: '南都與黑街世界觀、無劇透人物卡與趣味數值、閱讀順序。' } };
-  var NO_WIKI_MAP = { cantis: true, bride: true, archive: true };
+  var WIKI_LINKS = (CFG.wiki && CFG.wiki.links) || { bluemoon: { href: 'wiki/bluemoon/', name: '藍月' }, requiem: { href: 'wiki/requiem/', name: '安魂曲' }, nandu: { href: 'wiki/nandu/', name: '南都' } };
+  var NO_WIKI_MAP = {};
+  ((CFG.wiki && CFG.wiki.noWiki) || ['cantis','bride','archive']).forEach(function (id) { NO_WIKI_MAP[id] = true; });
+  /* 性向顯示覆寫（如坎提 BL→BG 一個 TAG） */
+  function orientLabel(s) { return (CFG.orientLabelsBySeries && CFG.orientLabelsBySeries[s.id]) || null; }
 
   function mainTagsHtml(s, extraClass) {
     var tags = (SERIES_MAIN_TAGS[s.id] || []).filter(function (t) {
@@ -152,10 +134,12 @@
       visibleGenres.map(function (g) { return '<span class="chip genre">' + esc(g) + '</span>'; }).join('') +
       (s.hasR18 ? '<span class="chip r18">🔞 含 R18</span>' : '') +
       (s.reader ? '<span class="chip reader">' + esc(s.reader) + '</span>' : '') +
-      (s.id === 'bluemoon' ? s.orients.filter(function (o) { return o === 'BG'; }) : s.orients).map(function (o) {
-        var lbl = (S.ORIENT_LABELS && S.ORIENT_LABELS[o]) || o;
-        return '<span class="chip o-' + esc(o) + '">' + esc(lbl) + '</span>';
-      }).join('') +
+      (orientLabel(s)
+        ? '<span class="chip o-mixed">' + esc(orientLabel(s)) + '</span>'
+        : (s.id === 'bluemoon' ? s.orients.filter(function (o) { return o === 'BG'; }) : s.orients).map(function (o) {
+            var lbl = (S.ORIENT_LABELS && S.ORIENT_LABELS[o]) || o;
+            return '<span class="chip o-' + esc(o) + '">' + esc(lbl) + '</span>';
+          }).join('')) +
       mainTags.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('') +
       extra.map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('')
     );
@@ -656,7 +640,7 @@
         : '';
       if (WIKI_LINKS[s.id]) {
         return '<a class="stage-wiki-entry" href="' + esc(root + WIKI_LINKS[s.id].href) + '" aria-label="進入' + esc(WIKI_LINKS[s.id].name) + ' WIKI">' + logo +
-
+          '<span class="stage-wiki-entry-btn">' + esc((CFG.wiki && CFG.wiki.buttonLabel) || '前往 WIKI →') + '</span>' +
         '</a>';
       }
       return '<aside class="stage-wiki-entry is-soon" aria-label="' + esc(tn) + ' WIKI 建置中">' + logo +
@@ -767,7 +751,13 @@
     window.__selectShowcaseSeries = selectSeries;
 
     if (svgGrid && introStage) {
-      svgGrid.innerHTML = series.filter(function (s) { return s.id !== 'archive'; }).map(function (s) { var idx = series.indexOf(s);
+      var disp = CFG.seriesDisplay || {};
+      var fixedIds = disp.fixedFirst || [];
+      var cardSeries = series.filter(function (s) { return s.id !== 'archive'; });
+      var fixedPart = fixedIds.map(function (id) { return seriesById[id]; }).filter(Boolean);
+      var restPart = cardSeries.filter(function (s) { return fixedIds.indexOf(s.id) < 0; });
+      if (disp.shuffleRest) { var seed = new Date().toISOString().slice(0, 10).split('').reduce(function (a, c) { return a * 31 + c.charCodeAt(0); }, 7); restPart.sort(function (a, b) { var ha = (seed ^ (a.id.charCodeAt(0) * 2654435761)) >>> 0, hb = (seed ^ (b.id.charCodeAt(0) * 2654435761)) >>> 0; return ha - hb; }); }
+      svgGrid.innerHTML = fixedPart.concat(restPart).map(function (s) { var idx = series.indexOf(s);
         var idxNo = idx < 9 ? '0' + (idx + 1) : String(idx + 1);
         var tier = s.total >= 100 ? '長篇' : (s.total >= 40 ? '中長篇' : (s.total >= 15 ? '中篇' : '短篇'));
         var tierCls = { '長篇': 'is-long', '中長篇': 'is-mlong', '中篇': 'is-medium', '短篇': 'is-short' }[tier];
@@ -785,7 +775,7 @@
           '<div class="sv-meta">' +
             '<span class="sv-meta-top">' +
               '<span class="sv-series-no">系列 ' + idxNo + '</span>' +
-              (s.orients[0] ? '<span class="sv-cover-meta">' + esc(s.orients[0]) + '</span>' : '') +
+              ((orientLabel(s) || s.orients[0]) ? '<span class="sv-cover-meta">' + esc(orientLabel(s) || s.orients[0]) + '</span>' : '') +
             '</span>' +
             '<span class="sv-meta-title">' +
               '<span class="sv-title">' + esc(s.title) + '</span>' +
