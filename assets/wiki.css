@@ -496,7 +496,6 @@ function detailHtml(c, route) {
   var sheet = slug
     ? '<figure class="wiki-setting-sheet"><a href="assets/characters/settings/' + slug + '.jpg" target="_blank" rel="noopener"><img src="assets/characters/settings/' + slug + '.jpg" alt="' + esc(c.name) + '設定圖：三視圖、衣櫃與配色" loading="lazy"></a><figcaption>' + esc(c.name) + '設定圖（正面／背面／側面三視、衣櫃配件與配色）・點圖放大</figcaption></figure>'
     : '<p class="wiki-note">設定圖整理中。</p>';
-  var wardrobe = slug ? '<figure class="wiki-setting-sheet"><a href="assets/characters/wardrobe/' + slug + '.jpg" target="_blank" rel="noopener"><img src="assets/characters/wardrobe/' + slug + '.jpg" alt="' + esc(c.name) + '衣櫃與配件細節" loading="lazy"></a><figcaption>' + esc(c.name) + '衣櫃・配件・配色細節（點圖放大）</figcaption></figure>' : '';
   return '<div class="wiki-detail-top">' + art +
     '<div><h3>' + esc((CHAR_INFO[c.name] || {}).full || c.name) + '</h3>' +
     ((CHAR_INFO[c.name] || {}).en ? '<p class="wiki-char-en">' + esc(CHAR_INFO[c.name].en) + '</p>' : '') +
@@ -1277,7 +1276,6 @@ function detailHtml(c, route) {
   var sheet = slug
     ? '<figure class="wiki-setting-sheet"><a href="assets/characters/settings/' + slug + '.jpg" target="_blank" rel="noopener"><img src="assets/characters/settings/' + slug + '.jpg" alt="' + esc(c.name) + '設定圖：三視圖、衣櫃與配色" loading="lazy"></a><figcaption>' + esc(c.name) + '設定圖（正面／背面／側面三視、衣櫃配件與配色）・點圖放大</figcaption></figure>'
     : '<p class="wiki-note">設定圖整理中。</p>';
-  var wardrobe = slug ? '<figure class="wiki-setting-sheet"><a href="assets/characters/wardrobe/' + slug + '.jpg" target="_blank" rel="noopener"><img src="assets/characters/wardrobe/' + slug + '.jpg" alt="' + esc(c.name) + '衣櫃與配件細節" loading="lazy"></a><figcaption>' + esc(c.name) + '衣櫃・配件・配色細節（點圖放大）</figcaption></figure>' : '';
   return '<div class="wiki-detail-top">' + art +
     '<div><h3>' + esc((CHAR_INFO[c.name] || {}).full || c.name) + '</h3>' +
     ((CHAR_INFO[c.name] || {}).en ? '<p class="wiki-char-en">' + esc(CHAR_INFO[c.name].en) + '</p>' : '') +
@@ -2171,7 +2169,6 @@ function detailHtml(c, route) {
   var sheet = slug
     ? '<figure class="wiki-setting-sheet"><a href="assets/characters/settings/' + slug + '.jpg" target="_blank" rel="noopener"><img src="assets/characters/settings/' + slug + '.jpg" alt="' + esc(c.name) + '設定圖：三視圖、衣櫃與配色" loading="lazy"></a><figcaption>' + esc(c.name) + '設定圖（正面／背面／側面三視、衣櫃配件與配色）・點圖放大</figcaption></figure>'
     : '<p class="wiki-note">設定圖整理中。</p>';
-  var wardrobe = slug ? '<figure class="wiki-setting-sheet"><a href="assets/characters/wardrobe/' + slug + '.jpg" target="_blank" rel="noopener"><img src="assets/characters/wardrobe/' + slug + '.jpg" alt="' + esc(c.name) + '衣櫃與配件細節" loading="lazy"></a><figcaption>' + esc(c.name) + '衣櫃・配件・配色細節（點圖放大）</figcaption></figure>' : '';
   return '<div class="wiki-detail-top">' + art +
     '<div><h3>' + esc((CHAR_INFO[c.name] || {}).full || c.name) + '</h3>' +
     ((CHAR_INFO[c.name] || {}).en ? '<p class="wiki-char-en">' + esc(CHAR_INFO[c.name].en) + '</p>' : '') +
