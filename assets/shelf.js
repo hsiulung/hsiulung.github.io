@@ -379,10 +379,13 @@
         ? '<div class="detail-cast"><p class="detail-cast-h">本篇主角</p><div class="detail-cast-row">' +
           names.map(function (n) {
             var img = avatars[n];
-            return '<span class="cast-one">' + (img
+            var inner = (img
               ? '<img src="' + esc(root + 'wiki/' + s.id + '/assets/characters/' + img) + '" alt="' + esc(n) + '" loading="lazy" onerror="this.onerror=null;this.src=\'' + COVER_DIR + 'cover-placeholder.svg\'">'
               : '<span class="cast-initial" aria-hidden="true">' + esc(n.slice(0, 1)) + '</span>') +
-              '<span class="cast-name">' + esc(n) + '</span></span>';
+              '<span class="cast-name">' + esc(n) + '</span>';
+            return WIKI_LINKS[s.id]
+              ? '<a class="cast-one cast-link" href="' + esc(root + WIKI_LINKS[s.id].href + '?from=book&book=' + encodeURIComponent(b.id) + '#char=' + encodeURIComponent(n)) + '" title="檢視' + esc(n) + '角色卡（可回書本詳情）">' + inner + '</a>'
+              : '<span class="cast-one">' + inner + '</span>';
           }).join('') + '</div></div>'
         : '';
       var cp = '';
@@ -429,7 +432,7 @@
         '篇幅 ' + (b.kind === '委託合輯' ? (b.stories.length + ' 篇') : (b.planned && !b.words ? '預計撰寫' : S.wordLabel(b.words))),
         '字數分類 ' + (b.kind === '委託合輯' ? '年度合輯' : (b.bucket ? b.bucket.label : '規劃中')),
         '系列 ' + String(s.status || '').split('・')[0]].join(' · ');
-      return '<div class="detail-layout"' + (logoSrc ? ' style="--detail-bg:url(' + esc(logoSrc) + ')"' : '') + '>' +
+      return '<div class="detail-layout">' +
         '<aside class="detail-side">' +
           '<div class="cover' + (b.cover ? ' has-subcover' : '') + '">' + (detailCoverFile ? '<img src="' + esc(COVER_DIR + (s.cover || detailCoverFile)) + '" data-hover="' + esc(COVER_DIR + detailCoverFile) + '" alt="' + esc(detailCoverTitle) + ' 精裝書封" onerror="this.onerror=null;this.src=\'' + COVER_DIR + 'cover-placeholder.svg\'">' : spineHtml(b, '', true).replace(/<button/, '<div').replace(/<\/button>$/, '</div>')) + '</div>' +
           '<div class="detail-actions detail-side-actions">' +
@@ -726,7 +729,6 @@
       introStage.style.setProperty('--stage-accent', s.color);
       introStage.setAttribute('aria-labelledby', 'stage-title-' + s.id);
       introStage.innerHTML =
-        (logoSrc ? '<img class="stage-watermark" src="' + esc(logoSrc) + '" alt="" aria-hidden="true" loading="lazy" onerror="this.onerror=null;this.src=\'' + COVER_DIR + 'cover-placeholder.svg\'">' : '') +
         '<div class="stage-inner">' +
         '<div class="stage-top' + (NO_WIKI_MAP[s.id] ? ' stage-top-single' : '') + '">' +
         '<div class="stage-top-main">' +
@@ -767,21 +769,26 @@
     if (svgGrid && introStage) {
       svgGrid.innerHTML = series.filter(function (s) { return s.id !== 'archive'; }).map(function (s) { var idx = series.indexOf(s);
         var idxNo = idx < 9 ? '0' + (idx + 1) : String(idx + 1);
+        var tier = s.total >= 100 ? '長篇' : (s.total >= 40 ? '中長篇' : (s.total >= 15 ? '中篇' : '短篇'));
+        var tierCls = { '長篇': 'is-long', '中長篇': 'is-mlong', '中篇': 'is-medium', '短篇': 'is-short' }[tier];
+        var statusShort = String(s.status || '').split('・')[0];
         return '<button class="series-svg-card" type="button" role="tab" ' +
           'data-select-series="' + esc(s.id) + '" aria-selected="false" tabindex="-1" ' +
           'style="--card-c:' + esc(s.color) + '">' +
           '<div class="sv-cover-wrap">' +
             '<img src="' + esc(COVER_DIR + s.cover) + '" alt="' + esc(s.title) + ' 精裝 SVG 書封">' +
-            (s.commission ? '<span class="sv-commission-ribbon">委託</span>' : '') +
+            (s.commission
+              ? '<span class="sv-tag-ribbon is-commission">委託</span>'
+              : '<span class="sv-tag-ribbon ' + tierCls + '">' + esc(tier) + '</span>') +
+            (statusShort ? '<span class="sv-status-seal' + (statusShort === '完結' ? ' is-done' : '') + '" aria-label="狀態：' + esc(statusShort) + '">' + esc(statusShort) + '</span>' : '') +
           '</div>' +
           '<div class="sv-meta">' +
             '<span class="sv-meta-top">' +
               '<span class="sv-series-no">系列 ' + idxNo + '</span>' +
-              '<span class="sv-cover-meta">' + esc([s.total >= 100 ? '長篇' : (s.total >= 40 ? '中長篇' : (s.total >= 15 ? '中篇' : '短篇')), s.orients[0] || ''].filter(Boolean).join(' · ')) + '</span>' +
+              (s.orients[0] ? '<span class="sv-cover-meta">' + esc(s.orients[0]) + '</span>' : '') +
             '</span>' +
             '<span class="sv-meta-title">' +
               '<span class="sv-title">' + esc(s.title) + '</span>' +
-              (s.status ? '<span class="sv-status">' + esc(String(s.status).split('・')[0]) + '</span>' : '') +
             '</span>' +
           '</div>' +
         '</button>';

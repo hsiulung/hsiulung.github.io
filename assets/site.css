@@ -1669,3 +1669,26 @@ a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:
 :root[data-theme="dark"] .pn-card small{color:#c9b896}
 :root[data-theme="dark"] .series-card,:root[data-theme="dark"] .pick-card{border-radius:16px;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .2s}
 :root[data-theme="dark"] .series-card:hover,:root[data-theme="dark"] .pick-card:hover{transform:translateY(-4px)}
+
+/* 2026-12-12 系列卡單一TAG緞帶（委託優先）＋完結印章＋一列文字＋按鈕hover變深＋主角連角色卡 */
+.sv-tag-ribbon{position:absolute;top:12px;right:-4px;padding:.2rem .55rem .2rem .7rem;color:#fff7ea;font:700 .72rem var(--font-serif);letter-spacing:.18em;text-indent:.18em;border-radius:2px 0 0 2px;box-shadow:0 2px 6px rgba(36,32,28,.38);z-index:3;white-space:nowrap}
+.sv-tag-ribbon::after{content:"";position:absolute;right:0;bottom:-5px;border-style:solid;border-width:0 4px 5px 0;border-color:transparent rgba(0,0,0,.45) transparent transparent}
+.sv-tag-ribbon.is-commission{background:linear-gradient(180deg,#c0453a,#9e2f26)}
+.sv-tag-ribbon.is-long{background:linear-gradient(180deg,color-mix(in srgb,var(--card-c) 68%,#000),color-mix(in srgb,var(--card-c) 55%,#000))}
+.sv-tag-ribbon.is-mlong{background:linear-gradient(180deg,color-mix(in srgb,var(--card-c) 92%,#000),color-mix(in srgb,var(--card-c) 78%,#000))}
+.sv-tag-ribbon.is-medium{background:linear-gradient(180deg,color-mix(in srgb,var(--card-c) 76%,#fff),color-mix(in srgb,var(--card-c) 88%,#000));text-shadow:0 1px 3px rgba(0,0,0,.45)}
+.sv-tag-ribbon.is-short{background:linear-gradient(180deg,color-mix(in srgb,var(--card-c) 52%,#fff),color-mix(in srgb,var(--card-c) 68%,#fff));color:color-mix(in srgb,var(--card-c) 72%,#000)}
+.sv-status-seal{position:absolute;left:10px;bottom:10px;z-index:3;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;transform:rotate(-8deg);font:700 .8rem var(--font-serif);letter-spacing:.14em;text-indent:.14em;color:#e8c36a;background:rgba(18,16,20,.62);border:1.5px solid #c9a86a;box-shadow:inset 0 0 0 3px rgba(18,16,20,.55),inset 0 0 0 4.5px rgba(201,168,106,.75),0 3px 8px rgba(0,0,0,.35);backdrop-filter:blur(2px)}
+.sv-status-seal.is-done{color:#f3d98b}
+.sv-meta-top,.sv-meta-title{flex-wrap:nowrap;min-width:0}
+.sv-meta .sv-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.sv-series-no,.sv-cover-meta{white-space:nowrap;flex:0 0 auto}
+.stage-watermark{display:none!important}
+.detail-layout::before{display:none!important}
+.btn-primary:hover,.wiki-btn.is-primary:hover{background:color-mix(in srgb,var(--accent,#2c4c70) 76%,#000);border-color:color-mix(in srgb,var(--accent,#2c4c70) 76%,#000);color:#fff;transform:translateY(-1px)}
+.btn-outline:hover{background:color-mix(in srgb,var(--accent,#2c4c70) 16%,var(--surface,#fffdf8));border-color:color-mix(in srgb,var(--accent,#2c4c70) 72%,#000);color:inherit}
+.cast-link{text-decoration:none;color:inherit;cursor:pointer;transition:transform .18s}
+.cast-link:hover{transform:translateY(-3px)}
+.cast-link:hover img,.cast-link:hover .cast-initial{border-color:var(--accent,#2c4c70);box-shadow:0 6px 14px rgba(36,32,28,.25)}
+.cast-link:hover .cast-name{text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){.cast-link{transition:none}.cast-link:hover{transform:none}}
