@@ -1,71 +1,96 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>版型預覽 B｜全部直卡・主角放大</title>
+<title>版型預覽｜人物組直卡・主角放大・圖騰徽章</title>
 <style>
-:root{--bg:#f6f2ea;--card:#fbf9f5;--ink:#1f242d;--mut:#6b7280;--line:#d8d2c7;--acc:#243b5a;--gold:#c6a87c}
+:root{--bg:#f6f2ea;--card:#faf8f4;--ink:#1f242d;--mut:#6b7280;--line:#d6d0c4;--acc:#243b5a;--gold:#c6a87c}
 @media(prefers-color-scheme:dark){:root{--bg:#14161c;--card:#1d2029;--ink:#ece7dc;--mut:#9aa1ad;--line:#343947;--acc:#8fb0d8}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",sans-serif}
 main{max-width:1120px;margin:auto;padding:28px 18px 60px}
-h1{font-size:26px;margin:0 0 6px}h2{font-size:19px;margin:34px 0 14px}
-.sub{color:var(--mut);margin:0 0 8px;line-height:1.7}
-.grid{display:grid;gap:16px}
-.heroes{grid-template-columns:repeat(3,1fr)}
-.rest{grid-template-columns:repeat(5,1fr)}
-.card{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px;overflow:hidden}
-.card img.face{width:100%;aspect-ratio:3/3.4;object-fit:cover;object-position:top;border-radius:9px;display:block;background:#eae5dc}
-.heroes .card img.face{aspect-ratio:3/3.8}
-.card h3{margin:14px 0 2px;font-size:20px}.heroes .card h3{font-size:24px}
-.en{color:var(--mut);font-size:13px}
-hr{border:0;border-top:1px solid var(--line);margin:12px 0}
-.title{color:var(--acc);font-weight:700;font-size:13.5px;margin:0 0 6px}
-.intro{color:var(--mut);font-size:13.5px;line-height:1.65;margin:0}
-.badge{position:absolute;top:24px;left:24px;width:44px;height:44px;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-.heroes .badge{width:54px;height:54px}
-.pennant{position:absolute;top:0;right:18px;background:#243b5a;color:#fff;text-align:center;padding:8px 10px 14px;font-size:11px;font-weight:700;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%)}
-.pennant .crown{color:var(--gold);font-size:17px;display:block;line-height:1.2}
+h1{font-size:26px;margin:0 0 6px}h2{font-size:20px;margin:36px 0 4px}
+.sub,.desc{color:var(--mut);line-height:1.7;margin:0 0 10px}
+.pager{display:flex;justify-content:space-between;gap:12px;margin:18px 0 10px}
+.pager span{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:5px 16px 5px 12px;font-size:13px}
+.pager img{width:26px;height:26px;border-radius:50%;object-fit:cover;object-position:top}
+.dossier{display:grid;grid-template-columns:300px 1fr;gap:28px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:26px;position:relative;overflow:hidden}
+.dossier .main{width:100%;aspect-ratio:3/3.7;object-fit:cover;object-position:top;border-radius:9px;background:#ebe6dc}
+.caption{text-align:center;font-weight:600;font-size:13px;margin:10px 0 0}
+.dossier h3{font-size:25px;margin:2px 8px 0 0;display:inline}
+.en{color:var(--mut);font-size:14px}
+.tabs{display:flex;gap:22px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin:20px 0 14px;padding-bottom:8px;color:var(--mut);font-size:13.5px}
+.tabs b{color:var(--acc);border-bottom:2.5px solid var(--acc);padding-bottom:7px}
+.title{color:var(--acc);font-weight:700;margin:0 0 8px}
+.intro{line-height:1.75;color:#374151;margin:0}
+@media(prefers-color-scheme:dark){.intro{color:#c9cdd6}}
+.tiles{display:flex;gap:14px;margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+.tile{width:86px;height:86px;border:1px solid var(--line);border-radius:8px;background:var(--bg);display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:12.5px;text-align:center}
+.tile img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:8px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:14px}
+.card{position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;overflow:hidden}
+.card.lead{grid-column:span 2}
+.card img.face{width:100%;aspect-ratio:3/3.3;object-fit:cover;object-position:top;border-radius:9px;display:block;background:#eae5dc}
+.card.lead img.face{aspect-ratio:3/2.15}
+.card h3{margin:12px 0 2px;font-size:19px}.card.lead h3{font-size:24px}
+.card .en{font-size:12.5px}
+hr{border:0;border-top:1px solid var(--line);margin:10px 0}
+.role{color:var(--acc);font-weight:700;font-size:13px;margin:0 0 5px}
+.card .intro{font-size:13px;color:var(--mut);line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.badge{position:absolute;top:22px;left:22px;width:42px;height:42px;border-radius:50%;box-shadow:0 2px 8px rgba(0,0,0,.18);background:#fff}
+.card.lead .badge{width:54px;height:54px}
+.pennant{position:absolute;top:0;right:16px;background:#243b5a;color:#fff;text-align:center;padding:7px 10px 13px;font-size:11px;font-weight:700;clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);z-index:2}
+.pennant .crown{color:var(--gold);font-size:16px;display:block;line-height:1.2}
+details{margin-top:36px}summary{font-size:18px;font-weight:700;cursor:pointer}
 .legend{display:flex;flex-wrap:wrap;gap:14px;color:var(--mut);font-size:13px;margin-top:10px}
 .legend span{display:inline-flex;align-items:center;gap:6px}.legend img{width:30px;height:30px;border-radius:50%}
-@media(max-width:760px){.heroes{grid-template-columns:1fr}.rest{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:760px){.dossier{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,1fr)}.card.lead{grid-column:span 2}}
 </style></head><body><main>
-<h1>版型預覽 B｜全部直卡・主角放大</h1>
-<p class="sub">亞德等主角放大排第一列，其餘全部直式卡。陣營文字隱藏，只用作者原圖裁切的深藍圖騰徽章代表，滑鼠停留徽章顯示陣營名。正式 WIKI 未更動。</p>
-<h2>主角（放大）</h2>
-<div class="grid heroes" id="heroes"></div>
-<h2>其餘角色（直卡）</h2>
-<div class="grid rest" id="rest"></div>
-<h2>圖騰對照</h2>
-<div class="legend" id="legend"></div>
+<h1>版型預覽｜保留人物組・直卡・主角組內放大</h1>
+<p class="sub">依 SVG 草案：卷宗版人物詳情＋直式角色卡。不打散現有人物組，路線主角在組內放大（旗＋皇冠「主線核心」），配角組維持原分組。陣營文字隱藏，只用作者原圖裁切的深藍圖騰徽章代表，停留徽章顯示名稱。正式 WIKI 未更動。</p>
+
+<div class="pager"><span>‹ 上一位 <img src="../bluemoon/assets/characters/avatars/xuan.webp" alt="">璇</span><span>下一位 <img src="../bluemoon/assets/characters/avatars/luotiya.webp" alt="">珞緹雅 ›</span></div>
+<section class="dossier">
+ <div><img class="main" src="../bluemoon/assets/characters/avatars/adel.webp" alt="亞德"><p class="caption">後期・滄雨時期人設圖（3 / 3）</p></div>
+ <div>
+  <h3>亞德・拉斯奇</h3><span class="en">Adel Laschi</span>
+  <div class="tabs"><span>初期</span><span>中期・大公時期</span><b>後期・滄雨時期</b><span>主角作品</span></div>
+  <p class="title">幽靈王子・神族第一王子</p>
+  <p class="intro">童年長期被囚於聖法提加高塔，需仰賴魔藥將黑髮紫瞳染金偽裝的神族第一王子，人稱「幽靈王子」。性格溫和禮貌背後藏著清醒的警戒心與魔族好戰血脈，是全書成長弧線最具王者魄力的核心主人公。</p>
+  <div class="tiles"><div class="tile"><img src="../bluemoon/assets/characters/avatars/adel.webp" alt=""></div><div class="tile">卡面<br>待補</div><div class="tile">👕<br>衣櫃</div></div>
+ </div>
+</section>
+
+<div id="groups"></div>
+<h2>圖騰對照</h2><div class="legend" id="legend"></div>
 </main>
+<script src="../bluemoon/characters-config.js"></script>
 <script>
 var BADGES={crown:"聖法提加",forest:"黑森林",book:"水之都",horns:"魔族",dragon:"龍族",wings:"天使族",tree:"精靈族"};
-var HEROES=[
- {slug:"adel",name:"亞德・拉斯奇",en:"Adel Laschi",badge:"crown",title:"幽靈王子・神族第一王子",intro:"童年長期被囚於聖法提加高塔，人稱「幽靈王子」。溫和禮貌背後藏著清醒的警戒心與魔族好戰血脈。"},
- {slug:"long",name:"龍・曼德沙",en:"Ryu Mandershar",badge:"horns",title:"魔族王子",intro:"介紹文字位置，放大卡可放較完整的角色簡介。"},
- {slug:"youxi",name:"由希・海亞",en:"Yuki Haia",badge:"book",title:"水之都・海亞家",intro:"介紹文字位置，放大卡可放較完整的角色簡介。"}
-];
-var REST=[
- {slug:"luotiya",name:"珞緹雅（龍珞）",en:"Lotia",badge:"dragon",title:"弱小的龍・龍族公主",intro:"性格直率、帶點傲嬌的龍族少女。"},
- {slug:"che",name:"徹・曼德沙",en:"Tetsu Mandershar",badge:"horns",title:"魔族",intro:"介紹文字位置。"},
- {slug:"eve",name:"伊芙蕾希雅",en:"Iphigenia Laschi",badge:"crown",title:"聖法提加",intro:"介紹文字位置。"},
- {slug:"aiona",name:"艾歐娜",en:"Iona Limpid",badge:"tree",title:"精靈族",intro:"介紹文字位置。"},
- {slug:"yiji",name:"翼姬",en:"Carmilla Margolin",badge:"wings",title:"天使族",intro:"介紹文字位置。"},
- {slug:"sheng",name:"聖",en:"Sheng",badge:"crown",title:"神之子",intro:"介紹文字位置。"},
- {slug:"liuli",name:"琉璃",en:"Ruri Geniga",badge:"tree",title:"精靈族",intro:"介紹文字位置。"},
- {slug:"zijing",name:"紫晶",en:"Festrea Laschi",badge:"book",title:"水之都",intro:"介紹文字位置。"},
- {slug:"youer",name:"尤爾",en:"Yur Likit",badge:"horns",title:"魔族",intro:"介紹文字位置。"},
- {slug:"wen",name:"溫・瑪格琳",en:"Wen Margolin",badge:"forest",title:"黑森林女巫・戰神皇后",intro:"介紹文字位置。"}
-];
-function card(c,hero){
- return '<article class="card">'
- +(hero?'<div class="pennant"><span class="crown">♛</span>主線核心</div>':'')
- +'<img class="face" loading="lazy" src="../bluemoon/assets/characters/avatars/'+c.slug+'.webp" alt="'+c.name+'">'
- +'<img class="badge" src="badges/'+c.badge+'.webp" alt="" title="'+BADGES[c.badge]+'">'
- +'<h3>'+c.name+'</h3><div class="en">'+c.en+'</div><hr>'
- +'<p class="title">'+c.title+'</p><p class="intro">'+c.intro+'</p></article>';
+/* 圖騰對應（作者更正：翼姬=黑森林、琉璃=天使族、尤爾=精靈族） */
+var CHAR_BADGE={"亞德":"crown","珞緹雅":"dragon","聖":"crown","翼姬":"forest",
+"龍":"horns","伊芙蕾希雅":"crown","徹":"horns","艾歐娜":"tree",
+"由希":"book","琉璃":"wings","尤爾":"tree","斐斯特蕾雅":"crown","沙":"wings",
+"希尼斯":"crown","拉娜":"crown","威尼爾":"crown","亞瑟":"book","優華":"book",
+"星澄":"horns","露":"horns","新":"horns","奈":"horns","維亞":"horns",
+"龍刑":"dragon","龍霞":"dragon","龍翔":"dragon","溫":"forest",
+"月":"crown","月凝":"horns","瑀":"horns","璇":"crown"};
+var byName={}; WIKI_CHARACTERS.forEach(function(c){byName[c.name]=c});
+function esc(s){return (s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+function card(name,lead){
+ var c=byName[name]; if(!c)return "";
+ var info=(typeof CHAR_INFO!=="undefined"&&CHAR_INFO[name])||{};
+ var badge=CHAR_BADGE[name]||"crown";
+ return '<article class="card'+(lead?' lead':'')+'">'
+ +(lead?'<div class="pennant"><span class="crown">♛</span>主線核心</div>':'')
+ +'<img class="face" loading="lazy" src="../bluemoon/'+c.img+'" alt="'+esc(name)+'">'
+ +'<img class="badge" src="badges/'+badge+'.webp" alt="" title="'+BADGES[badge]+'">'
+ +'<h3>'+esc(info.full||name)+'</h3><div class="en">'+esc(info.en||"")+'</div><hr>'
+ +'<p class="role">'+esc(c.role||"")+'</p><p class="intro">'+esc(info.intro||c.intro||"")+'</p></article>';
 }
-document.getElementById("heroes").innerHTML=HEROES.map(function(c){return card(c,true)}).join("");
-document.getElementById("rest").innerHTML=REST.map(function(c){return card(c,false)}).join("");
+document.getElementById("groups").innerHTML=routes.map(function(r){
+ var cards='<div class="grid">'+r.members.map(function(m){return card(m,m===r.lead)}).join("")+'</div>';
+ if(r.id==="hidden")return '<details><summary>'+esc(r.title)+'（點開）</summary>'+cards+'</details>';
+ return '<h2>'+esc(r.title)+'</h2><p class="desc">'+esc(r.desc||"")+'</p>'+cards;
+}).join("");
 document.getElementById("legend").innerHTML=Object.keys(BADGES).map(function(k){
  return '<span><img src="badges/'+k+'.webp" alt="">'+BADGES[k]+'</span>'}).join("");
 </script></body></html>
