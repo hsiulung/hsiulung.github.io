@@ -1050,7 +1050,7 @@
         });
         picksRow.innerHTML =
           '<div class="pick-filters" role="group" aria-label="挑書篩選">' +
-            pickChip('zone', 'all', '全部') + pickChip('zone', 'long', '長篇') + pickChip('zone', 'medium', '中篇') +
+            pickChip('zone', 'all', '篇幅不限') + pickChip('zone', 'long', '長篇') + pickChip('zone', 'medium', '中篇') +
             pickChip('zone', 'short', '短篇') + pickChip('zone', 'commission', '委託') +
             '<span class="pick-sep" aria-hidden="true"></span>' +
             pickChip('orient', '', '性向不限') + pickChip('orient', 'BG', 'BG') + pickChip('orient', 'BL', 'BL') + pickChip('orient', 'GL', 'GL') +

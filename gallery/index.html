@@ -49,6 +49,7 @@ function uniq(a){return ['全部'].concat([...new Set(a.filter(Boolean))])}
 function btns(el,list,cur,attr){el.innerHTML=list.map(function(t){return '<button type="button" aria-pressed="'+(cur===t)+'" class="'+(cur===t?'on':'')+'" data-'+attr+'="'+t+'">'+t+'</button>'}).join('')}
 
 var PAGE=24,currentList=[],shown=0;
+ITEMS=ITEMS.filter(function(i,idx){return ITEMS.findIndex(function(j){return j.src===i.src})===idx});
 function figHtml(i){return '<figure><img loading="lazy" decoding="async" src="'+i.src+'" alt="'+i.title+'"><figcaption>'+i.title+'<br><small>'+i.sname+'・'+i.tag+'</small></figcaption></figure>'}
 function appendBatch(){
  var next=currentList.slice(shown,shown+PAGE);

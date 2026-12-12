@@ -261,13 +261,17 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent)}
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
 </style>
-<link rel="stylesheet" href="../../assets/wiki-fix.css?v=25">
-<style id="concept-card-v1">.wiki-card-grid{display:block!important;columns:4;column-gap:16px}@media(max-width:1000px){.wiki-card-grid{columns:3}}@media(max-width:760px){.wiki-card-grid{columns:2}}
-.wiki-mini-card{position:relative;width:100%;margin-bottom:16px;border-radius:18px!important;overflow:hidden;padding:0!important;min-height:340px;break-inside:avoid}
-.wiki-mini-card img{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:0}
-.wiki-mini-card strong,.wiki-mini-card small{position:relative;z-index:2;color:#fff!important;text-shadow:0 1px 6px #000}
-.wiki-mini-card::before{content:'';position:absolute;inset:auto 0 0 0;height:55%;background:linear-gradient(transparent,rgba(5,8,18,.88));z-index:1}.wiki-mini-card strong{margin-top:auto;font-size:1.35rem;padding:44px 16px 0;text-align:left;align-self:flex-start}
-.wiki-mini-card small{padding:0 16px 16px;color:#d9def2!important}
+<link rel="stylesheet" href="../../assets/wiki-fix.css?v=26">
+<style id="concept-card-v1">/* QA修 2026-12-12：grid保DOM順序、卡面比例拉高臉部對齊、不等高 */
+.wiki-card-grid{display:grid!important;grid-template-columns:repeat(4,1fr);gap:16px;align-items:start}@media(max-width:1000px){.wiki-card-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:680px){.wiki-card-grid{grid-template-columns:repeat(2,1fr);gap:10px}}
+.wiki-mini-card{position:relative;width:100%;border-radius:18px!important;overflow:hidden;padding:0!important;aspect-ratio:3/4.1;min-height:0}
+.wiki-mini-card:nth-child(2n){aspect-ratio:3/4.7}.wiki-mini-card:nth-child(3n){aspect-ratio:3/3.75}.wiki-mini-card:nth-child(4n){aspect-ratio:3/4.45}
+.wiki-mini-card img{position:absolute;inset:0;width:100%!important;height:100%!important;border-radius:0;object-fit:cover;object-position:50% 10%}
+.wiki-mini-card strong,.wiki-mini-card small,.wiki-mini-card .wiki-mini-en{position:relative;z-index:2;color:#fff!important;text-shadow:0 1px 8px rgba(0,0,0,.9);align-self:flex-start;text-align:left}
+.wiki-mini-card::before{content:'';position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(transparent,rgba(5,8,18,.92) 72%);z-index:1}
+.wiki-mini-card strong{margin-top:auto;font-size:1.3rem;padding:40px 16px 0}
+.wiki-mini-card .wiki-mini-en{padding:2px 16px 0;font-size:.78rem;letter-spacing:.04em;color:#d9def2!important}
+.wiki-mini-card small{padding:2px 16px 16px;color:#e6eaf8!important}
 .wiki-mini-card::after{content:'♜ 南都';position:absolute;top:10px;left:10px;z-index:2;color:#e8c476;border:1px solid rgba(232,196,118,.7);background:rgba(6,8,16,.6);border-radius:10px;padding:2px 8px;font-weight:700}
 .wiki-mini-card:hover{box-shadow:0 0 0 2px #c39bff,0 18px 40px rgba(0,0,0,.45)}</style></head>
 <body class="wiki-page">
@@ -421,12 +425,12 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 
 <footer class="site-footer">
 <div class="footer-inner">
-<span>© 森千琉 All Rights Reserved · 南都冒險譚 WIKI（無劇透版）· 最後更新 2026-12-10</span>
+<span>© 森千琉 All Rights Reserved · 南都冒險譚 WIKI（無劇透版）· 最後更新 2026-12-12</span>
 <span>
 <a href="../../shelf/">← 回書架</a> ·
 <a href="../../">首頁</a> ·
 <a href="../../shelf/">小說創作</a> ·
-<a href="https://hsiulung.github.io/hsiulung417.github.io/" target="_blank" rel="noopener noreferrer">實用工具 ↗</a> ·
+<a href="https://hsiulung.github.io/hsiulung417.github.io/" target="_blank" rel="noopener noreferrer">實用工具</a> ·
 <a href="../../#shop">數位商品</a> ·
 <a href="../../#about">關於我</a>
 </span>
@@ -476,7 +480,9 @@ var CHAR_TITLES = {"曼德爾": "雙色火焰召魔雙修", "伊文潔琳": "冰
 var SLUGS = { '曼德爾': 'mandel', '伊文潔琳': 'evangeline', '瑟爾芬': 'seraphine', '諾姆': 'gnome', '希爾達': 'hilda', '克洛托': 'krato', '裘達斯': 'judas', '伯特': 'burt', '狄蘭': 'dylan', '阿斯塔': 'asta', '塔塔妮': 'tatani', '布莉姬特': 'brigitte' };
 function card(c, route) {
   var slug = SLUGS[c.name];
-  var avatar = slug
+  var avatar = (c.img && c.img.indexOf('no-avatar') >= 0)
+    ? '<img src="' + esc(c.img) + '" alt="' + esc(c.name) + '圖待補" loading="lazy">'
+    : slug
     ? '<img src="assets/characters/avatars/' + slug + '.jpg" alt="' + esc(c.name) + '頭像" loading="lazy">'
     : '<span class="wiki-mini-emblem" aria-hidden="true">' + esc(c.emblem) + '</span>';
   var lead = c.name === route.lead;

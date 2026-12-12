@@ -261,7 +261,7 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .wiki-cp-section .stage-thumb.on{border-color:var(--wiki-accent)}
 @media(max-width:640px){.wiki-cp-section .stage-thumbs{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}.wiki-cp-section .stage-thumb img{height:78px!important}}
 </style>
-<link rel="stylesheet" href="../../assets/wiki-fix.css?v=25">
+<link rel="stylesheet" href="../../assets/wiki-fix.css?v=26">
 <style>
 /* 安息者翻面設定 */
 .wiki-mini-card{position:relative;overflow:hidden;border-radius:12px!important}
@@ -269,10 +269,20 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 .wiki-mini-card:hover::after{transform:none}
 :root[data-theme="dark"] .wiki-mini-card{background:#2e2228!important;color:#f5eaf0;border-color:#6b4a5a!important}
 </style>
-<style id="concept-card-v1">.wiki-card-grid{grid-template-columns:repeat(2,1fr)!important}@media(max-width:680px){.wiki-card-grid{grid-template-columns:1fr!important}}
-.wiki-mini-card{flex-direction:row!important;border-radius:18px!important;align-items:stretch!important;text-align:left!important;min-height:260px}
-.wiki-mini-card img{width:42%!important;height:auto!important;border-radius:12px}
-.wiki-mini-card strong{font-size:1.22rem;align-self:flex-start;padding-top:1rem}.wiki-mini-card small{text-align:left!important;align-self:flex-start}.wiki-mini-card .wiki-mini-en{align-self:flex-start}.wiki-mini-card{flex-wrap:wrap;align-content:flex-start;gap:.2rem .8rem}.wiki-mini-card img{flex:0 0 42%}.wiki-mini-card strong,.wiki-mini-card .wiki-mini-en,.wiki-mini-card small{flex:1 1 45%}</style></head>
+<style id="concept-card-v1">/* QA修 2026-12-12：左圖右文欄填滿、翻面提示常駐 */
+.wiki-card-grid{grid-template-columns:repeat(2,1fr)!important}@media(max-width:680px){.wiki-card-grid{grid-template-columns:1fr!important}}
+.wiki-mini-card{display:grid!important;grid-template-columns:42% 1fr;flex-direction:unset!important;border-radius:18px!important;align-items:stretch!important;text-align:left!important;min-height:260px;padding:0!important;overflow:hidden}
+.wiki-mini-card::after{content:none!important}
+.wiki-mini-card img{width:100%!important;height:100%!important;min-height:260px;border-radius:0;object-fit:cover;object-position:50% 10%}
+.wiki-mini-text{display:flex;flex-direction:column;gap:.3rem;padding:1rem 1.05rem .9rem;min-width:0}
+.wiki-mini-text strong{font-size:1.22rem;padding:0}
+.wiki-mini-text .wiki-mini-en{font-size:.8rem;color:var(--ink-muted);letter-spacing:.03em}
+.wiki-mini-text small{text-align:left!important;font-weight:600}
+.wiki-mini-faction{font-size:.78rem;color:var(--ink-muted)}
+.wiki-mini-intro{font-size:.85rem;line-height:1.55;color:var(--ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.wiki-mini-hint{margin-top:auto;align-self:flex-start;font-size:.78rem;border:1px dashed #b98a9a;border-radius:999px;padding:.22rem .7rem;color:#8a4a5f;background:rgba(185,138,154,.12)}
+:root[data-theme="dark"] .wiki-mini-hint{color:#f0c9d8;border-color:#8a5a6e}
+:root[data-theme="dark"] .wiki-mini-intro{color:#f5eaf0}</style></head>
 <body class="wiki-page">
 <header class="site-nav">
 <div class="site-nav-inner">
@@ -439,12 +449,12 @@ a.wiki-link-card:hover { transform: translateY(-2px); border-color: var(--wiki-a
 
 <footer class="site-footer">
 <div class="footer-inner">
-<span>© 森千琉 All Rights Reserved · 獻給人偶的安魂曲 WIKI（無劇透版）· 最後更新 2026-12-10</span>
+<span>© 森千琉 All Rights Reserved · 獻給人偶的安魂曲 WIKI（無劇透版）· 最後更新 2026-12-12</span>
 <span>
 <a href="../../shelf/">← 回書架</a> ·
 <a href="../../">首頁</a> ·
 <a href="../../shelf/">小說創作</a> ·
-<a href="https://hsiulung.github.io/hsiulung417.github.io/" target="_blank" rel="noopener noreferrer">實用工具 ↗</a> ·
+<a href="https://hsiulung.github.io/hsiulung417.github.io/" target="_blank" rel="noopener noreferrer">實用工具</a> ·
 <a href="../../#shop">數位商品</a> ·
 <a href="../../#about">關於我</a>
 </span>
@@ -509,14 +519,19 @@ var CHAR_TITLES = {"芙妮塔": "德曼黑曜石首席・安息者", "伊羅": "
 var SLUGS = {"芙妮塔": "funita", "伊羅": "iro", "茉莉": "sally", "弗洛": "flo", "芙蕾雅": "freya", "艾昂": "aion", "博爾洛希爾": "borlo", "萊恩": "laine", "依萊雅": "elaya", "芭芭拉": "barbara", "莫尼特": "monit"};
 function card(c, route) {
   var slug = SLUGS[c.name];
-  var avatar = slug
+  var avatar = (c.img && c.img.indexOf('no-avatar') >= 0)
+    ? '<img src="' + esc(c.img) + '" alt="' + esc(c.name) + '圖待補" loading="lazy">'
+    : slug
     ? '<img src="assets/characters/avatars/' + slug + '.jpg" alt="' + esc(c.name) + '頭像" loading="lazy">'
     : '<span class="wiki-mini-emblem" aria-hidden="true">' + esc(c.emblem) + '</span>';
   var lead = c.name === route.lead;
   return '<button class="wiki-mini-card" type="button" data-char="' + esc(c.name) + '" style="--route-c:' + route.color + '" aria-expanded="false">' +
-    avatar + '<strong>' + esc((CHAR_INFO[c.name] || {}).full || c.name) + (lead ? '<span class="wiki-lead-badge">路線代表</span>' : '') + '</strong>' +
+    avatar + '<span class="wiki-mini-text"><strong>' + esc((CHAR_INFO[c.name] || {}).full || c.name) + (lead ? '<span class="wiki-lead-badge">路線代表</span>' : '') + '</strong>' +
     ((CHAR_INFO[c.name] || {}).en ? '<span class="wiki-mini-en">' + esc(CHAR_INFO[c.name].en) + '</span>' : '') +
-    '<small>' + esc(CHAR_TITLES[c.name] || c.role) + '</small></button>';
+    '<small>' + esc(CHAR_TITLES[c.name] || c.role) + '</small>' +
+    (c.faction ? '<span class="wiki-mini-faction">' + esc(c.faction) + '</span>' : '') +
+    (c.intro ? '<span class="wiki-mini-intro">' + esc(c.intro) + '</span>' : '') +
+    '<span class="wiki-mini-hint">翻面看設定 ♪</span></span></button>';
 }
 function detailHtml(c, route) {
   var slug = SLUGS[c.name];
