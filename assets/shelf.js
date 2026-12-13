@@ -145,9 +145,9 @@
     );
   }
 
-  /* 書脊精簡編號：[01]、[01.1] 橫式在上，之後書名直排；小數編號＝同組短篇集 */
+  /* 書脊三段：系列圖示／01 編號／書名直排；小數編號＝同組短篇集 */
   function formatSpineNo(no) {
-    return '[' + esc(String(no || '').trim()) + ']';
+    return esc(String(no || '').trim());
   }
   function isSubNo(no) { return /\.\d+$/.test(String(no || '')) && !/\.0$/.test(String(no || '')); }
   function noValue(no) { var n = parseFloat(no); return isNaN(n) ? 999 : n; }
@@ -185,7 +185,7 @@
           }).join('') + '</span>'
         : '');
 
-    var noText = hasNo ? ('[' + b.volNo + '] ') : '';
+    var noText = hasNo ? (b.volNo + ' ') : '';
     var tip = (showSeries ? ('《' + b.series.title + '》') : '') +
       noText + shortTitle(b.title) + '・' + (b.planned ? '規劃中（預計撰寫）' : S.wordLabel(b.words)) +
       (b.r18 ? '・🔞' : '') + (b.recommended ? '・推薦' : '');
@@ -196,7 +196,7 @@
     var noBadge = hasNo
       ? '<span class="sp-no">' + formatSpineNo(b.volNo) + '</span>'
       : '';
-    /* 精簡書脊：[編號]＋直排書名，不再疊類型字（類型由書牆分段標籤與書脊色區分） */
+    /* 精簡書脊：圖示＋編號＋直排書名，不再疊類型字（類型由書牆分段標籤與書脊色區分） */
     cls.push('no-kind');
 
     return '<button class="' + cls.join(' ') + '" type="button" data-book="' + esc(b.id) + '" ' +
@@ -607,7 +607,7 @@
         if (b.planned) badges.push('<span class="row-badge">規劃中</span>');
         var tags = (b.tags || []).slice(0, 4).map(function (t) { return '#' + t; }).join(' ');
         return '<button class="showcase-book-row" type="button" data-book="' + esc(b.id) + '">' +
-          '<span class="row-main">' + badges.join('') + esc((b.volNo ? '[' + b.volNo + '] ' : '') + title) + '</span>' +
+          '<span class="row-main">' + badges.join('') + esc((b.volNo ? b.volNo + ' ' : '') + title) + '</span>' +
           (tags ? '<small>' + esc(tags) + '</small>' : '') + '</button>';
       }
       return '<div class="showcase-booklist" id="showcase-booklist">' +

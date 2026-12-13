@@ -1699,7 +1699,7 @@ a.stage-wiki-entry::after{display:none!important;content:none!important}
 a.stage-wiki-entry:hover .stage-wiki-entry-btn,a.stage-wiki-entry:focus-visible .stage-wiki-entry-btn{background:color-mix(in srgb,var(--stage-accent,var(--accent)) 76%,#000)}
 .chip.o-mixed{font-weight:700}
 
-/* 2026-12-13 書脊精簡編號：[01]/[01.1] 橫式在上、書名直排；小數編號同組收納（略窄＋內縮邊） */
+/* 2026-12-13 書脊三段：圖示／01 編號（無括號）／書名直排；小數編號同組收納 */
 .book-spine .sp-no{writing-mode:horizontal-tb;text-orientation:mixed;font-family:var(--font-mono);font-size:.62rem;font-weight:700;letter-spacing:0;padding:2px 3px;margin-bottom:5px;white-space:nowrap}
 .book-spine.is-sub{margin-left:2px;box-shadow:inset 3px 0 0 rgba(255,240,210,.55),2px 4px 10px rgba(36,32,28,.28)}
 .book-spine.has-series.has-no .sp-title,.book-spine.has-no .sp-title{max-height:58%}
