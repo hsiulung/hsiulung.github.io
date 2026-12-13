@@ -377,6 +377,21 @@ details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:
 :root[data-theme="dark"] .char-a-right .char-setting-row{border-top-color:#46597a}
 :root[data-theme="dark"] .char-setting-thumb{background:linear-gradient(160deg,#2c405e,#1a2839);border-color:#5a6f8f;color:#f0e6d6}
 @media(max-width:760px){.char-detail-a{grid-template-columns:1fr;gap:1rem}.char-a-left .char-avatar-figure img,.char-a-left .char-avatar-empty{height:320px}.char-a-right h3{font-size:1.4rem}.char-pn{margin-right:2.4rem!important}.char-dossier-watermark{width:170px;height:170px}}
+
+/* 2026-12-13 登場角色：龍/由希卡圖至少與旁邊卡同高；詳情主圖約3:2欄寬比、高度到介紹結束、切換鈕跟圖走、避免scrollbar */
+.wiki-route.is-main .wiki-mini-card.is-hero.span-2,.wiki-route.is-main .wiki-mini-card.is-hero.span-3{align-items:stretch!important}
+.wiki-route.is-main .wiki-mini-card.is-hero.span-2>img:not(.wiki-badge),.wiki-route.is-main .wiki-mini-card.is-hero.span-3>img:not(.wiki-badge){height:100%!important;min-height:100%!important;align-self:stretch!important;object-fit:cover!important;object-position:50% 8%!important}
+.char-detail-a{grid-template-columns:minmax(230px,3fr) minmax(0,7fr);align-items:start}
+.char-a-left .char-avatar-carousel{position:relative;display:block}
+.char-a-left .char-avatar-nav{position:absolute;top:42%;z-index:3;background:color-mix(in srgb,var(--surface,#faf8f4) 82%,transparent);backdrop-filter:blur(2px)}
+.char-a-left .char-avatar-nav[data-avatar-prev]{left:.45rem}
+.char-a-left .char-avatar-nav[data-avatar-next]{right:.45rem}
+.char-a-left .char-avatar-figure img,.char-a-left .char-avatar-empty{width:100%;height:min(340px,46vh)!important;object-fit:cover;object-position:50% 8%}
+.char-a-left .char-avatar-figure figcaption{margin-top:.35rem;font-size:.88rem}
+.char-a-left .char-avatar-dots{margin-top:.25rem}
+.char-a-left .char-card-hint{margin-top:.25rem}
+.wiki-lightbox-panel{inset:3vh 50% auto auto;max-height:94vh}
+@media(max-width:760px){.char-detail-a{grid-template-columns:1fr}.char-a-left .char-avatar-figure img,.char-a-left .char-avatar-empty{height:min(300px,42vh)!important}.wiki-route.is-main .wiki-mini-card.is-hero.span-2>img:not(.wiki-badge){min-height:260px!important}}
 </style>
 </head>
 <body class="wiki-page">
@@ -445,14 +460,14 @@ details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:
 </div>
 <div class="wiki-actions">
 <a class="wiki-btn is-primary" href="../../shelf/">從 Vol.01 開始讀 →</a>
-<a class="wiki-btn" href="#characters">人物卡</a>
+<a class="wiki-btn" href="#characters">登場角色</a>
 <a class="wiki-btn" href="#world">五界世界觀</a>
 <a class="wiki-btn" href="../../shelf/?tab=relations&amp;series=bluemoon">人物關係圖</a>
 </div>
 </div>
 </section>
 
-<nav class="wiki-nav"><span class="wiki-world-switch" aria-label="快速切換世界"><a class="wiki-world is-current" style="--wc:#2c4c70" href="../bluemoon/" aria-current="page" title="藍月 WIKI"><span class="wiki-world-ic" aria-hidden="true">☾</span><span class="wiki-world-name">藍月</span></a><a class="wiki-world" style="--wc:#2f5d5a" href="../nandu/" title="南都 WIKI"><span class="wiki-world-ic" aria-hidden="true">♜</span><span class="wiki-world-name">南都</span></a><a class="wiki-world" style="--wc:#8a4a5a" href="../requiem/" title="安息者 WIKI"><span class="wiki-world-ic" aria-hidden="true">♪</span><span class="wiki-world-name">安息者</span></a></span><span class="wiki-nav-sep" aria-hidden="true"></span><span class="wiki-nav-title"><svg class="wiki-mini-logo" viewBox="0 0 72 40" role="img" aria-label="藍月迷你系列 LOGO"><rect x="1" y="1" width="70" height="38" rx="9" fill="#2c4c70"/><rect x="4" y="4" width="64" height="32" rx="7" fill="none" stroke="#e8c87a" stroke-width="1.2" opacity=".75"/><circle cx="15" cy="20" r="9" fill="#e8c87a"/><circle cx="19" cy="17" r="7.5" fill="#2c4c70"/><text x="47" y="27" text-anchor="middle" font-family="'Noto Serif TC',serif" font-size="17" font-weight="700" letter-spacing="2" fill="#fff8ea">藍月</text></svg>藍月傳說 WIKI</span><span class="wiki-nav-sep" aria-hidden="true"></span><a href="#wiki-parts">故事</a><a href="#wiki-world">世界觀</a><a href="#wiki-characters">人物卡</a><a href="../../gallery/?series=bluemoon&type=封面">封面意象</a><a href="../../gallery/?series=bluemoon">美術館</a><a href="#wiki-more">更多</a></nav>
+<nav class="wiki-nav"><span class="wiki-world-switch" aria-label="快速切換世界"><a class="wiki-world is-current" style="--wc:#2c4c70" href="../bluemoon/" aria-current="page" title="藍月 WIKI"><span class="wiki-world-ic" aria-hidden="true">☾</span><span class="wiki-world-name">藍月</span></a><a class="wiki-world" style="--wc:#2f5d5a" href="../nandu/" title="南都 WIKI"><span class="wiki-world-ic" aria-hidden="true">♜</span><span class="wiki-world-name">南都</span></a><a class="wiki-world" style="--wc:#8a4a5a" href="../requiem/" title="安息者 WIKI"><span class="wiki-world-ic" aria-hidden="true">♪</span><span class="wiki-world-name">安息者</span></a></span><span class="wiki-nav-sep" aria-hidden="true"></span><span class="wiki-nav-title"><svg class="wiki-mini-logo" viewBox="0 0 72 40" role="img" aria-label="藍月迷你系列 LOGO"><rect x="1" y="1" width="70" height="38" rx="9" fill="#2c4c70"/><rect x="4" y="4" width="64" height="32" rx="7" fill="none" stroke="#e8c87a" stroke-width="1.2" opacity=".75"/><circle cx="15" cy="20" r="9" fill="#e8c87a"/><circle cx="19" cy="17" r="7.5" fill="#2c4c70"/><text x="47" y="27" text-anchor="middle" font-family="'Noto Serif TC',serif" font-size="17" font-weight="700" letter-spacing="2" fill="#fff8ea">藍月</text></svg>藍月傳說 WIKI</span><span class="wiki-nav-sep" aria-hidden="true"></span><a href="#wiki-parts">故事</a><a href="#wiki-world">世界觀</a><a href="#wiki-characters">登場角色</a><a href="../../gallery/?series=bluemoon&type=封面">封面意象</a><a href="../../gallery/?series=bluemoon">美術館</a><a href="#wiki-more">更多</a></nav>
 <section class="wiki-section" aria-labelledby="wiki-parts">
 <div class="wiki-section-head">
 <span class="wiki-k">Story</span>
@@ -488,7 +503,7 @@ details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:
 <section class="wiki-section" id="characters" aria-labelledby="wiki-characters">
 <div class="wiki-section-head">
 <span class="wiki-k">Characters</span>
-<h2 id="wiki-characters">人物卡</h2>
+<h2 id="wiki-characters">登場角色</h2>
 
 </div>
 <div class="wiki-char-grid" id="wiki-char-grid"></div>
