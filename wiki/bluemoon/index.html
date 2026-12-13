@@ -316,6 +316,23 @@ details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:
   .wiki-route.is-main .wiki-mini-card.is-hero{grid-template-columns:1fr}
   .wiki-route.is-main .wiki-mini-card.is-hero img{max-width:280px;justify-self:center}
 }
+
+/* 2026-12-13 人物重排：一列四格，亞德3格/龍2格，主角顯示介紹、其他只顯示稱號，勢力圖騰在姓名前 */
+.wiki-route.is-main .wiki-card-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:.9rem}
+.wiki-mini-card.span-3{grid-column:span 3}
+.wiki-mini-card.span-2{grid-column:span 2}
+.wiki-route.is-main .wiki-mini-card.is-hero{grid-column:auto}
+.wiki-route.is-main .wiki-mini-card.is-hero.span-3{grid-column:span 3;grid-template-columns:240px minmax(0,1fr)}
+.wiki-route.is-main .wiki-mini-card.is-hero.span-2{grid-column:span 2;grid-template-columns:180px minmax(0,1fr)}
+.wiki-route.is-main .wiki-mini-card.is-hero:not(.span-3):not(.span-2){grid-template-columns:1fr}
+.wiki-route.is-main .wiki-mini-card.is-hero:not(.span-3):not(.span-2) img{aspect-ratio:3/4;max-height:238px}
+.wiki-badge{display:inline-block!important;width:1.35em!important;height:1.35em!important;min-height:0!important;border-radius:50%!important;vertical-align:-.28em;margin-right:.35em;object-fit:cover}
+.wiki-mini-card{background:linear-gradient(160deg,var(--surface,#faf8f4),color-mix(in srgb,var(--route-c,#2c4c70) 7%,var(--surface,#faf8f4)))!important}
+:root[data-theme="dark"] .wiki-mini-card{background:linear-gradient(160deg,#24344a,color-mix(in srgb,var(--route-c,#2c4c70) 32%,#141e2c))!important;color:#eef2f8;border-color:color-mix(in srgb,var(--route-c,#2c4c70) 55%,#3a5578)!important;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+:root[data-theme="dark"] .wiki-route-head{background:linear-gradient(90deg,color-mix(in srgb,var(--route-c,#2c4c70) 38%,#141e2c),#141e2c)}
+:root[data-theme="dark"] .wiki-mini-text{background:none}
+@media(max-width:900px){.wiki-route.is-main .wiki-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.wiki-mini-card.span-3,.wiki-route.is-main .wiki-mini-card.is-hero.span-3{grid-column:span 2}.wiki-route.is-main .wiki-mini-card.is-hero.span-2{grid-column:span 2}}
+@media(max-width:480px){.wiki-route.is-main .wiki-mini-card.is-hero.span-3,.wiki-route.is-main .wiki-mini-card.is-hero.span-2{grid-template-columns:1fr}.wiki-route.is-main .wiki-mini-card.is-hero img{max-width:240px;justify-self:center}}
 </style>
 </head>
 <body class="wiki-page">
@@ -526,18 +543,19 @@ function card(c, route) {
     : '<span class="wiki-mini-emblem" aria-hidden="true">' + esc(c.emblem) + '</span>';
   var lead = c.name === route.lead;
   var hero = ['亞德','龍','由希'].indexOf(c.name) >= 0;
+  var badge = (typeof CHAR_BADGE !== 'undefined' && CHAR_BADGE[c.name]) ? '<img class="wiki-badge" src="assets/badges/' + CHAR_BADGE[c.name] + '.webp" alt="" title="' + esc(BADGE_NAMES[CHAR_BADGE[c.name]] || '') + '">' : '';
+  var spanCls = c.name === '亞德' ? ' span-3' : (c.name === '龍' ? ' span-2' : '');
   if (hero) {
     var info = CHAR_INFO[c.name] || {};
-    return '<button class="wiki-mini-card is-hero" type="button" data-char="' + esc(c.name) + '" style="--route-c:' + route.color + '" aria-expanded="false">' +
-      avatar + '<span class="wiki-mini-text"><strong>' + esc(info.full || c.name) + (lead ? '<span class="wiki-lead-badge">★ 重要角色</span>' : '') + '</strong>' +
+    return '<button class="wiki-mini-card is-hero' + spanCls + '" type="button" data-char="' + esc(c.name) + '" style="--route-c:' + route.color + '" aria-expanded="false">' +
+      avatar + '<span class="wiki-mini-text"><strong>' + badge + esc(info.full || c.name) + (lead ? '<span class="wiki-lead-badge">★ 重要角色</span>' : '') + '</strong>' +
       (info.en ? '<span class="wiki-mini-en">' + esc(info.en) + '</span>' : '') +
       '<small>' + esc(CHAR_TITLES[c.name] || c.role) + '</small>' +
-      (c.faction ? '<span class="wiki-mini-faction">' + esc(c.faction) + '</span>' : '') +
-      ((info.intro || c.intro) ? '<span class="wiki-mini-intro">' + esc(info.intro || c.intro) + '</span>' : '') +
+        ((info.intro || c.intro) ? '<span class="wiki-mini-intro">' + esc(info.intro || c.intro) + '</span>' : '') +
       '<span class="wiki-mini-hint">翻面看設定 ☾</span></span></button>';
   }
   return '<button class="wiki-mini-card" type="button" data-char="' + esc(c.name) + '" style="--route-c:' + route.color + '" aria-expanded="false">' +
-    avatar + '<strong>' + esc((CHAR_INFO[c.name] || {}).full || c.name) + (lead ? '<span class="wiki-lead-badge">★ 重要角色</span>' : '') + '</strong>' +
+    avatar + '<strong>' + badge + esc((CHAR_INFO[c.name] || {}).full || c.name) + (lead ? '<span class="wiki-lead-badge">★ 重要角色</span>' : '') + '</strong>' +
     ((CHAR_INFO[c.name] || {}).en ? '<span class="wiki-mini-en">' + esc(CHAR_INFO[c.name].en) + '</span>' : '') +
     '<small>' + esc(CHAR_TITLES[c.name] || c.role) + '</small>' + '</button>';
 }
@@ -744,7 +762,7 @@ var byName = {};
 WIKI_CHARACTERS.forEach(function (c) { byName[c.name] = c; });
 grid.classList.remove('wiki-char-grid');
 grid.innerHTML = routes.map(function (route) {
-  return '<section class="wiki-route is-' + route.id + ' ' + (['adel','long','youxi'].indexOf(route.id)>=0?'is-main':'is-support') + '" style="--route-c:' + route.color + '" aria-label="' + esc(route.title) + '">' +
+  return '<section class="wiki-route is-' + route.id + ' ' + (['adel','long'].indexOf(route.id)>=0?'is-main':'is-support') + '" style="--route-c:' + route.color + '" aria-label="' + esc(route.title) + '">' +
     '<div class="wiki-route-head"><h3>' + esc(route.title) + '</h3><span>' + esc(route.desc) + '</span></div>' +
     '<div class="wiki-card-grid">' +
     route.members.map(function (name) { return byName[name] ? card(byName[name], route) : ''; }).join('') +
