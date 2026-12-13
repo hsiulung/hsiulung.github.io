@@ -343,6 +343,40 @@ details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:
 .wiki-mini-card strong{word-break:keep-all;overflow-wrap:anywhere}
 .wiki-route.is-main .wiki-mini-card:not(.is-hero) strong{font-size:1.02rem;line-height:1.35}
 @media(max-width:480px){.wiki-pennant{right:12px;width:58px;padding-bottom:15px}.wiki-route.is-main .wiki-mini-card.is-hero .wiki-mini-text{padding-right:5rem}}
+/* 人物詳情卷宗版：頂部上一位/下一位膠囊、左主圖右介紹、階段底線頁籤、圖騰浮水印、深色漸層底 */
+.wiki-lightbox-panel{background:linear-gradient(155deg,#fdfaf2 0%,#f6efdd 58%,#eee2c8 100%);border:1px solid #d6c9a8;border-top:6px solid #243b5a;border-radius:16px;padding:1.15rem 1.3rem 1.3rem}
+:root[data-theme="dark"] .wiki-lightbox-panel{background:linear-gradient(155deg,#263650 0%,#16222f 55%,#1d1712 100%);border-color:#46597a;border-top-color:#c6a87c;color:#f0e6d6;box-shadow:0 30px 80px rgba(0,0,0,.65)}
+.wiki-lightbox-close{background:linear-gradient(160deg,#33587f,#243b5a);color:#f6e7c3;border-color:#c6a87c}
+.wiki-detail{display:flex;flex-direction:column;padding-left:0!important;padding-right:0!important}
+.char-pn{order:-1;position:static!important;transform:none!important;margin:0 2.6rem 1rem 0!important;padding:0!important}
+.char-pn::after{display:none!important}
+.char-pn .pn-card{flex-direction:row!important;width:auto!important;gap:.55rem;padding:.32rem .85rem .32rem .4rem;border:1px solid #d6c9a8!important;border-radius:999px!important;background:linear-gradient(160deg,#fffdf8,#f1e8d2)!important;color:#243b5a!important;box-shadow:0 3px 10px rgba(36,59,90,.14)!important;font-size:.8rem}
+.char-pn .pn-card:last-child{padding:.32rem .4rem .32rem .85rem}
+.char-pn .pn-card img{width:28px!important;height:28px!important;border-radius:50%;object-fit:cover;object-position:50% 12%}
+.char-pn .pn-card span{line-height:1.25;text-align:left}
+.char-pn .pn-card:last-child span{text-align:right}
+:root[data-theme="dark"] .char-pn .pn-card{background:linear-gradient(160deg,#2c405e,#1a2839)!important;border-color:#5a6f8f!important;color:#f0e6d6!important}
+.char-detail-a{position:relative;grid-template-columns:300px minmax(0,1fr);gap:1.7rem}
+.char-dossier-watermark{position:absolute;right:-.4rem;bottom:-.6rem;width:250px;height:250px;object-fit:cover;border-radius:50%;opacity:.08;pointer-events:none}
+.char-a-left,.char-a-right{position:relative;z-index:1}
+.char-a-left .char-avatar-figure img,.char-a-left .char-avatar-empty{height:420px;border-radius:12px;border:1px solid #d6c9a8;box-shadow:0 14px 34px rgba(36,59,90,.22)}
+:root[data-theme="dark"] .char-a-left .char-avatar-figure img{border-color:#5a6f8f;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.char-a-right h3{font-family:var(--font-serif);font-size:1.65rem;line-height:1.25;margin:.15rem 0 .1rem}
+.char-a-right h3 img.wiki-badge{width:1.05em!important;height:1.05em!important;border-radius:50%;vertical-align:-.16em;margin-right:.35em;object-fit:cover}
+.char-a-right .wiki-char-en{display:inline-block;margin:.1rem 0 .35rem}
+.char-stage-switch{flex-wrap:wrap;gap:.4rem 1.15rem;margin:.45rem 0 .8rem;border-bottom:1px solid #ddd2b8}
+.char-stage-switch button{font-size:.92rem;padding-bottom:.45rem!important;color:inherit;opacity:.72}
+.char-stage-switch button.on{opacity:1;color:var(--route-c,#243b5a);border-bottom:3px solid var(--route-c,#243b5a)!important}
+:root[data-theme="dark"] .char-stage-switch{border-bottom-color:#46597a}
+:root[data-theme="dark"] .char-stage-switch button.on{color:#e8c87a;border-bottom-color:#e8c87a!important}
+.char-a-right .wiki-char-role{font-size:.95rem;color:var(--route-c,#243b5a)}
+:root[data-theme="dark"] .char-a-right .wiki-char-role{color:#a9c6e8}
+.char-a-right .wiki-char-intro{font-size:.94rem;line-height:1.85}
+:root[data-theme="dark"] .char-a-right .wiki-char-intro{color:#e6dcc8}
+.char-a-right .char-setting-row{border-top:1px solid #ddd2b8;padding-top:.85rem;margin-top:1rem}
+:root[data-theme="dark"] .char-a-right .char-setting-row{border-top-color:#46597a}
+:root[data-theme="dark"] .char-setting-thumb{background:linear-gradient(160deg,#2c405e,#1a2839);border-color:#5a6f8f;color:#f0e6d6}
+@media(max-width:760px){.char-detail-a{grid-template-columns:1fr;gap:1rem}.char-a-left .char-avatar-figure img,.char-a-left .char-avatar-empty{height:320px}.char-a-right h3{font-size:1.4rem}.char-pn{margin-right:2.4rem!important}.char-dossier-watermark{width:170px;height:170px}}
 </style>
 </head>
 <body class="wiki-page">
@@ -689,7 +723,9 @@ function detailHtml(c, route) {
   var model=charDetailModel(c, route), st=model.stages[model.start], first=st.main||['圖待補',''];
   var dots=model.stages.length<2?'':model.stages.map(function(s,i){return '<button type="button" class="char-avatar-dot'+(i===model.start?' on':'')+'" data-avatar-dot="'+i+'" aria-label="切換到'+esc(s.name)+'"></button>';}).join('');
   var rows=model.stages.map(function(s,i){return settingRowHtml(s, model.isMain, i, i===model.start, c, 'bluemoon');}).join('');
-  return '<div class="char-detail-a" data-char-stage data-avatar-idx="'+model.start+'" data-card-mode="0" data-detail-model="' + esc(JSON.stringify(model)) + '">' +
+  var dbadge=(typeof CHAR_BADGE!=='undefined'&&CHAR_BADGE[c.name])?'<img class="wiki-badge" src="assets/badges/'+CHAR_BADGE[c.name]+'.webp" alt="" title="'+esc(BADGE_NAMES[CHAR_BADGE[c.name]]||'')+'">':'';
+  var watermark=dbadge?'<img class="char-dossier-watermark" src="assets/badges/'+CHAR_BADGE[c.name]+'.webp" alt="" aria-hidden="true">':'';
+  return '<div class="char-detail-a" data-char-stage data-avatar-idx="'+model.start+'" data-card-mode="0" data-detail-model="' + esc(JSON.stringify(model)) + '">' + watermark +
     '<div class="char-a-left"><div class="char-avatar-carousel">' +
     '<button type="button" class="char-avatar-nav" data-avatar-prev aria-label="上一階段半身圖"' + (model.stages.length<2?' disabled':'') + '>‹</button>' +
     '<figure class="char-avatar-figure">' + (first[1] ? '<img data-avatar-img'+(st.card?' data-main-toggle title="點圖切換卡面"':'')+' src="'+esc(first[1])+'" alt="'+esc(c.name+' '+first[0])+'" loading="lazy">' : '<span class="char-avatar-empty">圖待補</span>') +
@@ -699,10 +735,10 @@ function detailHtml(c, route) {
     '</figure>' +
     '<button type="button" class="char-avatar-nav" data-avatar-next aria-label="下一階段半身圖"' + (model.stages.length<2?' disabled':'') + '>›</button>' +
     '</div></div>' +
-    '<div class="char-a-right"><h3>' + esc((CHAR_INFO[c.name] || {}).full || c.name) + '</h3>' +
+    '<div class="char-a-right"><h3>' + dbadge + esc((CHAR_INFO[c.name] || {}).full || c.name) + '</h3>' +
     ((CHAR_INFO[c.name] || {}).en ? '<p class="wiki-char-en">' + esc(CHAR_INFO[c.name].en) + '</p>' : '') + stagePills(model) +
     '<div data-pane="intro"><p class="wiki-char-role">' + esc(CHAR_TITLES[c.name] || c.role) + '</p>' +
-    '<p class="wiki-char-faction">' + esc(c.faction) + '</p><p class="wiki-char-intro">' + esc((CHAR_INFO[c.name] || {}).intro || c.intro) + '</p>'+'</div>' +
+    '<p class="wiki-char-intro">' + esc((CHAR_INFO[c.name] || {}).intro || c.intro) + '</p>'+'</div>' +
     '<div data-pane="works"'+(model.stages.length>1?'':' data-works-inline')+' hidden></div>'+rows+'</div></div>';
 }
 function detailModelOf(detail){
