@@ -1704,3 +1704,88 @@ a.stage-wiki-entry:hover .stage-wiki-entry-btn,a.stage-wiki-entry:focus-visible 
 .book-spine.is-sub{margin-left:2px;box-shadow:inset 3px 0 0 rgba(255,240,210,.55),2px 4px 10px rgba(36,32,28,.28)}
 .book-spine.has-series.has-no .sp-title,.book-spine.has-no .sp-title{max-height:58%}
 .mini-shelf .book-spine .sp-no{font-size:.56rem;padding:1px 2px}
+
+/* ===== 書脊精裝化與「第幾部」取代 BG/BL/GL ===== */
+.book-spine {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px;
+  padding: 8px 3px 7px;
+  box-sizing: border-box;
+  background-image:
+    linear-gradient(90deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,0) 22%, rgba(0,0,0,.32) 100%),
+    linear-gradient(180deg, rgba(232,200,150,.18), transparent 14%, transparent 86%, rgba(0,0,0,.22));
+  box-shadow:
+    inset 0 1px 0 rgba(240,214,160,.45),
+    2px 4px 10px rgba(0,0,0,.24);
+}
+
+.book-spine[data-part="1"] { filter: hue-rotate(0deg) saturate(1.02); }
+.book-spine[data-part="2"] { filter: hue-rotate(-6deg) saturate(1.05); }
+.book-spine[data-part="3"] { filter: hue-rotate(6deg) brightness(.98); }
+.book-spine[data-part="4"] { filter: hue-rotate(14deg) brightness(.96); }
+.book-spine[data-part="5"] { filter: hue-rotate(-14deg) brightness(.9); }
+
+.book-spine .sp-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  flex: 0 0 auto;
+}
+
+.book-spine .sp-no {
+  writing-mode: horizontal-tb;
+  text-orientation: mixed;
+  font-family: var(--font-mono);
+  font-size: .62rem;
+  font-weight: 700;
+  line-height: 1.1;
+  padding: 2px 4px;
+  border-radius: 3px;
+}
+
+.book-spine .sp-title {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: .12em;
+}
+
+.book-spine .sp-orients {
+  display: none;
+}
+
+.book-spine .sp-foot {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  flex: 0 0 auto;
+  padding-top: 3px;
+  border-top: 1px solid rgba(232,200,150,.35);
+}
+
+.book-spine .sp-part {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  font-family: var(--font-serif);
+  font-size: .58rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  line-height: 1.05;
+  color: rgba(252,248,239,.92);
+  white-space: nowrap;
+}
+
+.book-spine.kind-pre .sp-part,
+.book-spine.kind-side .sp-part {
+  color: rgba(36,29,22,.85);
+}

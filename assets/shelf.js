@@ -165,10 +165,7 @@
     var h = 238 + (hashNum(b.id) % 5) * 7;
     if (showSeries && hasNo && h < 248) h = 248;
     var cls = ['book', 'book-spine'];
-    /* 書脊依類型分色（系列色為基底）：本傳維持系列色，前傳淺、外傳暖、後傳深、番外灰、特典灰金；
-       編號牌帶類型前綴者（如前傳00）以編號牌為準，與書脊上看到的標示一致 */
-    var kindKey = b.kind;
-    var kindCls = { '前傳': 'kind-pre', '外傳': 'kind-side', '後傳': 'kind-after', '番外': 'kind-extra', '特典': 'kind-special' }[kindKey];
+    var kindCls = { '前傳': 'kind-pre', '外傳': 'kind-side', '後傳': 'kind-after', '番外': 'kind-extra', '特典': 'kind-special' }[b.kind];
     if (kindCls) cls.push(kindCls);
     if (extraClass) cls.push(extraClass);
     if (showSeries) cls.push('has-series');
@@ -176,14 +173,16 @@
     if (hasNo) cls.push('has-no');
     if (isSubNo(b.volNo)) { cls.push('is-sub'); w = Math.max(34, w - 4); }
     if (b.planned) cls.push('is-planned');
+    var partMatch = String(b.stage || '').match(/第[一二三四五六七八九十]+部/);
+    var partLabel = partMatch ? partMatch[0] : '';
+    var partNumMap = { '一': '1', '二': '2', '三': '3', '四': '4', '五': '5' };
+    var partNum = partMatch ? (partNumMap[partMatch[0].slice(1, -1)] || '') : '';
 
     var bottomBadge = b.planned
       ? '<span class="sp-mark sp-planned">預計</span>'
-      : (b.orients.length
-        ? '<span class="sp-orients">' + b.orients.map(function (o) {
-            return '<span class="sp-mark sp-o-' + esc(o) + '">' + esc(o) + '</span>';
-          }).join('') + '</span>'
-        : '');
+      : (partLabel
+          ? '<span class="sp-part">' + esc(partLabel) + '</span>'
+          : '');
 
     var noText = hasNo ? (b.volNo + ' ') : '';
     var tip = (showSeries ? ('《' + b.series.title + '》') : '') +
@@ -191,27 +190,20 @@
       (b.r18 ? '・🔞' : '') + (b.recommended ? '・推薦' : '');
 
     var seriesTag = showSeries
-      ? '<span class="sp-series">' + esc(SERIES_SHORT[b.series.id] || b.series.title.slice(0, 2)) + '</span>'
+      ? '<span class="sp-series">' + esc(SERIES_SHORT[b.series.id] || '📖') + '</span>'
       : '';
-    var noBadge = hasNo
-      ? '<span class="sp-no">' + formatSpineNo(b.volNo) + '</span>'
+    var noTag = hasNo
+      ? '<span class="sp-no' + (isSubNo(b.volNo) ? ' is-sub-no' : '') + '">' + formatSpineNo(b.volNo) + '</span>'
       : '';
-    /* 精簡書脊：圖示＋編號＋直排書名，不再疊類型字（類型由書牆分段標籤與書脊色區分） */
-    cls.push('no-kind');
 
-    return '<button class="' + cls.join(' ') + '" type="button" data-book="' + esc(b.id) + '" ' +
-      'style="--c:' + esc(b.series.color) + ';--w:' + w + 'px;--h:' + h + 'px" ' +
-      'aria-label="' + esc('《' + b.series.title + '》' + b.title + '，' + (b.planned ? '規劃中' : S.wordLabel(b.words))) + '">' +
-      (b.recommended ? '<span class="sp-solo" title="作者推薦">推</span>' : '') +
-      seriesTag +
-      noBadge +
+    return '<button type="button" class="' + cls.join(' ') + '" ' +
+      'data-book="' + esc(b.id) + '" ' +
+      (partNum ? 'data-part="' + esc(partNum) + '" ' : '') +
+      'style="--c:' + esc(b.series.color) + ';width:' + w + 'px;height:' + h + 'px;" ' +
+      'title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' +
+      '<span class="sp-top">' + seriesTag + noTag + '</span>' +
       '<span class="sp-title">' + esc(shortTitle(b.title)) + '</span>' +
-      '<span class="sp-foot">' +
-        (b.r18 ? '<span class="sp-mark sp-r18" title="R18 成人向">🔞</span>' : '') +
-        '<span class="sp-band"></span>' +
-        bottomBadge +
-      '</span>' +
-      '<span class="book-tip">' + esc(tip) + '</span>' +
+      (bottomBadge ? '<span class="sp-foot">' + bottomBadge + '</span>' : '') +
       '</button>';
   }
 
