@@ -1789,3 +1789,91 @@ a.stage-wiki-entry:hover .stage-wiki-entry-btn,a.stage-wiki-entry:focus-visible 
 .book-spine.kind-side .sp-part {
   color: rgba(36,29,22,.85);
 }
+/* ===== 2026-12-13 精裝書脊（方案二：竹節線＋燙金框，Gemini code 套用） =====
+   結構：.spine-bands-top / .spine-inner（徽記・編號・直排書名・第幾部）/ .spine-bands-bottom
+   Grid 鎖定水平對齊：書名字數不同，徽記／編號／底部第幾部仍同高。 */
+.book-spine.hardcover{
+  position:relative;padding:6px 4px;gap:0;justify-content:space-between;
+  border-radius:4px 4px 2px 2px;color:#f3e6c8;
+  border-top:2px solid #d8b878;border-bottom:2px solid #9d7f46;
+  background:
+    linear-gradient(90deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.04) 18%,rgba(0,0,0,0) 50%,rgba(0,0,0,.38) 100%),
+    var(--spine-bg,var(--spine-c,var(--c,#1e3552)));
+  box-shadow:inset 0 2px 0 rgba(235,203,139,.55),inset 1px 0 2px rgba(255,255,255,.18),2px 0 8px rgba(0,0,0,.45);
+  transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s ease,opacity .3s;
+}
+.book-spine.hardcover:hover{transform:translateY(-10px);box-shadow:inset 0 2px 0 rgba(245,217,158,.85),0 12px 20px rgba(0,0,0,.55);z-index:2;color:#fff}
+.book-spine.hardcover.is-planned{
+  background:
+    repeating-linear-gradient(-45deg,rgba(255,255,255,.07) 0 5px,rgba(0,0,0,.07) 5px 10px),
+    linear-gradient(90deg,rgba(255,255,255,.14) 0%,rgba(0,0,0,0) 50%,rgba(0,0,0,.38) 100%),
+    var(--spine-bg,var(--spine-c,var(--c,#1e3552)));
+}
+/* 藍月五部曲皮革微色差（data-part 1–5） */
+.book-spine.hardcover[data-series="bluemoon"][data-part="1"]{--spine-bg:#213b5c;filter:none}
+.book-spine.hardcover[data-series="bluemoon"][data-part="2"]{--spine-bg:#1b3854;filter:none}
+.book-spine.hardcover[data-series="bluemoon"][data-part="3"]{--spine-bg:#1f334d;filter:none}
+.book-spine.hardcover[data-series="bluemoon"][data-part="4"]{--spine-bg:#24304a;filter:none}
+.book-spine.hardcover[data-series="bluemoon"][data-part="5"]{--spine-bg:#162438;filter:none}
+/* 上下竹節凸筋 */
+.book-spine.hardcover .spine-bands-top,.book-spine.hardcover .spine-bands-bottom{
+  display:block;height:6px;width:100%;flex:0 0 auto;box-sizing:border-box;
+  border-top:1px solid rgba(226,192,125,.45);border-bottom:1px solid rgba(226,192,125,.45);
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(0,0,0,.22));
+}
+/* 燙金內框＋固定格線 */
+.book-spine.hardcover .spine-inner{
+  flex:1 1 auto;min-height:0;width:100%;margin:4px 1px;padding:8px 2px;box-sizing:border-box;
+  border-left:1px solid rgba(226,192,125,.35);border-right:1px solid rgba(226,192,125,.35);
+  display:grid;grid-template-rows:22px 28px 1fr 48px;align-items:center;justify-items:center;
+}
+.book-spine.hardcover .spine-emblem{
+  font-size:14px;line-height:1;color:#e6c687;background:transparent;padding:0;margin:0;
+  text-shadow:0 1px 2px rgba(0,0,0,.5);white-space:nowrap;
+}
+.book-spine.hardcover .spine-vol{
+  font-family:"Cinzel","Noto Serif TC",Georgia,serif;font-size:11px;font-weight:700;letter-spacing:.06em;
+  color:#e6c687;border:1px solid rgba(230,198,135,.55);background:rgba(10,18,30,.35);
+  padding:2px 5px;border-radius:2px;line-height:1;margin:0;white-space:nowrap;
+}
+.book-spine.hardcover .spine-vol.is-empty{visibility:hidden}
+.book-spine.hardcover .spine-title{
+  margin:0;align-self:start;padding-top:10px;max-height:100%;overflow:hidden;
+  writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;
+  font-family:"Noto Serif TC","Songti TC",serif;font-size:14.5px;font-weight:600;
+  letter-spacing:.2em;line-height:1.1;color:#f7eed9;text-shadow:0 1px 2px rgba(0,0,0,.6);
+}
+.book-spine.hardcover .spine-footer{
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;
+  width:100%;margin:0;padding:0;border-top:0;
+}
+.book-spine.hardcover .spine-divider{
+  display:block;width:22px;height:1px;flex:0 0 auto;
+  background:linear-gradient(90deg,transparent,rgba(230,198,135,.75),transparent);
+}
+.book-spine.hardcover .spine-part{
+  writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;
+  font-family:"Noto Serif TC",serif;font-size:10px;font-weight:500;letter-spacing:.14em;
+  line-height:1.05;color:#d9b979;opacity:.92;
+}
+/* 淺色書脊（前傳／外傳）燙金改深金，保對比 */
+.book-spine.hardcover.kind-pre .spine-emblem,.book-spine.hardcover.kind-side .spine-emblem,
+.book-spine.hardcover.kind-pre .spine-part,.book-spine.hardcover.kind-side .spine-part{color:#7a5c1e;text-shadow:none}
+.book-spine.hardcover.kind-pre .spine-vol,.book-spine.hardcover.kind-side .spine-vol{color:#5c4514;background:rgba(255,248,230,.45);border-color:rgba(122,92,30,.55)}
+.book-spine.hardcover.kind-pre .spine-title,.book-spine.hardcover.kind-side .spine-title{color:#241d16;text-shadow:none}
+.book-spine.hardcover.kind-pre .spine-inner,.book-spine.hardcover.kind-side .spine-inner{border-color:rgba(122,92,30,.4)}
+.book-spine.hardcover.kind-pre .spine-bands-top,.book-spine.hardcover.kind-side .spine-bands-top,
+.book-spine.hardcover.kind-pre .spine-bands-bottom,.book-spine.hardcover.kind-side .spine-bands-bottom{border-color:rgba(122,92,30,.45)}
+/* 窄書脊（書牆 flex 收縮時）字級微縮，格線不變 */
+.wall-spine.hardcover .spine-title{font-size:13px;letter-spacing:.16em}
+.wall-spine.hardcover .spine-vol{font-size:10px;padding:2px 3px}
+/* 首頁小書架／mini 書架：等比縮小格線 */
+.study-shelf .book-spine.hardcover .spine-inner,.mini-shelf .book-spine.hardcover .spine-inner{
+  grid-template-rows:18px 22px 1fr 34px;padding:5px 1px;margin:3px 0;
+}
+.study-shelf .book-spine.hardcover .spine-emblem,.mini-shelf .book-spine.hardcover .spine-emblem{font-size:12px}
+.study-shelf .book-spine.hardcover .spine-vol,.mini-shelf .book-spine.hardcover .spine-vol{font-size:9px;padding:1px 3px}
+.study-shelf .book-spine.hardcover .spine-title,.mini-shelf .book-spine.hardcover .spine-title{font-size:11.5px;letter-spacing:.14em;padding-top:6px}
+.study-shelf .book-spine.hardcover .spine-part,.mini-shelf .book-spine.hardcover .spine-part{font-size:9px}
+.study-shelf .book-spine.hardcover .sp-mark{font-size:.5rem;padding:1px 2px}
+@media(prefers-reduced-motion:reduce){.book-spine.hardcover{transition:none}.book-spine.hardcover:hover{transform:none}}

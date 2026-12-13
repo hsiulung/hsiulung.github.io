@@ -164,7 +164,7 @@
     if (showSeries && w < 40) w = 40;
     var h = 238 + (hashNum(b.id) % 5) * 7;
     if (showSeries && hasNo && h < 248) h = 248;
-    var cls = ['book', 'book-spine'];
+    var cls = ['book', 'book-spine', 'hardcover'];
     var kindCls = { '前傳': 'kind-pre', '外傳': 'kind-side', '後傳': 'kind-after', '番外': 'kind-extra', '特典': 'kind-special' }[b.kind];
     if (kindCls) cls.push(kindCls);
     if (extraClass) cls.push(extraClass);
@@ -181,7 +181,7 @@
     var bottomBadge = b.planned
       ? '<span class="sp-mark sp-planned">預計</span>'
       : (partLabel
-          ? '<span class="sp-part">' + esc(partLabel) + '</span>'
+          ? '<span class="sp-part spine-part">' + esc(partLabel) + '</span>'
           : '');
 
     var noText = hasNo ? (b.volNo + ' ') : '';
@@ -189,21 +189,20 @@
       noText + shortTitle(b.title) + '・' + (b.planned ? '規劃中（預計撰寫）' : S.wordLabel(b.words)) +
       (b.r18 ? '・🔞' : '') + (b.recommended ? '・推薦' : '');
 
-    var seriesTag = showSeries
-      ? '<span class="sp-series">' + esc(SERIES_SHORT[b.series.id] || '📖') + '</span>'
-      : '';
-    var noTag = hasNo
-      ? '<span class="sp-no' + (isSubNo(b.volNo) ? ' is-sub-no' : '') + '">' + formatSpineNo(b.volNo) + '</span>'
-      : '';
+    var seriesTag = '<span class="sp-series spine-emblem">' + (showSeries ? esc(SERIES_SHORT[b.series.id] || '📖') : '') + '</span>';
+    var noTag = '<span class="sp-no spine-vol' + (isSubNo(b.volNo) ? ' is-sub-no' : '') + (hasNo ? '' : ' is-empty') + '">' + (hasNo ? formatSpineNo(b.volNo) : '') + '</span>';
 
     return '<button type="button" class="' + cls.join(' ') + '" ' +
-      'data-book="' + esc(b.id) + '" ' +
+      'data-book="' + esc(b.id) + '" data-series="' + esc(b.series.id) + '" ' +
       (partNum ? 'data-part="' + esc(partNum) + '" ' : '') +
       'style="--c:' + esc(b.series.color) + ';width:' + w + 'px;height:' + h + 'px;" ' +
       'title="' + esc(tip) + '" aria-label="' + esc(tip) + '">' +
-      '<span class="sp-top">' + seriesTag + noTag + '</span>' +
-      '<span class="sp-title">' + esc(shortTitle(b.title)) + '</span>' +
-      (bottomBadge ? '<span class="sp-foot">' + bottomBadge + '</span>' : '') +
+      '<span class="spine-bands-top" aria-hidden="true"></span>' +
+      '<span class="spine-inner">' + seriesTag + noTag +
+      '<span class="sp-title spine-title">' + esc(shortTitle(b.title)) + '</span>' +
+      '<span class="sp-foot spine-footer"><span class="sp-divider spine-divider" aria-hidden="true"></span>' + bottomBadge + '</span>' +
+      '</span>' +
+      '<span class="spine-bands-bottom" aria-hidden="true"></span>' +
       '</button>';
   }
 
