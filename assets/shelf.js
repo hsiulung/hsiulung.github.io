@@ -146,9 +146,30 @@
   }
 
   /* 書脊三段：系列圖示／01 編號／書名直排；小數編號＝同組短篇集 */
+  function displayNo(no) { return String(no || '').trim().replace(/\.0$/, ''); }
   function formatSpineNo(no) {
-    var v = String(no || '').trim();
+    var v = displayNo(no);
     return esc(/^\d+(\.\d+)?$/.test(v) ? 'Vol.' + v : v);
+  }
+  /* 作者指定：後傳 05.1《神之子的教學時間》納入 05.0《神之子與魔女》，
+     書牆不單獨顯示，子篇收進主冊詳情；其餘小數編號維持獨立。 */
+  function mergeSubBooks(series) {
+    series.forEach(function (sr) {
+      var mains = {};
+      sr.books.forEach(function (b) {
+        var m = String(b.volNo || '').match(/^(\d+)\.0$/);
+        if (m) mains[b.kind + '|' + m[1]] = b;
+      });
+      sr.books = sr.books.filter(function (b) {
+        var m = String(b.volNo || '').match(/^(\d+)\.([1-9]\d*)$/);
+        var main = (b.id === 'bluemoon-teach' && m) ? mains[b.kind + '|' + m[1]] : null;
+        if (!main) return true;
+        main._mergedSubs = (main._mergedSubs || []).concat([b]);
+        if (b.penanaToc && b.penanaToc.length) main.penanaToc = (main.penanaToc || []).concat(b.penanaToc);
+        if (b.stories && b.stories.length) main.stories = (main.stories || []).concat(b.stories.filter(function (t) { return (main.stories || []).indexOf(t) < 0; }));
+        return false;
+      });
+    });
   }
   function isSubNo(no) { return /\.\d+$/.test(String(no || '')) && !/\.0$/.test(String(no || '')); }
   function noValue(no) { var n = parseFloat(no); return isNaN(n) ? 999 : n; }
@@ -185,7 +206,7 @@
           ? '<span class="sp-part spine-part">' + esc(partLabel) + '</span>'
           : '');
 
-    var noText = hasNo ? (b.volNo + ' ') : '';
+    var noText = hasNo ? (displayNo(b.volNo) + ' ') : '';
     var tip = (showSeries ? ('《' + b.series.title + '》') : '') +
       noText + shortTitle(b.title) + '・' + (b.planned ? '規劃中（預計撰寫）' : S.wordLabel(b.words)) +
       (b.r18 ? '・🔞' : '') + (b.recommended ? '・推薦' : '');
@@ -289,7 +310,7 @@
 
     document.querySelectorAll('[data-close-shelf]').forEach(function (el) { el.textContent = '×'; el.setAttribute('aria-label', '關閉，回書架'); el.classList.add('detail-close-x'); });
     var byId = {};
-    series.forEach(function (s) { s.books.forEach(function (b) { byId[b.id] = b; }); });
+    series.forEach(function (s) { s.books.forEach(function (b) { byId[b.id] = b; (b._mergedSubs || []).forEach(function (sub) { byId[sub.id] = b; }); }); });
     var baseTitle = document.title;
     var openedInPage = false;
 
@@ -445,6 +466,13 @@
                 return '<li><a href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">' + esc(t.title) + ' <span aria-hidden="true">↗</span></a></li>';
               }).join('') + '</ol></details>'
             : '') +
+                    (b._mergedSubs && b._mergedSubs.length
+            ? '<div class="merged-subs"><h3>收納子篇</h3>' + b._mergedSubs.map(function (sub) {
+                return '<div class="merged-sub"><strong>' + esc(shortTitle(sub.title)) + '</strong>' +
+                  (sub.planned ? '<span class="chip planned">規劃中</span>' : '') +
+                  (sub.body ? '<div class="detail-text">' + S.block(sub.body) + '</div>' : '') + '</div>';
+              }).join('') + '</div>'
+            : '') +
           detailCastHtml(b) +
           '<div class="detail-nav">' +
             (prev ? '<button class="pn-card pn-prev" type="button" data-book="' + esc(prev.id) + '"><img src="' + esc(COVER_DIR + (prev.cover || s.cover)) + '" alt="" loading="lazy"><span class="pn-text"><small>← 上一冊</small><strong>' + esc(prev.title) + '</strong></span></button>' : '<span></span>') +
@@ -573,6 +601,7 @@
 
   /* ---------- 小說創作展示櫃 ---------- */
   function renderShelf(series) {
+    mergeSubBooks(series);
     /* 6 大系列精裝 SVG 書封展示 + 下方互動簡介卡 */
     var svgGrid = document.getElementById('series-svg-grid');
     var introStage = document.getElementById('series-intro-stage');
@@ -601,7 +630,7 @@
         if (b.planned) badges.push('<span class="row-badge">規劃中</span>');
         var tags = (b.tags || []).slice(0, 4).map(function (t) { return '#' + t; }).join(' ');
         return '<button class="showcase-book-row" type="button" data-book="' + esc(b.id) + '">' +
-          '<span class="row-main">' + badges.join('') + esc((b.volNo ? b.volNo + ' ' : '') + title) + '</span>' +
+          '<span class="row-main">' + badges.join('') + esc((b.volNo ? displayNo(b.volNo) + ' ' : '') + title) + '</span>' +
           (tags ? '<small>' + esc(tags) + '</small>' : '') + '</button>';
       }
       return '<div class="showcase-booklist" id="showcase-booklist">' +

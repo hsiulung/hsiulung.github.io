@@ -1957,3 +1957,14 @@ a.stage-wiki-entry:hover .stage-wiki-entry-btn,a.stage-wiki-entry:focus-visible 
 .study-shelf .book-spine.hardcover .spine-title,.mini-shelf .book-spine.hardcover .spine-title{max-height:46%!important}
 .wall-spine,.pick-spine{height:300px!important}
 .detail-hero .cover .book-spine{height:294px}
+
+/* ===== 2026-12-13 Vol 字縮小＋首頁精裝書脊書名完整顯示 ===== */
+.book-spine.hardcover .spine-vol{font-size:11px;padding-bottom:6px}
+.book-spine.hardcover .spine-inner{grid-template-rows:20px 28px 1fr 36px}
+.wall-spine.hardcover .spine-vol{font-size:10.5px}
+.study-shelf .book-spine.hardcover,.mini-shelf .book-spine.hardcover{width:max(var(--w,40px),40px)}
+.study-shelf .book-spine.hardcover .spine-inner,.mini-shelf .book-spine.hardcover .spine-inner{grid-template-rows:15px 23px 1fr 27px;padding:4px 0}
+.study-shelf .book-spine.hardcover .spine-vol,.mini-shelf .book-spine.hardcover .spine-vol{font-size:8px;padding-bottom:4px}
+.study-shelf .book-spine.hardcover .spine-title,.mini-shelf .book-spine.hardcover .spine-title{font-size:12.5px;letter-spacing:.13em;padding-top:7px;max-height:none!important;text-overflow:clip}
+.merged-subs{margin:1rem 0}.merged-subs h3{font-size:1rem;margin:.6rem 0}.merged-sub{padding:.55rem .7rem;border:1px solid rgba(216,184,120,.35);border-radius:6px;margin:.45rem 0}.merged-sub .chip{margin-left:.45rem}
+@media(max-width:700px){.wall-spine.hardcover .spine-vol{font-size:9px}}
