@@ -402,6 +402,12 @@ details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:
 .char-name-row .wiki-char-en{margin:0}
 @media(max-width:900px){.wiki-route.is-long .wiki-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:480px){.wiki-route.is-main .wiki-mini-card.is-hero.span-2{grid-template-columns:1fr}}
+
+/* 衣櫃格蓋在浮水印上：絕對定位右下，不掉到第二列左邊 */
+.char-a-right .char-setting-row{position:relative;min-height:var(--tile-size,76px);padding-right:calc(var(--tile-size,76px) + .55rem)}
+.char-a-right .char-setting-thumb.is-wardrobe{position:absolute;right:0;bottom:0;z-index:2;background:color-mix(in srgb,var(--surface,#fffdf8) 90%,transparent);backdrop-filter:blur(2px)}
+:root[data-theme="dark"] .char-a-right .char-setting-thumb.is-wardrobe{background:color-mix(in srgb,#1a2839 90%,transparent)}
+@media(max-width:760px){.char-a-right .char-setting-row{min-height:62px;padding-right:calc(62px + .55rem)}}
 </style>
 </head>
 <body class="wiki-page">
