@@ -326,7 +326,8 @@ details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:
 .wiki-route.is-main .wiki-mini-card.is-hero.span-2{grid-column:span 2;grid-template-columns:180px minmax(0,1fr)}
 .wiki-route.is-main .wiki-mini-card.is-hero:not(.span-3):not(.span-2){grid-template-columns:1fr}
 .wiki-route.is-main .wiki-mini-card.is-hero:not(.span-3):not(.span-2) img{aspect-ratio:3/4;max-height:238px}
-.wiki-badge{display:inline-block!important;width:1.35em!important;height:1.35em!important;min-height:0!important;border-radius:50%!important;vertical-align:-.28em;margin-right:.35em;object-fit:cover}
+/* 徽章小圖：權重須壓過 .wiki-mini-card img / is-hero img 的 width:100% 規則，否則徽章爆大 */
+.wiki-route.is-main .wiki-mini-card.is-hero img.wiki-badge,.wiki-route.is-main .wiki-mini-card img.wiki-badge,.wiki-route.is-support .wiki-mini-card img.wiki-badge,.wiki-mini-card img.wiki-badge{display:inline-block!important;width:1.35em!important;height:1.35em!important;min-width:0!important;min-height:0!important;max-width:1.35em!important;max-height:1.35em!important;aspect-ratio:1/1!important;border:0!important;border-radius:50%!important;background:none!important;vertical-align:-.28em;margin:0 .35em 0 0!important;object-fit:cover!important}
 .wiki-mini-card{background:linear-gradient(160deg,var(--surface,#faf8f4),color-mix(in srgb,var(--route-c,#2c4c70) 7%,var(--surface,#faf8f4)))!important}
 :root[data-theme="dark"] .wiki-mini-card{background:linear-gradient(160deg,#24344a,color-mix(in srgb,var(--route-c,#2c4c70) 32%,#141e2c))!important;color:#eef2f8;border-color:color-mix(in srgb,var(--route-c,#2c4c70) 55%,#3a5578)!important;box-shadow:0 6px 18px rgba(0,0,0,.35)}
 :root[data-theme="dark"] .wiki-route-head{background:linear-gradient(90deg,color-mix(in srgb,var(--route-c,#2c4c70) 38%,#141e2c),#141e2c)}
@@ -543,7 +544,7 @@ function card(c, route) {
     : '<span class="wiki-mini-emblem" aria-hidden="true">' + esc(c.emblem) + '</span>';
   var lead = c.name === route.lead;
   var hero = ['亞德','龍','由希'].indexOf(c.name) >= 0;
-  var badge = (typeof CHAR_BADGE !== 'undefined' && CHAR_BADGE[c.name]) ? '<img class="wiki-badge" src="assets/badges/' + CHAR_BADGE[c.name] + '.webp" alt="" title="' + esc(BADGE_NAMES[CHAR_BADGE[c.name]] || '') + '">' : '';
+  var badge = (typeof CHAR_BADGE !== 'undefined' && CHAR_BADGE[c.name]) ? '<img class="wiki-badge" width="22" height="22" style="display:inline-block!important;width:1.35em!important;height:1.35em!important;min-height:0!important;max-width:1.35em!important;max-height:1.35em!important;aspect-ratio:1/1!important;border:0!important;border-radius:50%!important;vertical-align:-.28em;margin-right:.35em;object-fit:cover" src="assets/badges/' + CHAR_BADGE[c.name] + '.webp" alt="" title="' + esc(BADGE_NAMES[CHAR_BADGE[c.name]] || '') + '">' : '';
   var spanCls = c.name === '亞德' ? ' span-3' : (c.name === '龍' ? ' span-2' : '');
   if (hero) {
     var info = CHAR_INFO[c.name] || {};
