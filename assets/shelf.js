@@ -145,10 +145,14 @@
     );
   }
 
+  /* 書脊精簡編號：[01]、[01.1] 橫式在上，之後書名直排；小數編號＝同組短篇集 */
   function formatSpineNo(no) {
-    var m = String(no || '').match(/^([^\d\s]+?)(\d{1,2})$/);
-    if (m) return esc(m[1]) + '<span class="sp-num">' + esc(m[2]) + '</span>';
-    return esc(no);
+    return '[' + esc(String(no || '').trim()) + ']';
+  }
+  function isSubNo(no) { return /\.\d+$/.test(String(no || '')) && !/\.0$/.test(String(no || '')); }
+  function noValue(no) { var n = parseFloat(no); return isNaN(n) ? 999 : n; }
+  function sortByNo(books) {
+    return books.slice().sort(function (a, b) { return noValue(a.volNo) - noValue(b.volNo); });
   }
 
   function spineHtml(b, extraClass, showSeries) {
@@ -163,13 +167,14 @@
     var cls = ['book', 'book-spine'];
     /* 書脊依類型分色（系列色為基底）：本傳維持系列色，前傳淺、外傳暖、後傳深、番外灰、特典灰金；
        編號牌帶類型前綴者（如前傳00）以編號牌為準，與書脊上看到的標示一致 */
-    var kindKey = (b.volNo && /^(前傳|外傳|後傳|番外|特典)/.test(b.volNo)) ? b.volNo.slice(0, 2) : b.kind;
+    var kindKey = b.kind;
     var kindCls = { '前傳': 'kind-pre', '外傳': 'kind-side', '後傳': 'kind-after', '番外': 'kind-extra', '特典': 'kind-special' }[kindKey];
     if (kindCls) cls.push(kindCls);
     if (extraClass) cls.push(extraClass);
     if (showSeries) cls.push('has-series');
     if (isMainPart) cls.push('is-main-part');
     if (hasNo) cls.push('has-no');
+    if (isSubNo(b.volNo)) { cls.push('is-sub'); w = Math.max(34, w - 4); }
     if (b.planned) cls.push('is-planned');
 
     var bottomBadge = b.planned
@@ -180,7 +185,7 @@
           }).join('') + '</span>'
         : '');
 
-    var noText = hasNo ? (b.volNo + ' ') : '';
+    var noText = hasNo ? ('[' + b.volNo + '] ') : '';
     var tip = (showSeries ? ('《' + b.series.title + '》') : '') +
       noText + shortTitle(b.title) + '・' + (b.planned ? '規劃中（預計撰寫）' : S.wordLabel(b.words)) +
       (b.r18 ? '・🔞' : '') + (b.recommended ? '・推薦' : '');
@@ -191,9 +196,8 @@
     var noBadge = hasNo
       ? '<span class="sp-no">' + formatSpineNo(b.volNo) + '</span>'
       : '';
-    var hasKindInNo = hasNo && /^(本傳|前傳|外傳|後傳|番外|特典)/.test(b.volNo);
-    var showKind = !(isMainPart && hasNo) && !hasKindInNo;
-    if (!showKind) cls.push('no-kind');
+    /* 精簡書脊：[編號]＋直排書名，不再疊類型字（類型由書牆分段標籤與書脊色區分） */
+    cls.push('no-kind');
 
     return '<button class="' + cls.join(' ') + '" type="button" data-book="' + esc(b.id) + '" ' +
       'style="--c:' + esc(b.series.color) + ';--w:' + w + 'px;--h:' + h + 'px" ' +
@@ -201,7 +205,6 @@
       (b.recommended ? '<span class="sp-solo" title="作者推薦">推</span>' : '') +
       seriesTag +
       noBadge +
-      (showKind ? '<span class="sp-kind">' + esc(kindShort(b.kind)) + '</span>' : '') +
       '<span class="sp-title">' + esc(shortTitle(b.title)) + '</span>' +
       '<span class="sp-foot">' +
         (b.r18 ? '<span class="sp-mark sp-r18" title="R18 成人向">🔞</span>' : '') +
@@ -585,7 +588,7 @@
     /* 展示櫃只保留一層書目：依類型列出作品，點書名開精簡詳情；
        世界觀、人物、關係圖與閱讀順序細節統一收進各系列 WIKI。 */
     function showcaseBookListHtml(s) {
-      var order = ['本傳', '本傳・後傳', '黑街', '前傳', '外傳', '後傳', '番外', '特典', '委託合集'];
+      var order = ['本傳', '本傳・後傳', '前傳', '外傳', '黑街', '後傳', '番外', '特典', '委託合集'];
       var groups = {};
       s.books.forEach(function (b) {
         if (b.kind === '本傳' && s.books.some(function (x) { return x.kind === '本傳分冊' || x.kind === '本傳階段'; })) return;
@@ -604,7 +607,7 @@
         if (b.planned) badges.push('<span class="row-badge">規劃中</span>');
         var tags = (b.tags || []).slice(0, 4).map(function (t) { return '#' + t; }).join(' ');
         return '<button class="showcase-book-row" type="button" data-book="' + esc(b.id) + '">' +
-          '<span class="row-main">' + badges.join('') + esc((b.volNo ? b.volNo + '｜' : '') + title) + '</span>' +
+          '<span class="row-main">' + badges.join('') + esc((b.volNo ? '[' + b.volNo + '] ' : '') + title) + '</span>' +
           (tags ? '<small>' + esc(tags) + '</small>' : '') + '</button>';
       }
       return '<div class="showcase-booklist" id="showcase-booklist">' +
@@ -618,10 +621,10 @@
             inner = stages.map(function (st) {
               return '<details class="showcase-book-subgroup"><summary>' + esc(st) +
                 '<span class="showcase-book-group-range">' + byStage[st].length + ' 冊</span></summary>' +
-                '<div class="showcase-spine-shelf">' + byStage[st].map(function (b) { return spineHtml(b, 'showcase-spine', true); }).join('') + '</div><div class="shelf-plank showcase-plank"></div></details>';
+                '<div class="showcase-spine-shelf">' + sortByNo(byStage[st]).map(function (b) { return spineHtml(b, 'showcase-spine', true); }).join('') + '</div><div class="shelf-plank showcase-plank"></div></details>';
             }).join('');
           } else {
-            inner = '<div class="showcase-spine-shelf">' + books.map(function (b) { return spineHtml(b, 'showcase-spine', true); }).join('') + '</div><div class="shelf-plank showcase-plank"></div>';
+            inner = '<div class="showcase-spine-shelf">' + sortByNo(books).map(function (b) { return spineHtml(b, 'showcase-spine', true); }).join('') + '</div><div class="shelf-plank showcase-plank"></div>';
           }
           return '<details class="showcase-book-group">' +
             '<summary><span class="showcase-book-group-title">' + esc(tn + key) + '</span>' +
@@ -652,7 +655,7 @@
     function seriesShelfHtml(s) {
       var hasParts = s.books.some(function (b) { return b.kind === '本傳分冊' || b.kind === '本傳階段'; });
       var books = s.books.filter(function (b) { return !(hasParts && b.kind === '本傳') && b.kind !== '委託合輯'; });
-      var order = ['本傳', '本傳・後傳', '黑街', '前傳', '外傳', '後傳', '番外', '特典', '委託合集'];
+      var order = ['本傳', '本傳・後傳', '前傳', '外傳', '黑街', '後傳', '番外', '特典', '委託合集'];
       var groups = {};
       books.forEach(function (b) {
         var key = (s.id === 'bride' && (b.kind === '本傳' || b.kind === '後傳')) ? '本傳・後傳'
@@ -692,7 +695,7 @@
           '<div class="wall-layer">' + layer.map(function (seg) {
             return '<div class="wall-seg" style="flex:' + seg.books.length + ' 1 0">' +
               '<span class="wall-seg-label">' + esc(seg.label === '黑街' ? '黑街二部曲' : seg.label) + '</span>' +
-              '<div class="wall-seg-books">' + seg.books.map(function (b) { return spineHtml(b, 'wall-spine', true); }).join('') + '</div></div>';
+              '<div class="wall-seg-books">' + sortByNo(seg.books).map(function (b) { return spineHtml(b, 'wall-spine', true); }).join('') + '</div></div>';
           }).join('<div class="wall-bookend" aria-hidden="true"></div>') +
           '</div><div class="shelf-plank wall-plank"></div>';
       }).join('') + '</div>';
@@ -831,6 +834,7 @@
       function classifyBook(b) {
         if (b.series.commission) return 'commission';
         if (b.kind === '本傳分冊' || b.kind === '本傳階段') return null;
+        if (b.stage && b.stage.indexOf('黑街') >= 0) return null; /* 黑街二部曲獨立分段，不進分類挑書 */
         if (b.words >= 10) return 'long';
         if (b.words >= 3) return 'medium';
         if (b.words > 0) return 'short';
@@ -930,7 +934,7 @@
         return s.books.filter(function (b) { return !(hasParts && b.kind === '本傳'); });
       }
       function wallSegments(s) {
-        var order = ['本傳', '本傳・後傳', '黑街', '前傳', '外傳', '後傳', '番外', '特典', '委託合集'];
+        var order = ['本傳', '本傳・後傳', '前傳', '外傳', '黑街', '後傳', '番外', '特典', '委託合集'];
         var groups = {};
         wallBooksOf(s).forEach(function (b) {
           var key = (s.id === 'bride' && (b.kind === '本傳' || b.kind === '後傳')) ? '本傳・後傳'
@@ -1000,7 +1004,7 @@
                 : '';
               return bookend + '<div class="wall-seg" style="flex:' + seg.books.length + ' 1 0">' +
                 '<span class="wall-seg-label">' + esc(seg.label === '黑街' ? '黑街二部曲' : seg.label) + '</span>' +
-                '<div class="wall-seg-books">' + seg.books.map(function (b) { return spineHtml(b, 'wall-spine', true); }).join('') + '</div></div>';
+                '<div class="wall-seg-books">' + sortByNo(seg.books).map(function (b) { return spineHtml(b, 'wall-spine', true); }).join('') + '</div></div>';
             }).join('<div class="wall-bookend" aria-hidden="true"></div>') + '</div><div class="shelf-plank wall-plank"></div>';
           }).join('') + '</section>';
       }
