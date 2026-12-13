@@ -334,6 +334,15 @@ details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:
 :root[data-theme="dark"] .wiki-mini-text{background:none}
 @media(max-width:900px){.wiki-route.is-main .wiki-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.wiki-mini-card.span-3,.wiki-route.is-main .wiki-mini-card.is-hero.span-3{grid-column:span 2}.wiki-route.is-main .wiki-mini-card.is-hero.span-2{grid-column:span 2}}
 @media(max-width:480px){.wiki-route.is-main .wiki-mini-card.is-hero.span-3,.wiki-route.is-main .wiki-mini-card.is-hero.span-2{grid-template-columns:1fr}.wiki-route.is-main .wiki-mini-card.is-hero img{max-width:240px;justify-self:center}}
+/* 主線核心旗：右上角燕尾旗（深藍漸層＋金冠＋金邊），文字區預留右距不遮姓名/介紹 */
+.wiki-pennant{position:absolute;top:0;right:18px;z-index:3;width:66px;padding:9px 4px 18px;text-align:center;pointer-events:none;color:#fff8ea;background:linear-gradient(180deg,#33587f 0%,#243b5a 55%,#182a42 100%);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);filter:drop-shadow(0 4px 8px rgba(24,42,66,.35))}
+.wiki-pennant::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#b98f4e,#e8c87a,#b98f4e)}
+.wiki-pennant .wiki-pennant-crown{display:block;color:#e8c87a;font-size:19px;line-height:1.15;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.wiki-pennant .wiki-pennant-label{display:block;margin-top:2px;font-size:11px;font-weight:700;letter-spacing:.16em;text-indent:.16em;white-space:nowrap}
+.wiki-route.is-main .wiki-mini-card.is-hero .wiki-mini-text{padding-right:6rem}
+.wiki-mini-card strong{word-break:keep-all;overflow-wrap:anywhere}
+.wiki-route.is-main .wiki-mini-card:not(.is-hero) strong{font-size:1.02rem;line-height:1.35}
+@media(max-width:480px){.wiki-pennant{right:12px;width:58px;padding-bottom:15px}.wiki-route.is-main .wiki-mini-card.is-hero .wiki-mini-text{padding-right:5rem}}
 </style>
 </head>
 <body class="wiki-page">
@@ -545,11 +554,12 @@ function card(c, route) {
   var lead = c.name === route.lead;
   var hero = ['亞德','龍','由希'].indexOf(c.name) >= 0;
   var badge = (typeof CHAR_BADGE !== 'undefined' && CHAR_BADGE[c.name]) ? '<img class="wiki-badge" width="22" height="22" style="display:inline-block!important;width:1.35em!important;height:1.35em!important;min-height:0!important;max-width:1.35em!important;max-height:1.35em!important;aspect-ratio:1/1!important;border:0!important;border-radius:50%!important;vertical-align:-.28em;margin-right:.35em;object-fit:cover" src="assets/badges/' + CHAR_BADGE[c.name] + '.webp" alt="" title="' + esc(BADGE_NAMES[CHAR_BADGE[c.name]] || '') + '">' : '';
-  var spanCls = c.name === '亞德' ? ' span-3' : (c.name === '龍' ? ' span-2' : '');
+  var spanCls = c.name === '亞德' ? ' span-3' : ((c.name === '龍' || c.name === '由希') ? ' span-2' : '');
   if (hero) {
     var info = CHAR_INFO[c.name] || {};
     return '<button class="wiki-mini-card is-hero' + spanCls + '" type="button" data-char="' + esc(c.name) + '" style="--route-c:' + route.color + '" aria-expanded="false">' +
-      avatar + '<span class="wiki-mini-text"><strong>' + badge + esc(info.full || c.name) + (lead ? '<span class="wiki-lead-badge">★ 重要角色</span>' : '') + '</strong>' +
+      '<span class="wiki-pennant" aria-hidden="true"><span class="wiki-pennant-crown">♛</span><span class="wiki-pennant-label">主線核心</span></span>' +
+      avatar + '<span class="wiki-mini-text"><strong>' + badge + esc(info.full || c.name) + '</strong>' +
       (info.en ? '<span class="wiki-mini-en">' + esc(info.en) + '</span>' : '') +
       '<small>' + esc(CHAR_TITLES[c.name] || c.role) + '</small>' +
         ((info.intro || c.intro) ? '<span class="wiki-mini-intro">' + esc(info.intro || c.intro) + '</span>' : '') +
