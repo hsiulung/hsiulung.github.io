@@ -430,13 +430,14 @@
       var uniqTags = b.kind === '委託合輯' ? [] : b.tags.filter(function (t) { if (b.groupKey && t === b.groupKey) return false; if (isRedundantTag(t, shown)) return false; shown[t] = true; return true; });
       var relAction = isHome ? '<a class="btn-outline" href="' + esc(SHELF_URL + '?tab=relations&series=' + s.id) + '">人物關係圖 →</a>' : '<button class="btn-outline" type="button" data-open-rel="' + esc(s.id) + '">人物關係圖 →</button>';
       var wikiAction = NO_WIKI_MAP[s.id] ? '' : (WIKI_LINKS[s.id] ? '<a class="btn-outline" href="' + esc(root + WIKI_LINKS[s.id].href) + '">進入' + esc(WIKI_LINKS[s.id].name) + ' WIKI →</a>' : '<span class="btn-disabled" aria-disabled="true">' + esc(TREE_NAME[s.id] || s.title) + ' WIKI 建置中</span>');
+      var isCommission = b.kind === '委託合輯';
       var factsLine = ['類型 ' + b.kind,
-        '篇幅 ' + (b.kind === '委託合輯' ? (b.stories.length + ' 篇') : (b.planned && !b.words ? '預計撰寫' : S.wordLabel(b.words))),
-        '字數分類 ' + (b.kind === '委託合輯' ? '年度合輯' : (b.bucket ? b.bucket.label : '規劃中')),
-        '系列 ' + String(s.status || '').split('・')[0]].join(' · ');
+        '篇幅 ' + (isCommission ? (b.stories.length + ' 篇') : (b.planned && !b.words ? '預計撰寫' : S.wordLabel(b.words))),
+        '字數分類 ' + (isCommission ? '年度合輯' : (b.bucket ? b.bucket.label : '規劃中')),
+        isCommission ? '委託合集' : '系列 ' + String(s.status || '').split('・')[0]].join(' · ');
       return '<div class="detail-layout">' +
         '<aside class="detail-side">' +
-          '<div class="cover' + (b.cover ? ' has-subcover' : '') + '">' + (detailCoverFile ? '<img src="' + esc(COVER_DIR + (s.cover || detailCoverFile)) + '" data-hover="' + esc(COVER_DIR + detailCoverFile) + '" alt="' + esc(detailCoverTitle) + ' 精裝書封" onerror="this.onerror=null;this.src=\'' + COVER_DIR + 'cover-placeholder.svg\'">' : spineHtml(b, '', true).replace(/<button/, '<div').replace(/<\/button>$/, '</div>')) + '</div>' +
+          '<div class="cover' + (b.cover ? ' has-subcover' : '') + '">' + (detailCoverFile ? '<img src="' + esc(COVER_DIR + (isCommission ? detailCoverFile : (s.cover || detailCoverFile))) + '" data-hover="' + esc(COVER_DIR + detailCoverFile) + '" alt="' + esc(detailCoverTitle) + ' 精裝書封" onerror="this.onerror=null;this.src=\'' + COVER_DIR + 'cover-placeholder.svg\'">' : spineHtml(b, '', true).replace(/<button/, '<div').replace(/<\/button>$/, '</div>')) + '</div>' +
           '<div class="detail-actions detail-side-actions">' +
             linkBtn(b.penana, b.penana && b.penana.indexOf('hackmd.io') >= 0 ? 'HackMD 古文目錄' : 'Penana 閱讀', 'Penana｜尚未上架', true) +
             linkBtn(b.ebook, 'Readmoo 電子書', '電子書｜尚未上架', false) +
@@ -445,15 +446,19 @@
         '</aside>' +
         '<div class="detail-main">' +
           (b.kind === '委託合輯' ? '<div class="commission-note" style="margin-bottom:1rem"><strong>委託作品</strong>｜原作・大綱設定：委託人／小說撰寫：森千琉</div>' : (s.commission ? '<div class="commission-note" style="margin-bottom:1rem"><strong>委託作品</strong>｜' + esc(s.commission) + '</div>' : '')) +
-          '<div class="series-line"><span class="detail-series-icon" aria-hidden="true">' + esc(SERIES_SHORT[s.id] || '✦') + '</span> ' + esc(s.title) + '・' + esc(s.english) + '</div>' +
+          (isCommission
+            ? '<div class="series-line"><span class="detail-series-icon" aria-hidden="true">✦</span> 委託合集・COMMISSION COLLECTION</div>'
+            : '<div class="series-line"><span class="detail-series-icon" aria-hidden="true">' + esc(SERIES_SHORT[s.id] || '✦') + '</span> ' + esc(s.title) + '・' + esc(s.english) + '</div>') +
           '<h2>' + esc(b.title) + '</h2>' +
           '<div class="chips">' +
-            visibleGenres.map(function (g) { return '<span class="chip genre">' + esc(g) + '</span>'; }).join('') +
-            (s.reader ? '<span class="chip reader">' + esc(s.reader) + '</span>' : '') +
-            orientChips(b) +
-            (b.r18 ? '<span class="chip r18">🔞 R18</span>' : '') +
-            (b.planned ? '<span class="chip planned">規劃中・預計撰寫</span>' : '') +
-            (b.recommended ? '<span class="chip solo">推薦</span>' : '<span class="chip">系列延展篇</span>') +
+            (isCommission
+              ? '<span class="chip commission">委託</span>' + b.tags.filter(function (t) { return /^\d{4}$/.test(t); }).map(function (t) { return '<span class="chip">' + esc(t) + '</span>'; }).join('')
+              : visibleGenres.map(function (g) { return '<span class="chip genre">' + esc(g) + '</span>'; }).join('') +
+                (s.reader ? '<span class="chip reader">' + esc(s.reader) + '</span>' : '') +
+                orientChips(b) +
+                (b.r18 ? '<span class="chip r18">🔞 R18</span>' : '') +
+                (b.planned ? '<span class="chip planned">規劃中・預計撰寫</span>' : '') +
+                (b.recommended ? '<span class="chip solo">推薦</span>' : '<span class="chip">系列延展篇</span>')) +
             (b.groupKey && b.groupKey !== '本傳' ? '<span class="chip group-chip">#' + esc(b.groupKey) + (b.groupLabel ? '（' + esc(b.groupLabel) + '）' : '') + '</span>' : '') +
             uniqTags.map(function (t) { return '<span class="chip">#' + esc(t) + '</span>'; }).join('') +
           '</div>' +
@@ -1083,11 +1088,12 @@
           '<div class="pick-cards">' + (list.length
             ? list.map(function (b) {
                 var zoneLabel = { long: '長篇', medium: '中篇', short: '短篇', commission: '委託' }[pickZone(b)];
+                var isCom = b.kind === '委託合輯';
                 return '<button type="button" class="pick-card" data-book="' + esc(b.id) + '" aria-label="' + esc(b.title) + '">' +
-                  '<span class="pick-card-cover"><img src="' + esc(COVER_DIR + b.series.cover) + '" data-hover="' + esc(COVER_DIR + (b.cover || b.series.cover)) + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + COVER_DIR + 'cover-placeholder.svg\'">' +
+                  '<span class="pick-card-cover"><img src="' + esc(COVER_DIR + (isCom && b.cover ? b.cover : b.series.cover)) + '" data-hover="' + esc(COVER_DIR + (b.cover || b.series.cover)) + '" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'' + COVER_DIR + 'cover-placeholder.svg\'">' +
                   (b.recommended ? '<span class="face-rec">推薦</span>' : '') + '</span>' +
                   '<span class="pick-card-title">' + esc(b._pickTitle || shortTitle(b.title)) + '</span>' +
-                  '<span class="pick-card-meta">' + esc([b.series.title, (b.orients || []).join('/'), zoneLabel, b.planned ? '規劃中' : S.wordLabel(b.words)].filter(Boolean).join(' · ')) + '</span></button>';
+                  '<span class="pick-card-meta">' + esc([isCom ? '委託合集' : b.series.title, isCom ? '' : (b.orients || []).join('/'), zoneLabel, b.planned ? '規劃中' : S.wordLabel(b.words)].filter(Boolean).join(' · ')) + '</span></button>';
               }).join('')
             : '<p class="pick-empty">這個組合沒有書，換個篩選看看。</p>') + '</div>';
       }

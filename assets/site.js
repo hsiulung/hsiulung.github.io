@@ -166,12 +166,18 @@
       s.orients = [];
       s.hasR18 = false;
       s.books.forEach(function (b) {
-        var bg = s.genres.slice();
-        if (b.r18 && bg.indexOf('R18') < 0) {
-          bg.push('R18');
-          s.hasR18 = true;
+        /* 委託合輯不等於所屬系列（如費南伊連的新娘）：不繼承系列題材，
+           TAG 只寫「委託」，也不讓系列被標成含 R18。 */
+        if (b.kind === '委託合輯') {
+          b.genres = ['委託'];
+        } else {
+          var bg = s.genres.slice();
+          if (b.r18 && bg.indexOf('R18') < 0) {
+            bg.push('R18');
+            s.hasR18 = true;
+          }
+          b.genres = bg;
         }
-        b.genres = bg;
         b.orients.forEach(function (o) {
           if (ORIENTS.indexOf(o) >= 0 && s.orients.indexOf(o) < 0) s.orients.push(o);
         });
