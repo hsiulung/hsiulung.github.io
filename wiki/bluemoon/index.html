@@ -392,6 +392,16 @@ details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:
 .char-a-left .char-card-hint{margin-top:.25rem}
 .wiki-lightbox-panel{inset:3vh 50% auto auto;max-height:94vh}
 @media(max-width:760px){.char-detail-a{grid-template-columns:1fr}.char-a-left .char-avatar-figure img,.char-a-left .char-avatar-empty{height:min(300px,42vh)!important}.wiki-route.is-main .wiki-mini-card.is-hero.span-2>img:not(.wiki-badge){min-height:260px!important}}
+
+/* 2026-12-13 龍/由希卡片加寬、詳情代表圖3:4、[圖騰]名字英文名一列、初期/主角作品頁籤 */
+.wiki-route.is-long .wiki-card-grid{grid-template-columns:1.4fr 1.4fr .85fr .85fr}
+.wiki-route.is-main .wiki-mini-card.is-hero.span-2{grid-template-columns:240px minmax(0,1fr)}
+.char-a-left .char-avatar-figure img,.char-a-left .char-avatar-empty{aspect-ratio:3/4;width:min(100%,calc(min(360px,48vh)*3/4));height:auto!important;margin-inline:auto;display:block}
+.char-name-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:.25rem .65rem}
+.char-name-row h3{margin:.15rem 0 .1rem}
+.char-name-row .wiki-char-en{margin:0}
+@media(max-width:900px){.wiki-route.is-long .wiki-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:480px){.wiki-route.is-main .wiki-mini-card.is-hero.span-2{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="wiki-page">
@@ -726,12 +736,12 @@ function settingRowHtml(st, isMain, idx, active, c, series){
 }
 function stagePills(model){
   var w=(window.WIKI_UI||{}).works||{};
-  var btns=model.stages.length<2?[]:model.stages.map(function(st,i){
+  var btns=model.stages.map(function(st,i){
     var on=i===model.start;
-    return '<button type="button" data-stage-jump="'+i+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+esc(st.name)+'</button>';
+    var label=i===0?'初期':st.name;
+    return '<button type="button" data-stage-jump="'+i+'" class="'+(on?'on':'')+'" aria-pressed="'+on+'">'+esc(label)+'</button>';
   });
-  if(w.show!==false&&model.stages.length>1) btns.push('<button type="button" data-works-tab hidden aria-pressed="false">'+esc(w.label||'主角作品')+'</button>');
-  if(!btns.length) return '';
+  if(w.show!==false) btns.splice(1,0,'<button type="button" data-works-tab aria-pressed="false">'+esc(w.label||'主角作品')+'</button>');
   return '<div class="wiki-switch char-stage-switch" role="group" aria-label="切換階段">' + btns.join('') + '</div>';
 }
 function detailHtml(c, route) {
@@ -750,11 +760,11 @@ function detailHtml(c, route) {
     '</figure>' +
     '<button type="button" class="char-avatar-nav" data-avatar-next aria-label="下一階段半身圖"' + (model.stages.length<2?' disabled':'') + '>›</button>' +
     '</div></div>' +
-    '<div class="char-a-right"><h3>' + dbadge + esc((CHAR_INFO[c.name] || {}).full || c.name) + '</h3>' +
-    ((CHAR_INFO[c.name] || {}).en ? '<p class="wiki-char-en">' + esc(CHAR_INFO[c.name].en) + '</p>' : '') + stagePills(model) +
+    '<div class="char-a-right"><div class="char-name-row"><h3>' + dbadge + esc((CHAR_INFO[c.name] || {}).full || c.name) + '</h3>' +
+    ((CHAR_INFO[c.name] || {}).en ? '<p class="wiki-char-en">' + esc(CHAR_INFO[c.name].en) + '</p>' : '') + '</div>' + stagePills(model) +
     '<div data-pane="intro"><p class="wiki-char-role">' + esc(CHAR_TITLES[c.name] || c.role) + '</p>' +
     '<p class="wiki-char-intro">' + esc((CHAR_INFO[c.name] || {}).intro || c.intro) + '</p>'+'</div>' +
-    '<div data-pane="works"'+(model.stages.length>1?'':' data-works-inline')+' hidden></div>'+rows+'</div></div>';
+    '<div data-pane="works" hidden><p class="char-works-empty">主角作品載入中…</p></div>'+rows+'</div></div>';
 }
 function detailModelOf(detail){
   var block=detail.querySelector('[data-char-stage]'); if(!block) return null;
@@ -1066,7 +1076,8 @@ document.addEventListener('keydown',function(e){
   var list=listFor(name); if(!list) return;
   box.dataset.worksFor=name;
   var btn=box.querySelector('[data-works-tab]'), pane=box.querySelector('[data-pane="works"]');
-   if(!pane||!list.length) return;
+   if(!pane) return;
+   if(!list.length){ pane.innerHTML='<p class="char-works-empty">主角作品整理中</p>'; if(btn)btn.hidden=false; return; }
    var links='<div class="char-works-list">'+list.map(function(x){
    var href=x.href||('../../shelf/#b='+x.id);
    return '<a href="'+href+'">'+x.title+'</a>';
