@@ -147,7 +147,8 @@
 
   /* 書脊三段：系列圖示／01 編號／書名直排；小數編號＝同組短篇集 */
   function formatSpineNo(no) {
-    return esc(String(no || '').trim());
+    var v = String(no || '').trim();
+    return esc(/^\d+(\.\d+)?$/.test(v) ? 'Vol.' + v : v);
   }
   function isSubNo(no) { return /\.\d+$/.test(String(no || '')) && !/\.0$/.test(String(no || '')); }
   function noValue(no) { var n = parseFloat(no); return isNaN(n) ? 999 : n; }
@@ -161,9 +162,9 @@
     var w = isMainPart
       ? Math.max(32, Math.min(38, Math.round(30 + (b.words || 8) * 0.5)))
       : Math.max(34, Math.min(42, Math.round(30 + (b.words || 2) * 0.6)));
-    if (showSeries && w < 40) w = 40;
-    var h = 238 + (hashNum(b.id) % 5) * 7;
-    if (showSeries && hasNo && h < 248) h = 248;
+    if (showSeries && w < 46) w = 46;
+    var h = 274 + (hashNum(b.id) % 5) * 7;
+    if (showSeries && hasNo && h < 284) h = 284;
     var cls = ['book', 'book-spine', 'hardcover'];
     var kindCls = { '前傳': 'kind-pre', '外傳': 'kind-side', '後傳': 'kind-after', '番外': 'kind-extra', '特典': 'kind-special' }[b.kind];
     if (kindCls) cls.push(kindCls);
@@ -189,6 +190,8 @@
       noText + shortTitle(b.title) + '・' + (b.planned ? '規劃中（預計撰寫）' : S.wordLabel(b.words)) +
       (b.r18 ? '・🔞' : '') + (b.recommended ? '・推薦' : '');
 
+    var titleLen = shortTitle(b.title).length;
+    cls.push('tl-' + Math.max(3, Math.min(10, titleLen)));
     var seriesTag = '<span class="sp-series spine-emblem">' + (showSeries ? esc(SERIES_SHORT[b.series.id] || '📖') : '') + '</span>';
     var noTag = '<span class="sp-no spine-vol' + (isSubNo(b.volNo) ? ' is-sub-no' : '') + (hasNo ? '' : ' is-empty') + '">' + (hasNo ? formatSpineNo(b.volNo) : '') + '</span>';
 

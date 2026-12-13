@@ -1877,3 +1877,83 @@ a.stage-wiki-entry:hover .stage-wiki-entry-btn,a.stage-wiki-entry:focus-visible 
 .study-shelf .book-spine.hardcover .spine-part,.mini-shelf .book-spine.hardcover .spine-part{font-size:9px}
 .study-shelf .book-spine.hardcover .sp-mark{font-size:.5rem;padding:1px 2px}
 @media(prefers-reduced-motion:reduce){.book-spine.hardcover{transition:none}.book-spine.hardcover:hover{transform:none}}
+
+/* ===== 2026-12-13 書脊依附圖：☾／Vol.01＋分隔線／大字直排書名／底部標籤 =====
+   書名依字數分級放大字體與字距（tl-3～tl-10，shelf.js 依書名長度加 class），
+   讓短書名也拉長填滿書脊中段，不再縮在上半截。 */
+.book-spine.hardcover{padding:6px 3px}
+.book-spine.hardcover .spine-bands-top,.book-spine.hardcover .spine-bands-bottom{height:5px}
+.book-spine.hardcover .spine-inner{
+  grid-template-rows:20px 32px 1fr 36px;
+  margin:3px 0;padding:5px 1px;
+}
+.book-spine.hardcover .spine-emblem{font-size:15px}
+/* Vol.01：拿掉編號框，改燙金襯線字＋下方分隔線（附圖款） */
+.book-spine.hardcover .spine-vol{
+  font-family:Georgia,"Times New Roman","Noto Serif TC",serif;
+  font-size:12.5px;font-weight:700;letter-spacing:.02em;
+  color:#e8c98d;background:transparent;border:0;border-radius:0;
+  width:84%;text-align:center;padding:0 0 7px;
+  border-bottom:1px solid rgba(230,198,135,.55);
+}
+.book-spine.hardcover .spine-vol.is-empty{border-bottom-color:transparent}
+.book-spine.hardcover.kind-pre .spine-vol,.book-spine.hardcover.kind-side .spine-vol{
+  color:#6b4e12;background:transparent;border-bottom-color:rgba(122,92,30,.55);
+}
+/* 書名放大＋拉字距（基準；字數分級在下） */
+.book-spine.hardcover .spine-title{
+  font-size:16.5px;letter-spacing:.27em;padding-top:12px;font-weight:700;
+}
+.book-spine.hardcover.tl-3 .spine-title{font-size:20px;letter-spacing:.62em}
+.book-spine.hardcover.tl-4 .spine-title{font-size:19.5px;letter-spacing:.48em}
+.book-spine.hardcover.tl-5 .spine-title{font-size:18.5px;letter-spacing:.40em}
+.book-spine.hardcover.tl-6 .spine-title{font-size:17.5px;letter-spacing:.33em}
+.book-spine.hardcover.tl-7 .spine-title{font-size:16.5px;letter-spacing:.27em}
+.book-spine.hardcover.tl-8 .spine-title{font-size:15.5px;letter-spacing:.21em}
+.book-spine.hardcover.tl-9 .spine-title{font-size:14.5px;letter-spacing:.16em}
+.book-spine.hardcover.tl-10 .spine-title{font-size:13.5px;letter-spacing:.11em}
+/* 底部標籤：分隔線＋橫式小牌（附圖 BG 牌款式，文字維持「第幾部／預計」） */
+.book-spine.hardcover .spine-footer{gap:6px}
+.book-spine.hardcover .spine-divider{width:76%}
+.book-spine.hardcover .spine-part{
+  writing-mode:horizontal-tb;text-orientation:mixed;white-space:nowrap;
+  font-size:10px;font-weight:700;letter-spacing:.08em;line-height:1.25;
+  color:#fff7ea;background:linear-gradient(180deg,#c06a38,#a3542a);
+  border:1px solid rgba(255,232,208,.55);border-radius:3px;padding:2px 5px;
+  text-shadow:0 1px 1px rgba(0,0,0,.35);opacity:1;
+}
+.book-spine.hardcover.kind-pre .spine-part,.book-spine.hardcover.kind-side .spine-part{color:#fff7ea}
+.book-spine.hardcover .sp-mark{font-size:10px;padding:2px 5px;border-radius:3px}
+/* 書牆書脊加寬，Vol.01 與大書名才放得下 */
+.wall-spine{max-width:54px;min-width:30px}
+.wall-layer-solo .wall-spine{flex-basis:56px;max-width:56px}
+/* 首頁小書架／mini：等比縮小，但書名同樣放大拉距 */
+.study-shelf .book-spine.hardcover .spine-inner,.mini-shelf .book-spine.hardcover .spine-inner{
+  grid-template-rows:16px 26px 1fr 28px;padding:4px 0;margin:2px 0;
+}
+.study-shelf .book-spine.hardcover .spine-emblem,.mini-shelf .book-spine.hardcover .spine-emblem{font-size:12px}
+.study-shelf .book-spine.hardcover .spine-vol,.mini-shelf .book-spine.hardcover .spine-vol{
+  font-size:8.5px;padding:0 0 5px;width:88%;
+}
+.study-shelf .book-spine.hardcover .spine-title,.mini-shelf .book-spine.hardcover .spine-title{
+  font-size:12px;letter-spacing:.16em;padding-top:6px;
+}
+.study-shelf .book-spine.hardcover .spine-part,.mini-shelf .book-spine.hardcover .spine-part{font-size:8.5px;padding:1px 3px}
+.study-shelf .book-spine.hardcover .sp-mark,.mini-shelf .book-spine.hardcover .sp-mark{font-size:8.5px;padding:1px 3px}
+/* 窄螢幕書牆收縮時，Vol. 與底部牌再縮一級避免溢出 */
+@media(max-width:700px){
+  .wall-spine.hardcover .spine-vol{font-size:9.5px}
+  .wall-spine.hardcover .spine-part{font-size:8.5px;padding:1px 3px;letter-spacing:.02em}
+  .wall-spine.hardcover.tl-3 .spine-title{font-size:17px;letter-spacing:.5em}
+  .wall-spine.hardcover.tl-4 .spine-title{font-size:16.5px;letter-spacing:.4em}
+  .wall-spine.hardcover.tl-5 .spine-title{font-size:15.5px;letter-spacing:.33em}
+  .wall-spine.hardcover.tl-6 .spine-title{font-size:15px;letter-spacing:.27em}
+  .wall-spine.hardcover.tl-7 .spine-title{font-size:14.5px;letter-spacing:.22em}
+  .wall-spine.hardcover.tl-8 .spine-title{font-size:13.5px;letter-spacing:.17em}
+}
+/* 書名被舊 max-height 百分比（36%／46%）壓短是主因：精裝書脊解除上限，
+   並加高書脊讓放大後的書名完整放下、不壓到底部標籤。 */
+.book-spine.hardcover .spine-title{max-height:none!important}
+.study-shelf .book-spine.hardcover .spine-title,.mini-shelf .book-spine.hardcover .spine-title{max-height:46%!important}
+.wall-spine,.pick-spine{height:300px!important}
+.detail-hero .cover .book-spine{height:294px}
