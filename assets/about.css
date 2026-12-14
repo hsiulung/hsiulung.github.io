@@ -827,16 +827,6 @@
   line-height: 1.55;
 }
 
-.comm-steps {
-  margin: 0;
-  padding-left: 1.25rem;
-  font-size: 0.86rem;
-  color: var(--ink-muted);
-  display: flex;
-  flex-direction: column;
-  gap: 0.28rem;
-}
-
 .mail-guard-card {
   display: flex;
   flex-direction: column;
