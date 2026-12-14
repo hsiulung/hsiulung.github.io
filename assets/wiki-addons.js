@@ -134,6 +134,11 @@ document.addEventListener('keydown',function(e){
 (function(){
  var cfg=(window.WIKI_UI||{}).works||{}; if(cfg.show===false) return;
  var works=null;
+ function matchTokens(group){
+  return String(group||'').split(/[｜×&、,，（）()\s]+/).map(function(x){
+   return x.trim().replace(/(?:夫人)?外傳$/, '');
+  }).filter(Boolean);
+ }
  function listFor(name){
   var slug=(typeof SLUGS!=='undefined'&&SLUGS[name])||'';
   var custom=(typeof CHAR_WORKS!=='undefined'&&(CHAR_WORKS[name]||CHAR_WORKS[slug]))||null;
@@ -141,7 +146,7 @@ document.addEventListener('keydown',function(e){
   if(!works) return null;
   var hide=cfg.hideTypes||['本傳分冊'], seen={}, out=[];
   works.forEach(function(w){
-   var names=w.group.split('｜').pop().split('×').map(function(x){return x.trim()});
+   var names=matchTokens(w.group);
    if(names.indexOf(name)<0||hide.indexOf(w.type)>=0||seen[w.id])return;
    seen[w.id]=1; out.push(w);
   });
@@ -149,24 +154,30 @@ document.addEventListener('keydown',function(e){
  }
  function fill(){
   var box=document.querySelector('.wiki-detail'); if(!box) return;
-  var name=box.getAttribute('data-detail'); if(!name||box.dataset.worksFor===name) return;
+  var name=box.getAttribute('data-detail'); if(!name) return;
+  var pane=box.querySelector('[data-pane="works"]');
+  if(!pane||pane.dataset.worksLoaded==='1') return;
   var list=listFor(name); if(!list) return;
-  box.dataset.worksFor=name;
-  var btn=box.querySelector('[data-works-tab]'), pane=box.querySelector('[data-pane="works"]');
-   if(!pane) return;
-   if(!list.length){ if(location.pathname.indexOf('/bluemoon')>=0){ pane.innerHTML='<p class="char-works-empty">主角作品整理中</p>'; if(btn)btn.hidden=false; } return; }
-   var links='<div class="char-works-list">'+list.map(function(x){
+  pane.dataset.worksLoaded='1';
+  var btn=box.querySelector('[data-works-tab]');
+  if(!list.length){
+   pane.innerHTML='<p class="char-works-empty">主角作品整理中</p>';
+   if(btn&&location.pathname.indexOf('/bluemoon')>=0) btn.hidden=false;
+   return;
+  }
+  var links='<div class="char-works-list">'+list.map(function(x){
    var href=x.href||('../../shelf/#b='+x.id);
    return '<a href="'+href+'">'+x.title+'</a>';
   }).join('')+'</div>';
-   if(pane.hasAttribute('data-works-inline')){ pane.innerHTML='<h4 class="char-works-head">'+(cfg.label||'主角作品')+'</h4>'+links; pane.hidden=false; return; }
-   if(!btn) return;
-   pane.innerHTML=links;
-   btn.hidden=false;
+  if(pane.hasAttribute('data-works-inline')){ pane.innerHTML='<h4 class="char-works-head">'+(cfg.label||'主角作品')+'</h4>'+links; pane.hidden=false; return; }
+  if(!btn) return;
+  pane.innerHTML=links;
+  btn.hidden=false;
  }
  fetch('../../content/works.md').then(function(r){return r.text()}).then(function(md){
   works=[]; var cur=null;
   md.split(/\r?\n/).forEach(function(line){
+   if(/^##\s+/.test(line)){ if(cur&&cur.id&&cur.group)works.push(cur); cur=null; return; }
    var m=line.match(/^###\s+(.+)$/);
    if(m){ if(cur&&cur.id&&cur.group)works.push(cur); cur={title:m[1].trim(),id:'',group:'',type:''}; return; }
    if(!cur) return;
@@ -176,10 +187,11 @@ document.addEventListener('keydown',function(e){
   });
   if(cur&&cur.id&&cur.group)works.push(cur);
   fill();
- }).catch(function(){});
+ }).catch(function(){ works=[]; fill(); });
  new MutationObserver(fill).observe(document.body,{childList:true,subtree:true});
  document.addEventListener('click',function(e){
   var btn=e.target.closest('[data-works-tab]'); if(!btn) return;
+  fill();
   var box=btn.closest('.wiki-detail'); if(!box) return;
   var pane=box.querySelector('[data-pane="works"]'), intro=box.querySelector('[data-pane="intro"]');
   if(!pane||!pane.hidden) return; var show=true;
