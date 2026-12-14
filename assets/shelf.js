@@ -592,11 +592,19 @@
     route();
   }
 
+  function isHiddenShelfBook(b) {
+    return !b ||
+      (b.series && b.series.id === 'archive') ||
+      String(b.title || '').indexOf('廢稿') >= 0 ||
+      (Array.isArray(b.tags) && b.tags.indexOf('廢稿') >= 0);
+  }
+
   /* ---------- 個人網站首頁分館預覽 ---------- */
   function renderHome(series) {
+    var publicSeries = series.filter(function (s) { return s.id !== 'archive'; });
     var miniCovers = document.getElementById('home-novel-covers');
     if (miniCovers) {
-      miniCovers.innerHTML = series.map(function (s) {
+      miniCovers.innerHTML = publicSeries.map(function (s) {
         return '<a class="pavilion-cover" href="' + esc(SHELF_URL + '#s=' + s.id) + '" title="' + esc(s.title + '（' + s.english + '）') + '">' +
           '<img src="' + esc(COVER_DIR + s.cover) + '" alt="' + esc(s.title) + ' 書封" loading="lazy" onerror="this.onerror=null;this.src=\'' + COVER_DIR + 'cover-placeholder.svg\'">' +
         '</a>';
@@ -607,6 +615,7 @@
   /* ---------- 小說創作展示櫃 ---------- */
   function renderShelf(series) {
     mergeSubBooks(series);
+    var publicSeries = series.filter(function (s) { return s.id !== 'archive'; });
     /* 6 大系列精裝 SVG 書封展示 + 下方互動簡介卡 */
     var svgGrid = document.getElementById('series-svg-grid');
     var introStage = document.getElementById('series-intro-stage');
@@ -871,8 +880,9 @@
       }
 
       var zoneBooks = { long: [], medium: [], short: [], commission: [] };
-      series.forEach(function (s) {
+      publicSeries.forEach(function (s) {
         s.books.forEach(function (b) {
+          if (isHiddenShelfBook(b)) return;
           var zone = classifyBook(b);
           if (zone) zoneBooks[zone].push(b);
         });
@@ -959,7 +969,7 @@
       /* 全書牆：一個系列一層（上限 18 冊，超過依分類拆層），本傳／外傳／後傳書擋區隔，永遠一行不換行 */
       function wallBooksOf(s) {
         var hasParts = s.books.some(function (b) { return b.kind === '本傳分冊' || b.kind === '本傳階段'; });
-        return s.books.filter(function (b) { return !(hasParts && b.kind === '本傳'); });
+        return s.books.filter(function (b) { return !isHiddenShelfBook(b) && !(hasParts && b.kind === '本傳'); });
       }
       function wallSegments(s) {
         var order = ['本傳', '本傳・後傳', '前傳', '外傳', '黑街', '後傳', '番外', '特典', '委託合集'];
@@ -993,7 +1003,7 @@
         var layers = [];
         var packLayer = [], packCount = 0, packSeries = 0;
         function flushPack() { if (packLayer.length) layers.push(packLayer); packLayer = []; packCount = 0; packSeries = 0; }
-        series.forEach(function (s) {
+        publicSeries.forEach(function (s) {
           var segs = wallSegments(s).map(function (seg, i) {
             return { series: s, label: seg.label, books: seg.books, seriesStart: i === 0 };
           });
@@ -1042,10 +1052,11 @@
       var pickState = { zone: 'all', orient: '', rec: true, r18: false }; /* 一開始先展現推薦作品 */
       var pickBooks = [];
       /* 篩選時本傳分冊算同一本：藍月01–17、南都01–05、安息01–04 各以本傳總覽一張卡代表；黑街二部曲獨立一張 */
-      series.forEach(function (s) {
+      publicSeries.forEach(function (s) {
         var hasParts = s.books.some(function (b) { return b.kind === '本傳分冊' || b.kind === '本傳階段'; });
         var blackStreetAdded = false;
         s.books.forEach(function (b) {
+          if (isHiddenShelfBook(b)) return;
           var isPart = b.kind === '本傳分冊' || b.kind === '本傳階段';
           var isBlackStreet = b.stage && b.stage.indexOf('黑街') >= 0;
           if (hasParts && isPart && !isBlackStreet) return;
