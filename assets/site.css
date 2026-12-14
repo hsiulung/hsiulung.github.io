@@ -1742,10 +1742,10 @@ a.stage-wiki-entry:hover::after,a.stage-wiki-entry:focus-visible::after{opacity:
 
 /* 2026-12-12 WIKI 按鈕常駐（作者裁示：不要 hover 才出現） */
 a.stage-wiki-entry::after{display:none!important;content:none!important}
-.stage-wiki-entry-btn{opacity:1!important;visibility:visible!important;transform:none!important;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
-a.stage-wiki-entry:hover .stage-wiki-entry-btn,a.stage-wiki-entry:focus-visible .stage-wiki-entry-btn{background:var(--stage-accent,var(--accent));border-color:var(--stage-accent,var(--accent));color:#fffdf9}
+.stage-wiki-entry-btn{opacity:1!important;visibility:visible!important;transform:none!important}
+a.stage-wiki-entry:hover .stage-wiki-entry-btn,a.stage-wiki-entry:focus-visible .stage-wiki-entry-btn{background:var(--stage-accent,var(--accent));border-color:var(--stage-accent,var(--accent));color:#fffdf9!important}
 :root[data-theme="dark"] .stage-wiki-entry-btn{color:var(--ink);border-color:var(--border-strong)}
-:root[data-theme="dark"] a.stage-wiki-entry:hover .stage-wiki-entry-btn,:root[data-theme="dark"] a.stage-wiki-entry:focus-visible .stage-wiki-entry-btn{background:var(--stage-accent,var(--accent));border-color:var(--stage-accent,var(--accent));color:#fffdf9}
+:root[data-theme="dark"] a.stage-wiki-entry:hover .stage-wiki-entry-btn,:root[data-theme="dark"] a.stage-wiki-entry:focus-visible .stage-wiki-entry-btn{background:var(--stage-accent,var(--accent));border-color:var(--stage-accent,var(--accent));color:#fffdf9!important}
 .chip.o-mixed{font-weight:700}
 
 /* 2026-12-13 書脊三段：圖示／01 編號（無括號）／書名直排；小數編號同組收納 */
