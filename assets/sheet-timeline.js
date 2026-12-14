@@ -18,6 +18,15 @@
 
   function pad2(n) { return n < 10 ? ('0' + n) : String(n); }
 
+  function normalizeSeries(s, title) {
+    if (title && String(title).indexOf('南都') === 0) return '南都冒險譚';
+    if (s === '藍月系列' || s === '藍月衍生') return '藍月傳說';
+    if (s === '其他系列') return '南都冒險譚';
+    if (s === '委託與舊稿' && title && String(title).indexOf('委託合集') >= 0) return '委託合集';
+    if (s === '委託與舊稿') return '舊稿與短篇';
+    return s || '舊稿與短篇';
+  }
+
   function collectRows(rows, tabName) {
     var out = [];
     var headerIdx = -1, blocks = [];
@@ -54,7 +63,7 @@
             month: d.month,
             date: d.year + '-' + pad2(d.month) + '-' + pad2(d.day),
             title: title,
-            series: tabName,
+            series: normalizeSeries(tabName, title),
             source: 'sheet'
           });
         }
@@ -68,6 +77,7 @@
     function pushList(list) {
       (list || []).forEach(function (it) {
         if (!it || !it.title || !it.year) return;
+        it = Object.assign({}, it, { series: normalizeSeries(it.series, it.title) });
         var norm = String(it.title).replace(/[\s\[\]()（）:：\-—_]/g, '').slice(0, 14);
         var key = it.year + '|' + norm;
         if (!seen[key]) {
@@ -116,10 +126,13 @@
     var tabs = opts.tabs || cfg.tabs || ['藍月系列', '藍月衍生', '其他系列'];
     var allowLive = opts.liveFetch != null ? opts.liveFetch : !!cfg.liveFetch;
 
-    var snapPromise = fetch(basePath + 'assets/data/timeline-snapshot.json?v=20261214a')
-      .then(function (r) { return r.ok ? r.json() : { items: [] }; })
-      .then(function (j) { return Array.isArray(j.items) ? j.items : []; })
-      .catch(function () { return []; });
+    var localData = window.ABOUT_TIMELINE_DATA;
+    var snapPromise = (localData && Array.isArray(localData.items))
+      ? Promise.resolve(localData.items)
+      : fetch(basePath + 'assets/data/timeline-snapshot.json?v=20261214a')
+          .then(function (r) { return r.ok ? r.json() : { items: [] }; })
+          .then(function (j) { return Array.isArray(j.items) ? j.items : []; })
+          .catch(function () { return []; });
 
     var cached = allowLive ? readCachedLive() : null;
     var livePromise = !allowLive ? Promise.resolve([]) : (cached ? Promise.resolve(cached) : Promise.all(tabs.map(function (tab) {

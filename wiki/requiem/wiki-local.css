@@ -1,0 +1,28 @@
+.wiki-page { --wiki-accent: #6b3b4e; --wiki-gold: #d8c89e; --wiki-dark-ink: #d8a7b8; }
+/* 安息者翻面設定 */
+.wiki-mini-card{position:relative;overflow:hidden;border-radius:12px!important}
+.wiki-mini-card::after{content:'翻面看設定 ♪';position:absolute;inset:auto 0 0 0;background:rgba(90,60,70,.88);color:#fff;padding:.4rem;transform:translateY(100%);transition:transform .25s;font-size:.85rem;text-align:center}
+.wiki-mini-card:hover::after{transform:none}
+:root[data-theme="dark"] .wiki-mini-card{background:#2e2228!important;color:#f5eaf0;border-color:#6b4a5a!important}
+/* QA修 2026-12-12：左圖右文欄填滿、翻面提示常駐 */
+.wiki-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}@media(max-width:680px){.wiki-card-grid{grid-template-columns:1fr!important}}
+.wiki-mini-card{display:grid!important;grid-template-columns:42% 1fr;flex-direction:unset!important;border-radius:18px!important;align-items:stretch!important;text-align:left!important;min-height:260px;padding:0!important;overflow:hidden}
+.wiki-mini-card::after{content:none!important}
+.wiki-mini-card img{width:100%!important;height:100%!important;min-height:260px;border-radius:0;object-fit:cover;object-position:50% 10%}
+.wiki-mini-text{display:flex;flex-direction:column;gap:.3rem;padding:1rem 1.05rem .9rem;min-width:0}
+.wiki-mini-text strong{font-size:1.22rem;padding:0}
+.wiki-mini-text .wiki-mini-en{font-size:.8rem;color:var(--ink-muted);letter-spacing:.03em}
+.wiki-mini-text small{text-align:left!important;font-weight:600}
+.wiki-mini-faction{font-size:.78rem;color:var(--ink-muted)}
+.wiki-mini-intro{font-size:.85rem;line-height:1.55;color:var(--ink);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.wiki-mini-hint{margin-top:auto;align-self:flex-start;font-size:.78rem;border:1px dashed #b98a9a;border-radius:999px;padding:.22rem .7rem;color:#8a4a5f;background:rgba(185,138,154,.12)}
+:root[data-theme="dark"] .wiki-mini-hint{color:#f0c9d8;border-color:#8a5a6e}
+:root[data-theme="dark"] .wiki-mini-intro{color:#f5eaf0}
+/* 英文字型：Playfair Display（古典襯線、好讀有設計感，與思源宋體搭配；中文仍走思源） */
+.wiki-page{--font-en:"Playfair Display","Noto Serif TC",serif}
+.wiki-nav-title,.wiki-hero h1,.wiki-section-head h2,.wiki-char-body h3,.wiki-mini-card strong{font-family:var(--font-en)}
+.wiki-hero .wiki-en,.wiki-section-head .wiki-k{font-family:var(--font-en);font-weight:600;letter-spacing:.2em}
+.wiki-mini-en,.wiki-char-en{font-family:var(--font-en);font-style:italic;font-weight:600;letter-spacing:.02em}
+.wiki-mini-text .wiki-mini-en{font-size:.92rem}
+.wiki-char-en{font-size:1rem}
+.wiki-part-card h3 span,.wiki-stat-val,.wiki-radar .radar-val{font-family:var(--font-en);font-weight:600}

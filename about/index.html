@@ -16,9 +16,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600&family=Noto+Serif+TC:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../atlas/css/editorial.css">
-  <link rel="stylesheet" href="../assets/site.css?v=20261214a">
-  <link rel="stylesheet" href="../assets/about.css?v=20261214b">
+  <link rel="stylesheet" href="../atlas/css/editorial.css?v=20261214f">
+  <link rel="stylesheet" href="../assets/site.css?v=20261214f">
+  <link rel="stylesheet" href="../assets/about.css?v=20261214f">
   <script src="../atlas/js/theme.js"></script>
 </head>
 <body>
@@ -68,7 +68,7 @@
       <div class="profile-card-grid">
         <aside class="avatar-column" aria-label="作者頭像">
           <div class="avatar-frame">
-            <img id="about-avatar-img" src="../assets/muse-avatar.webp" alt="森千琉創作者頭像" width="164" height="164" decoding="async">
+            <img id="about-avatar-img" src="../assets/img/author-avatar.webp" alt="森千琉創作者頭像" width="164" height="164" decoding="async">
           </div>
           <h2 class="avatar-name" id="about-avatar-name">森千琉</h2>
           <p class="avatar-sub" id="about-avatar-sub">琉 ／ 修龍</p>
@@ -96,17 +96,32 @@
             </ul>
           </div>
 
-          <a class="ebook-feature-link" href="https://chantmoon.pse.is/7lzejh" target="_blank" rel="noopener noreferrer">
-            <span>📘 讀墨電子書出版：《月詠》</span>
-            <span class="arrow" aria-hidden="true">&gt;</span>
+          <a class="pub-bookplate" href="https://chantmoon.pse.is/7lzejh" target="_blank" rel="noopener noreferrer">
+            <span>
+              <span class="pub-bookplate-kicker">READMOO E-BOOK</span>
+              <span class="pub-bookplate-title">讀墨電子書出版：《月詠》</span>
+            </span>
+            <span class="pub-bookplate-go">前往閱讀 ↗</span>
           </a>
 
-          <div class="action-btn-row" role="group" aria-label="主要平台與委託捷徑">
-            <a class="btn-editorial" href="https://readmoo.com/publisher/2644?category_id=127&amp;sort=1" target="_blank" rel="noopener noreferrer">讀墨電子書</a>
-            <a class="btn-outline" href="https://www.penana.com/user/66228/" target="_blank" rel="noopener noreferrer">Penana</a>
-            <a class="btn-outline" href="https://clibo.tw/users/chantmoon" target="_blank" rel="noopener noreferrer">Clibo 委託 ↗</a>
-            <a class="btn-outline" href="#contact">委託／聯絡</a>
-          </div>
+          <nav class="colophon-bar" aria-label="創作平台與委託捷徑">
+            <a class="colophon-link" href="https://readmoo.com/publisher/2644?category_id=127&amp;sort=1" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <span>Readmoo 書目 ↗</span>
+            </a>
+            <a class="colophon-link" href="https://www.penana.com/user/66228/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <span>Penana 連載 ↗</span>
+            </a>
+            <a class="colophon-link" href="https://clibo.tw/users/chantmoon" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6"/></svg>
+              <span>Clibo 委託 ↗</span>
+            </a>
+            <a class="colophon-link" href="#contact">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 7L2 7"/></svg>
+              <span>信箱聯絡 ↓</span>
+            </a>
+          </nav>
         </div>
       </div>
     </section>
@@ -141,29 +156,15 @@
     <section class="about-section" id="timeline" aria-label="每年度完成作品時間軸">
       <div class="section-head">
         <div>
-          <p class="kicker">COMPLETION TIMELINE · EDITABLE GROUPS</p>
+          <p class="kicker">COMPLETION TIMELINE · BY ERA</p>
           <h2>每年度完成作品時間軸</h2>
         </div>
-        <p class="section-sub">依年份區間快速切換已完成作品，支援即時編輯時代組別並匯出設定</p>
+        <p class="section-sub">依年份區間與作品系列檢視已完成作品（資料維護於 atlas/data/about-timeline-data.js）</p>
       </div>
 
       <div class="timeline-controls">
         <div class="era-top-row">
           <div class="year-pills" id="year-pills" role="group" aria-label="年份區間切換"></div>
-          <button type="button" class="edit-groups-btn" id="toggle-group-editor" aria-expanded="false">✏️ 編輯組別</button>
-        </div>
-
-        <div class="group-editor-panel" id="group-editor-panel" hidden>
-          <div class="group-editor-head">
-            <strong style="font-family:var(--font-serif);font-size:0.94rem;">時間軸時代組別編輯器（即時預覽，可複製 JSON 回存 site-config.js）</strong>
-            <span style="font-size:0.78rem;color:var(--ink-soft);">留空起始年代表無下限，留空結束年代表無上限</span>
-          </div>
-          <div class="group-editor-rows" id="group-editor-rows"></div>
-          <div class="group-editor-actions">
-            <button type="button" class="series-pill" id="ge-add-btn">＋ 新增組別</button>
-            <button type="button" class="series-pill" id="ge-reset-btn">↺ 還原預設 4 組</button>
-            <button type="button" class="series-pill" id="ge-copy-btn">📋 複製組別設定 JSON</button>
-          </div>
         </div>
 
         <div class="series-row">
@@ -218,20 +219,32 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span class="footer-mark"><span class="fm-moon" aria-hidden="true">☾</span>森千琉的書房</span>
-      <span class="footer-links">
-        <a href="../">首頁</a>
-        <a href="../shelf/">小說創作</a>
-        <a href="../gallery/">美術館</a>
-        <a href="https://readmoo.com/publisher/2644?category_id=127&amp;sort=1" target="_blank" rel="noopener noreferrer">Readmoo</a>
-        <a href="https://www.penana.com/user/66228/" target="_blank" rel="noopener noreferrer">Penana</a>
-      </span>
-      <span class="footer-copy">© 森千琉 All Rights Reserved · 創作與數位基地 · 更新於 2026-12-14</span>
+      <div class="footer-top">
+        <a class="footer-brand" href="../">
+          <span class="fm-moon" aria-hidden="true">☾</span>
+          <span class="footer-brand-name">森千琉的書房</span>
+          <span class="footer-brand-sub">創作與數位基地</span>
+        </a>
+        <nav class="footer-nav" aria-label="頁尾導覽">
+          <a href="../">首頁</a>
+          <a href="../shelf/">小說創作</a>
+          <a href="../gallery/">美術館</a>
+          <a href="../about/">關於我</a>
+          <a href="https://readmoo.com/publisher/2644?category_id=127&amp;sort=1" target="_blank" rel="noopener noreferrer">Readmoo ↗</a>
+          <a href="https://www.penana.com/user/66228/" target="_blank" rel="noopener noreferrer">Penana ↗</a>
+          <a href="https://clibo.tw/users/chantmoon" target="_blank" rel="noopener noreferrer">Clibo ↗</a>
+        </nav>
+      </div>
+      <div class="footer-meta">
+        <span>© 森千琉 All Rights Reserved · 創作與數位基地</span>
+        <span>純靜態架構 · 禁止 AI 模型訓練抓取 (noai)</span>
+      </div>
     </div>
   </footer>
 
-  <script src="../assets/site-config.js?v=20261214c"></script>
-  <script src="../assets/sheet-timeline.js?v=20261214a"></script>
-  <script src="../assets/about.js?v=20261214c"></script>
+  <script src="../assets/site-config.js?v=20261214f"></script>
+  <script src="../atlas/data/about-timeline-data.js?v=20261214f"></script>
+  <script src="../assets/sheet-timeline.js?v=20261214f"></script>
+  <script src="../assets/about.js?v=20261214f"></script>
 </body>
 </html>

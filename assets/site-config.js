@@ -90,7 +90,7 @@ window.SITE_CONFIG = {
 
   /* 關於我頁面設定：頭像、認識我標籤、已完成／待連載書封輪播、時代分組（改這裡就會同步更新） */
   about: {
-    avatar: '../assets/muse-avatar.webp',
+    avatar: '../assets/img/author-avatar.webp',
     penname: '森千琉',
     subname: '琉 ／ 修龍',
     traits: [

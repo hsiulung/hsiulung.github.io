@@ -1,12 +1,21 @@
-/* 森千琉官網・關於我互動模組（左頭像名片＋2系列書封輪播＋4時代可編輯時間軸＋委託設定） */
+/* 森千琉官網・關於我互動模組（左頭像名片＋2系列書封輪播＋atlas/data 時間軸＋委託設定） */
 (function () {
-  var STORAGE_GROUPS_KEY = 'mori_about_timeline_groups_v1';
-
   var DEFAULT_GROUPS = [
     { id: '2026-plus', label: '2026 以後', min: 2026, max: null },
     { id: '2021-2025', label: '2025-2021', min: 2021, max: 2025 },
     { id: '2016-2020', label: '2020-2016', min: 2016, max: 2020 },
     { id: 'pre-2015', label: '2015 以前', min: null, max: 2015 }
+  ];
+
+  var DEFAULT_SERIES_ORDER = [
+    '藍月傳說',
+    '南都冒險譚',
+    '獻給人偶的安魂曲',
+    '費南伊連的新娘',
+    '坎提西諾爾',
+    '冥王的契約渡鴉',
+    '委託合集',
+    '舊稿與短篇'
   ];
 
   var state = {
@@ -16,7 +25,6 @@
     groups: [],
     groupId: '2026-plus',
     series: 'all',
-    editorOpen: false,
     sourceInfo: ''
   };
 
@@ -38,22 +46,12 @@
   }
 
   function loadInitialGroups() {
+    var dataGroups = window.ABOUT_TIMELINE_DATA && window.ABOUT_TIMELINE_DATA.groups;
     var cfg = window.SITE_CONFIG && window.SITE_CONFIG.about && window.SITE_CONFIG.about.timelineGroups;
-    var base = Array.isArray(cfg) && cfg.length ? cfg : DEFAULT_GROUPS;
-    try {
-      var saved = localStorage.getItem(STORAGE_GROUPS_KEY);
-      if (saved) {
-        var parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length) return cloneGroups(parsed);
-      }
-    } catch (e) {}
+    var base = (Array.isArray(dataGroups) && dataGroups.length)
+      ? dataGroups
+      : ((Array.isArray(cfg) && cfg.length) ? cfg : DEFAULT_GROUPS);
     return cloneGroups(base);
-  }
-
-  function saveGroupsToStorage() {
-    try {
-      localStorage.setItem(STORAGE_GROUPS_KEY, JSON.stringify(state.groups));
-    } catch (e) {}
   }
 
   /* 1. 左頭像與認識我標籤區 */
@@ -195,7 +193,17 @@
       if (it.series) seriesMap[it.series] = true;
     });
     if (seriesWrap) {
-      var sList = ['全部系列'].concat(Object.keys(seriesMap));
+      var orderList = (window.ABOUT_TIMELINE_DATA && Array.isArray(window.ABOUT_TIMELINE_DATA.seriesOrder))
+        ? window.ABOUT_TIMELINE_DATA.seriesOrder
+        : DEFAULT_SERIES_ORDER;
+      var keys = Object.keys(seriesMap).sort(function (a, b) {
+        var ia = orderList.indexOf(a);
+        var ib = orderList.indexOf(b);
+        if (ia < 0) ia = 999;
+        if (ib < 0) ib = 999;
+        return ia !== ib ? ia - ib : a.localeCompare(b, 'zh-Hant');
+      });
+      var sList = ['全部系列'].concat(keys);
       seriesWrap.innerHTML = sList.map(function (s, idx) {
         var val = idx === 0 ? 'all' : s;
         var active = state.series === val;
@@ -245,53 +253,9 @@
     }).join('');
   }
 
-  function renderGroupEditor() {
-    var panel = document.getElementById('group-editor-panel');
-    var rowsWrap = document.getElementById('group-editor-rows');
-    if (!panel || !rowsWrap) return;
-    panel.hidden = !state.editorOpen;
-    if (!state.editorOpen) return;
-
-    rowsWrap.innerHTML = state.groups.map(function (g, i) {
-      return '<div class="group-edit-row" data-row-idx="' + i + '">' +
-        '<input type="text" class="ge-label" value="' + esc(g.label) + '" aria-label="組別名稱">' +
-        '<input type="number" class="ge-min" placeholder="起始年" value="' + (g.min != null ? esc(g.min) : '') + '" aria-label="起始年份">' +
-        '<input type="number" class="ge-max" placeholder="結束年" value="' + (g.max != null ? esc(g.max) : '') + '" aria-label="結束年份">' +
-        '<button type="button" class="nav-arrow-btn ge-del" title="刪除組別" style="width:32px;height:32px;font-size:0.85rem;">✕</button>' +
-      '</div>';
-    }).join('');
-  }
-
-  function syncGroupsFromEditor() {
-    var rows = document.querySelectorAll('#group-editor-rows .group-edit-row');
-    var next = [];
-    rows.forEach(function (row, idx) {
-      var lbl = (row.querySelector('.ge-label').value || '').trim() || ('組別 ' + (idx + 1));
-      var minRaw = row.querySelector('.ge-min').value.trim();
-      var maxRaw = row.querySelector('.ge-max').value.trim();
-      var prev = state.groups[idx] || {};
-      next.push({
-        id: prev.id || ('g-' + Date.now() + '-' + idx),
-        label: lbl,
-        min: minRaw === '' ? null : Number(minRaw),
-        max: maxRaw === '' ? null : Number(maxRaw)
-      });
-    });
-    if (next.length) {
-      state.groups = next;
-      saveGroupsToStorage();
-      renderTimeline();
-    }
-  }
-
   function bindTimelineEvents() {
     var yearWrap = document.getElementById('year-pills');
     var seriesWrap = document.getElementById('series-filters');
-    var toggleBtn = document.getElementById('toggle-group-editor');
-    var addBtn = document.getElementById('ge-add-btn');
-    var resetBtn = document.getElementById('ge-reset-btn');
-    var copyBtn = document.getElementById('ge-copy-btn');
-    var rowsWrap = document.getElementById('group-editor-rows');
 
     if (yearWrap) yearWrap.addEventListener('click', function (e) {
       var btn = e.target.closest('[data-group-id]');
@@ -305,46 +269,6 @@
       state.series = btn.getAttribute('data-series');
       renderTimeline();
     });
-    if (toggleBtn) toggleBtn.addEventListener('click', function () {
-      state.editorOpen = !state.editorOpen;
-      toggleBtn.setAttribute('aria-expanded', state.editorOpen);
-      renderGroupEditor();
-    });
-    if (rowsWrap) {
-      rowsWrap.addEventListener('input', syncGroupsFromEditor);
-      rowsWrap.addEventListener('click', function (e) {
-        var del = e.target.closest('.ge-del');
-        if (!del || state.groups.length <= 1) return;
-        var idx = Number(del.closest('.group-edit-row').getAttribute('data-row-idx'));
-        state.groups.splice(idx, 1);
-        saveGroupsToStorage();
-        renderGroupEditor();
-        renderTimeline();
-      });
-    }
-    if (addBtn) addBtn.addEventListener('click', function () {
-      state.groups.push({ id: 'g-' + Date.now(), label: '2010-2005', min: 2005, max: 2010 });
-      saveGroupsToStorage();
-      renderGroupEditor();
-      renderTimeline();
-    });
-    if (resetBtn) resetBtn.addEventListener('click', function () {
-      try { localStorage.removeItem(STORAGE_GROUPS_KEY); } catch (e) {}
-      var cfg = window.SITE_CONFIG && window.SITE_CONFIG.about && window.SITE_CONFIG.about.timelineGroups;
-      state.groups = cloneGroups(Array.isArray(cfg) && cfg.length ? cfg : DEFAULT_GROUPS);
-      state.groupId = state.groups[0].id;
-      renderGroupEditor();
-      renderTimeline();
-    });
-    if (copyBtn) copyBtn.addEventListener('click', function () {
-      var txt = JSON.stringify(state.groups, null, 2);
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(txt).then(function () {
-          copyBtn.textContent = '✓ 已複製 JSON（可貼入 site-config.js）';
-          setTimeout(function () { copyBtn.textContent = '📋 複製組別設定 JSON'; }, 2400);
-        });
-      }
-    });
   }
 
   function initTimeline() {
@@ -354,7 +278,7 @@
     if (!window.SheetTimeline) return;
     window.SheetTimeline.load({ basePath: '../' }).then(function (res) {
       state.items = res.items || [];
-      state.sourceInfo = res.liveCount > 0 ? '已同步即時表單＋歷史存目' : '離線快取存目';
+      state.sourceInfo = res.liveCount > 0 ? '已同步即時表單＋存目資料' : '資料來源：atlas/data';
       renderTimeline();
     });
   }
@@ -375,7 +299,15 @@
     }
     if (sumEl && cfg.summary) sumEl.textContent = cfg.summary;
     if (cliboEl && cfg.clibo && cfg.clibo.url) {
-      cliboEl.innerHTML = '<a class="btn-editorial" href="' + esc(cfg.clibo.url) + '" target="_blank" rel="noopener noreferrer">🎨 ' + esc(cfg.clibo.label || '前往 Clibo 委託頁 ↗') + '</a>';
+      var cleanLabel = String(cfg.clibo.label || '前往 Clibo 委託頁').replace(/\s*↗\s*$/, '');
+      cliboEl.innerHTML =
+        '<a class="pub-bookplate" href="' + esc(cfg.clibo.url) + '" target="_blank" rel="noopener noreferrer">' +
+          '<span>' +
+            '<span class="pub-bookplate-kicker">CLIBO COMMISSION</span>' +
+            '<span class="pub-bookplate-title">' + esc(cleanLabel) + '</span>' +
+          '</span>' +
+          '<span class="pub-bookplate-go">查看委託項目 ↗</span>' +
+        '</a>';
     }
     if (itemsEl && Array.isArray(cfg.items)) {
       itemsEl.innerHTML = cfg.items.map(function (it) {

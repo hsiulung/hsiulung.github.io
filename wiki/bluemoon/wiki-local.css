@@ -1,0 +1,145 @@
+.wiki-page { --wiki-accent: #2c4c70; --wiki-gold: #d8c89e; --wiki-dark-ink: #9db8d6; }
+.char-grid,.wiki-char-grid,.wiki-card-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:.8rem!important}@media(max-width:960px){.char-grid,.wiki-char-grid,.wiki-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:540px){.char-grid,.wiki-char-grid,.wiki-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+details>summary{cursor:pointer;padding:.5rem 0;color:var(--ink-muted);font-size:.95rem}details>summary{list-style:none}details>summary::-webkit-details-marker{display:none}
+/* 藍月資料卡 */
+.wiki-mini-card{border-top:4px solid var(--route-c,#2c4c70)!important;border-radius:10px!important;text-align:left}
+.wiki-mini-card img{border-radius:6px}
+:root[data-theme="dark"] .wiki-mini-card{background:#1e2a3a!important;color:#eef2f8;border-color:#3a5578!important}
+/* 藍月主次卡：主要路線大卡一列、配角小卡一列（收合組展開後） */
+.wiki-card-grid{display:grid!important;align-items:stretch}
+.wiki-route.is-adel .wiki-card-grid,.wiki-route.is-long .wiki-card-grid{grid-template-columns:minmax(0,2.55fr) repeat(3,minmax(0,1fr));gap:.9rem}
+.wiki-route.is-youxi .wiki-card-grid{grid-template-columns:minmax(0,2.55fr) repeat(4,minmax(0,1fr));gap:.9rem}
+.wiki-route.is-support .wiki-card-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:.7rem}
+.wiki-mini-card{position:relative;border-radius:18px!important;border-top:6px solid var(--route-c,#7fb0ff)!important;align-items:flex-start!important;text-align:left!important;min-height:0;height:100%}
+.wiki-mini-card img{width:100%!important;border-radius:12px;object-fit:cover;object-position:50% 12%}
+.wiki-route.is-main .wiki-mini-card img{height:238px!important}
+.wiki-route.is-main .wiki-mini-card strong{font-size:1.28rem}
+.wiki-route.is-main .wiki-mini-card small{font-size:.82rem;text-align:left!important}
+.wiki-route.is-support .wiki-mini-card{border-top-width:4px!important;border-radius:14px!important}
+.wiki-route.is-support .wiki-mini-card img{height:190px!important;border-radius:9px}
+.wiki-route.is-support .wiki-mini-card strong{font-size:1rem}
+.wiki-route.is-support .wiki-mini-card .wiki-mini-en{font-size:.68rem}
+.wiki-route.is-support .wiki-mini-card small{font-size:.72rem;text-align:left!important}
+@media(max-width:900px){.wiki-route.is-main .wiki-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.wiki-route.is-support .wiki-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}.wiki-route.is-main .wiki-mini-card img{height:200px!important}}
+@media(max-width:480px){.wiki-route.is-support .wiki-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.wiki-route.is-support .wiki-mini-card img{height:180px!important}}
+/* 主要角色橫卡（亞德/龍/由希）：加寬露完整臉，圖與右文稍稍重疊省寬度 */
+.wiki-mini-card.is-hero{grid-column:span 1;display:grid!important;grid-template-columns:56% 1fr;align-items:stretch!important;padding:0!important;overflow:hidden;min-height:260px;text-align:left}
+.wiki-route.is-main .wiki-mini-card.is-hero img{width:100%!important;height:100%!important;min-height:260px;border-radius:0;object-fit:cover;object-position:50% 10%}
+.wiki-mini-text{position:relative;z-index:1;display:flex;flex-direction:column;gap:.3rem;margin-left:-24%;padding:1rem 1.05rem .9rem 3.1rem;min-width:0;background:linear-gradient(90deg,transparent,var(--surface,#f6f2ea) 26%)}
+:root[data-theme="dark"] .wiki-mini-text{background:linear-gradient(90deg,transparent,#1e2a3a 26%)}
+.wiki-mini-card.is-hero strong{font-size:1.35rem}
+.wiki-mini-card.is-hero .wiki-mini-en{font-style:italic;font-size:.9rem;color:var(--ink-muted)}
+.wiki-mini-card.is-hero small{font-weight:600;color:var(--route-c,#2c4c70)}
+:root[data-theme="dark"] .wiki-mini-card.is-hero small{color:#a9c6e8}
+.wiki-mini-faction{font-size:.78rem;color:var(--ink-muted)}
+.wiki-mini-intro{font-size:.85rem;line-height:1.55;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.wiki-mini-hint{margin-top:auto;align-self:flex-start;font-size:.78rem;border:1px dashed var(--route-c,#2c4c70);border-radius:999px;padding:.22rem .7rem;color:var(--route-c,#2c4c70);background:color-mix(in srgb,var(--route-c,#2c4c70) 10%,transparent)}
+:root[data-theme="dark"] .wiki-mini-hint{color:#cfe0f2}
+@media(max-width:900px){.wiki-route.is-main .wiki-mini-card.is-hero{grid-column:span 2}}
+@media(max-width:480px){.wiki-mini-card.is-hero{grid-template-columns:50% 1fr;min-height:220px}.wiki-mini-text{margin-left:-16%;padding-left:2rem}.wiki-route.is-main .wiki-mini-card.is-hero img{min-height:220px}.wiki-mini-intro{-webkit-line-clamp:3;font-size:.8rem}.wiki-mini-card.is-hero strong{font-size:1.15rem}}
+/* 主角獨占一列 */
+.wiki-route.is-main .wiki-mini-card.is-hero{grid-column:1 / -1;grid-template-columns:260px minmax(0,1fr);min-height:0;height:auto}
+.wiki-route.is-main .wiki-mini-card.is-hero img{width:100%!important;height:auto!important;min-height:0;aspect-ratio:3/4;align-self:start}
+.wiki-route.is-main .wiki-mini-card.is-hero .wiki-mini-text{margin-left:0;padding:1.4rem 1.6rem;background:none}
+.wiki-route .wiki-mini-card strong{text-align:left}
+.wiki-route.is-main .wiki-mini-card.is-hero .wiki-mini-intro{max-width:36em}
+/* 配角欄數：亞德、龍 3 欄，由希 4 欄 */
+.wiki-route.is-adel .wiki-card-grid,.wiki-route.is-long .wiki-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.wiki-route.is-youxi .wiki-card-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* 手機：主角圖在上、文字在下 */
+@media(max-width:600px){
+  .wiki-route.is-main .wiki-mini-card.is-hero{grid-template-columns:1fr}
+  .wiki-route.is-main .wiki-mini-card.is-hero img{max-width:280px;justify-self:center}
+}
+
+/* 2026-12-13 人物重排：一列四格，亞德3格/龍2格，主角顯示介紹、其他只顯示稱號，勢力圖騰在姓名前 */
+.wiki-route.is-main .wiki-card-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:.9rem}
+.wiki-mini-card.span-3{grid-column:span 3}
+.wiki-mini-card.span-2{grid-column:span 2}
+.wiki-route.is-main .wiki-mini-card.is-hero{grid-column:auto}
+.wiki-route.is-main .wiki-mini-card.is-hero.span-3{grid-column:span 3;grid-template-columns:240px minmax(0,1fr)}
+.wiki-route.is-main .wiki-mini-card.is-hero.span-2{grid-column:span 2;grid-template-columns:180px minmax(0,1fr)}
+.wiki-route.is-main .wiki-mini-card.is-hero:not(.span-3):not(.span-2){grid-template-columns:1fr}
+.wiki-route.is-main .wiki-mini-card.is-hero:not(.span-3):not(.span-2) img{aspect-ratio:3/4;max-height:238px}
+/* 徽章小圖：權重須壓過 .wiki-mini-card img / is-hero img 的 width:100% 規則，否則徽章爆大 */
+.wiki-route.is-main .wiki-mini-card.is-hero img.wiki-badge,.wiki-route.is-main .wiki-mini-card img.wiki-badge,.wiki-route.is-support .wiki-mini-card img.wiki-badge,.wiki-mini-card img.wiki-badge{display:inline-block!important;width:1.35em!important;height:1.35em!important;min-width:0!important;min-height:0!important;max-width:1.35em!important;max-height:1.35em!important;aspect-ratio:1/1!important;border:0!important;border-radius:50%!important;background:none!important;vertical-align:-.28em;margin:0 .35em 0 0!important;object-fit:cover!important}
+.wiki-mini-card{background:linear-gradient(160deg,var(--surface,#faf8f4),color-mix(in srgb,var(--route-c,#2c4c70) 7%,var(--surface,#faf8f4)))!important}
+:root[data-theme="dark"] .wiki-mini-card{background:linear-gradient(160deg,#24344a,color-mix(in srgb,var(--route-c,#2c4c70) 32%,#141e2c))!important;color:#eef2f8;border-color:color-mix(in srgb,var(--route-c,#2c4c70) 55%,#3a5578)!important;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+:root[data-theme="dark"] .wiki-route-head{background:linear-gradient(90deg,color-mix(in srgb,var(--route-c,#2c4c70) 38%,#141e2c),#141e2c)}
+:root[data-theme="dark"] .wiki-mini-text{background:none}
+@media(max-width:900px){.wiki-route.is-main .wiki-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.wiki-mini-card.span-3,.wiki-route.is-main .wiki-mini-card.is-hero.span-3{grid-column:span 2}.wiki-route.is-main .wiki-mini-card.is-hero.span-2{grid-column:span 2}}
+@media(max-width:480px){.wiki-route.is-main .wiki-mini-card.is-hero.span-3,.wiki-route.is-main .wiki-mini-card.is-hero.span-2{grid-template-columns:1fr}.wiki-route.is-main .wiki-mini-card.is-hero img{max-width:240px;justify-self:center}}
+/* 主線核心旗：右上角燕尾旗（深藍漸層＋金冠＋金邊），文字區預留右距不遮姓名/介紹 */
+.wiki-pennant{position:absolute;top:0;right:18px;z-index:3;width:66px;padding:9px 4px 18px;text-align:center;pointer-events:none;color:#fff8ea;background:linear-gradient(180deg,#33587f 0%,#243b5a 55%,#182a42 100%);clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);filter:drop-shadow(0 4px 8px rgba(24,42,66,.35))}
+.wiki-pennant::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,#b98f4e,#e8c87a,#b98f4e)}
+.wiki-pennant .wiki-pennant-crown{display:block;color:#e8c87a;font-size:19px;line-height:1.15;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.wiki-pennant .wiki-pennant-label{display:block;margin-top:2px;font-size:11px;font-weight:700;letter-spacing:.16em;text-indent:.16em;white-space:nowrap}
+.wiki-route.is-main .wiki-mini-card.is-hero .wiki-mini-text{padding-right:6rem}
+.wiki-mini-card strong{word-break:keep-all;overflow-wrap:anywhere}
+.wiki-route.is-main .wiki-mini-card:not(.is-hero) strong{font-size:1.02rem;line-height:1.35}
+@media(max-width:480px){.wiki-pennant{right:12px;width:58px;padding-bottom:15px}.wiki-route.is-main .wiki-mini-card.is-hero .wiki-mini-text{padding-right:5rem}}
+/* 人物詳情卷宗版：頂部上一位/下一位膠囊、左主圖右介紹、階段底線頁籤、圖騰浮水印、深色漸層底 */
+.wiki-lightbox-panel{background:linear-gradient(155deg,#fdfaf2 0%,#f6efdd 58%,#eee2c8 100%);border:1px solid #d6c9a8;border-top:6px solid #243b5a;border-radius:16px;padding:1.15rem 1.3rem 1.3rem}
+:root[data-theme="dark"] .wiki-lightbox-panel{background:linear-gradient(155deg,#263650 0%,#16222f 55%,#1d1712 100%);border-color:#46597a;border-top-color:#c6a87c;color:#f0e6d6;box-shadow:0 30px 80px rgba(0,0,0,.65)}
+.wiki-lightbox-close{background:linear-gradient(160deg,#33587f,#243b5a);color:#f6e7c3;border-color:#c6a87c}
+.wiki-detail{display:flex;flex-direction:column;padding-left:0!important;padding-right:0!important}
+.char-pn{order:-1;position:static!important;transform:none!important;margin:0 2.6rem 1rem 0!important;padding:0!important}
+.char-pn::after{display:none!important}
+.char-pn .pn-card{flex-direction:row!important;width:auto!important;gap:.55rem;padding:.32rem .85rem .32rem .4rem;border:1px solid #d6c9a8!important;border-radius:999px!important;background:linear-gradient(160deg,#fffdf8,#f1e8d2)!important;color:#243b5a!important;box-shadow:0 3px 10px rgba(36,59,90,.14)!important;font-size:.8rem}
+.char-pn .pn-card:last-child{padding:.32rem .4rem .32rem .85rem}
+.char-pn .pn-card img{width:28px!important;height:28px!important;border-radius:50%;object-fit:cover;object-position:50% 12%}
+.char-pn .pn-card span{line-height:1.25;text-align:left}
+.char-pn .pn-card:last-child span{text-align:right}
+:root[data-theme="dark"] .char-pn .pn-card{background:linear-gradient(160deg,#2c405e,#1a2839)!important;border-color:#5a6f8f!important;color:#f0e6d6!important}
+.char-detail-a{position:relative;grid-template-columns:300px minmax(0,1fr);gap:1.7rem}
+.char-dossier-watermark{position:absolute;right:-.4rem;bottom:-.6rem;width:250px;height:250px;object-fit:cover;border-radius:50%;opacity:.08;pointer-events:none}
+.char-a-left,.char-a-right{position:relative;z-index:1}
+.char-a-left .char-avatar-figure img,.char-a-left .char-avatar-empty{height:420px;border-radius:12px;border:1px solid #d6c9a8;box-shadow:0 14px 34px rgba(36,59,90,.22)}
+:root[data-theme="dark"] .char-a-left .char-avatar-figure img{border-color:#5a6f8f;box-shadow:0 14px 34px rgba(0,0,0,.5)}
+.char-a-right h3{font-family:var(--font-serif);font-size:1.65rem;line-height:1.25;margin:.15rem 0 .1rem}
+.char-a-right h3 img.wiki-badge{width:1.05em!important;height:1.05em!important;border-radius:50%;vertical-align:-.16em;margin-right:.35em;object-fit:cover}
+.char-a-right .wiki-char-en{display:inline-block;margin:.1rem 0 .35rem}
+.char-stage-switch{flex-wrap:wrap;gap:.4rem 1.15rem;margin:.45rem 0 .8rem;border-bottom:1px solid #ddd2b8}
+.char-stage-switch button{font-size:.92rem;padding-bottom:.45rem!important;color:inherit;opacity:.72}
+.char-stage-switch button.on{opacity:1;color:var(--route-c,#243b5a);border-bottom:3px solid var(--route-c,#243b5a)!important}
+:root[data-theme="dark"] .char-stage-switch{border-bottom-color:#46597a}
+:root[data-theme="dark"] .char-stage-switch button.on{color:#e8c87a;border-bottom-color:#e8c87a!important}
+.char-a-right .wiki-char-role{font-size:.95rem;color:var(--route-c,#243b5a)}
+:root[data-theme="dark"] .char-a-right .wiki-char-role{color:#a9c6e8}
+.char-a-right .wiki-char-intro{font-size:.94rem;line-height:1.85}
+:root[data-theme="dark"] .char-a-right .wiki-char-intro{color:#e6dcc8}
+.char-a-right .char-setting-row{border-top:1px solid #ddd2b8;padding-top:.85rem;margin-top:1rem}
+:root[data-theme="dark"] .char-a-right .char-setting-row{border-top-color:#46597a}
+:root[data-theme="dark"] .char-setting-thumb{background:linear-gradient(160deg,#2c405e,#1a2839);border-color:#5a6f8f;color:#f0e6d6}
+@media(max-width:760px){.char-detail-a{grid-template-columns:1fr;gap:1rem}.char-a-left .char-avatar-figure img,.char-a-left .char-avatar-empty{height:320px}.char-a-right h3{font-size:1.4rem}.char-pn{margin-right:2.4rem!important}.char-dossier-watermark{width:170px;height:170px}}
+
+/* 2026-12-13 登場角色：龍/由希卡圖至少與旁邊卡同高；詳情主圖約3:2欄寬比、高度到介紹結束、切換鈕跟圖走、避免scrollbar */
+.wiki-route.is-main .wiki-mini-card.is-hero.span-2,.wiki-route.is-main .wiki-mini-card.is-hero.span-3{align-items:stretch!important}
+.wiki-route.is-main .wiki-mini-card.is-hero.span-2>img:not(.wiki-badge),.wiki-route.is-main .wiki-mini-card.is-hero.span-3>img:not(.wiki-badge){height:100%!important;min-height:100%!important;align-self:stretch!important;object-fit:cover!important;object-position:50% 8%!important}
+.char-detail-a{grid-template-columns:minmax(230px,3fr) minmax(0,7fr);align-items:start}
+.char-a-left .char-avatar-carousel{position:relative;display:block}
+.char-a-left .char-avatar-nav{position:absolute;top:42%;z-index:3;background:color-mix(in srgb,var(--surface,#faf8f4) 82%,transparent);backdrop-filter:blur(2px)}
+.char-a-left .char-avatar-nav[data-avatar-prev]{left:.45rem}
+.char-a-left .char-avatar-nav[data-avatar-next]{right:.45rem}
+.char-a-left .char-avatar-figure img,.char-a-left .char-avatar-empty{width:100%;height:min(340px,46vh)!important;object-fit:cover;object-position:50% 8%}
+.char-a-left .char-avatar-figure figcaption{margin-top:.35rem;font-size:.88rem}
+.char-a-left .char-avatar-dots{margin-top:.25rem}
+.char-a-left .char-card-hint{margin-top:.25rem}
+.wiki-lightbox-panel{inset:3vh 50% auto auto;max-height:94vh}
+@media(max-width:760px){.char-detail-a{grid-template-columns:1fr}.char-a-left .char-avatar-figure img,.char-a-left .char-avatar-empty{height:min(300px,42vh)!important}.wiki-route.is-main .wiki-mini-card.is-hero.span-2>img:not(.wiki-badge){min-height:260px!important}}
+
+/* 2026-12-13 龍/由希卡片加寬、詳情代表圖3:4、[圖騰]名字英文名一列、初期/主角作品頁籤 */
+.wiki-route.is-long .wiki-card-grid{grid-template-columns:1.4fr 1.4fr .85fr .85fr}
+.wiki-route.is-main .wiki-mini-card.is-hero.span-2{grid-template-columns:240px minmax(0,1fr)}
+.char-a-left .char-avatar-figure img,.char-a-left .char-avatar-empty{aspect-ratio:3/4;width:min(100%,calc(min(360px,48vh)*3/4));height:auto!important;margin-inline:auto;display:block}
+.char-name-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:.25rem .65rem}
+.char-name-row h3{margin:.15rem 0 .1rem}
+.char-name-row .wiki-char-en{margin:0}
+@media(max-width:900px){.wiki-route.is-long .wiki-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:480px){.wiki-route.is-main .wiki-mini-card.is-hero.span-2{grid-template-columns:1fr}}
+
+/* 衣櫃格蓋在浮水印上：絕對定位右下，不掉到第二列左邊 */
+.char-a-right .char-setting-row{position:relative;min-height:var(--tile-size,76px);padding-right:calc(var(--tile-size,76px) + .55rem)}
+.char-a-right .char-setting-thumb.is-wardrobe{position:absolute;right:0;bottom:0;z-index:2;background:color-mix(in srgb,var(--surface,#fffdf8) 90%,transparent);backdrop-filter:blur(2px)}
+:root[data-theme="dark"] .char-a-right .char-setting-thumb.is-wardrobe{background:color-mix(in srgb,#1a2839 90%,transparent)}
+@media(max-width:760px){.char-a-right .char-setting-row{min-height:62px;padding-right:calc(62px + .55rem)}}

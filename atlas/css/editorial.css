@@ -1659,11 +1659,11 @@ dialog.guide-dialog::backdrop {
   gap: 0.5rem;
 }
 
-/* Footer */
+/* Footer · 編輯書籍版權頁尾（全站共用） */
 .site-footer {
   margin-top: 3.5rem;
-  padding: 1.75rem 0 2.5rem;
-  border-top: 1px solid var(--border);
+  border-top: 1px solid var(--border-strong);
+  background: var(--surface);
   font-size: 0.83rem;
   color: var(--ink-soft);
 }
@@ -1671,12 +1671,136 @@ dialog.guide-dialog::backdrop {
 .footer-inner {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 0 1.5rem;
+  padding: 1.55rem 1.5rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.footer-top {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
   align-items: center;
-  gap: 0.75rem 1.5rem;
+  justify-content: space-between;
+  gap: 0.9rem 1.5rem;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.footer-brand:hover {
+  text-decoration: none;
+}
+
+.fm-moon {
+  display: inline-grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 3px 3px 0;
+  background: var(--bg);
+  color: var(--accent);
+  font-size: 0.88rem;
+  line-height: 1;
+}
+
+.footer-brand-name {
+  font-family: var(--font-serif);
+  font-size: 0.98rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--ink);
+}
+
+.footer-brand-sub {
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+  padding-left: 0.55rem;
+  border-left: 1px solid var(--border);
+}
+
+.footer-nav {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.footer-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.44rem 0.78rem;
+  font-size: 0.81rem;
+  font-weight: 500;
+  color: var(--ink-muted);
+  text-decoration: none;
+  border-right: 1px solid var(--border);
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.footer-nav a:last-child {
+  border-right: none;
+}
+
+.footer-nav a::after {
+  content: "";
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  bottom: 0;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform 0.18s ease;
+}
+
+.footer-nav a:hover,
+.footer-nav a:focus-visible {
+  color: var(--accent);
+  background: var(--surface);
+  text-decoration: none;
+}
+
+.footer-nav a:hover::after,
+.footer-nav a:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.footer-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem 1.2rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 720px) {
+  .footer-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .footer-nav {
+    width: 100%;
+  }
+  .footer-nav a {
+    flex: 1 1 auto;
+    justify-content: center;
+    border-bottom: 1px solid var(--border);
+  }
 }
 
 @media (max-width: 640px) {
