@@ -41,7 +41,7 @@
 
   /* 段落與清單 */
   function block(text) {
-    var lines = String(text || '').split('\n');
+    var lines = String(text || '').split(/\r?\n/);
     var html = [], para = [], list = [];
     function flushP() { if (para.length) { html.push('<p>' + inline(para.join('')) + '</p>'); para = []; } }
     function flushL() { if (list.length) { html.push('<ul>' + list.map(function (li) { return '<li>' + inline(li) + '</li>'; }).join('') + '</ul>'); list = []; } }
@@ -154,7 +154,7 @@
         cur._done = true;
       }
     }
-    stripComments(md).split('\n').forEach(function (line) {
+    stripComments(md).split(/\r?\n/).forEach(function (line) {
       var s = line.match(/^##\s+(.+)$/), b = line.match(/^###\s+(.+)$/);
       if (s && !b) { close(); cur = { title: s[1].trim(), books: [] }; series.push(cur); return; }
       if (b && cur) { close(); curBook = { title: b[1].trim() }; return; }
@@ -196,7 +196,7 @@
       cur.html = block(sec.body);
       worlds.push(cur);
     }
-    stripComments(md).split('\n').forEach(function (line) {
+    stripComments(md).split(/\r?\n/).forEach(function (line) {
       var m = line.match(/^##\s+([\w-]+)\s*\|\s*(.+)$/);
       if (m) { close(); cur = { id: m[1], title: m[2].trim() }; buf = []; return; }
       buf.push(line);
