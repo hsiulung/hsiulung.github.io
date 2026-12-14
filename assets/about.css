@@ -765,7 +765,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
   gap: 1.4rem;
-  align-items: stretch;
+  align-items: start;
 }
 
 .comm-status-bar {
@@ -840,8 +840,8 @@
 .mail-guard-card {
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  padding: 1.2rem 1.3rem;
+  align-items: flex-start;
+  padding: 1.15rem 1.25rem;
   border-radius: 10px;
   border: 1px solid var(--border-strong);
   background: var(--bg);
@@ -855,7 +855,7 @@
 }
 
 .mail-guard-desc {
-  margin: 0 0 0.9rem;
+  margin: 0 0 0.85rem;
   font-size: 0.87rem;
   color: var(--ink-muted);
   line-height: 1.65;
@@ -863,8 +863,9 @@
 
 .mail-img-frame {
   display: inline-block;
+  width: fit-content;
   max-width: 100%;
-  border-radius: 10px;
+  border-radius: 8px;
   overflow: hidden;
   box-shadow: var(--paper-shadow);
 }
