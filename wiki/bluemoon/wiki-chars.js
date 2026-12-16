@@ -77,7 +77,7 @@ function buildStage(name, items, c, allowRep){
   (items||[]).forEach(function(v){
     var k=v[1].split('/').pop(); if(seen[k])return; seen[k]=1;
     var kind=imgKind(v[0]);
-    if(kind==='half'){ if(!half||v[1]===c.img||(/代表|正面/.test(v[0])&&!/代表|正面/.test(half[0]))) half=v; }
+    if(kind==='half'){ if(!half||v[1]===c.img||(/代表|正面/.test(v[0])&&!/代表|正面/.test(half[0]))){ if(half&&half[1]!==v[1]) settings.push(half); half=v; } else settings.push(v); }
     else if(kind==='main'&&!main) main=v;
     else if(kind==='full'){ if(!full)full=v; settings.push(v); }
     else if(kind==='card'&&!card) card=v;
@@ -95,7 +95,7 @@ function charDetailModel(c, route){
   var stages=[], start=0;
   if(slug==='adel'){
     /* 主圖規則（2026-12-16 作者）：每階段第一張用頭像/胸像/半身，設定圖（指南/三視圖/正背面）只放下方小格 */
-    stages=[buildStage('初期',[['初期・半身頭像','assets/characters/avatars/adel.webp'],['初期・人設圖・繪製指南','assets/characters/variants/adel-1.jpg']],c,false),
+    stages=[buildStage('初期',[['初期・半身頭像','assets/characters/avatars/adel.webp'],['初期・直向半身介紹','assets/characters/variants/adel-14.webp'],['初期・三視圖設定','assets/characters/variants/adel-13.webp'],['初期・人設圖・繪製指南','assets/characters/variants/adel-1.jpg']],c,false),
             buildStage('中期・大公時期',[['中期・大公時期半身','assets/characters/variants/adel-12.webp'],['中期・大公時期人設圖','assets/characters/variants/adel-2.jpg']],c,false),
             buildStage('後期・滄雨時期',[['後期・直式半身','assets/characters/variants/adel-9.webp'],['後期・滄雨時期人設圖','assets/characters/variants/adel-3.jpg'],['服裝設定・正背面','assets/characters/variants/adel-8.webp']],c,false)];
     stages.forEach(function(st){ if(!st.settings.length) st.settings=[st.main]; });
