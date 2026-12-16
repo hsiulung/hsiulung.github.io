@@ -96,8 +96,8 @@ function charDetailModel(c, route){
   if(slug==='adel'){
     stages=[buildStage('初期',[['初期・人設圖','assets/characters/variants/adel-1.jpg']],c,false),
             buildStage('中期・大公時期',[['中期・大公時期人設圖','assets/characters/variants/adel-2.jpg']],c,false),
-            buildStage('後期・滄雨時期',[['後期・滄雨時期人設圖','assets/characters/variants/adel-3.jpg']],c,false)];
-    stages.forEach(function(st){ st.settings=[st.main]; });
+            buildStage('後期・滄雨時期',[['後期・直式半身','assets/characters/variants/adel-9.webp'],['後期・滄雨時期人設圖','assets/characters/variants/adel-3.jpg']],c,false)];
+    stages.forEach(function(st){ if(!st.settings.length) st.settings=[st.main]; });
     start=2;
   } else {
     var age=raw.filter(function(st){return /少年|少女|青年|成年|女帝|晚年|騎士團長/.test(st.name);});
