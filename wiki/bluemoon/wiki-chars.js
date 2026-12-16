@@ -94,9 +94,10 @@ function charDetailModel(c, route){
   var slug=SLUGS[c.name], raw=CHAR_STAGES[slug]||[], variants=CHAR_VARIANTS[slug]||[];
   var stages=[], start=0;
   if(slug==='adel'){
-    stages=[buildStage('初期',[['初期・人設圖','assets/characters/variants/adel-1.jpg']],c,false),
-            buildStage('中期・大公時期',[['中期・大公時期人設圖','assets/characters/variants/adel-2.jpg']],c,false),
-            buildStage('後期・滄雨時期',[['後期・直式半身','assets/characters/variants/adel-9.webp'],['後期・滄雨時期人設圖','assets/characters/variants/adel-3.jpg']],c,false)];
+    /* 主圖規則（2026-12-16 作者）：每階段第一張用頭像/胸像/半身，設定圖（指南/三視圖/正背面）只放下方小格 */
+    stages=[buildStage('初期',[['初期・半身頭像','assets/characters/avatars/adel.webp'],['初期・人設圖・繪製指南','assets/characters/variants/adel-1.jpg']],c,false),
+            buildStage('中期・大公時期',[['中期・大公時期半身','assets/characters/variants/adel-12.webp'],['中期・大公時期人設圖','assets/characters/variants/adel-2.jpg']],c,false),
+            buildStage('後期・滄雨時期',[['後期・直式半身','assets/characters/variants/adel-9.webp'],['後期・滄雨時期人設圖','assets/characters/variants/adel-3.jpg'],['服裝設定・正背面','assets/characters/variants/adel-8.webp']],c,false)];
     stages.forEach(function(st){ if(!st.settings.length) st.settings=[st.main]; });
     start=2;
   } else {
