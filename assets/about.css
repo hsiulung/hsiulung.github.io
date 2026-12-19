@@ -1,6 +1,6 @@
 /* 森千琉官網・關於我新版樣式（左頭像名片＋2系列書封輪播＋4時代時間軸＋防爬蟲委託） */
 .about-shell {
-  padding-top: 1.5rem;
+  padding-top: 0.85rem;
   padding-bottom: 3.5rem;
   display: flex;
   flex-direction: column;
@@ -15,10 +15,14 @@
   box-shadow: var(--paper-shadow);
 }
 
+.about-shell > .about-section {
+  margin-top: 0;
+}
+
 .section-head {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 0.6rem 1.2rem;
   margin-bottom: 1.15rem;
@@ -47,6 +51,14 @@
   margin: 0;
   font-size: 0.88rem;
   color: var(--ink-muted);
+  text-align: right;
+  max-width: 46ch;
+}
+
+@media (max-width: 640px) {
+  .section-sub {
+    text-align: left;
+  }
 }
 
 /* -------- 1. 左頭像 ＋ 右自介與快捷按鈕 -------- */

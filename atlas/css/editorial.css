@@ -126,8 +126,8 @@ a:hover {
 
 .brand {
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.6rem;
+  align-items: center;
+  gap: 0.55rem;
   color: var(--ink);
   text-decoration: none;
   font-family: var(--font-serif);
@@ -139,11 +139,33 @@ a:hover {
   letter-spacing: 0.08em;
 }
 
+.brand-logo {
+  display: inline-grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  flex: 0 0 auto;
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 3px 3px 0;
+  background: var(--bg);
+  color: var(--accent);
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.brand-text {
+  display: inline-flex;
+  flex-direction: column;
+  line-height: 1.18;
+}
+
 .brand-sub {
   font-family: var(--font-sans);
-  font-size: 0.78rem;
+  font-size: 0.62rem;
+  font-weight: 600;
   color: var(--ink-soft);
-  letter-spacing: 0.06em;
+  letter-spacing: 0.18em;
 }
 
 .nav-right {
@@ -1818,7 +1840,12 @@ dialog.guide-dialog::backdrop {
     font-size: 1rem;
   }
   .brand-sub {
-    display: none;
+    font-size: 0.54rem;
+    letter-spacing: 0.14em;
+  }
+  .brand-logo {
+    width: 1.65rem;
+    height: 1.65rem;
   }
   .theme-btn {
     order: 2;

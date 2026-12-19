@@ -103,3 +103,11 @@
 @media(max-width:700px){.study-shelf .book-spine.project-main{width:38px!important}.study-shelf .book-spine.project-main .sp-bookmark{height:46px;right:4px}}
 @media(prefers-reduced-motion:reduce){.study-shelf .book-spine.project-main .sp-bookmark{transition:none}}
 @media(max-width:700px){.study-shelf .front-book{width:84px}.study-shelf .book-spine{height:140px!important;width:30px!important}.shelf-decor svg{height:72px}.shelf-decor.wide svg{height:78px}}
+
+/* 首頁簡介 V5：標題＋右上小字說明，英文 CHANTMOON 在標題下 */
+.home-masthead .home-title-row{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:.35rem 1.5rem}
+.home-masthead h1{margin:0}
+.home-title-note{margin:.45rem 0 0;font-family:var(--font-serif,serif);font-size:.88rem;letter-spacing:.08em;color:var(--ink-muted);text-align:right}
+.home-masthead .home-kicker{margin:.35rem 0 0;letter-spacing:.32em}
+.home-masthead .hero-lead{margin:.55rem 0 .35rem}
+@media(max-width:640px){.home-title-note{text-align:left;margin-top:.15rem}}
