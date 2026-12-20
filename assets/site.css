@@ -2017,3 +2017,16 @@ a.stage-wiki-entry:hover .stage-wiki-entry-btn,a.stage-wiki-entry:focus-visible 
 .study-shelf .book-spine.hardcover .spine-title,.mini-shelf .book-spine.hardcover .spine-title{font-size:12.5px;letter-spacing:.13em;padding-top:7px;max-height:none!important;text-overflow:clip}
 .merged-subs{margin:1rem 0}.merged-subs h3{font-size:1rem;margin:.6rem 0}.merged-sub{padding:.55rem .7rem;border:1px solid rgba(216,184,120,.35);border-radius:6px;margin:.45rem 0}.merged-sub .chip{margin-left:.45rem}
 @media(max-width:700px){.wall-spine.hardcover .spine-vol{font-size:9px}}
+
+/* ===== 2026-12-20 白面板 V2 一致性＋header 打字同列 ===== */
+.container{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:1.2rem clamp(1rem,3vw,2rem) 2rem;margin-top:1rem;margin-bottom:1.5rem;box-shadow:0 1px 0 rgba(182,154,92,.25)}
+.crumbs{padding-bottom:.6rem;border-bottom:1px solid var(--border);margin-bottom:.8rem;font-size:.85rem}
+.masthead{border-bottom:1px solid #d8c9a3;padding-bottom:1rem;margin-bottom:1.2rem}
+.masthead .kicker{letter-spacing:.18em}
+.brand-sub-row{display:inline-flex;align-items:baseline;gap:.7rem;white-space:nowrap}
+.brand-typing{font-family:var(--font-serif);font-size:.72rem;color:var(--ink-soft);letter-spacing:.04em}
+.brand-typing::after{content:"▌";color:#b69a5c;animation:brandBlink 1s steps(1) infinite}
+@keyframes brandBlink{50%{opacity:0}}
+@media(max-width:760px){.brand-typing{display:none}}
+
+.wrap{background:var(--surface);border:1px solid var(--border);border-radius:18px}

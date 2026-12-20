@@ -280,3 +280,10 @@
     totalRangeLabel: totalRangeLabel, bucketOf: bucketOf
   };
 })();
+
+/* header 打字輪播（2026-12-20） */
+(function(){var el=document.querySelector('.brand-typing');if(!el)return;
+var lines=['故事在書架上，日子在筆記裡。','寫小說的人，也寫投資筆記與生活日誌。'];var li=0,ci=0,del=false;
+function tick(){var t=lines[li];ci+=del?-1:1;el.textContent=t.slice(0,ci);
+var wait=del?45:110;if(!del&&ci===t.length){wait=2600;del=true}else if(del&&ci===0){del=false;li=(li+1)%lines.length;wait=500}
+setTimeout(tick,wait)}tick()})();
