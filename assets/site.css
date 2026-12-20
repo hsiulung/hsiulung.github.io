@@ -2038,6 +2038,7 @@ a.stage-wiki-entry:hover .stage-wiki-entry-btn,a.stage-wiki-entry:focus-visible 
 .nav-right{flex:0 0 auto;flex-wrap:nowrap}
 .nav-links{flex-wrap:nowrap}
 .brand-typing{display:inline-block;width:19.2em;max-width:19.2em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;vertical-align:baseline}
-@media(max-width:1100px){.brand-typing{display:none}}
+@media(max-width:1100px){.brand-sub{display:none}.nav-links{gap:.55rem}.nav-link{font-size:.85rem}}
+@media(max-width:820px){.brand-typing{display:none}.brand-sub{display:inline}}
 @media(max-width:640px){.site-nav-inner{flex-wrap:wrap}.nav-links{flex-wrap:wrap}}
 .footer-meta{display:none!important}
