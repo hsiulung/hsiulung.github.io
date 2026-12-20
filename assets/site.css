@@ -2030,3 +2030,13 @@ a.stage-wiki-entry:hover .stage-wiki-entry-btn,a.stage-wiki-entry:focus-visible 
 @media(max-width:760px){.brand-typing{display:none}}
 
 .wrap{background:var(--surface);border:1px solid var(--border);border-radius:18px}
+
+/* ===== 2026-12-20 header 打字固定寬，選單不被擠到第二列 ===== */
+.site-nav-inner{flex-wrap:nowrap}
+.brand{min-width:0;flex:0 1 auto}
+.brand-text{min-width:0}
+.nav-right{flex:0 0 auto;flex-wrap:nowrap}
+.nav-links{flex-wrap:nowrap}
+.brand-typing{display:inline-block;width:19.2em;max-width:19.2em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;vertical-align:baseline}
+@media(max-width:1100px){.brand-typing{display:none}}
+@media(max-width:640px){.site-nav-inner{flex-wrap:wrap}.nav-links{flex-wrap:wrap}}
