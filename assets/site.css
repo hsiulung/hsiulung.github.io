@@ -2040,3 +2040,4 @@ a.stage-wiki-entry:hover .stage-wiki-entry-btn,a.stage-wiki-entry:focus-visible 
 .brand-typing{display:inline-block;width:19.2em;max-width:19.2em;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;vertical-align:baseline}
 @media(max-width:1100px){.brand-typing{display:none}}
 @media(max-width:640px){.site-nav-inner{flex-wrap:wrap}.nav-links{flex-wrap:wrap}}
+.footer-meta{display:none!important}
