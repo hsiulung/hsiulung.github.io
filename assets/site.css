@@ -2058,3 +2058,9 @@ a.stage-wiki-entry:hover .stage-wiki-entry-btn,a.stage-wiki-entry:focus-visible 
 .nav-sub-link{color:var(--ink-soft);text-decoration:none;font-size:.88rem;padding:.38rem .7rem;border-radius:8px;white-space:nowrap;transition:background .3s ease,color .3s ease}
 .nav-sub-link:hover,.nav-sub-link:focus-visible{background:rgba(182,154,92,.16);color:var(--ink)}
 @media(max-width:640px){.nav-sub{left:0;transform:translate(0,.35rem)}.nav-drop:hover .nav-sub,.nav-drop:focus-within .nav-sub{transform:translate(0,0)}}
+
+/* ===== 2026-12-22 修 WIKI 小說創作選單點不到：下拉橋接＋header 層級 ===== */
+.site-nav{z-index:90}
+.nav-drop{padding-bottom:.5rem;margin-bottom:-.5rem}
+.nav-sub{top:100%;margin-top:.45rem}
+.nav-sub::before{content:"";position:absolute;left:0;right:0;top:-.55rem;height:.55rem}
