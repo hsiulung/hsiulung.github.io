@@ -2,8 +2,8 @@
 /* 美術館檢視修正 2026-12-12：深淺色變數、按鈕等高、文字級距、RWD、批次載入 */
 *{scrollbar-width:none;box-sizing:border-box}*::-webkit-scrollbar{display:none}
 :root{--bg:#f6f2ea;--ink:#24201c;--muted:#6f6455;--card:#fcfaf5;--border:#ddd4c5;--btn-border:#c9b896;--btn-on-bg:#efe3d0;--btn-on-border:#8a6d2f;--link:#7a3b33;--focus:#8a6d2f;--shadow:0 6px 18px rgba(36,32,28,.10)}
-:root[data-theme="dark"]{--bg:#0d0f1a;--ink:#e8e4f5;--muted:#a9a3c2;--card:#171a2c;--border:#2a2e48;--btn-border:#6b6f8a;--btn-on-bg:#1c2036;--btn-on-border:#c9a86a;--link:#c9b896;--focus:#c9a86a;--shadow:0 6px 18px rgba(0,0,0,.35)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0f1a;--ink:#e8e4f5;--muted:#a9a3c2;--card:#171a2c;--border:#2a2e48;--btn-border:#6b6f8a;--btn-on-bg:#1c2036;--btn-on-border:#c9a86a;--link:#c9b896;--focus:#c9a86a;--shadow:0 6px 18px rgba(0,0,0,.35)}}
+:root[data-theme="dark"]{--bg:#14201c;--ink:#e8eee4;--muted:#a9bda9;--card:#1b2923;--border:#2c4038;--btn-border:#4a6355;--btn-on-bg:#24382f;--btn-on-border:#c9a86a;--link:#d8c08a;--focus:#c9a86a;--shadow:0 6px 18px rgba(0,0,0,.35)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14201c;--ink:#e8eee4;--muted:#a9bda9;--card:#1b2923;--border:#2c4038;--btn-border:#4a6355;--btn-on-bg:#24382f;--btn-on-border:#c9a86a;--link:#d8c08a;--focus:#c9a86a;--shadow:0 6px 18px rgba(0,0,0,.35)}}
 body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);margin:0;padding:0;line-height:1.55}
 .wrap{max-width:1240px;margin:0 auto;padding:1.5rem clamp(1rem,4vw,2.5rem) 3rem}
 a{color:var(--link)}
@@ -63,3 +63,19 @@ figcaption small{color:var(--muted);font-size:.75rem}
 .lb-show{position:absolute;right:1.1rem;bottom:1.1rem;z-index:3;background:rgba(252,250,245,.92);color:#24201c;border:1px solid #c9b896;border-radius:2px}
 .lb [hidden]{display:none!important}
 @media(max-width:700px){.lb .lb-show[hidden]{display:inline-flex}.lb-card{display:none}.lb-card.open{display:block;right:.7rem;bottom:.7rem}.lb-show{right:.7rem;bottom:.7rem}.lb-nav{width:38px;height:38px}.lb-prev{left:.45rem}.lb-next{right:.45rem}.lb img.main{max-width:100vw;max-height:94vh;border-radius:0}}
+
+/* 2026-12-22 美術館手機：標題/列標籤 icon、篩選鈕縮小、選中態金邊清楚 */
+.gal-title-ic{width:1.05em;height:1.05em;vertical-align:-.14em;margin-right:.38em;color:var(--btn-on-border)}
+.row>b{display:inline-flex;align-items:center;gap:.3rem}
+.row-ic{width:14px;height:14px;flex:0 0 auto;color:var(--btn-on-border)}
+button.on{box-shadow:inset 0 0 0 1px var(--btn-on-border)}
+@media(max-width:700px){
+  .wrap{padding:.95rem .8rem 2.5rem}
+  h1{font-size:1.42rem}
+  .row{gap:.4rem;margin:.5rem 0}
+  .row>b{flex-basis:3.4rem;padding-top:.62rem;font-size:.86rem}
+  .row>span{gap:.4rem}
+  button{height:42px;padding:0 .8rem;font-size:.95rem;border-radius:8px}
+  .avatar-btn{height:auto}
+  .lb-nav,.lb-close{height:38px}
+}

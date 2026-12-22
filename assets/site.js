@@ -288,14 +288,24 @@ function tick(){var t=lines[li];ci+=del?-1:1;el.textContent=t.slice(0,ci);
 var wait=del?45:110;if(!del&&ci===t.length){wait=2600;del=true}else if(del&&ci===0){del=false;li=(li+1)%lines.length;wait=500}
 setTimeout(tick,wait)}tick()})();
 
-/* 手機原站導覽收右上選單（2026-12-22） */
+/* 手機原站導覽收右上選單（2026-12-22；點外面/Esc/再點圖示關閉） */
 (function(){var btn=document.getElementById('nav-menu-btn');if(!btn)return;
 var links=document.querySelector('.nav-links');if(!links)return;
-btn.addEventListener('click',function(){
-  var open=document.body.classList.toggle('nav-open');
+function setOpen(open){
+  document.body.classList.toggle('nav-open',open);
   btn.setAttribute('aria-expanded',open?'true':'false');
   btn.setAttribute('aria-label',open?'關閉選單':'開啟選單');
+}
+btn.addEventListener('click',function(e){
+  e.stopPropagation();
+  setOpen(!document.body.classList.contains('nav-open'));
 });
 links.addEventListener('click',function(e){
-  if(e.target.closest('a')&&!e.target.closest('.nav-drop'))document.body.classList.remove('nav-open');
+  if(e.target.closest('a'))setOpen(false);
+});
+document.addEventListener('click',function(e){
+  if(document.body.classList.contains('nav-open')&&!links.contains(e.target)&&e.target!==btn)setOpen(false);
+});
+document.addEventListener('keydown',function(e){
+  if(e.key==='Escape'&&document.body.classList.contains('nav-open'))setOpen(false);
 });})();
