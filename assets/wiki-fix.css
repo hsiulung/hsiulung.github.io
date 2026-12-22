@@ -314,3 +314,50 @@ html.char-hint-done .char-pn::after{display:none!important}
 :root[data-theme="dark"] .char-works-list a{border-color:#8a734a;color:#f0e6d6}
 /* 無階段角色：主角作品直接列在介紹下方 */
 .char-works-head{margin:.9rem 0 .2rem;font-size:.92rem;font-weight:700;letter-spacing:.06em;color:var(--route-c,inherit)}
+
+/* ===== WIKI 手機 A 單欄老實版（2026-12-22 琉圈選） ===== */
+.nav-menu-btn{display:none}
+@media(max-width:760px){
+  body.wiki-page{font-size:15px}
+  /* 第一列：房子 logo＋站名，右上選單鈕；原站導覽收進右上選單 */
+  .site-nav-inner{flex-wrap:nowrap!important;align-items:center}
+  .brand-typing{display:none!important}
+  .nav-menu-btn{display:inline-grid;place-items:center;width:44px;height:44px;font-size:1.25rem;background:none;border:1px solid var(--border);border-radius:10px;color:inherit;cursor:pointer}
+  .nav-links{display:none!important;position:absolute;top:100%;right:.6rem;flex-direction:column;align-items:stretch;gap:0;min-width:190px;padding:.5rem;background:var(--surface,#fff);border:1px solid var(--border);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.22);z-index:95}
+  body.nav-open .nav-links{display:flex!important}
+  .nav-links .nav-link,.nav-links .nav-sub-link{display:flex;align-items:center;min-height:44px;padding:.55rem .8rem;font-size:1rem}
+  .nav-links .nav-sub{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:none;padding:0 0 0 1.2rem}
+  .site-nav{position:relative}
+  /* 第二列：故事/世界觀/角色/美術館 橫捲底線 TAB */
+  .wiki-nav{flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;gap:18px!important}
+  .wiki-nav::-webkit-scrollbar{display:none}
+  .wiki-nav>a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 2px 6px!important;font-size:1rem;white-space:nowrap}
+  .wiki-nav-title,.wiki-world-switch{flex:none}
+  /* 簡介收合感：hero 單欄、hook 限三行、按鈕滿寬好按 */
+  .wiki-hero{grid-template-columns:1fr!important}
+  .wiki-hero-hook{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .wiki-actions .wiki-btn{min-height:44px;display:inline-flex;align-items:center}
+  /* 人物卡 3 欄、臉完整 */
+  .wiki-char-grid{grid-template-columns:repeat(3,1fr)!important;gap:.6rem!important}
+  .wiki-char-card{grid-template-columns:1fr!important;padding:.5rem!important;gap:.4rem!important}
+  .wiki-char-art img{object-fit:cover;object-position:center top}
+  .wiki-char-intro,.wiki-char-faction{display:none}
+  .wiki-char-body h3{font-size:.95rem}
+  .stage-thumbs{grid-template-columns:repeat(3,1fr)!important;gap:.5rem!important}
+  .stage-thumb img{height:auto!important;aspect-ratio:3/4;object-position:center top!important}
+  /* 表格改卡片列：橫捲不擠、列高好按 */
+  .wiki-page table{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .wiki-page table td,.wiki-page table th{min-height:44px;padding:.6rem .7rem;font-size:.95rem}
+  .wiki-page button,.wiki-page summary{min-height:44px}
+  .wiki-lightbox-panel{inset:0!important;transform:none!important;width:100vw!important;max-height:100dvh!important;border-radius:0}
+}
+@media(max-width:760px){
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:.5rem}
+  .nav-links .nav-drop{display:block}
+  .nav-links .nav-sub{display:block}
+}
+@media(max-width:760px){
+  .site-nav-inner{display:flex!important;justify-content:space-between}
+  .site-nav-inner .brand{order:-1;margin-right:auto}
+  .site-nav-inner .nav-right{order:1}
+}

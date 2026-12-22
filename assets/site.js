@@ -287,3 +287,15 @@ var lines=['故事在書架上，日子在筆記裡。','寫小說的人，也�
 function tick(){var t=lines[li];ci+=del?-1:1;el.textContent=t.slice(0,ci);
 var wait=del?45:110;if(!del&&ci===t.length){wait=2600;del=true}else if(del&&ci===0){del=false;li=(li+1)%lines.length;wait=500}
 setTimeout(tick,wait)}tick()})();
+
+/* 手機原站導覽收右上選單（2026-12-22） */
+(function(){var btn=document.getElementById('nav-menu-btn');if(!btn)return;
+var links=document.querySelector('.nav-links');if(!links)return;
+btn.addEventListener('click',function(){
+  var open=document.body.classList.toggle('nav-open');
+  btn.setAttribute('aria-expanded',open?'true':'false');
+  btn.setAttribute('aria-label',open?'關閉選單':'開啟選單');
+});
+links.addEventListener('click',function(e){
+  if(e.target.closest('a')&&!e.target.closest('.nav-drop'))document.body.classList.remove('nav-open');
+});})();
