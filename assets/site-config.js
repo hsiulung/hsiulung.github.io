@@ -88,6 +88,22 @@ window.SITE_CONFIG = {
     }
   },
 
+  /* 首頁便條牆「第一次來？」推薦入口（2026-12-22 琉定案，取代最近完成標題牆）：
+     三張便條可點＋底部一行最近更新；改文字/連結改這裡，首頁自動渲染。 */
+  homeRecommend: {
+    title: '第一次來？',
+    notes: [
+      { icon: '☾', title: '藍月傳說，從 Vol.01 開始', desc: '楔子〈黑王子〉，幽靈王子亞德的故事起點',
+        href: 'https://blog.chantmoon.loc.cc/posts/ms000/' },
+      { icon: '♜', title: '先試一篇南都短篇', desc: '外傳短篇可獨立入坑，不用先讀本傳',
+        href: 'https://blog.chantmoon.loc.cc/categories/%E5%B0%8F%E8%AA%AA/%E5%8D%97%E9%83%BD%E5%86%92%E9%9A%AA%E8%AD%9A/#group-%E5%A4%96%E5%82%B3' },
+      { icon: '▣', title: '去美術館看角色圖', desc: '各系列角色圖、封面與 CP 圖瀑布流',
+        href: './gallery/' }
+    ],
+    recent: { label: '最近更新：南都外傳短篇 01–05 已上架',
+      href: 'https://blog.chantmoon.loc.cc/categories/%E5%B0%8F%E8%AA%AA/%E5%8D%97%E9%83%BD%E5%86%92%E9%9A%AA%E8%AD%9A/#group-%E5%A4%96%E5%82%B3' }
+  },
+
   /* 關於我頁面設定：頭像、認識我標籤、已完成／待連載書封輪播、時代分組（改這裡就會同步更新） */
   about: {
     avatar: '../assets/img/author-avatar.webp',

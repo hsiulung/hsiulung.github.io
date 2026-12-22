@@ -1,28 +1,32 @@
 /* 首頁互動腳本（取代 Typed.js 與 GSAP，改為原生輕量打字機、IntersectionObserver 與 SheetTimeline） */
 (function () {
-  // 1. 最近完成便條牆（透過共用 SheetTimeline）
-  if (window.SheetTimeline && document.getElementById('news-list')) {
-    var NEWS_CFG = (window.SITE_CONFIG && window.SITE_CONFIG.news) || {};
+  // 1. 便條牆「第一次來？」推薦入口（資料在 site-config.js homeRecommend，琉可編輯）
+  (function () {
+    var cfg = (window.SITE_CONFIG && window.SITE_CONFIG.homeRecommend) || null;
+    var list = document.getElementById('news-list');
+    if (!cfg || !list) return;
     var esc = function (x) {
       return String(x).replace(/[&<>"]/g, function (c) {
         return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
       });
     };
-    window.SheetTimeline.load({ basePath: './' }).then(function (res) {
-      var top = (res.items || []).filter(function (x) { return x.month > 0; }).slice(0, NEWS_CFG.limit || 5);
-      if (!top.length) return;
-      document.getElementById('news-list').innerHTML = top.map(function (x) {
-        var y = x.year, mo = x.month;
-        var link = '';
-        var links = NEWS_CFG.links || {};
-        Object.keys(links).forEach(function (k) { if (!link && x.title.indexOf(k) >= 0) link = links[k]; });
-        var body = link
-          ? '<a href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" title="開啟閱讀">' + esc(x.title) + '</a>'
-          : '<span>' + esc(x.title) + '</span>';
-        return '<li><time datetime="' + y + '-' + (mo < 10 ? '0' : '') + mo + '">' + y + '年' + mo + '月</time>' + body + '</li>';
-      }).join('');
-    }).catch(function () {});
-  }
+    var titleEl = document.getElementById('note-wall-title');
+    if (titleEl && cfg.title) titleEl.textContent = cfg.title;
+    list.innerHTML = (cfg.notes || []).map(function (n) {
+      var ext = /^https?:\/\//.test(n.href) && n.href.indexOf(location.origin) !== 0;
+      return '<li><a class="note-link" href="' + esc(n.href) + '"' +
+        (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '>' +
+        '<span class="note-ic" aria-hidden="true">' + esc(n.icon || '') + '</span>' +
+        '<strong class="note-title">' + esc(n.title) + '</strong>' +
+        (n.desc ? '<span class="note-desc">' + esc(n.desc) + '</span>' : '') +
+        '</a></li>';
+    }).join('');
+    var recentEl = document.getElementById('note-recent');
+    if (recentEl && cfg.recent) {
+      recentEl.innerHTML = '<a href="' + esc(cfg.recent.href) + '" target="_blank" rel="noopener noreferrer">' +
+        esc(cfg.recent.label) + '</a>';
+    }
+  })();
 
   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var mobile = window.matchMedia && window.matchMedia('(max-width:700px)').matches;
