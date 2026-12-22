@@ -2046,5 +2046,5 @@ a.stage-wiki-entry:hover .stage-wiki-entry-btn,a.stage-wiki-entry:focus-visible 
 /* ===== 2026-12-20 英文移頁尾、打字句與站名同列 ===== */
 .brand-text{flex-direction:row;align-items:baseline;gap:.7rem}
 .brand-name{white-space:nowrap}
-.brand-typing{width:min(19.2em,max(9em,calc(100vw - 745px)))}
+.brand-typing{width:min(19.2em,max(9em,calc(100vw - 825px)))}
 .footer-brand-en{font-family:var(--font-sans);font-size:.62rem;font-weight:600;letter-spacing:.18em;color:var(--ink-soft);padding-left:.55rem;border-left:1px solid var(--border);white-space:nowrap}
