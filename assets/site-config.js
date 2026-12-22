@@ -93,12 +93,12 @@ window.SITE_CONFIG = {
   homeRecommend: {
     title: '第一次來？',
     notes: [
-      { icon: '☾', title: '藍月傳說，從 Vol.01 開始', desc: '楔子〈黑王子〉，幽靈王子亞德的故事起點',
+      { icon: '▤', title: '先看系列簡介', desc: '各系列一句話與冊數，挑有興趣的入坑',
+        href: 'https://blog.chantmoon.loc.cc/posts/series-index/' },
+      { icon: '☾', title: '藍月傳說，從楔子開始', desc: '楔子〈黑王子〉，幽靈王子亞德的故事起點',
         href: 'https://blog.chantmoon.loc.cc/posts/ms000/' },
-      { icon: '♜', title: '先試一篇南都短篇', desc: '外傳短篇可獨立入坑，不用先讀本傳',
-        href: 'https://blog.chantmoon.loc.cc/categories/%E5%B0%8F%E8%AA%AA/%E5%8D%97%E9%83%BD%E5%86%92%E9%9A%AA%E8%AD%9A/#group-%E5%A4%96%E5%82%B3' },
-      { icon: '▣', title: '去美術館看角色圖', desc: '各系列角色圖、封面與 CP 圖瀑布流',
-        href: './gallery/' }
+      { icon: '♜', title: '先試一篇獨立短篇', desc: '南都外傳短篇可獨立看，不用先讀本傳',
+        href: 'https://blog.chantmoon.loc.cc/categories/%E5%B0%8F%E8%AA%AA/%E5%8D%97%E9%83%BD%E5%86%92%E9%9A%AA%E8%AD%9A/#group-%E5%A4%96%E5%82%B3' }
     ],
     recent: { label: '最近更新：南都外傳短篇 01–05 已上架',
       href: 'https://blog.chantmoon.loc.cc/categories/%E5%B0%8F%E8%AA%AA/%E5%8D%97%E9%83%BD%E5%86%92%E9%9A%AA%E8%AD%9A/#group-%E5%A4%96%E5%82%B3' }
