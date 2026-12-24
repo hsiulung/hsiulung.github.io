@@ -204,6 +204,24 @@
         </div>
       </div>
     </section>
+    <!-- 區段 5：匿名聯絡（Waline 免登入，琉 2026-12-24） -->
+    <section class="about-section" id="anon-contact" aria-label="匿名聯絡">
+      <div class="section-head"><div>
+        <p class="kicker">ANONYMOUS CONTACT</p>
+        <h2>匿名留言聯絡</h2>
+      </div></div>
+      <p style="color:var(--ink-soft);line-height:1.9">不用登入，填暱稱即可留言。<strong>留言會先經審核，核准後才公開顯示</strong>，所以送出後不會立刻出現，請稍候。若是私事或不希望公開的內容，請改寄上方聯絡信箱，不要寫在這裡。</p>
+      <div id="waline-about"></div>
+      <link rel="stylesheet" href="https://unpkg.com/@waline/client@v3/dist/waline.css">
+      <style>#waline-about{--waline-theme-color:var(--teal,#1d4a44);--waline-active-color:var(--gold,#b8860b);font-size:.95rem}</style>
+      <script type="module">
+        import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
+        init({ el:'#waline-about', serverURL:'https://chantmoon-blog-waline.vercel.app',
+          path:'/about-contact/', lang:'zh-TW', login:'disable',
+          dark:'html[data-theme="dark"]', meta:['nick','mail'], requiredMeta:['nick'],
+          comment:true, pageview:false });
+      </script>
+    </section>
   </main>
 
   <footer class="site-footer">
