@@ -1,0 +1,73 @@
+<!DOCTYPE html><html lang="zh-TW"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>電子書｜森千琉的書房</title><meta name="description" content="森千琉作品電子書：藍月傳說、南都冒險譚、獻給人偶的安魂曲等系列，Penana、Google Play Books、Apple Books 等平台購買連結。">
+<style>
+:root{--bg:#f7f3ea;--panel:#fffdf7;--ink:#21302b;--muted:#6b7a72;--gold:#b8860b;--teal:#123332;--border:#e2d9c3}
+@media(prefers-color-scheme:dark){:root{--bg:#101915;--panel:#1b2923;--ink:#e8eee4;--muted:#9db3a6;--border:#3a4a3f}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif TC",serif}
+header{padding:2.2rem 1rem .6rem;text-align:center}header .moon{color:var(--gold);font-size:1.6rem}
+h1{margin:.3rem 0}.sub{color:var(--muted);line-height:1.7}
+main{max-width:1080px;margin:0 auto;padding:1rem 1rem 3rem}
+.series{margin:2rem 0}.series>h2{margin:.2rem 0 .3rem;color:var(--teal);border-bottom:2px solid var(--gold);padding-bottom:.4rem}
+@media(prefers-color-scheme:dark){.series>h2{color:#f0d27a}}
+.series>p{color:var(--muted);line-height:1.7;margin:.5rem 0 1.1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.1rem}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:1rem;display:flex;gap:1rem}
+.cover{flex:none;align-self:flex-start;width:104px;aspect-ratio:3/4;border-radius:8px;overflow:hidden;position:relative;background:var(--teal);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.cover img{width:100%;height:100%;object-fit:cover;display:block}
+.cover .vol-label{position:absolute;left:0;right:0;bottom:0;padding:1.1rem .4rem .4rem;background:linear-gradient(transparent,rgba(10,25,22,.92) 55%);color:#f0d27a;font-size:.78rem;text-align:center;line-height:1.35}
+.info{min-width:0;display:flex;flex-direction:column}
+.info .sname{font-size:.8rem;color:var(--gold);letter-spacing:.08em}
+.info h3{margin:.15rem 0 .4rem;font-size:1.08rem;line-height:1.4}
+.info p{margin:0 0 .8rem;color:var(--muted);font-size:.9rem;line-height:1.65}
+.stores{margin-top:auto;display:flex;flex-wrap:wrap;gap:.4rem}
+.store{padding:.38rem .75rem;border-radius:999px;font-size:.83rem;text-decoration:none;font-weight:600;background:var(--gold);color:#fff}
+.store:hover{filter:brightness(1.08)}
+.store.soon{background:transparent;border:1px dashed var(--border);color:var(--muted);font-weight:400;cursor:default}
+footer{text-align:center;color:var(--muted);padding:1rem;font-size:.9rem}footer a{color:var(--gold)}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.cover{width:88px}}
+</style></head><body>
+<header><div class="moon">☾</div><h1>電子書</h1><p class="sub">想一口氣看完，在這裡買電子書；連載試閱在部落格。<br>各平台陸續上架中，灰色「準備中」表示該平台尚未開賣。</p></header>
+<main id="list"></main>
+<footer><a href="../">森千琉的書房</a> · <a href="https://blog.chantmoon.loc.cc/">部落格</a></footer>
+<script>
+// 平台欄位：stores 裡填連結即變購買按鈕，空著顯示「平台名・準備中」
+// 支援平台 key：penana / google / apple / readmoo / kobo / pubu
+const PLATFORMS=[
+ ['penana','Penana'],['google','Google Play Books'],['apple','Apple Books'],
+ ['readmoo','Readmoo 讀墨'],['kobo','Kobo'],['pubu','Pubu'],
+];
+const COVER='covers/';
+const EBOOKS=[
+ {series:'藍月傳說',cover:COVER+'cat-lanyue.webp',desc:'本傳十七冊完結。部落格依連載排程逐步開放，想先看完請買電子書。',volumes:[
+   {name:'Vol.01 塔內的王子',desc:'一切的起點，高塔上的觀測者。',stores:{}},
+   {name:'Vol.02 黑森林的死神',desc:'',stores:{}},
+   {name:'Vol.03 墮落的聖女',desc:'',stores:{}},
+   {name:'Vol.04 水沒都市',desc:'',stores:{}},
+   {name:'Vol.05 混沌之子',desc:'',stores:{}},
+   {name:'Vol.06 不滅的龍',desc:'',stores:{}},
+   {name:'全套合購',desc:'本傳全十七冊一次收藏。',stores:{}}]},
+ {series:'藍月外傳・後傳',cover:COVER+'cat-gaiden.webp',desc:'罪詠 × 罪衍、初雪消融之夏、後傳短篇集。',volumes:[
+   {name:'罪詠 × 罪衍',desc:'龍與徹，藍月前傳 BL。',cover:COVER+'cat-zuiyong.webp',stores:{}},
+   {name:'初雪消融之夏',desc:'由希的故事，藍月外傳 BG。',stores:{}},
+   {name:'藍月後傳短篇集',desc:'BG／GL／BL 短篇集。',cover:COVER+'cat-sequel.webp',stores:{}}]},
+ {series:'南都冒險譚',cover:COVER+'cat-nandu.webp',desc:'本傳完結，外傳撰寫中。',volumes:[
+   {name:'本傳全冊',desc:'精靈、魔女與菜鳥的冒險日常。',stores:{}},
+   {name:'外傳短篇集',desc:'',cover:COVER+'cat-nandu-gaiden.webp',stores:{}}]},
+ {series:'獻給人偶的安魂曲',cover:COVER+'cat-requiem.webp',desc:'全六冊完結。',volumes:[
+   {name:'全套合購',desc:'人偶與音樂盒的安魂曲。',stores:{}}]},
+ {series:'坎提西諾爾',cover:COVER+'cat-kanti.webp',desc:'籠中鳥・雪櫻・Canary 三部曲。',volumes:[
+   {name:'三部曲合購',desc:'',stores:{}}]},
+];
+const storeBtns=stores=>PLATFORMS.map(([key,label])=>{
+  const url=(stores||{})[key];
+  return url?`<a class="store" href="${url}" target="_blank" rel="noopener">${label}</a>`
+            :`<span class="store soon">${label}・準備中</span>`;
+}).join('');
+document.getElementById('list').innerHTML=EBOOKS.map(s=>
+ `<section class="series"><h2>${s.series}</h2><p>${s.desc}</p><div class="grid">`+
+ s.volumes.map(v=>`<article class="card">
+   <div class="cover"><img src="${v.cover||s.cover}" alt="${s.series} ${v.name} 書封" loading="lazy"><span class="vol-label">${v.name}</span></div>
+   <div class="info"><span class="sname">${s.series}</span><h3>${v.name}</h3>${v.desc?`<p>${v.desc}</p>`:''}
+   <div class="stores">${storeBtns(v.stores)}</div></div></article>`).join('')+
+ `</div></section>`).join('');
+</script></body></html>
